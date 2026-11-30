@@ -11,10 +11,14 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 2026-11-28 (ADR-0007); these probes stay as a reference deployment and are not
 installed on new hosts.
 
-> Status: **Deployed** — v0.1.0 (2026-11-24). The four robot-side guards (15 s
-> hardware watchdog, 30 s health timer, restart policies, OOM protection) are
-> installed and verified item by item; the laptop Studio watchdog is installed
-> and both the restart and refuse-to-restart branches were exercised.
+> Status: **Deployed (legacy reference)** — v0.1.0 (2026-11-30). The four
+> robot-side guards (15 s hardware watchdog, 30 s health timer, restart
+> policies, OOM protection) are installed and verified item by item; the laptop
+> Studio watchdog is installed and both the restart and refuse-to-restart
+> branches were exercised. The camera-stale restart for the read-only gateway
+> and the `/dev/rrc` wait were added on 2026-11-27 and are offline/static-tested,
+> not yet observed on the robot. The ArmPi probe deployment is **legacy** since
+> the platform was frozen on 2026-11-28 (ADR-0007).
 > **The watchdog has never fired in a real wedge.** No incident was reproduced
 > on installation day, so this is "correct by design", not "it has saved a
 > session".
@@ -54,7 +58,7 @@ Full timeline and evidence: [`docs/INCIDENT-2026-11-24.md`](docs/INCIDENT-2026-1
 | Layer | Location | Trigger | Action | Verified |
 |---|---|---|---|---|
 | Hardware watchdog | Robot PID 1 | systemd stops feeding `/dev/watchdog0` | Full board reboot | Armed (`RuntimeWatchdogUSec=15s`; PID 1 holds the fd) |
-| Health check | Robot `armpi-ops-health.timer` | Every 30 s; 3 consecutive failures per probe | Restart the matching systemd service | Running on hardware; `status.json` green |
+| Health check | Robot `armpi-ops-health.timer` | Every 30 s; 3 consecutive failures per probe | Restart the matching systemd service; the read-only gateway also restarts when `/aux-camera/status` stays stale (60 s stale, 900 s cooldown) | Running on hardware; camera-stale restart offline-tested only |
 | Restart policies | Robot systemd drop-ins | Process crash/exit | `armpi-gateway-pose` always restarts; `start_node` on failure | Confirmed with `systemctl show` |
 | OOM protection | Robot systemd drop-ins | Kernel picks a victim | sshd/gateways/start_node are harder to kill | `OOMScoreAdjust` set; fully effective after process restart |
 | Studio watchdog | Laptop systemd user service | 2 consecutive `/api/health` failures | Restart the backend; refuse while the gateway is unreachable | Both branches dry-run tested |
@@ -64,6 +68,9 @@ Safety constraints (all implemented):
 - Before restarting a gateway, the health check requires the **other gateway**
   to report `motion_state` as `idle`/`disabled`; while motion is active it only
   logs.
+- Only the **read-only** 8765 gateway is restarted for a stale camera; the pose
+  gateway can move the arm and is never restarted unattended. The stale-camera
+  restart is rate-limited (one per 900 s by default).
 - If both gateways are unreachable, a restart is allowed only on the third
   consecutive failure (motion state is then unknowable).
 - The Studio watchdog **does not kill** a process on port 8000 while the robot
@@ -96,6 +103,11 @@ can be overridden with `ARMPI_STUDIO_BACKEND_DIR`. The generated configuration
 is **read-only**: it points at the reachable 8765 gateway and leaves
 `ARMPI_HARDWARE_MOTION` off, so the watchdog never enables motion.
 
+`install-pi-ops.sh` also installs a `start_node` drop-in that waits for a
+stable `/dev/rrc` before the vendor bring-up. The CH340 servo adapter can
+re-enumerate about 50 s after boot; the wait is state-based, opens no port and
+sends no motion (2026-11-27).
+
 The same installer also writes `armpi-studio-v1-tunnel.service`, an SSH forward
 for the robot's two loopback-only gateways (`8766` legacy pose, `8767` read-only
 `/v1`). When the robot runs `jcheng-system`'s `install-readonly-gateway.sh`, the
@@ -117,6 +129,9 @@ systemctl list-timers armpi-ops-health.timer
 cat /run/armpi-ops/status.json
 sudo journalctl -u armpi-ops-health.service -n 20
 sudo /usr/local/sbin/armpi-ops-health --dry-run  # probe only, no restart
+
+# Camera-stale thresholds (defaults: 60000 ms stale, 900 s cooldown)
+# ARMPI_OPS_CAMERA_STALE_MS / ARMPI_OPS_CAMERA_COOLDOWN_S
 
 # Laptop
 systemctl --user status armpi-studio-watchdog
@@ -144,8 +159,9 @@ and open items: [ACCEPTANCE.md](ACCEPTANCE.md).
   not part of the startup stack and its identity is still unknown; the health
   check records the top three resident processes when `MemAvailable < 400 MB`
   for the next investigation.
-- The health check covers 8765/8766 and sshd only, not the ROS graph (MoveIt,
-  controllers, camera drivers).
+- The health check covers 8765/8766 `/health`, the read-only gateway's
+  `/aux-camera/status` and sshd, not the ROS graph (MoveIt, controllers,
+  camera drivers).
 - The Studio watchdog depends on `linger`; without it the watchdog only lives
   in the current login session.
 

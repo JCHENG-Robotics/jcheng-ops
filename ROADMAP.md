@@ -1,7 +1,10 @@
 # jcheng-ops roadmap
 
-> Status: **v0.1.0** as of 2026-11-24. The guards are deployed and verified
-> item by item; failure-path drills remain.
+> Status: **v0.1.0** as of 2026-11-30. The guards are deployed and verified
+> item by item; failure-path drills remain. The camera-stale gateway restart and
+> the `/dev/rrc` wait (2026-11-27) are offline/static-tested only. The ArmPi
+> probe deployment is legacy since the platform was frozen on 2026-11-28
+> (ADR-0007).
 
 ## Current state
 
@@ -12,6 +15,10 @@
 | 30 s health timer with motion-idle guard | Deployed and verified | `status.json` green; `--dry-run` |
 | Restart policies and OOM protection | Deployed and verified | `systemctl show` |
 | Studio watchdog (laptop) | Deployed; both branches dry-run tested | `systemctl --user status`; `docs/VERIFICATION.md` |
+| Read-only gateway camera-stale restart | Complete, offline-tested (2026-11-27) | `robot/armpi-ops-health`; `tests/test_ops_health.py` (4 new tests) |
+| `/dev/rrc` wait before vendor bring-up | Complete, static/installed (2026-11-27) | `robot/install-pi-ops.sh` drop-in; not observed under a real re-enumeration |
+| Studio console `/v1` gateway wiring | Complete (2026-11-27) | `studio/install-studio-watchdog.sh`; `studio.env` V1 URL/token/hash |
+| ArmPi probe deployment marked legacy | Complete (2026-11-28) | `README.md`; platform frozen by ADR-0007 |
 | Operations admission manifest | Complete (2026-11-24) | `capability.yaml` |
 | Watchdog real-trigger drill | Not started | — |
 | Reboot with drop-ins | Not started | Vendor boot moves the arm |
@@ -47,7 +54,9 @@
 
 ## Dependencies
 
-- Robot: Raspberry Pi 5, systemd 252, BCM2835 `/dev/watchdog0`.
+- Robot: Raspberry Pi 5, systemd 252, BCM2835 `/dev/watchdog0`. The ArmPi
+  Ultra platform is frozen (ADR-0007); new hosts should not install these
+  probes.
 - Laptop: systemd user manager with `linger` enabled for the Studio watchdog.
 - The Studio backend and gateways remain in `jcheng-manipulation`; this
   repository only observes and restarts them.
