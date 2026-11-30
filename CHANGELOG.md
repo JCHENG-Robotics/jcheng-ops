@@ -8,6 +8,16 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Camera-stale restart for the read-only gateway (2026-11-27): the health check
+  probes `/aux-camera/status` and restarts `armpi-gateway` after three
+  consecutive stale probes (60 s stale, 900 s cooldown by default), under the
+  same motion guard. The pose gateway is never restarted unattended. Four new
+  decision-logic tests (9 total). Offline-tested; not yet observed on the robot.
+- Studio console wiring to the robot's read-only `/v1` gateway (2026-11-27):
+  the installer reads the `/v1` token and contract hash and writes
+  `ARMPI_GATEWAY_V1_URL/TOKEN/CONTRACT_HASH` into `studio.env`, then enables
+  and restarts both units. With no `/v1` gateway the rows stay
+  `not_configured`.
 - `capability.yaml` — the organization admission manifest: layer `ops`
   (cross-layer, not imported by any runtime repository), no hardware access,
   `motion_authority: none`, the three runtime roles and their forbidden
@@ -15,6 +25,11 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- The ArmPi Ultra probe deployment is marked legacy (2026-11-28): the platform
+  was frozen by ADR-0007, so these units stay as a reference deployment and are
+  not installed on new hosts. No code or runtime change.
+- CI runs the required checks on the merge queue as well as pull requests
+  (2026-11-27).
 - Studio watchdog defaults now target the successor `jcheng-studio` backend
   (the sibling checkout) instead of the frozen
   `jcheng-manipulation/armpi-debug-studio` checkout. The generated
