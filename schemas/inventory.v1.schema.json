@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/inventory.v1.schema.json",
+  "title": "Engineering Ops ecosystem inventory",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "root", "created_at", "repos", "excluded", "worktree_summary", "findings"],
+  "properties": {
+    "schema_version": {"const": "inventory.v1"},
+    "root": {"type": "string"},
+    "created_at": {"type": "string"},
+    "repos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["schema_version", "id", "path", "layer", "lifecycle", "git", "manifest", "contracts", "docs", "tests", "ci", "worktrees"],
+        "properties": {
+          "schema_version": {"const": "inventory-repo.v1"},
+          "id": {"type": "string"},
+          "path": {"type": "string"},
+          "layer": {"type": "string"},
+          "lifecycle": {"type": "string"},
+          "version": {"type": ["string", "null"]},
+          "git": {"type": "object"},
+          "manifest": {"type": "object"},
+          "contracts": {"type": "object"},
+          "docs": {"type": "object"},
+          "tests": {"type": "object"},
+          "ci": {"type": "object"},
+          "worktrees": {"type": "array", "items": {"type": "object"}}
+        }
+      }
+    },
+    "excluded": {"type": "array", "items": {"type": "object"}},
+    "worktree_summary": {"type": "object"},
+    "findings": {"type": "array", "items": {"type": "object"}}
+  }
+}

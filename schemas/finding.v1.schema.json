@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/finding.v1.schema.json",
+  "title": "Engineering Ops finding",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version", "finding_id", "fingerprint", "scan_id", "repo",
+    "rule_id", "canonical_rule", "analyzer", "category", "severity",
+    "confidence", "location", "message", "status", "baseline_state",
+    "triage_status", "source"
+  ],
+  "properties": {
+    "schema_version": {"const": "finding.v1"},
+    "finding_id": {"type": "string", "pattern": "^F-[0-9a-f]{16}$"},
+    "fingerprint": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "scan_id": {"type": "string"},
+    "repo": {"type": "string", "minLength": 1},
+    "repo_commit": {"type": ["string", "null"]},
+    "rule_id": {"type": "string", "minLength": 1},
+    "canonical_rule": {"type": "string", "minLength": 1},
+    "analyzer": {"type": "string", "minLength": 1},
+    "analyzer_version": {"type": ["string", "null"]},
+    "category": {"enum": ["quality", "architecture", "dependency", "contract", "security", "test", "docs", "cleanup"]},
+    "severity": {"enum": ["Critical", "High", "Medium", "Low", "Info"]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "location": {
+      "type": "object",
+      "required": ["file", "line", "end_line", "symbol"],
+      "properties": {
+        "file": {"type": ["string", "null"]},
+        "line": {"type": ["integer", "null"]},
+        "end_line": {"type": ["integer", "null"]},
+        "symbol": {"type": ["string", "null"]}
+      }
+    },
+    "message": {"type": "string"},
+    "remediation": {"type": ["string", "null"]},
+    "evidence_sha256": {"type": ["string", "null"]},
+    "status": {"enum": ["open", "waived", "accepted_risk", "false_positive", "fixed", "unknown"]},
+    "baseline_state": {"enum": ["new", "existing", "fixed", "stale", "unknown"]},
+    "triage_status": {"enum": ["candidate", "confirmed", "rejected", "needs_review"]},
+    "source": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["analyzer", "imported_audit", "manual"]},
+        "ref": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

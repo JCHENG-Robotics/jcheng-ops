@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/scan.v1.schema.json",
+  "title": "Engineering Ops scan",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "scan_id", "manifest_id", "created_at", "mode", "target_ref", "status", "tool_versions", "repos", "findings", "errors"],
+  "properties": {
+    "schema_version": {"const": "scan.v1"},
+    "scan_id": {"type": "string"},
+    "manifest_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "mode": {"enum": ["remote-default", "cached-default", "locked-baseline", "worktree"]},
+    "target_ref": {"type": "string"},
+    "status": {"enum": ["complete", "partial", "failed"]},
+    "tool_versions": {"type": "object"},
+    "repos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repo", "commit", "status", "target_source", "analyzers", "coverage", "errors"],
+        "properties": {
+          "repo": {"type": "string"},
+          "commit": {"type": ["string", "null"]},
+          "status": {"enum": ["complete", "partial", "failed"]},
+          "target_source": {"type": "string"},
+          "analyzers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["analyzer", "status", "findings", "duration_ms", "coverage"],
+              "properties": {
+                "analyzer": {"type": "string"},
+                "status": {"enum": ["complete", "partial", "unavailable", "failed", "not_applicable"]},
+                "findings": {"type": "integer", "minimum": 0},
+                "duration_ms": {"type": "integer", "minimum": 0},
+                "version": {"type": ["string", "null"]},
+                "coverage": {"type": "object"},
+                "error": {"type": ["string", "null"]}
+              }
+            }
+          },
+          "coverage": {"type": "object"},
+          "errors": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "findings": {"type": "array", "items": {"type": "object"}},
+    "errors": {"type": "array", "items": {"type": "string"}}
+  }
+}

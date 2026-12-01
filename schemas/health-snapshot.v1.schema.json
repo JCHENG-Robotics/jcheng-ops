@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/health-snapshot.v1.schema.json",
+  "title": "Engineering Ops health snapshot",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "snapshot_id", "created_at", "baseline", "metrics", "findings", "finding_index", "debt", "worktrees", "analyzers", "unknowns", "limitations"],
+  "properties": {
+    "schema_version": {"const": "health-snapshot.v1"},
+    "snapshot_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "baseline": {
+      "type": "object",
+      "required": ["mode", "target_ref", "manifest_id", "repos"],
+      "properties": {
+        "mode": {"enum": ["remote-default", "cached-default", "locked-baseline", "worktree"]},
+        "target_ref": {"type": "string"},
+        "manifest_id": {"type": "string"},
+        "repos": {"type": "object"}
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "value", "unit", "status", "method", "limitations", "trend"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "value": {},
+          "unit": {"type": "string"},
+          "status": {"enum": ["known", "partial", "unknown"]},
+          "method": {"type": "string"},
+          "limitations": {"type": "string"},
+          "trend": {"type": "string"}
+        }
+      }
+    },
+    "findings": {"type": "object"},
+    "finding_index": {"type": "array", "items": {"type": "object"}},
+    "debt": {"type": "object"},
+    "worktrees": {"type": "object"},
+    "analyzers": {"type": "array", "items": {"type": "object"}},
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}
