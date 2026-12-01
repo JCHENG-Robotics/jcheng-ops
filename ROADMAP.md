@@ -1,10 +1,11 @@
 # jcheng-ops roadmap
 
-> Status: **v0.1.0** as of 2026-11-30. The guards are deployed and verified
+> Status: **v0.1.0** as of 2026-12-01. The guards are deployed and verified
 > item by item; failure-path drills remain. The camera-stale gateway restart and
-> the `/dev/rrc` wait (2026-11-27) are offline/static-tested only. The ArmPi
-> probe deployment is legacy since the platform was frozen on 2026-11-28
-> (ADR-0007).
+> the `/dev/rrc` wait (2026-11-27) are offline/static-tested only. The
+> 2026-12-01 freeze guard keeps `armpi-gateway-pose` stopped and never restarts
+> it unattended; the live disable still needs the operator. The ArmPi probe
+> deployment is legacy since the platform was frozen on 2026-11-28 (ADR-0007).
 
 ## Current state
 
@@ -19,6 +20,7 @@
 | `/dev/rrc` wait before vendor bring-up | Complete, static/installed (2026-11-27) | `robot/install-pi-ops.sh` drop-in; not observed under a real re-enumeration |
 | Studio console `/v1` gateway wiring | Complete (2026-11-27) | `studio/install-studio-watchdog.sh`; `studio.env` V1 URL/token/hash |
 | ArmPi probe deployment marked legacy | Complete (2026-11-28) | `README.md`; platform frozen by ADR-0007 |
+| Frozen pose-gateway guard | Complete, offline/static (2026-12-01) — `armpi-gateway-pose` is in `NO_RESTART_UNITS`, the drop-in writes `Restart=no`; live `systemctl disable --now` still required | `robot/armpi-ops-health`; `robot/install-pi-ops.sh`; `CHANGELOG.md` |
 | Operations admission manifest | Complete (2026-11-24) | `capability.yaml` |
 | Watchdog real-trigger drill | Not started | — |
 | Reboot with drop-ins | Not started | Vendor boot moves the arm |

@@ -1,15 +1,17 @@
 # Acceptance report — jcheng-ops
 
-> Status: **inconclusive** as of 2026-11-30 for v0.1.0.
+> Status: **inconclusive** as of 2026-12-01 for v0.1.0.
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the robot-side guards, the camera-stale restart for the read-only
-> gateway, the `/dev/rrc` start wait, the laptop Studio watchdog and its `/v1`
-> wiring, and the repository gate.
+> gateway, the `/dev/rrc` start wait, the frozen pose-gateway guard, the laptop
+> Studio watchdog and its `/v1` wiring, and the repository gate.
 > All installed-item gates pass; the failure-path drills have not run, so the
 > operational acceptance is not complete. The watchdog has never fired in a real
-> wedge and the reboot path has not been exercised. The camera-stale restart and
-> the `/dev/rrc` wait are offline/static-tested only. The ArmPi probe deployment
-> is legacy since 2026-11-28 (ADR-0007).
+> wedge and the reboot path has not been exercised. The camera-stale restart,
+> the `/dev/rrc` wait and the frozen pose-gateway guard are offline/static-tested
+> only; the live `systemctl disable --now armpi-gateway-pose.service` action is
+> still required. The ArmPi probe deployment is legacy since 2026-11-28
+> (ADR-0007).
 > No motion command is sent by this repository.
 
 ## 1. Gates
@@ -18,6 +20,7 @@
 |---|---|---|---|---|
 | Unit tests | `python3 -m pytest -q tests` | L1 | pass (9 tests, 2026-11-30) | `tests/test_ops_health.py` |
 | Camera-stale decision logic | `pytest tests/test_ops_health.py -q` | L1 | pass (availability/age, 3-probe, cooldown, motion guard, read-only unit) | `tests/test_ops_health.py` |
+| Frozen pose-gateway guard | `pytest tests/test_ops_health.py -q` | L1 | pass, offline — `armpi-gateway-pose` is in `NO_RESTART_UNITS` and is never restarted; the installer writes `Restart=no`; live disable still required | `robot/armpi-ops-health`; `robot/install-pi-ops.sh`; `CHANGELOG.md` |
 | Shell syntax | `bash -n robot/*.sh studio/*.sh scripts/*.sh` | L0 | pass | `scripts/check_repo_gate.sh` |
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass (2026-11-30; links resolve) | CI `ops-gate` |
 | Hardware watchdog armed | `systemctl show -p RuntimeWatchdogUSec` | L5 | pass (`15s`) | `evidence/20261124/verification.txt` |

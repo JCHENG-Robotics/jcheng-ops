@@ -11,14 +11,18 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 2026-11-28 (ADR-0007); these probes stay as a reference deployment and are not
 installed on new hosts.
 
-> Status: **Deployed (legacy reference)** — v0.1.0 (2026-11-30). The four
+> Status: **Deployed (legacy reference)** — v0.1.0 (2026-12-01). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
 > policies, OOM protection) are installed and verified item by item; the laptop
 > Studio watchdog is installed and both the restart and refuse-to-restart
 > branches were exercised. The camera-stale restart for the read-only gateway
 > and the `/dev/rrc` wait were added on 2026-11-27 and are offline/static-tested,
-> not yet observed on the robot. The ArmPi probe deployment is **legacy** since
-> the platform was frozen on 2026-11-28 (ADR-0007).
+> not yet observed on the robot. Since 2026-12-01 the health timer treats
+> `armpi-gateway-pose` as a frozen unit (`NO_RESTART_UNITS`): it is probed but
+> never restarted unattended, and a refused 8766 is the expected frozen state.
+> The live `systemctl disable --now armpi-gateway-pose.service` action is still
+> required on the robot. The ArmPi probe deployment is **legacy** since the
+> platform was frozen on 2026-11-28 (ADR-0007).
 > **The watchdog has never fired in a real wedge.** No incident was reproduced
 > on installation day, so this is "correct by design", not "it has saved a
 > session".
