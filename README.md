@@ -11,7 +11,8 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 2026-11-28 (ADR-0007); these probes stay as a reference deployment and are not
 installed on new hosts.
 
-> Status: **Deployed (legacy reference)** — v0.1.0 (2026-12-01). The four
+> Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1
+> implemented, pending independent QA** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-02). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
 > policies, OOM protection) are installed and verified item by item; the laptop
 > Studio watchdog is installed and both the restart and refuse-to-restart
@@ -26,6 +27,9 @@ installed on new hosts.
 > **The watchdog has never fired in a real wedge.** No incident was reproduced
 > on installation day, so this is "correct by design", not "it has saved a
 > session".
+> **Engineering Ops M1** adds a host-side, read-only discovery, audit, debt and
+> reporting plane under `engineering/`. It is not installed on the robot, has
+> not completed independent QA and does not remediate any repository.
 > English canonical; the Chinese README is a translation.
 
 This repository **sends no motion command**, owns no camera/serial/bus device
@@ -151,6 +155,12 @@ Repository gate (CI equivalent, never touches the robot):
 bash scripts/check_repo_gate.sh
 ```
 
+Engineering Ops gate (host-only, offline tests; also never touches the robot):
+
+```bash
+bash scripts/check_engineering_gate.sh
+```
+
 Full verification record: [docs/VERIFICATION.md](docs/VERIFICATION.md); results
 and open items: [ACCEPTANCE.md](ACCEPTANCE.md).
 
@@ -178,10 +188,14 @@ and open items: [ACCEPTANCE.md](ACCEPTANCE.md).
 capability.yaml  admission manifest: layer ops, no hardware access, motion_authority: none
 robot/    robot side: health check (Python, stdlib only), service/timer, installer
 studio/   laptop side: Studio backend watchdog, systemd user unit, installer
-docs/     incident record, architecture, runbook, verification
+engineering/  host-side, read-only Engineering Ops (discovery, audit, debt, reports)
+configs/  engineering.yaml (registry, target mode, analyzer settings)
+schemas/  repo-local Finding/Debt/Inventory/Scan/Health/Gate schemas
+docs/     incident record, architecture, runbook, verification, engineering-ops
 evidence/ journal excerpts and command output from the incident (redacted)
 tests/    unit tests for the health-check decision logic (no robot)
-scripts/  the CI-equivalent repository gate
+tests_engineering/  offline tests for Engineering Ops (no target writes)
+scripts/  the CI-equivalent repository gates
 ```
 
 ## 7. Evidence
@@ -194,7 +208,31 @@ scripts/  the CI-equivalent repository gate
   command output
 - [`ACCEPTANCE.md`](ACCEPTANCE.md) — results and open items
 
-## 8. License
+## 8. Engineering Ops (M1)
+
+Engineering Ops is the second capability plane in this repository. Runtime Ops
+(`robot/`, `studio/`) is unchanged. Engineering Ops is host-side only: it
+discovers ecosystem assets, runs read-only static analysis, standardises
+findings, tracks technical debt, freezes audit manifests and reports health. It
+never joins DDS, opens a device, sends motion, modifies another repository,
+deletes a worktree or enables a scheduled workflow.
+
+```bash
+cd ~/jcheng/jcheng-ops
+python3 -m engineering discover
+python3 -m engineering audit --online
+python3 -m engineering debt import-audit --online
+python3 -m engineering health --scan reports/engineering/<scan>/scan.json
+```
+
+The four audit baselines are `remote-default` (default), `cached-default`
+(explicit staleness), `locked-baseline` (ecosystem lock) and `worktree`
+(explicit local state). A missing analyzer or an incomplete scan is reported as
+`partial`/`Unknown`, never as a pass. The M1 status and limitations are in
+[`docs/engineering-ops/M0-DECISIONS.md`](docs/engineering-ops/M0-DECISIONS.md)
+and [`docs/engineering-ops/METRICS.md`](docs/engineering-ops/METRICS.md).
+
+## 9. License
 
 **Pending.** Like the other JCHENG-Robotics repositories, this repository has
 no `LICENSE`; see [`LICENSE-REVIEW.md`](LICENSE-REVIEW.md). The code depends

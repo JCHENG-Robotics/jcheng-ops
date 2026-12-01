@@ -1,11 +1,14 @@
 # jcheng-ops roadmap
 
-> Status: **v0.1.0** as of 2026-12-01. The guards are deployed and verified
-> item by item; failure-path drills remain. The camera-stale gateway restart and
-> the `/dev/rrc` wait (2026-11-27) are offline/static-tested only. The
-> 2026-12-01 freeze guard keeps `armpi-gateway-pose` stopped and never restarts
-> it unattended; the live disable still needs the operator. The ArmPi probe
-> deployment is legacy since the platform was frozen on 2026-11-28 (ADR-0007).
+> Status: **v0.1.0 + Engineering Ops M1 (unreleased)** as of 2026-12-02.
+> Runtime Ops guards are deployed and verified item by item; failure-path drills
+> remain. The camera-stale gateway restart and the `/dev/rrc` wait (2026-11-27)
+> are offline/static-tested only. The 2026-12-01 freeze guard keeps
+> `armpi-gateway-pose` stopped and never restarts it unattended; the live
+> disable still needs the operator. The ArmPi probe deployment is legacy since
+> the platform was frozen on 2026-11-28 (ADR-0007). Engineering Ops M1 is
+> implemented on a review branch and has not completed independent QA; no M2
+> work has started.
 
 ## Current state
 
@@ -22,6 +25,10 @@
 | ArmPi probe deployment marked legacy | Complete (2026-11-28) | `README.md`; platform frozen by ADR-0007 |
 | Frozen pose-gateway guard | Complete, offline/static (2026-12-01) — `armpi-gateway-pose` is in `NO_RESTART_UNITS`, the drop-in writes `Restart=no`; live `systemctl disable --now` still required | `robot/armpi-ops-health`; `robot/install-pi-ops.sh`; `CHANGELOG.md` |
 | Operations admission manifest | Complete (2026-11-24) | `capability.yaml` |
+| Engineering Ops M0 assessment and decisions | Complete (2026-12-01) | `docs/engineering-ops/M0-ASSESSMENT.md`; `M0-DECISIONS.md` |
+| Engineering Ops M1 implementation | Implemented (2026-12-02), pending QA | `engineering/`; `tests_engineering/`; `scripts/check_engineering_gate.sh` |
+| Worktree health report | Implemented (2026-12-02) | `python3 -m engineering discover`; 173 linked worktrees reported, 0 deleted |
+| Verified audit import | Implemented (2026-12-02) | 11 imported: 9 `Currently Confirmed`, 2 `Needs Revalidation` |
 | Watchdog real-trigger drill | Not started | — |
 | Reboot with drop-ins | Not started | Vendor boot moves the arm |
 | Memory attribution for the 4 GB process | Not started | Identity unknown |
@@ -37,14 +44,29 @@
 | M4 | Memory attribution and incident replay | Not started | The 4 GB process is identified or bounded | — |
 | M5 | ROS-graph coverage | Not started | A health probe covers MoveIt/controllers/cameras | — |
 
+### Engineering Ops milestones
+
+| Milestone | Scope | State | Exit criterion | Evidence |
+|---|---|---|---|---|
+| EO-M0 | Read-only ecosystem investigation and architecture | Complete (2026-12-01) | Decisions D1–D7 approved with revisions | `docs/engineering-ops/M0-ASSESSMENT.md`; `M0-DECISIONS.md` |
+| EO-M1 | Discovery, frozen Audit Manifest, basic analyzers, Finding/Debt model, audit import, health reports, CLI, tests | Implemented (2026-12-02); **pending independent QA** | Five-pilot real baseline; repeated scans are stable; missing tools are `partial`/`Unknown`; no target writes; Runtime Ops unchanged | `engineering/`; `tests_engineering/`; `reports/engineering/` (local); `scripts/check_engineering_gate.sh` |
+| EO-M2 | Architecture, dependency and contract governance | Not started | A new approval after M1 QA | — |
+| EO-M3 | Debt lifecycle and trends | Not started | — | — |
+| EO-M4 | Incremental audit and quality gates | Not started | Separate approval for any schedule | — |
+| EO-M5 | Approved remediation loop | Not started | Board authorization | — |
+
 ## Next
 
-1. **M3 — controlled failure drill.** Create a synthetic user-space stall with
+1. **Independent QA of Engineering Ops M1.** Review the branch, rerun
+   `bash scripts/check_engineering_gate.sh`, inspect the five-pilot manifest,
+   analyzer statuses and the 11 imported findings. M2 does not start before
+   that review.
+2. **Runtime M3 — controlled failure drill.** Create a synthetic user-space stall with
    an operator present and confirm the hardware watchdog reboots the board. The
    vendor boot sequence moves the arm; keep the workspace clear.
-2. **Verify reboot persistence.** Confirm `OOMScoreAdjust`, `Restart` and
+3. **Verify reboot persistence.** Confirm `OOMScoreAdjust`, `Restart` and
    `RuntimeWatchdogUSec` survive a reboot.
-3. **Memory attribution.** Add per-cgroup memory accounting or a watchdog that
+4. **Memory attribution.** Add per-cgroup memory accounting or a watchdog that
    records the top processes before the OOM killer chooses a victim.
 
 ## Out of scope
@@ -53,6 +75,8 @@
 - Replacing the e-stop or enforcing workspace safety.
 - Restarting the vendor container, which moves the arm on startup.
 - Full ROS-graph health (MoveIt, controllers, camera drivers) in v0.1.
+- Engineering Ops auto-remediation, worktree deletion, dependency upgrades or
+  scheduled workflows without a separate approval.
 
 ## Dependencies
 

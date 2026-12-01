@@ -1,0 +1,257 @@
+{
+  "architecture": {
+    "open": 25,
+    "waived": 1
+  },
+  "audit_import": {
+    "batch_set_sha256": "sha256:b30c98899547f6f517cefc1aa3365b38a69052677e54d5ef0e0a51b585c44165",
+    "by_revalidation": {
+      "Currently Confirmed": 9,
+      "Needs Revalidation": 2
+    },
+    "m0_reference": 1191,
+    "progress_recorded": 962,
+    "raw_findings_at_import": 1240,
+    "source": "~/JCHENG-AUDIT/2026-11-30",
+    "verified_imported": 11
+  },
+  "contracts": {
+    "lock_check": true,
+    "manifest_counts": {
+      "legacy": 3,
+      "missing": 5,
+      "total": 16,
+      "v1_invalid": 1,
+      "v1_valid": 7
+    }
+  },
+  "debt": {
+    "by_revalidation": {
+      "Currently Confirmed": 9,
+      "Needs Revalidation": 2
+    },
+    "by_severity": {
+      "Critical": 2,
+      "High": 7,
+      "Medium": 2
+    },
+    "by_status": {
+      "Confirmed": 9,
+      "Discovered": 2
+    },
+    "imported_audit_items": 11,
+    "total": 11
+  },
+  "generated_at": "2026-12-02",
+  "limitations": [
+    "Static analysis is evidence, not proof of a defect or of runtime safety.",
+    "The composite maturity score is intentionally not produced in M1.",
+    "Missing tools and partial scans are Unknown and must not be read as a pass.",
+    "No robot, device, DDS domain or motion path is contacted."
+  ],
+  "scan": {
+    "findings_by_severity": {
+      "High": 4,
+      "Low": 51,
+      "Medium": 52
+    },
+    "findings_total": 107,
+    "manifest_id": "sha256:4cd85dba453e99a0fc549ab3e",
+    "mode": "remote-default",
+    "repositories": [
+      {
+        "analyzers": [
+          {
+            "analyzer": "python-flake8",
+            "findings": 35,
+            "status": "complete"
+          },
+          {
+            "analyzer": "cpp-cppcheck",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "typescript-tsc",
+            "findings": 0,
+            "status": "unavailable"
+          },
+          {
+            "analyzer": "shell-bash",
+            "findings": 0,
+            "status": "complete"
+          },
+          {
+            "analyzer": "docs",
+            "findings": 1,
+            "status": "complete"
+          }
+        ],
+        "commit": "f06a631e19c0a934a904bdbc183d5d970fc83a49",
+        "repo": "jcheng-studio",
+        "status": "partial"
+      },
+      {
+        "analyzers": [
+          {
+            "analyzer": "python-flake8",
+            "findings": 20,
+            "status": "complete"
+          },
+          {
+            "analyzer": "cpp-cppcheck",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "typescript-tsc",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "shell-bash",
+            "findings": 0,
+            "status": "complete"
+          },
+          {
+            "analyzer": "docs",
+            "findings": 1,
+            "status": "complete"
+          }
+        ],
+        "commit": "9181f98a2292f219e47a7888114cdd3cb100ec57",
+        "repo": "jcheng-applications",
+        "status": "complete"
+      },
+      {
+        "analyzers": [
+          {
+            "analyzer": "python-flake8",
+            "findings": 15,
+            "status": "complete"
+          },
+          {
+            "analyzer": "cpp-cppcheck",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "typescript-tsc",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "shell-bash",
+            "findings": 0,
+            "status": "complete"
+          },
+          {
+            "analyzer": "docs",
+            "findings": 2,
+            "status": "complete"
+          }
+        ],
+        "commit": "738a3ff569942bfc56a5724aa30ee232e37d0190",
+        "repo": "jcheng-learning",
+        "status": "complete"
+      },
+      {
+        "analyzers": [
+          {
+            "analyzer": "python-flake8",
+            "findings": 31,
+            "status": "complete"
+          },
+          {
+            "analyzer": "cpp-cppcheck",
+            "findings": 0,
+            "status": "complete"
+          },
+          {
+            "analyzer": "typescript-tsc",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "shell-bash",
+            "findings": 0,
+            "status": "complete"
+          },
+          {
+            "analyzer": "docs",
+            "findings": 0,
+            "status": "complete"
+          }
+        ],
+        "commit": "dd991a0222be6860446b0b412f752c1a36ca06c9",
+        "repo": "jcheng-system",
+        "status": "complete"
+      },
+      {
+        "analyzers": [
+          {
+            "analyzer": "python-flake8",
+            "findings": 2,
+            "status": "complete"
+          },
+          {
+            "analyzer": "cpp-cppcheck",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "typescript-tsc",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "shell-bash",
+            "findings": 0,
+            "status": "complete"
+          },
+          {
+            "analyzer": "docs",
+            "findings": 0,
+            "status": "complete"
+          }
+        ],
+        "commit": "3c31994e8755f4a7f5f80c03a5bf45a90b327f58",
+        "repo": "jcheng-interfaces",
+        "status": "complete"
+      }
+    ],
+    "scan_id": "sha256:a28d33ca1b04a309417c91576",
+    "status": "partial",
+    "target_ref": "origin/main"
+  },
+  "schema_version": "m1-evidence-summary.v1",
+  "status": {
+    "acceptance": "pending_independent_qa",
+    "evidence_confirmed": "9_of_11_currently_confirmed",
+    "implementation": "complete_for_m1_scope",
+    "m2_started": false,
+    "runtime_ops_tests": "9_passed",
+    "scan": "partial",
+    "tests": "52_passed"
+  },
+  "unknowns": [
+    "jcheng-studio/typescript-tsc: unavailable",
+    "CI history was not queried (offline)",
+    "scan status is partial"
+  ],
+  "worktrees": {
+    "detached": 17,
+    "dirty": 2,
+    "duplicates": 0,
+    "outside_approved_root": 92,
+    "recommendations": [
+      "keep (active)",
+      "review and relocate (worktree is outside the approved root)"
+    ],
+    "states": {
+      "active": 173
+    },
+    "tmp_paths": 81,
+    "total": 173
+  }
+}

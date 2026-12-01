@@ -8,6 +8,25 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **Engineering Ops M1 (2026-12-02)**: a host-side, read-only evidence plane
+  under `engineering/` with a unified `jcheng-ops engineering` CLI:
+  - four explicit audit baselines (`remote-default`, `cached-default`,
+    `locked-baseline`, `worktree`) and a frozen `audit-manifest.json`;
+  - ecosystem and worktree discovery, including policy findings for worktrees
+    outside `<workspace>/.worktrees` (no deletion);
+  - read-only adapters for flake8, cppcheck, repository-local `tsc`, `bash -n`,
+    docs and the organization boundary checker;
+  - a stable Finding fingerprint and a Technical Debt registry with lifecycle
+    transitions and provenance;
+  - import of the 11 independently verified historical audit findings, with
+    `Currently Confirmed` / `Needs Revalidation` / `Fixed` / `Historical
+    Confirmed` states (9/2/0/0 at the 2026-12-02 cached baseline);
+  - JSON and Markdown health reports, snapshot comparison and a
+    new-Critical/High-only gate;
+  - repo-local Finding/Debt/Inventory/Scan/Health/Audit-Manifest/Gate schemas;
+  - `scripts/check_engineering_gate.sh` and an `engineering-gate` CI job with
+    offline tests (52 passed on 2026-12-02).
+
 - Camera-stale restart for the read-only gateway (2026-11-27): the health check
   probes `/aux-camera/status` and restarts `armpi-gateway` after three
   consecutive stale probes (60 s stale, 900 s cooldown by default), under the
