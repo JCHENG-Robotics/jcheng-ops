@@ -55,7 +55,7 @@ Full timeline and evidence: [`docs/INCIDENT-2026-11-24.md`](docs/INCIDENT-2026-1
 |---|---|---|---|---|
 | Hardware watchdog | Robot PID 1 | systemd stops feeding `/dev/watchdog0` | Full board reboot | Armed (`RuntimeWatchdogUSec=15s`; PID 1 holds the fd) |
 | Health check | Robot `armpi-ops-health.timer` | Every 30 s; 3 consecutive failures per probe | Restart the matching systemd service | Running on hardware; `status.json` green |
-| Restart policies | Robot systemd drop-ins | Process crash/exit | `armpi-gateway-pose` always restarts; `start_node` on failure | Confirmed with `systemctl show` |
+| Restart policies | Robot systemd drop-ins | Process crash/exit | `armpi-gateway-pose` has `Restart=no` (ArmPi Frozen, ADR-0007); `start_node` on failure | Confirmed with `systemctl show` |
 | OOM protection | Robot systemd drop-ins | Kernel picks a victim | sshd/gateways/start_node are harder to kill | `OOMScoreAdjust` set; fully effective after process restart |
 | Studio watchdog | Laptop systemd user service | 2 consecutive `/api/health` failures | Restart the backend; refuse while the gateway is unreachable | Both branches dry-run tested |
 
@@ -64,8 +64,10 @@ Safety constraints (all implemented):
 - Before restarting a gateway, the health check requires the **other gateway**
   to report `motion_state` as `idle`/`disabled`; while motion is active it only
   logs.
-- If both gateways are unreachable, a restart is allowed only on the third
-  consecutive failure (motion state is then unknowable).
+- Only the read-only gateway is restarted, and only on the third consecutive
+  failure. The frozen pose gateway (`armpi-gateway-pose`, ADR-0007) is probed
+  for visibility but never restarted; a refused 8766 is the expected frozen
+  state.
 - The Studio watchdog **does not kill** a process on port 8000 while the robot
   gateway is unreachable; it logs once every five minutes.
 - Every action restarts a process; none sends a motion command.

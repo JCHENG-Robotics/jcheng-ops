@@ -28,7 +28,8 @@ armpi-ops-health (oneshot, root)
         ├── 另一网关 motion_state ∈ {idle, disabled}
         │        ├── 是 → systemctl restart <unit>
         │        └── 否 → 跳过，只记日志
-        └── 两个网关都失联 → 第 3 次失败时都重启
+        ├── 8766 → Frozen（ADR-0007）：只探测，不重启
+        └── 两个网关都失联 → 只重启 8765
 ```
 
 判定细节：
@@ -41,6 +42,9 @@ armpi-ops-health (oneshot, root)
   `/home/pi/docker/tmp/...`；两个路径都会尝试，`ARMPI_OPS_TOKEN_FILE` 可覆盖。
 - **失败计数**：按单元分别计数，连续 3 次（≈90 s）才动手；一次慢循环
   （相机快照、SD 卡抖动）不会触发重启。成功一次即清零。
+- **冻结单元**：`armpi-gateway-pose` 在 `NO_RESTART_UNITS` 中。ArmPi Ultra 于
+  2026-11-28 冻结（ADR-0007），8766 是运动网关；冻结后它只被探测、不被重启，
+  `8766 refused` 是预期状态。只读 8765 仍按原策略自愈。
 - **sshd 探测**：连 `127.0.0.1:22`，3 s 内必须收到 `SSH-2.0`。事故中 TCP
   可以建连但永远没有 banner，所以只检查端口是否在听没有意义。
 - **运动保护**：网关重启不会发运动命令，但运动中失去读取端不可接受。只要另一个

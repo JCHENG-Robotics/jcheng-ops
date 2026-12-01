@@ -21,7 +21,7 @@ ssh pi@10.42.0.218 sudo bash /tmp/armpi-ops/install-pi-ops.sh
 |---|---|
 | `/usr/local/sbin/armpi-ops-health` | 巡检程序（0755） |
 | `armpi-ops-health.service/.timer` | 30 s 周期，`enable --now` |
-| `armpi-gateway-pose.service.d/restart.conf` | `Restart=always`、`RestartSec=5`、`OOMScoreAdjust=-500` |
+| `armpi-gateway-pose.service.d/restart.conf` | `Restart=no`（ArmPi `Frozen`，ADR-0007）、`RestartSec=5`、`OOMScoreAdjust=-500` |
 | `armpi-gateway.service.d/oom.conf` | `OOMScoreAdjust=-500` |
 | `start_node.service.d/restart.conf` | `Restart=on-failure`、`RestartSec=15`、`OOMScoreAdjust=-300` |
 | `ssh.service.d/oom.conf` | `OOMScoreAdjust=-800` |
@@ -55,7 +55,8 @@ systemctl --user status armpi-studio-watchdog
 tail -5 ~/.local/state/armpi-studio/watchdog.log
 ```
 
-`status.json` 里 `summary=ok`、`actions=[]`、两个网关都是 `idle/disabled` 即正常。
+`status.json` 里 `summary=ok`、`actions=[]`、只读 8765 是 `idle/disabled` 即正常。
+pose 8766 在冻结后显示 unreachable 是预期状态（见 §3.1）。
 `--dry-run` 只探测、不重启，可随时手跑。
 
 ## 3. 事故处置：SSH 不通时先分类
@@ -65,8 +66,25 @@ tail -5 ~/.local/state/armpi-studio/watchdog.log
 | 网卡 `NO-CARRIER` / 无 10.42.0.0/24 路由 | 笔记本侧链路问题 | 重新插线、检查 NM；不要重启机器人 |
 | ping 不通，但网卡有载波 | 机器人未启动或网络未起 | 等 ~90 s 启动链；仍不行则断电 |
 | ping 通，TCP 22 可建连，**无 SSH banner** | 用户态卡死 | 等看门狗（15 s 内应重启）；没有看门狗则断电 |
-| SSH 通，8765 无响应 / 8766 refused | 单元挂了 | `sudo systemctl restart armpi-gateway[-pose]`；巡检也会自动处理 |
+| SSH 通，8765 无响应 | 只读网关挂了 | `sudo systemctl restart armpi-gateway`；巡检也会自动处理 |
+| SSH 通，8766 refused | **冻结后的预期状态** | 不要重启 `armpi-gateway-pose`；见 §3.1 |
 | SSH 通，`/health` 报 `ros_ready=false` | 厂商栈未就绪 | 查 `start_node`、容器、DDS 绑定地址 |
+
+### 3.1 ArmPi 冻结后的 8766
+
+2026-11-28 的 ADR-0007 冻结 ArmPi Ultra 并撤销运动权威。`armpi-gateway-pose`
+（8766）是运动网关；冻结后 **8766 refused 是预期状态**，不是需要修复的故障。
+
+```bash
+# 在机器人上一次性执行（需操作员在场）：
+sudo systemctl disable --now armpi-gateway-pose.service
+sudo systemctl daemon-reload
+```
+
+- 巡检仍探测 8766 以在 `status.json` 显示状态，但**不会重启**它
+  （`NO_RESTART_UNITS`）。
+- **不要**执行 `systemctl restart armpi-gateway-pose`。
+- 只读演示只用 8765；需要回滚时按 freeze record 恢复只读，不恢复运动权威。
 
 IPv6 链路本地 SSH（`ssh -6 pi@fe80::…%<if>`）与 IPv4 走同一个 sshd；如果两者都
 没有 banner，就是用户态问题，不是链路问题。

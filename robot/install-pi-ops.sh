@@ -9,8 +9,10 @@
 # 1. Health timer: `/usr/local/sbin/armpi-ops-health` every 30 s. It restarts a
 #    gateway or sshd after three consecutive failed probes and logs memory
 #    pressure with the top resident processes.
-# 2. Restart policies: `armpi-gateway-pose` and `start_node` get
-#    Restart=always / on-failure so a crash does not need a manual start.
+# 2. Restart policies: `start_node` gets Restart=on-failure so a crash does not
+#    need a manual start. `armpi-gateway-pose` gets Restart=no: ArmPi Ultra is
+#    Frozen (ADR-0007, 2026-11-28) and its motion gateway must not be
+#    resurrected. A supervised session starts it by hand and stops it after.
 #    `start_node` also waits for a stable `/dev/rrc`: the CH340 servo adapter
 #    can re-enumerate after boot, and the vendor controller exits on ENOENT
 #    while the ROS launch stays up (2026-11-27).
@@ -50,10 +52,11 @@ install -d /etc/systemd/system/armpi-gateway-pose.service.d \
            /etc/systemd/system/start_node.service.d \
            /etc/systemd/system/ssh.service.d
 cat > /etc/systemd/system/armpi-gateway-pose.service.d/restart.conf <<'EOF'
-# The pose gateway is started by hand after a boot; a crash or a wedged
-# process should bring it back without an operator at the bench.
+# ArmPi Ultra is Frozen (ADR-0007, 2026-11-28). The pose gateway is the motion
+# authority; it must not be resurrected after the freeze. A supervised session
+# starts it by hand and stops it afterwards.
 [Service]
-Restart=always
+Restart=no
 RestartSec=5
 OOMScoreAdjust=-500
 EOF

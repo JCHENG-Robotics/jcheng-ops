@@ -15,6 +15,14 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- ArmPi freeze guard (2026-12-01): `armpi-ops-health` now treats
+  `armpi-gateway-pose` as a frozen unit (`NO_RESTART_UNITS`): it is still probed
+  for visibility but is never restarted unattended, so the timer cannot
+  resurrect the motion authority that ADR-0007 revoked. The installer writes
+  `Restart=no` for the pose drop-in, and the runbook/architecture/README now
+  state that a refused 8766 is the expected frozen state. Live change still
+  required on the robot: `systemctl disable --now armpi-gateway-pose.service`.
+
 - Studio watchdog defaults now target the successor `jcheng-studio` backend
   (the sibling checkout) instead of the frozen
   `jcheng-manipulation/armpi-debug-studio` checkout. The generated
