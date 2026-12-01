@@ -1,21 +1,25 @@
 # Acceptance report — jcheng-ops
 
-> Status: **inconclusive** as of 2026-11-24 for v0.1.0.
+> Status: **inconclusive** as of 2026-11-30 for v0.1.0.
 > Operator: JerichoCheng. Reviewer: pending.
-> Scope: the robot-side guards, the laptop Studio watchdog and the repository
-> gate.
+> Scope: the robot-side guards, the camera-stale restart for the read-only
+> gateway, the `/dev/rrc` start wait, the laptop Studio watchdog and its `/v1`
+> wiring, and the repository gate.
 > All installed-item gates pass; the failure-path drills have not run, so the
 > operational acceptance is not complete. The watchdog has never fired in a real
-> wedge and the reboot path has not been exercised.
+> wedge and the reboot path has not been exercised. The camera-stale restart and
+> the `/dev/rrc` wait are offline/static-tested only. The ArmPi probe deployment
+> is legacy since 2026-11-28 (ADR-0007).
 > No motion command is sent by this repository.
 
 ## 1. Gates
 
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
-| Unit tests | `python3 -m pytest -q tests` | L1 | pass (5 tests) | `tests/test_ops_health.py` |
+| Unit tests | `python3 -m pytest -q tests` | L1 | pass (9 tests, 2026-11-30) | `tests/test_ops_health.py` |
+| Camera-stale decision logic | `pytest tests/test_ops_health.py -q` | L1 | pass (availability/age, 3-probe, cooldown, motion guard, read-only unit) | `tests/test_ops_health.py` |
 | Shell syntax | `bash -n robot/*.sh studio/*.sh scripts/*.sh` | L0 | pass | `scripts/check_repo_gate.sh` |
-| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | CI `ops-gate` |
+| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass (2026-11-30; links resolve) | CI `ops-gate` |
 | Hardware watchdog armed | `systemctl show -p RuntimeWatchdogUSec` | L5 | pass (`15s`) | `evidence/20261124/verification.txt` |
 | PID 1 holds the watchdog | `ls -l /proc/1/fd \| grep watchdog` | L5 | pass (`/dev/watchdog0`) | `evidence/20261124/verification.txt` |
 | Health timer active and green | `systemctl is-active armpi-ops-health.timer`; `status.json` | L5 | pass (`summary=ok`, all failure counts 0) | `evidence/20261124/verification.txt` |
@@ -24,6 +28,8 @@
 | OOM protection | `systemctl show -p OOMScoreAdjust` | L5 | pass (sshd -800, gateways -500, start_node -300) | `evidence/20261124/verification.txt` |
 | fstab repair | `findmnt --verify` | L5 | pass (0 errors; 2 expected warnings) | `evidence/20261124/verification.txt` |
 | Studio watchdog branches | `studio_watchdog.sh --once --dry-run` | L5 | pass (restart and refuse) | `docs/VERIFICATION.md` §3 |
+| Camera-stale restart on hardware | 2026-11-27 incident observed; fix not re-triggered | L5 | not run | `CHANGELOG.md`; `tests/test_ops_health.py` |
+| `/dev/rrc` wait drop-in | installed by `install-pi-ops.sh` | L0/L5 | static only; not observed under a real re-enumeration | `robot/install-pi-ops.sh` |
 | Watchdog real trigger | controlled stall | L5 | not run | — |
 | Reboot with drop-ins | `reboot` with an operator | L5 | not run | — |
 | `linger` enabled | `loginctl show-user -p Linger` | L5 | not verified (`no` at the time) | `docs/VERIFICATION.md` §3 |
@@ -39,6 +45,7 @@
 | Restart policies and OOM scores are installed | L5 | `systemctl show` |
 | The Studio watchdog restarts an unhealthy backend when the gateway is reachable | L5 | branch A dry run |
 | It refuses to kill the backend when the robot gateway is unreachable | L5 | branch B dry run |
+| A stale read-only camera triggers a restart only after three probes, under the motion guard and a cooldown; the pose gateway is never restarted | L1 | `tests/test_ops_health.py` |
 | No motion command is sent and no device is opened | L0 | static scan; `capability.yaml` |
 
 ## 3. Not verified
@@ -51,10 +58,15 @@
 | 30-minute or longer stability | The timer had only run for minutes at verification time | Long-run behavior is unknown |
 | `linger` for the Studio watchdog | The operator had not run `loginctl enable-linger` | The watchdog stops at logout/reboot |
 | ROS-graph health | Only 8765/8766 and sshd are probed | MoveIt/controller/camera failures are invisible |
+| Camera-stale restart in a real wedge | The 2026-11-27 stale-camera incident occurred before the fix; the restart was not observed | The new path is correct by unit tests only |
+| `/dev/rrc` wait under a real re-enumeration | Drop-in is installed; no boot reproduced the ~50 s CH340 gap | The wait may not cover every adapter re-enumeration |
+| Studio `/v1` diagnostics end-to-end | Installer writes the V1 variables; the console rows were not exercised here | `/v1` rows may still show `not_configured` on a host without the gateway |
 
 ## 4. Limitations
 
 - Not an e-stop; it cannot stop motion or protect personnel.
+- The ArmPi Ultra platform is frozen (ADR-0007); the probe deployment is a
+  legacy reference and must not be installed on new hosts.
 - A watchdog reboot runs the vendor startup sequence and the arm moves. The
   workspace must be clear.
 - The BCM2835 watchdog timeout is fixed at 15 s.
@@ -66,7 +78,7 @@
 
 | Role | Name | Date |
 |---|---|---|
-| Operator | JerichoCheng | 2026-11-24 |
+| Operator | JerichoCheng | 2026-11-30 |
 | Reviewer | pending | — |
 
 ## 6. Machine-readable report

@@ -9,9 +9,11 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 上的 ArmPi Debug Studio。平台已于 2026-11-28 **冻结**（ADR-0007）；这些探针保留为
 参考部署，不再安装到新主机。
 
-> 状态：**已部署** — v0.1.0（2026-11-24）。机器人侧的四层防护（15 s 硬件看门狗、
-> 30 s 健康巡检、重启策略、OOM 保护）已安装并逐项验证；笔记本侧 Studio 看护已
-> 安装并跑通“重启/拒绝重启”两条分支。
+> 状态：**已部署（遗留参考）** — v0.1.0（2026-11-30）。机器人侧的四层防护（15 s
+> 硬件看门狗、30 s 健康巡检、重启策略、OOM 保护）已安装并逐项验证；笔记本侧
+> Studio 看护已安装并跑通“重启/拒绝重启”两条分支。只读网关的相机 stale 重启与
+> `/dev/rrc` 等待于 2026-11-27 加入，仅有离线/静态测试，尚未在机器人上观察到。
+> 平台于 2026-11-28 冻结（ADR-0007）后，ArmPi 探针部署已标记为**遗留**。
 > **看门狗尚未在真实卡死中自动触发过**——装机当天没有复现事故，所以这里是
 > “按设计可用”，不是“已经救过一次场”。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
@@ -46,8 +48,8 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 | 层 | 位置 | 触发条件 | 动作 | 已验证 |
 |---|---|---|---|---|
 | 硬件看门狗 | 机器人 PID 1 | systemd 停止喂 `/dev/watchdog0` | 整板重启 | 已装载（`RuntimeWatchdogUSec=15s`，PID 1 持有 fd） |
-| 健康巡检 | 机器人 `armpi-ops-health.timer` | 每 30 s；同一探针连续失败 3 次 | 重启对应 systemd 服务 | 实机运行，`status.json` 全绿 |
-| 重启策略 | 机器人 systemd drop-ins | 进程崩溃/退出 | `armpi-gateway-pose` 始终拉起，`start_node` 失败拉起 | `systemctl show` 已确认 |
+| 健康巡检 | 机器人 `armpi-ops-health.timer` | 每 30 s；同一探针连续失败 3 次 | 重启对应 systemd 服务；只读网关 `/aux-camera/status` 持续 stale 时也重启（60 s stale、900 s 冷却） | 实机运行；相机 stale 重启仅离线测试 |
+| 重启策略 | 机器人 systemd drop-ins | 进程崩溃/退出 | `armpi-gateway-pose` 为 `Restart=no`（ArmPi Frozen，ADR-0007），`start_node` 失败拉起 | `systemctl show` 已确认 |
 | OOM 保护 | 机器人 systemd drop-ins | 内核选择牺牲者 | sshd/网关/start_node 更难被杀 | `OOMScoreAdjust` 已设置（进程重启后完全生效） |
 | Studio 看护 | 笔记本 systemd user 服务 | `/api/health` 连续失败 2 次 | 重启后端；网关不可达时拒绝 | 两条分支均 dry-run 实测 |
 
@@ -55,8 +57,11 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 
 - 健康巡检重启网关前，必须由**另一个网关**报告 `motion_state` 为 `idle`/`disabled`；
   运动中只记日志，不重启。
-- 只读网关 8765 连续三次失败才允许重启；pose 8766 在 ArmPi `Frozen`（ADR-0007）
-  后只探测、不重启，`8766 refused` 是预期状态。
+- 只读网关 8765 在连续三次失败时允许重启，也在相机状态持续 stale 时重启
+  （限速，默认 900 s 一次）；pose 8766 在 ArmPi `Frozen`（ADR-0007）后只探测、
+  不重启，`8766 refused` 是预期状态。
+- 两个网关都失联时，第三次连续失败才允许重启（此时运动状态已不可知）；frozen
+  的 pose 网关仍然绝不重启。
 - Studio 看护在机器人网关不可达时**不杀**占用 8000 端口的后端，只每 5 分钟记一次日志。
 - 所有动作只重启进程，不发运动命令。
 
@@ -85,6 +90,19 @@ sudo loginctl enable-linger "$USER"   # 一次；否则注销/重启后看护停
 生成的配置是**只读**的：指向可达的 8765 网关，并关闭
 `ARMPI_HARDWARE_MOTION`，看护单元永不启用运动。
 
+同一安装器还会写入 `armpi-studio-v1-tunnel.service`，为机器人仅监听 loopback 的
+两个网关（`8766` 遗留 pose、`8767` 只读 `/v1`）建立 SSH 转发。当机器人运行
+`jcheng-system` 的 `install-readonly-gateway.sh` 时，安装器会从机器人读取该网关的
+token 与契约哈希，并把 `ARMPI_GATEWAY_V1_URL/TOKEN/CONTRACT_HASH` 写入
+`studio.env`，因此控制台的 `/v1` 诊断（`gateway_v1`、`session`）无需第二条转发即可
+工作。机器人上没有 `/v1` 网关时，这三个变量会被省略，对应行保持 `not_configured`，
+而不是猜测。安装器会**启用并重启**两个 unit：仅 `enable --now` 会让运行中的进程
+继续使用旧配置。
+
+`install-pi-ops.sh` 还会安装 `start_node` drop-in，在厂商 bring-up 前等待稳定的
+`/dev/rrc`。CH340 舵机适配器可能在启动后约 50 s 重新枚举；该等待基于状态，不打开
+端口、不发送运动命令（2026-11-27）。
+
 ## 4. 验证
 
 ```bash
@@ -95,6 +113,9 @@ systemctl list-timers armpi-ops-health.timer
 cat /run/armpi-ops/status.json
 sudo journalctl -u armpi-ops-health.service -n 20
 sudo /usr/local/sbin/armpi-ops-health --dry-run  # 只探测，不重启
+
+# 相机 stale 阈值（默认 60000 ms、900 s 冷却）
+# ARMPI_OPS_CAMERA_STALE_MS / ARMPI_OPS_CAMERA_COOLDOWN_S
 
 # 笔记本
 systemctl --user status armpi-studio-watchdog
@@ -117,7 +138,8 @@ bash scripts/check_repo_gate.sh
 - 15 s 是 BCM2835 看门狗芯片的固定超时（`SETTIMEOUT` 不支持），不是可调参数。
 - 不限制单进程内存。事故中的 4 GB `python3` 不是启动栈的一部分，身份仍未确定；
   巡检会在 `MemAvailable < 400 MB` 时记录 top 3 常驻进程，供下一次定位。
-- 健康巡检只覆盖 8765/8766 与 sshd，不覆盖 ROS 图内部（MoveIt、控制器、相机驱动）。
+- 健康巡检只覆盖 8765/8766 `/health`、只读网关的 `/aux-camera/status` 与 sshd，
+  不覆盖 ROS 图内部（MoveIt、控制器、相机驱动）。
 - Studio 看护依赖 `linger`；不开启时只在当前登录会话内有效。
 
 ## 6. 目录
