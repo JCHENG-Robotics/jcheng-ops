@@ -1,0 +1,48 @@
+# Engineering Ops
+
+> Status: **M0 approved (2026-12-01); M1 in progress.** Engineering Ops is a
+> host-side, read-only evidence plane. It does not run on the robot, does not
+> join DDS, does not open devices and does not send motion commands.
+> English canonical for this index; the M0 assessment is recorded in Chinese
+> as the review artifact.
+
+Engineering Ops is the second capability plane of `jcheng-ops`. Runtime Ops
+(`robot/`, `studio/`) keeps its existing behaviour: probes, watchdog, systemd
+self-healing and the Studio watchdog. Engineering Ops (`engineering/`) discovers
+ecosystem assets, runs read-only static analysis, standardises findings, tracks
+technical debt, compares baselines and reports ecosystem health.
+
+## Documents
+
+| Document | Purpose |
+|---|---|
+| [`M0-ASSESSMENT.md`](M0-ASSESSMENT.md) | M0 read-only investigation, capability matrix, architecture, data model, tool selection, boundaries, roadmap, risks, acceptance and the M1 task list. |
+| [`M0-DECISIONS.md`](M0-DECISIONS.md) | The approved D1–D7 decisions and the binding M1 revision requirements. |
+| `USAGE.md` (M1) | CLI reference and examples. |
+| `METRICS.md` (M1) | Metric definitions, coverage and Unknown semantics. |
+| `BOUNDARIES.md` (M1) | Read-only and safety boundaries, including the no-write/no-network defaults. |
+| `DEBT-LIFECYCLE.md` (M1) | Technical-debt states, transitions and closure evidence. |
+| `ADR-0001-engineering-ops-boundary.md` (M1) | Why Engineering Ops is a separate, read-only plane. |
+
+## Hard rules
+
+1. Engineering Ops never modifies another repository. It reads files and runs
+   read-only analysis. Output goes to `jcheng-ops` only.
+2. Runtime Ops is not changed by Engineering Ops. No new systemd unit, no new
+   install path, no new robot dependency.
+3. A missing analyzer, an inaccessible repository or an incomplete scan is
+   reported as `partial`/`unknown`, never as a pass.
+4. A static-analysis result is a finding, not a proven defect. Confirmation and
+   debt registration are separate, reviewable steps.
+5. No scheduled workflow is enabled without a separate approval.
+6. The authoritative rules stay in `.github`, contracts in
+   `jcheng-interfaces`, the lock in `jcheng-system`, and ecosystem measurement
+   in `jcheng-benchmark`. Engineering Ops consumes and reports; it does not
+   duplicate those authorities.
+
+## Related
+
+- Repository entry point: [`../../README.md`](../../README.md)
+- Governance: [`JCHENG-Robotics/.github`](https://github.com/JCHENG-Robotics/.github)
+- Contracts: [`jcheng-interfaces`](https://github.com/JCHENG-Robotics/jcheng-interfaces)
+- Runtime authority: [`jcheng-system`](https://github.com/JCHENG-Robotics/jcheng-system)
