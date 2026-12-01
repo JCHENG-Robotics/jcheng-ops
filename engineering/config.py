@@ -1,0 +1,251 @@
+"""Configuration loading for Engineering Ops.
+
+The registry is metadata for facts that cannot be derived from code (layer,
+lifecycle, roles). It is not an allow-list: an unregistered repository is
+discovered, marked ``unknown`` and reported, so new repositories join the
+governance scope without editing a count.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from .util import EngineeringError
+
+OPS_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CONFIG_PATH = OPS_ROOT / "configs" / "engineering.yaml"
+
+DEFAULT_EXCLUDES = (
+    ".worktrees",
+    "jcheng-design",
+    "jcheng-system-r5",
+    "jcheng-system-v020",
+    "261201_labpick",
+    "jcheng-mobile-bench",
+    "jcheng-ecosystem-bootstrap",
+)
+DEFAULT_PILOTS = (
+    "jcheng-studio",
+    "jcheng-applications",
+    "jcheng-learning",
+    "jcheng-system",
+    "jcheng-interfaces",
+)
+
+
+@dataclass
+class WorkspaceConfig:
+    root: Path
+    exclude_repos: tuple[str, ...] = DEFAULT_EXCLUDES
+    exclude_dirs: tuple[str, ...] = (".git", ".worktrees", "node_modules", "build", "install", "log")
+    active_days: int = 14
+    residual_days: int = 7
+
+
+@dataclass
+class TargetConfig:
+    mode: str = "remote-default"
+    ref: str = "origin/main"
+    default_branch: str = "main"
+    stale_after_hours: int = 24
+
+
+@dataclass
+class RegistryEntry:
+    layer: str
+    lifecycle: str
+    roles: list[str] = field(default_factory=list)
+
+
+@dataclass
+class PythonAnalyzerConfig:
+    enabled: bool = True
+    select: str = "F,E9"
+    max_complexity: int | None = 15
+    timeout_s: int = 90
+
+
+@dataclass
+class ToolAnalyzerConfig:
+    enabled: bool = True
+    timeout_s: int = 120
+
+
+@dataclass
+class AnalyzerConfig:
+    python: PythonAnalyzerConfig = field(default_factory=PythonAnalyzerConfig)
+    cpp: ToolAnalyzerConfig = field(default_factory=ToolAnalyzerConfig)
+    typescript: ToolAnalyzerConfig = field(default_factory=ToolAnalyzerConfig)
+    shell: ToolAnalyzerConfig = field(default_factory=lambda: ToolAnalyzerConfig(timeout_s=30))
+    docs_enabled: bool = True
+    architecture_enabled: bool = False
+    contracts_enabled: bool = False
+
+
+@dataclass
+class BudgetConfig:
+    max_files_per_repo: int = 5000
+    max_seconds_per_repo: int = 180
+    max_total_seconds: int = 900
+
+
+@dataclass
+class EngineeringConfig:
+    schema_version: int
+    workspace: WorkspaceConfig
+    target: TargetConfig
+    registry: dict[str, RegistryEntry]
+    analyzers: AnalyzerConfig
+    budget: BudgetConfig
+    pilot_repos: tuple[str, ...] = DEFAULT_PILOTS
+    audit_dir: Path | None = None
+    reports_dir: Path = OPS_ROOT / "reports" / "engineering"
+    debt_registry: Path = OPS_ROOT / "engineering" / "technical_debt" / "registry.yaml"
+
+    def registry_entry(self, repo: str) -> RegistryEntry:
+        return self.registry.get(
+            repo,
+            RegistryEntry(layer="unknown", lifecycle="unregistered", roles=[]),
+        )
+
+
+def _as_tuple(value: Any, default: tuple[str, ...]) -> tuple[str, ...]:
+    if value is None:
+        return default
+    if isinstance(value, str):
+        return (value,)
+    return tuple(str(item) for item in value)
+
+
+def _path(value: Any, base: Path) -> Path:
+    path = Path(str(value)).expanduser()
+    return path if path.is_absolute() else (base / path).resolve()
+
+
+def load_config(
+    path: Path | str | None = None,
+    *,
+    root: Path | str | None = None,
+    ops_root: Path = OPS_ROOT,
+) -> EngineeringConfig:
+    """Load a YAML config, falling back to safe defaults."""
+    config_path = Path(path).expanduser() if path else (ops_root / "configs" / "engineering.yaml")
+    workspace_root = Path(root).expanduser().resolve() if root else Path.cwd().resolve()
+    data: dict[str, Any] = {}
+    if config_path.is_file():
+        try:
+            import yaml
+        except ImportError as exc:  # pragma: no cover - environment guard
+            raise EngineeringError(
+                "PyYAML is required to read configs/engineering.yaml; "
+                "install it or run without a config file",
+                exit_code=2,
+            ) from exc
+        try:
+            loaded = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001 - config errors are user-facing
+            raise EngineeringError(f"cannot parse {config_path}: {exc}", exit_code=2) from exc
+        if loaded is not None and not isinstance(loaded, dict):
+            raise EngineeringError(f"{config_path} must contain a mapping", exit_code=2)
+        data = loaded or {}
+
+    schema_version = int(data.get("schema_version", 1))
+    if schema_version != 1:
+        raise EngineeringError(f"unsupported config schema_version {schema_version}", exit_code=2)
+
+    workspace_data = data.get("workspace") or {}
+    if workspace_data.get("root") not in (None, "", "auto"):
+        workspace_root = _path(workspace_data["root"], ops_root)
+
+    workspace = WorkspaceConfig(
+        root=workspace_root,
+        exclude_repos=_as_tuple(workspace_data.get("exclude_repos"), DEFAULT_EXCLUDES),
+        exclude_dirs=_as_tuple(workspace_data.get("exclude_dirs"), WorkspaceConfig.exclude_dirs),
+        active_days=int(workspace_data.get("active_days", 14)),
+        residual_days=int(workspace_data.get("residual_days", 7)),
+    )
+
+    target_data = data.get("target") or {}
+    target = TargetConfig(
+        mode=str(target_data.get("default", target_data.get("mode", "remote-default"))),
+        ref=str(target_data.get("ref", "origin/main")),
+        default_branch=str(target_data.get("default_branch", "main")),
+        stale_after_hours=int(target_data.get("stale_after_hours", 24)),
+    )
+    if target.mode not in ("remote-default", "cached-default", "locked-baseline", "worktree"):
+        raise EngineeringError(f"unsupported target mode {target.mode!r}", exit_code=2)
+
+    registry: dict[str, RegistryEntry] = {}
+    for name, entry in (data.get("registry") or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        registry[str(name)] = RegistryEntry(
+            layer=str(entry.get("layer", "unknown")),
+            lifecycle=str(entry.get("lifecycle", "unregistered")),
+            roles=[str(role) for role in entry.get("roles", [])],
+        )
+
+    analyzers_data = data.get("analyzers") or {}
+    python_data = analyzers_data.get("python") or {}
+    cpp_data = analyzers_data.get("cpp") or {}
+    ts_data = analyzers_data.get("typescript") or {}
+    shell_data = analyzers_data.get("shell") or {}
+    analyzers = AnalyzerConfig(
+        python=PythonAnalyzerConfig(
+            enabled=bool(python_data.get("enabled", True)),
+            select=str(python_data.get("select", "F,E9")),
+            max_complexity=(
+                int(python_data["max_complexity"])
+                if python_data.get("max_complexity") is not None
+                else None
+            ),
+            timeout_s=int(python_data.get("timeout_s", 90)),
+        ),
+        cpp=ToolAnalyzerConfig(
+            enabled=bool(cpp_data.get("enabled", True)),
+            timeout_s=int(cpp_data.get("timeout_s", 120)),
+        ),
+        typescript=ToolAnalyzerConfig(
+            enabled=bool(ts_data.get("enabled", True)),
+            timeout_s=int(ts_data.get("timeout_s", 120)),
+        ),
+        shell=ToolAnalyzerConfig(
+            enabled=bool(shell_data.get("enabled", True)),
+            timeout_s=int(shell_data.get("timeout_s", 30)),
+        ),
+        docs_enabled=bool(analyzers_data.get("docs", {}).get("enabled", True)),
+        architecture_enabled=bool(analyzers_data.get("architecture", {}).get("enabled", False)),
+        contracts_enabled=bool(analyzers_data.get("contracts", {}).get("enabled", False)),
+    )
+
+    budget_data = data.get("budget") or {}
+    budget = BudgetConfig(
+        max_files_per_repo=int(budget_data.get("max_files_per_repo", 5000)),
+        max_seconds_per_repo=int(budget_data.get("max_seconds_per_repo", 180)),
+        max_total_seconds=int(budget_data.get("max_total_seconds", 900)),
+    )
+
+    audit_dir_value = data.get("audit_dir")
+    audit_dir = _path(audit_dir_value, ops_root) if audit_dir_value else Path(
+        "~/JCHENG-AUDIT/2026-11-30"
+    ).expanduser()
+    reports_dir = _path(data.get("reports_dir", "reports/engineering"), ops_root)
+    debt_registry = _path(
+        data.get("debt_registry", "engineering/technical_debt/registry.yaml"),
+        ops_root,
+    )
+
+    return EngineeringConfig(
+        schema_version=schema_version,
+        workspace=workspace,
+        target=target,
+        registry=registry,
+        analyzers=analyzers,
+        budget=budget,
+        pilot_repos=_as_tuple(data.get("pilot_repos"), DEFAULT_PILOTS),
+        audit_dir=audit_dir,
+        reports_dir=reports_dir,
+        debt_registry=debt_registry,
+    )

@@ -1,0 +1,134 @@
+schema_version: 1
+
+workspace:
+  root: auto
+  # Metadata for facts that cannot be derived from code. This is not an
+  # allow-list: an unregistered repository is discovered and reported.
+  exclude_repos:
+    - jcheng-design
+    - jcheng-system-r5
+    - jcheng-system-v020
+    - 261201_labpick
+    - jcheng-mobile-bench
+    - jcheng-ecosystem-bootstrap
+  exclude_dirs:
+    - .git
+    - .worktrees
+    - node_modules
+    - build
+    - install
+    - log
+  active_days: 14
+  residual_days: 7
+
+target:
+  default: remote-default
+  ref: origin/main
+  default_branch: main
+  stale_after_hours: 24
+
+registry:
+  .github:
+    layer: L0
+    lifecycle: governance
+    roles: [governance]
+  jcheng-interfaces:
+    layer: L1
+    lifecycle: experimental
+    roles: [contracts]
+  jcheng-system:
+    layer: L2
+    lifecycle: experimental
+    roles: [runtime-authority, safety, motion, gateway]
+  jcheng-manipulation:
+    layer: L3
+    lifecycle: frozen
+    roles: [frozen-baseline]
+  jcheng-mobile:
+    layer: L3
+    lifecycle: experimental
+    roles: [capability, navigation]
+  jcheng-perception:
+    layer: L3
+    lifecycle: experimental
+    roles: [capability, perception]
+  jcheng-learning:
+    layer: L3
+    lifecycle: experimental
+    roles: [capability, offline-learning]
+  jcheng-teleop:
+    layer: L3
+    lifecycle: experimental
+    roles: [capability, teleop-intent]
+  jcheng-devices:
+    layer: L3
+    lifecycle: experimental
+    roles: [device-library]
+  jcheng-simulation:
+    layer: SIM
+    lifecycle: experimental
+    roles: [simulation-plant]
+  jcheng-scenarios:
+    layer: SCEN
+    lifecycle: experimental
+    roles: [scenario-catalog]
+  jcheng-studio:
+    layer: L4
+    lifecycle: experimental
+    roles: [operator-console]
+  jcheng-applications:
+    layer: L4
+    lifecycle: experimental
+    roles: [task-orchestration]
+  jcheng-benchmark:
+    layer: BENCH
+    lifecycle: experimental
+    roles: [benchmark]
+  jcheng-ops:
+    layer: OPS
+    lifecycle: deployed
+    roles: [runtime-ops, engineering-ops]
+  jcheng-research:
+    layer: RESEARCH
+    lifecycle: experimental
+    roles: [research]
+
+analyzers:
+  python:
+    enabled: true
+    select: "F,E9"
+    max_complexity: 15
+    timeout_s: 90
+  cpp:
+    enabled: true
+    timeout_s: 120
+  typescript:
+    enabled: true
+    timeout_s: 120
+  shell:
+    enabled: true
+    timeout_s: 30
+  docs:
+    enabled: true
+  # These are separate M1 commands; they are not part of the default audit so
+  # an audit stays within a small, predictable budget.
+  architecture:
+    enabled: false
+  contracts:
+    enabled: false
+
+budget:
+  max_files_per_repo: 5000
+  max_seconds_per_repo: 180
+  max_total_seconds: 900
+
+pilot_repos:
+  - jcheng-studio
+  - jcheng-applications
+  - jcheng-learning
+  - jcheng-system
+  - jcheng-interfaces
+
+audit_dir: "~/JCHENG-AUDIT/2026-11-30"
+reports_dir: "reports/engineering"
+debt_registry: "engineering/technical_debt/registry.yaml"
