@@ -59,7 +59,7 @@ Full timeline and evidence: [`docs/INCIDENT-2026-11-24.md`](docs/INCIDENT-2026-1
 |---|---|---|---|---|
 | Hardware watchdog | Robot PID 1 | systemd stops feeding `/dev/watchdog0` | Full board reboot | Armed (`RuntimeWatchdogUSec=15s`; PID 1 holds the fd) |
 | Health check | Robot `armpi-ops-health.timer` | Every 30 s; 3 consecutive failures per probe | Restart the matching systemd service; the read-only gateway also restarts when `/aux-camera/status` stays stale (60 s stale, 900 s cooldown) | Running on hardware; camera-stale restart offline-tested only |
-| Restart policies | Robot systemd drop-ins | Process crash/exit | `armpi-gateway-pose` always restarts; `start_node` on failure | Confirmed with `systemctl show` |
+| Restart policies | Robot systemd drop-ins | Process crash/exit | `armpi-gateway-pose` has `Restart=no` (ArmPi Frozen, ADR-0007); `start_node` on failure | Confirmed with `systemctl show` |
 | OOM protection | Robot systemd drop-ins | Kernel picks a victim | sshd/gateways/start_node are harder to kill | `OOMScoreAdjust` set; fully effective after process restart |
 | Studio watchdog | Laptop systemd user service | 2 consecutive `/api/health` failures | Restart the backend; refuse while the gateway is unreachable | Both branches dry-run tested |
 
@@ -68,11 +68,14 @@ Safety constraints (all implemented):
 - Before restarting a gateway, the health check requires the **other gateway**
   to report `motion_state` as `idle`/`disabled`; while motion is active it only
   logs.
-- Only the **read-only** 8765 gateway is restarted for a stale camera; the pose
-  gateway can move the arm and is never restarted unattended. The stale-camera
-  restart is rate-limited (one per 900 s by default).
+- Only the read-only gateway is restarted: on the third consecutive failure,
+  and when its camera status stays stale (rate-limited, one per 900 s by
+  default). The frozen pose gateway (`armpi-gateway-pose`, ADR-0007) is probed
+  for visibility but never restarted; a refused 8766 is the expected frozen
+  state.
 - If both gateways are unreachable, a restart is allowed only on the third
-  consecutive failure (motion state is then unknowable).
+  consecutive failure (motion state is then unknowable); the frozen pose
+  gateway is still never restarted.
 - The Studio watchdog **does not kill** a process on port 8000 while the robot
   gateway is unreachable; it logs once every five minutes.
 - Every action restarts a process; none sends a motion command.

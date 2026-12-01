@@ -49,7 +49,7 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 |---|---|---|---|---|
 | 硬件看门狗 | 机器人 PID 1 | systemd 停止喂 `/dev/watchdog0` | 整板重启 | 已装载（`RuntimeWatchdogUSec=15s`，PID 1 持有 fd） |
 | 健康巡检 | 机器人 `armpi-ops-health.timer` | 每 30 s；同一探针连续失败 3 次 | 重启对应 systemd 服务；只读网关 `/aux-camera/status` 持续 stale 时也重启（60 s stale、900 s 冷却） | 实机运行；相机 stale 重启仅离线测试 |
-| 重启策略 | 机器人 systemd drop-ins | 进程崩溃/退出 | `armpi-gateway-pose` 始终拉起，`start_node` 失败拉起 | `systemctl show` 已确认 |
+| 重启策略 | 机器人 systemd drop-ins | 进程崩溃/退出 | `armpi-gateway-pose` 为 `Restart=no`（ArmPi Frozen，ADR-0007），`start_node` 失败拉起 | `systemctl show` 已确认 |
 | OOM 保护 | 机器人 systemd drop-ins | 内核选择牺牲者 | sshd/网关/start_node 更难被杀 | `OOMScoreAdjust` 已设置（进程重启后完全生效） |
 | Studio 看护 | 笔记本 systemd user 服务 | `/api/health` 连续失败 2 次 | 重启后端；网关不可达时拒绝 | 两条分支均 dry-run 实测 |
 
@@ -57,9 +57,11 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 
 - 健康巡检重启网关前，必须由**另一个网关**报告 `motion_state` 为 `idle`/`disabled`；
   运动中只记日志，不重启。
-- 相机 stale 时只重启**只读**的 8765 网关；pose 网关可能驱动机械臂，绝不在无人
-  值守时自动重启。stale 重启有限速（默认 900 s 一次）。
-- 两个网关都失联时，第三次连续失败才允许重启（此时运动状态已不可知）。
+- 只读网关 8765 在连续三次失败时允许重启，也在相机状态持续 stale 时重启
+  （限速，默认 900 s 一次）；pose 8766 在 ArmPi `Frozen`（ADR-0007）后只探测、
+  不重启，`8766 refused` 是预期状态。
+- 两个网关都失联时，第三次连续失败才允许重启（此时运动状态已不可知）；frozen
+  的 pose 网关仍然绝不重启。
 - Studio 看护在机器人网关不可达时**不杀**占用 8000 端口的后端，只每 5 分钟记一次日志。
 - 所有动作只重启进程，不发运动命令。
 
