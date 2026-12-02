@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import fcntl
 import json
 import re
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -70,6 +72,40 @@ def items(registry: dict[str, Any]) -> list[DebtItem]:
     return [DebtItem.from_dict(item) for item in registry.get("items", [])]
 
 
+@contextmanager
+def registry_lock(path: Path):
+    """Serialize read-modify-write registry updates across processes."""
+    lock_path = path.with_name(path.name + ".lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    handle = lock_path.open("a+", encoding="utf-8")
+    try:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        yield
+    finally:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        handle.close()
+
+
+def assert_registry_write_path(path: Path, allowed_root: Path) -> None:
+    """Reject writes outside the Ops registry root or inside another git repo."""
+    resolved = Path(path).expanduser().resolve()
+    root = Path(allowed_root).expanduser().resolve()
+    if resolved != root and root not in resolved.parents:
+        raise EngineeringError(
+            f"registry write path {resolved} is outside {root}", exit_code=2
+        )
+    current = resolved.parent
+    while True:
+        if (current / ".git").exists() and current.name != "jcheng-ops":
+            raise EngineeringError(
+                f"registry write path {resolved} is inside another git repository",
+                exit_code=2,
+            )
+        if current.parent == current:
+            break
+        current = current.parent
+
+
 def _next_id(registry: dict[str, Any]) -> str:
     number = int(registry.get("next_id", 1))
     registry["next_id"] = number + 1
@@ -93,33 +129,39 @@ def set_status(
     path: Path,
     note: str = "",
     closed_evidence: dict[str, Any] | None = None,
+    allowed_root: Path,
 ) -> DebtItem:
     if new_status not in DEBT_STATUSES:
         raise EngineeringError(f"unknown debt status {new_status!r}", exit_code=2)
+    assert_registry_write_path(path, allowed_root)
     if new_status == "Resolved" and not closed_evidence:
         raise EngineeringError(
             "Resolved requires closed evidence (new source evidence, a valid "
             "reproduction, or an independent review)",
             exit_code=2,
         )
-    for index, item in enumerate(registry.get("items", [])):
-        if item.get("debt_id") != debt_id:
-            continue
-        current = str(item.get("status", "Discovered"))
-        if new_status not in TRANSITIONS.get(current, set()):
-            raise EngineeringError(
-                f"illegal transition {current} -> {new_status} for {debt_id}", exit_code=2
-            )
-        item["status"] = new_status
-        item["last_confirmed"] = now_iso()
-        if closed_evidence:
-            item["closed_evidence"] = closed_evidence
-        if note:
-            evidence = item.setdefault("evidence", [])
-            evidence.append({"kind": "status_note", "note": note, "at": now_iso()})
-        registry["items"][index] = item
-        save_registry(path, registry)
-        return DebtItem.from_dict(item)
+    with registry_lock(path):
+        current_registry = load_registry(path)
+        for index, item in enumerate(current_registry.get("items", [])):
+            if item.get("debt_id") != debt_id:
+                continue
+            current = str(item.get("status", "Discovered"))
+            if new_status not in TRANSITIONS.get(current, set()):
+                raise EngineeringError(
+                    f"illegal transition {current} -> {new_status} for {debt_id}",
+                    exit_code=2,
+                )
+            item["status"] = new_status
+            item["last_confirmed"] = now_iso()
+            if note:
+                item.setdefault("evidence", []).append(
+                    {"kind": "status_note", "note": note, "at": now_iso()}
+                )
+            if closed_evidence:
+                item["closed_evidence"] = closed_evidence
+            current_registry["items"][index] = item
+            save_registry(path, current_registry)
+            return DebtItem.from_dict(item)
     raise EngineeringError(f"unknown debt id {debt_id}", exit_code=2)
 
 
@@ -244,7 +286,7 @@ def _classify(
     return "Needs Revalidation", f"{status}: {reason}"
 
 
-def import_audit(
+def _import_audit_impl(
     config: EngineeringConfig,
     audit_dir: Path,
     target_roots: dict[str, Path],
@@ -274,6 +316,8 @@ def import_audit(
                     "runner_version": item.get("runner_version"),
                     "exit_code": item.get("exit_code"),
                     "duration_ms": item.get("duration_ms"),
+                    "executed_script_sha256": item.get("executed_script_sha256"),
+                    "verification_sha256": item.get("verification_sha256"),
                 }
                 for audit_id, item in sorted(repro.items())
             },
@@ -347,6 +391,9 @@ def import_audit(
                         "repro_runner_version": (repro_item or {}).get("runner_version"),
                         "repro_exit_code": (repro_item or {}).get("exit_code"),
                         "repro_duration_ms": (repro_item or {}).get("duration_ms"),
+                        "repro_executed_script_sha256": (repro_item or {}).get("executed_script_sha256"),
+                        "repro_container_name": (repro_item or {}).get("container_name"),
+                        "repro_verification_sha256": (repro_item or {}).get("verification_sha256"),
                         "repro_target_commits": (repro_item or {}).get("target_commits"),
                         "repro_expected": (repro_item or {}).get("expected"),
                         "repro_actual": (repro_item or {}).get("actual"),
@@ -388,6 +435,9 @@ def import_audit(
                     "repro_runner_version": (repro_item or {}).get("runner_version"),
                     "repro_exit_code": (repro_item or {}).get("exit_code"),
                     "repro_duration_ms": (repro_item or {}).get("duration_ms"),
+                    "repro_executed_script_sha256": (repro_item or {}).get("executed_script_sha256"),
+                    "repro_container_name": (repro_item or {}).get("container_name"),
+                    "repro_verification_sha256": (repro_item or {}).get("verification_sha256"),
                     "repro_expected": (repro_item or {}).get("expected"),
                     "repro_actual": (repro_item or {}).get("actual"),
                     "repro_tests": (repro_item or {}).get("tests"),
@@ -399,6 +449,28 @@ def import_audit(
     )
     save_registry(registry_path, registry)
     return registry, imported
+
+
+def import_audit(
+    config: EngineeringConfig,
+    audit_dir: Path,
+    target_roots: dict[str, Path],
+    *,
+    target_commits: dict[str, str] | None = None,
+    registry_path: Path | None = None,
+    repro_results: dict[str, dict[str, Any]] | None = None,
+) -> tuple[dict[str, Any], list[DebtItem]]:
+    path = Path(registry_path).expanduser() if registry_path else config.debt_registry
+    assert_registry_write_path(path, config.registry_write_root)
+    with registry_lock(path):
+        return _import_audit_impl(
+            config,
+            audit_dir,
+            target_roots,
+            target_commits=target_commits,
+            registry_path=path,
+            repro_results=repro_results,
+        )
 
 
 def summary(registry: dict[str, Any]) -> dict[str, Any]:

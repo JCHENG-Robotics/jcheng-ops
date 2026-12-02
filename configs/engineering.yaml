@@ -132,3 +132,4 @@ pilot_repos:
 audit_dir: "~/JCHENG-AUDIT/2026-11-30"
 reports_dir: "~/.local/state/jcheng/engineering"
 debt_registry: "engineering/technical_debt/registry.yaml"
+registry_write_root: "engineering/technical_debt"

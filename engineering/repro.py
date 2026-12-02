@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+import uuid
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
@@ -33,6 +34,7 @@ STATUSES = (
     "untrusted",
     "isolation_unavailable",
     "incomplete_targets",
+    "runner_error",
 )
 
 
@@ -46,7 +48,8 @@ class TrustEntry:
     runner: str
     image: str
     image_id: str
-    expected_test_prefixes: list[str]
+    verification_sha256: str
+    expected_tests: list[str]
 
 
 def load_trust(path: Path) -> list[TrustEntry]:
@@ -71,8 +74,9 @@ def load_trust(path: Path) -> list[TrustEntry]:
                 runner=str(item.get("runner", "docker")),
                 image=str(item.get("image", "")),
                 image_id=str(item.get("image_id", "")),
-                expected_test_prefixes=[
-                    str(prefix) for prefix in item.get("expected_test_prefixes", [])
+                verification_sha256=str(item.get("verification_sha256", "")),
+                expected_tests=[
+                    str(name) for name in item.get("expected_tests", [])
                 ],
             )
         )
@@ -125,8 +129,9 @@ def parse_junit(path: Path) -> dict[str, str]:
     result: dict[str, str] = {}
     for case in tree.iter("testcase"):
         name = case.attrib.get("name", "")
+        classname = case.attrib.get("classname", "")
         if name:
-            result[name] = _junit_status(case)
+            result[f"{classname}::{name}" if classname else name] = _junit_status(case)
     return result
 
 
@@ -148,37 +153,49 @@ def _patch_script(source: Path, destination: Path, root: str) -> None:
     destination.write_text(patched, encoding="utf-8")
 
 
-def _expected_map(verification: dict[str, Any]) -> dict[str, list[str]]:
+def _expected_map(
+    verification: dict[str, Any], repos: set[str]
+) -> dict[str, list[str]]:
     result: dict[str, list[str]] = {}
     for finding in verification.get("findings", []) or []:
+        if str(finding.get("repo", "")) not in repos:
+            continue
         audit_id = str(finding.get("id", ""))
         names = [str(item.get("name", "")) for item in finding.get("repro_tests", []) or []]
         result[audit_id] = [name for name in names if name]
     return result
 
 
+def _actual_by_name(actual: dict[str, str]) -> tuple[dict[str, str], list[str]]:
+    grouped: dict[str, list[str]] = {}
+    for full_id, status in actual.items():
+        name = full_id.split("::", 1)[1] if "::" in full_id else full_id
+        grouped.setdefault(name, []).append(status)
+    ambiguous = sorted(name for name, values in grouped.items() if len(values) > 1)
+    return {name: values[0] for name, values in grouped.items() if len(values) == 1}, ambiguous
+
+
 def _classify_suite(
     *,
     expected: list[str],
     actual: dict[str, str],
-    exit_code: int,
     timed_out: bool,
 ) -> tuple[str, str, list[dict[str, Any]]]:
     if timed_out:
         return "timeout", "reproduction container timed out", []
     if not expected:
         return "missing", "no pre-registered reproduction test for this finding", []
-    tests = [{"name": name, "status": actual.get(name, "missing")} for name in expected]
-    missing = [name for name, status in actual.items() if status == "missing"]
+    by_name, ambiguous = _actual_by_name(actual)
+    tests = [{"name": name, "status": by_name.get(name, "missing")} for name in expected]
+    if ambiguous:
+        return "unknown", f"duplicate test names: {', '.join(ambiguous[:5])}", tests
     for name in expected:
-        if name not in actual:
+        if name not in by_name:
             return "missing", f"expected test was not collected: {name}", tests
     for bad in ("error", "failed", "timeout", "skipped", "xfail"):
-        bad_tests = [name for name in expected if actual[name] == bad]
+        bad_tests = [name for name in expected if by_name[name] == bad]
         if bad_tests:
             return bad, f"{bad} expected tests: {', '.join(bad_tests)}", tests
-    if missing:  # pragma: no cover - defensive
-        return "missing", "test collection was incomplete", tests
     return "passed", "all pre-registered tests passed", tests
 
 
@@ -250,13 +267,14 @@ def _target_error(
 def _container_command(
     *,
     image_id: str,
+    container_name: str,
     script_copy: Path,
     work: Path,
     target_roots: dict[str, Path],
     repos: list[str],
 ) -> list[str]:
     argv = [
-        "docker", "run", "--rm", "--network", "none", "--read-only",
+        "docker", "run", "--rm", "--name", container_name, "--network", "none", "--read-only",
         "--tmpfs", "/tmp:rw", "--cap-drop", "ALL",
         "--security-opt", "no-new-privileges", "--pids-limit", "256",
         "--memory", "2g", "--cpus", "2", "--user", f"{os.getuid()}:{os.getgid()}",
@@ -274,7 +292,11 @@ def _container_command(
 
 
 def _execute_container(
-    argv: list[str], junit: Path, temp_home: Path, timeout_s: int
+    argv: list[str],
+    junit: Path,
+    temp_home: Path,
+    timeout_s: int,
+    container_name: str,
 ) -> tuple[int, str, str, bool, int, dict[str, str]]:
     started = time.monotonic()
     timed_out = False
@@ -295,9 +317,28 @@ def _execute_container(
         exit_code = -9
         stdout = exc.stdout or ""
         stderr = exc.stderr or ""
+        try:
+            subprocess.run(
+                ["docker", "rm", "-f", container_name],
+                capture_output=True,
+                text=True,
+                timeout=15,
+                env=_clean_env(temp_home),
+                check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            pass
     duration_ms = int((time.monotonic() - started) * 1000)
     actual = parse_junit(junit) if junit.is_file() else {}
     return exit_code, stdout, stderr, timed_out, duration_ms, actual
+
+
+def _runner_status(exit_code: int, timed_out: bool) -> str | None:
+    if timed_out:
+        return "timeout"
+    if exit_code in {2, 3, 4, 5, 125, 126, 127}:
+        return "runner_error"
+    return None
 
 
 def _record_results(
@@ -305,7 +346,6 @@ def _record_results(
     expected_map: dict[str, list[str]],
     actual: dict[str, str],
     *,
-    exit_code: int,
     timed_out: bool,
     runner_meta: dict[str, Any],
 ) -> dict[str, dict[str, Any]]:
@@ -313,7 +353,6 @@ def _record_results(
         status, reason, tests = _classify_suite(
             expected=expected,
             actual=actual if not timed_out else {},
-            exit_code=exit_code,
             timed_out=timed_out,
         )
         base[audit_id].update(
@@ -339,27 +378,29 @@ def run_trusted_repro(
     timeout_s: int = 90,
 ) -> dict[str, dict[str, Any]]:
     """Run a trusted script in Docker; otherwise return Needs Revalidation data."""
-    expected_map = _expected_map(verification)
-    base = _base_results(expected_map)
     entry, script, actual_hash, trust_error = _trusted_entry(audit_dir, trust_path)
     if trust_error:
+        all_repos = {
+            str(finding.get("repo", ""))
+            for finding in verification.get("findings", [])
+        }
         return _fail(
-            base,
+            _base_results(_expected_map(verification, all_repos)),
             "untrusted",
             trust_error,
             script_sha256=actual_hash,
         )
     assert entry is not None and actual_hash is not None
-    if entry.expected_test_prefixes:
-        for names in expected_map.values():
-            for name in names:
-                if not any(name.startswith(prefix) for prefix in entry.expected_test_prefixes):
-                    return _fail(
-                        base,
-                        "untrusted",
-                        f"expected test {name!r} is outside the trusted prefixes",
-                        script_sha256=actual_hash,
-                    )
+    expected_map = _expected_map(verification, set(entry.repos))
+    base = _base_results(expected_map)
+    verification_path = audit_dir / "reproduction" / "phase3_independent_verification.json"
+    if not entry.verification_sha256 or not verification_path.is_file():
+        return _fail(base, "untrusted", "trust entry has no verification evidence hash", script_sha256=actual_hash)
+    if sha256_file(verification_path) != entry.verification_sha256:
+        return _fail(base, "untrusted", "verification evidence hash does not match the trust entry", script_sha256=actual_hash)
+    expected_union = sorted({name for names in expected_map.values() for name in names})
+    if sorted(entry.expected_tests) != expected_union:
+        return _fail(base, "untrusted", "trusted expected test set differs from the verification evidence", script_sha256=actual_hash)
     target_error = _target_error(entry, target_roots, out_dir)
     if target_error:
         return _fail(base, "incomplete_targets", target_error, script_sha256=actual_hash)
@@ -372,6 +413,8 @@ def run_trusted_repro(
         )
     with tempfile.TemporaryDirectory(prefix="engineering-repro-") as temp_home_str:
         temp_home = Path(temp_home_str)
+        if not entry.image_id:
+            return _fail(base, "isolation_unavailable", "trust entry has no image ID", script_sha256=actual_hash)
         image_id = _docker_image_id(entry.image, temp_home)
         if image_id is None:
             return _fail(
@@ -392,19 +435,25 @@ def run_trusted_repro(
         work.mkdir(parents=True, exist_ok=True)
         script_copy = work / "test_repro.py"
         _patch_script(script, script_copy, "/targets")
+        executed_hash = sha256_file(script_copy)
         junit = work / "repro.xml"
+        container_name = f"engineering-repro-{os.getpid()}-{uuid.uuid4().hex[:8]}"
         argv = _container_command(
             image_id=image_id,
+            container_name=container_name,
             script_copy=script_copy,
             work=work,
             target_roots=target_roots,
             repos=entry.repos,
         )
         exit_code, stdout, stderr, timed_out, duration_ms, actual = _execute_container(
-            argv, junit, temp_home, timeout_s
+            argv, junit, temp_home, timeout_s, container_name
         )
         runner_meta = {
             "script_sha256": actual_hash,
+            "executed_script_sha256": executed_hash,
+            "verification_sha256": entry.verification_sha256,
+            "container_name": container_name,
             "image_id": image_id,
             "runner": "docker",
             "runner_version": _docker_version(temp_home),
@@ -415,12 +464,28 @@ def run_trusted_repro(
             "stderr_sha256": sha256_text(stderr),
             "started_at": now_iso(),
         }
+        runner_status = _runner_status(exit_code, timed_out)
+        if runner_status == "timeout":
+            return _record_results(
+                base,
+                expected_map,
+                {},
+                timed_out=True,
+                runner_meta=runner_meta,
+            )
+        if runner_status == "runner_error":
+            return _fail(
+                base,
+                "runner_error",
+                f"container/pytest runner error (exit {exit_code})",
+                script_sha256=actual_hash,
+                image_id=image_id,
+            )
         return _record_results(
             base,
             expected_map,
             actual,
-            exit_code=exit_code,
-            timed_out=timed_out,
+            timed_out=False,
             runner_meta=runner_meta,
         )
 

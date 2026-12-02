@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from engineering.repro import (
@@ -42,13 +43,11 @@ def test_skipped_or_missing_expected_tests_never_pass() -> None:
     assert _classify_suite(
         expected=["a"],
         actual={"a": "skipped"},
-        exit_code=0,
         timed_out=False,
     )[0] == "skipped"
     assert _classify_suite(
         expected=["a", "b"],
         actual={"a": "passed"},
-        exit_code=0,
         timed_out=False,
     )[0] == "missing"
     # Additional tests belong to other findings in the same suite; they do
@@ -56,13 +55,11 @@ def test_skipped_or_missing_expected_tests_never_pass() -> None:
     assert _classify_suite(
         expected=["a"],
         actual={"a": "passed", "extra": "passed"},
-        exit_code=0,
         timed_out=False,
     )[0] == "passed"
     assert _classify_suite(
         expected=["a"],
         actual={"a": "passed"},
-        exit_code=0,
         timed_out=False,
     )[0] == "passed"
 
@@ -87,7 +84,7 @@ scripts:
 """,
         encoding="utf-8",
     )
-    verification = {"findings": [{"id": "SYS-001", "repro_tests": [{"name": "test_sys001_x"}]}]}
+    verification = {"findings": [{"id": "SYS-001", "repo": "jcheng-system", "repro_tests": [{"name": "test_sys001_x"}]}]}
     out = tmp_path / "out"
     out.mkdir()
     results = run_trusted_repro(
@@ -107,6 +104,9 @@ def test_missing_isolation_degrades(tmp_path: Path, monkeypatch) -> None:
     (audit / "reproduction").mkdir(parents=True)
     script = audit / "reproduction" / "test_phase3_sys_lrn_tlp.py"
     script.write_text('REPO_ROOT = Path("/x")\ndef test_sys001_x():\n    assert True\n', encoding="utf-8")
+    verification = {"findings": [{"id": "SYS-001", "repo": "jcheng-system", "repro_tests": [{"name": "test_sys001_x"}]}]}
+    verification_path = audit / "reproduction" / "phase3_independent_verification.json"
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
     trust = tmp_path / "trust.yaml"
     trust.write_text(
         f"""
@@ -115,14 +115,15 @@ scripts:
   - id: x
     path: "{script}"
     sha256: "{sha256_file(script)}"
+    verification_sha256: "{sha256_file(verification_path)}"
     repos: [jcheng-system]
     runner: docker
     image: image
     image_id: "sha256:{'0' * 64}"
+    expected_tests: [test_sys001_x]
 """,
         encoding="utf-8",
     )
-    verification = {"findings": [{"id": "SYS-001", "repro_tests": [{"name": "test_sys001_x"}]}]}
     out = tmp_path / "out"
     target = out / "targets" / "jcheng-system"
     target.mkdir(parents=True)
@@ -168,3 +169,62 @@ scripts:
     entries = load_trust(path)
     assert entries[0].id == "x"
     assert entries[0].repos == ["a", "b"]
+
+
+def test_runner_exit_codes_are_conservative() -> None:
+    from engineering.repro import _runner_status
+
+    assert _runner_status(0, False) is None
+    assert _runner_status(1, False) is None
+    assert _runner_status(2, False) == "runner_error"
+    assert _runner_status(5, False) == "runner_error"
+    assert _runner_status(125, False) == "runner_error"
+    assert _runner_status(0, True) == "timeout"
+
+
+def test_duplicate_test_names_are_ambiguous() -> None:
+    from engineering.repro import _classify_suite
+
+    status, reason, _ = _classify_suite(
+        expected=["same"],
+        actual={"A::same": "passed", "B::same": "passed"},
+        timed_out=False,
+    )
+    assert status == "unknown"
+    assert "duplicate" in reason
+
+
+def test_verification_hash_mismatch_is_untrusted(tmp_path: Path) -> None:
+    audit = tmp_path / "audit"
+    (audit / "reproduction").mkdir(parents=True)
+    script = audit / "reproduction" / "test_phase3_sys_lrn_tlp.py"
+    script.write_text('REPO_ROOT = Path("/x")\ndef test_sys001_x():\n    assert True\n', encoding="utf-8")
+    verification = {"findings": [{"id": "SYS-001", "repo": "jcheng-system", "repro_tests": [{"name": "test_sys001_x"}]}]}
+    verification_path = audit / "reproduction" / "phase3_independent_verification.json"
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
+    trust = tmp_path / "trust.yaml"
+    trust.write_text(
+        f"""
+schema_version: 1
+scripts:
+  - id: x
+    path: "{script}"
+    sha256: "{sha256_file(script)}"
+    verification_sha256: "sha256:{'0' * 64}"
+    repos: [jcheng-system]
+    runner: docker
+    image: image
+    image_id: "sha256:{'0' * 64}"
+    expected_tests: [test_sys001_x]
+""",
+        encoding="utf-8",
+    )
+    results = run_trusted_repro(
+        audit_dir=audit,
+        target_roots={},
+        target_commits={},
+        verification=verification,
+        trust_path=trust,
+        out_dir=tmp_path / "out",
+    )
+    assert results["SYS-001"]["status"] == "untrusted"

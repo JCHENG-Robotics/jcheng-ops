@@ -8,3 +8,4 @@ never sends a motion command.
 __version__ = "0.1.0"
 
 ENGINEERING_SCHEMA_VERSION = 1
+RULES_VERSION = "m1.2"

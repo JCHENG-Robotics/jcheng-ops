@@ -119,10 +119,10 @@ def test_status_transitions_are_checked(repo_factory, config, tmp_path: Path) ->
         registry_path=config.debt_registry,
     )
     registry = load_registry(config.debt_registry)
-    item = set_status(registry, "TD-0001", "Planned", path=config.debt_registry)
+    item = set_status(registry, "TD-0001", "Planned", path=config.debt_registry, allowed_root=config.registry_write_root)
     assert item.status == "Planned"
     try:
-        set_status(registry, "TD-0001", "Discovered", path=config.debt_registry)
+        set_status(registry, "TD-0001", "Discovered", path=config.debt_registry, allowed_root=config.registry_write_root)
     except Exception as exc:  # noqa: BLE001 - expected user-facing error
         assert "illegal transition" in str(exc)
     else:  # pragma: no cover
@@ -165,11 +165,11 @@ def test_resolved_requires_closed_evidence(repo_factory, config, tmp_path: Path)
         registry_path=config.debt_registry,
     )
     registry = load_registry(config.debt_registry)
-    set_status(registry, "TD-0001", "Planned", path=config.debt_registry)
-    set_status(registry, "TD-0001", "In Progress", path=config.debt_registry)
-    set_status(registry, "TD-0001", "Verification", path=config.debt_registry)
+    set_status(registry, "TD-0001", "Planned", path=config.debt_registry, allowed_root=config.registry_write_root)
+    set_status(registry, "TD-0001", "In Progress", path=config.debt_registry, allowed_root=config.registry_write_root)
+    set_status(registry, "TD-0001", "Verification", path=config.debt_registry, allowed_root=config.registry_write_root)
     try:
-        set_status(registry, "TD-0001", "Resolved", path=config.debt_registry)
+        set_status(registry, "TD-0001", "Resolved", path=config.debt_registry, allowed_root=config.registry_write_root)
     except Exception as exc:  # noqa: BLE001 - expected guard
         assert "closed evidence" in str(exc)
     else:  # pragma: no cover
@@ -180,6 +180,115 @@ def test_resolved_requires_closed_evidence(repo_factory, config, tmp_path: Path)
         "Resolved",
         path=config.debt_registry,
         closed_evidence={"kind": "test", "sha256": "sha256:" + "a" * 64},
+        allowed_root=config.registry_write_root,
     )
     assert item.status == "Resolved"
     assert item.closed_evidence
+
+
+def test_registry_write_outside_root_is_rejected(tmp_path: Path) -> None:
+    from engineering.debt import assert_registry_write_path
+    from engineering.util import EngineeringError
+
+    root = tmp_path / "ops" / "debt"
+    root.mkdir(parents=True)
+    try:
+        assert_registry_write_path(tmp_path / "business" / "registry.yaml", root)
+    except EngineeringError:
+        pass
+    else:  # pragma: no cover
+        raise AssertionError("outside registry path was accepted")
+
+
+def test_registry_symlink_escape_is_rejected(tmp_path: Path) -> None:
+    from engineering.debt import assert_registry_write_path
+    from engineering.util import EngineeringError
+
+    root = tmp_path / "ops" / "debt"
+    business = tmp_path / "business"
+    business.mkdir(parents=True)
+    (business / ".git").mkdir()
+    root.mkdir(parents=True)
+    link = root / "registry.yaml"
+    link.symlink_to(business / "registry.yaml")
+    try:
+        assert_registry_write_path(link, root)
+    except EngineeringError:
+        pass
+    else:  # pragma: no cover
+        raise AssertionError("symlink registry path was accepted")
+
+
+def test_config_override_to_business_repo_is_rejected(repo_factory, config, tmp_path: Path) -> None:
+    from engineering.util import EngineeringError
+
+    business = repo_factory("repo-a")
+    config.registry_write_root = business
+    config.debt_registry = business / "registry.yaml"
+    try:
+        import_audit(config, tmp_path / "audit", {"repo-a": business})
+    except EngineeringError:
+        pass
+    else:  # pragma: no cover
+        raise AssertionError("business-repo registry override was accepted")
+
+
+def test_concurrent_status_updates_do_not_lose_data(repo_factory, config, tmp_path: Path) -> None:
+    import multiprocessing
+
+    repo = repo_factory("repo-a", files={"a.py": "print('x')\n"})
+    audit = tmp_path / "audit"
+    (audit / "batches" / "x").mkdir(parents=True)
+    (audit / "batches" / "x" / "b.json").write_text(
+        json.dumps(
+            {
+                "repo": "repo-a",
+                "findings": [
+                    {"id": "SYS-001", "repo": "repo-a", "title": "one", "independent_severity": "High", "verdict": "CONFIRMED", "exact_locations": [{"file": str(repo / "a.py"), "lines": "1"}], "repro_tests": []},
+                    {"id": "SYS-002", "repo": "repo-a", "title": "two", "independent_severity": "High", "verdict": "CONFIRMED", "exact_locations": [{"file": str(repo / "a.py"), "lines": "1"}], "repro_tests": []},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (audit / "AUDIT_PROGRESS.md").write_text("原始 Finding：2\n", encoding="utf-8")
+    (audit / "AUDIT_COVERAGE.json").write_text(
+        json.dumps({"repositories": {"repo-a": {"head_sha": "a" * 40}}}), encoding="utf-8"
+    )
+    (audit / "reproduction").mkdir()
+    (audit / "reproduction" / "phase3_independent_verification.json").write_text(
+        json.dumps(
+            {
+                "findings": [
+                    {"id": "SYS-001", "repo": "repo-a", "title": "one", "independent_severity": "High", "verdict": "CONFIRMED", "exact_locations": [{"file": str(repo / "a.py"), "lines": "1"}], "repro_tests": []},
+                    {"id": "SYS-002", "repo": "repo-a", "title": "two", "independent_severity": "High", "verdict": "CONFIRMED", "exact_locations": [{"file": str(repo / "a.py"), "lines": "1"}], "repro_tests": []},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    import_audit(config, audit, {"repo-a": repo})
+
+    def update(debt_id: str) -> None:
+        from engineering.debt import load_registry, set_status
+
+        registry = load_registry(config.debt_registry)
+        set_status(
+            registry,
+            debt_id,
+            "Confirmed",
+            path=config.debt_registry,
+            allowed_root=config.registry_write_root,
+        )
+
+    processes = [
+        multiprocessing.Process(target=update, args=(debt_id,))
+        for debt_id in ("TD-0001", "TD-0002")
+    ]
+    for process in processes:
+        process.start()
+    for process in processes:
+        process.join(timeout=30)
+    registry = load_registry(config.debt_registry)
+    statuses = {item["debt_id"]: item["status"] for item in registry["items"]}
+    assert statuses == {"TD-0001": "Confirmed", "TD-0002": "Confirmed"}

@@ -107,6 +107,7 @@ class EngineeringConfig:
     audit_dir: Path | None = None
     reports_dir: Path = DEFAULT_REPORTS_DIR
     debt_registry: Path = OPS_ROOT / "engineering" / "technical_debt" / "registry.yaml"
+    registry_write_root: Path = OPS_ROOT / "engineering" / "technical_debt"
     repro_trust: Path = OPS_ROOT / "configs" / "repro_trust.yaml"
 
     def registry_entry(self, repo: str) -> RegistryEntry:
@@ -273,6 +274,10 @@ def load_config(
         data.get("debt_registry", "engineering/technical_debt/registry.yaml"),
         ops_root,
     )
+    registry_write_root = _path(
+        data.get("registry_write_root", "engineering/technical_debt"),
+        ops_root,
+    )
     repro_trust = _path(
         data.get("repro_trust", "configs/repro_trust.yaml"),
         ops_root,
@@ -289,5 +294,6 @@ def load_config(
         audit_dir=audit_dir,
         reports_dir=reports_dir,
         debt_registry=debt_registry,
+        registry_write_root=registry_write_root,
         repro_trust=repro_trust,
     )

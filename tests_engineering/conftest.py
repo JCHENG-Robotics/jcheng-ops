@@ -56,6 +56,7 @@ def config(tmp_path: Path):
     value.workspace.root = tmp_path
     value.reports_dir = tmp_path
     value.debt_registry = tmp_path / "debt" / "registry.yaml"
+    value.registry_write_root = tmp_path / "debt"
     value.pilot_repos = ()
     value.audit_dir = tmp_path / "audit"
     return value

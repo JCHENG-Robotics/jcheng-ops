@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 reports/engineering/
 *.egg-info/
+engineering/technical_debt/*.lock
