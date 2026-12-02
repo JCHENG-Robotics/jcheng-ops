@@ -128,3 +128,32 @@ def test_changed_only_inherits_previous_findings(repo_factory, tmp_path: Path) -
     assert second.changed_only is True
     assert second.findings
     assert all(finding.observation == "inherited" for finding in second.findings)
+
+
+def test_changed_only_rejects_incompatible_previous_scan(repo_factory, tmp_path: Path) -> None:
+    repo_factory("repo-a", files={"a.py": "import os\n", "README.md": "# a\n"})
+    config = _config(tmp_path)
+    manifest, _ = create_manifest(config, mode="cached-default", repos=["repo-a"])
+    first_out = claim_run_dir(tmp_path / "first", config.reports_dir, command="audit")
+    first = run_audit(config, manifest, first_out)
+    assert first.findings
+
+    for mutation in ("config", "commit", "status"):
+        previous = type(first).from_dict(first.to_dict())
+        if mutation == "config":
+            previous.config_hash = "sha256:different"
+        elif mutation == "commit":
+            previous.repos[0].commit = "deadbeef"
+        else:
+            previous.status = "partial"
+        out = claim_run_dir(tmp_path / f"out-{mutation}", config.reports_dir, command="audit")
+        scan = run_audit(
+            config,
+            manifest,
+            out,
+            changed_since="origin/main",
+            previous_scan=previous,
+        )
+        assert scan.findings == []
+        assert scan.repos[0].status == "partial"
+        assert scan.repos[0].coverage.get("not_rescanned") is True

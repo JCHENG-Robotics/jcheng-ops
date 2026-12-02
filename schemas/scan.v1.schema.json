@@ -15,7 +15,15 @@
     "tool_versions",
     "repos",
     "findings",
-    "errors"
+    "errors",
+    "config_hash",
+    "analyzer_config",
+    "rules_version",
+    "policy_hash",
+    "fingerprint_version",
+    "waiver_source",
+    "waiver_sha256",
+    "manifest_degraded"
   ],
   "properties": {
     "schema_version": {
@@ -172,6 +180,45 @@
       "items": {
         "type": "object"
       }
+    },
+    "config_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "analyzer_config": {
+      "type": "object"
+    },
+    "rules_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "policy_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fingerprint_version": {
+      "type": "string"
+    },
+    "waiver_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "waiver_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "manifest_degraded": {
+      "type": "boolean"
     }
   }
 }

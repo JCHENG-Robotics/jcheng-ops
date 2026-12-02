@@ -566,6 +566,14 @@ class ScanResult:
     changed_only: bool = False
     baseline_scan_id: str | None = None
     targets: list[dict[str, Any]] = field(default_factory=list)
+    config_hash: str | None = None
+    analyzer_config: dict[str, Any] = field(default_factory=dict)
+    rules_version: str | None = None
+    policy_hash: str | None = None
+    fingerprint_version: str = "v2"
+    waiver_source: str | None = None
+    waiver_sha256: str | None = None
+    manifest_degraded: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -583,6 +591,14 @@ class ScanResult:
             "changed_only": self.changed_only,
             "baseline_scan_id": self.baseline_scan_id,
             "targets": list(self.targets),
+            "config_hash": self.config_hash,
+            "analyzer_config": dict(self.analyzer_config),
+            "rules_version": self.rules_version,
+            "policy_hash": self.policy_hash,
+            "fingerprint_version": self.fingerprint_version,
+            "waiver_source": self.waiver_source,
+            "waiver_sha256": self.waiver_sha256,
+            "manifest_degraded": self.manifest_degraded,
         }
 
     @classmethod
@@ -601,7 +617,46 @@ class ScanResult:
             changed_only=bool(data.get("changed_only", False)),
             baseline_scan_id=data.get("baseline_scan_id"),
             targets=list(data.get("targets") or []),
+            config_hash=data.get("config_hash"),
+            analyzer_config=dict(data.get("analyzer_config") or {}),
+            rules_version=data.get("rules_version"),
+            policy_hash=data.get("policy_hash"),
+            fingerprint_version=str(data.get("fingerprint_version", "v1")),
+            waiver_source=data.get("waiver_source"),
+            waiver_sha256=data.get("waiver_sha256"),
+            manifest_degraded=bool(data.get("manifest_degraded", False)),
         )
+
+
+def scan_baseline(scan: ScanResult) -> dict[str, Any]:
+    """The immutable evidence record a scan contributes to a health snapshot."""
+    return {
+        "mode": scan.mode,
+        "target_ref": scan.target_ref,
+        "manifest_id": scan.manifest_id,
+        "scan_id": scan.scan_id,
+        "scan_status": scan.status,
+        "changed_only": scan.changed_only,
+        "baseline_scan_id": scan.baseline_scan_id,
+        "fingerprint_version": scan.fingerprint_version,
+        "config_hash": scan.config_hash,
+        "analyzer_config": dict(scan.analyzer_config),
+        "rules_version": scan.rules_version,
+        "policy_hash": scan.policy_hash,
+        "tool_versions": dict(scan.tool_versions),
+        "repos": {repo.repo: repo.commit for repo in scan.repos},
+        "targets": {item.get("repo"): item for item in scan.targets},
+        "analyzer_coverage": {
+            repo.repo: {analyzer.analyzer: analyzer.status for analyzer in repo.analyzers}
+            for repo in scan.repos
+        },
+        "not_rescanned_repos": [
+            repo.repo for repo in scan.repos if repo.coverage.get("not_rescanned")
+        ],
+        "waiver_source": scan.waiver_source,
+        "waiver_sha256": scan.waiver_sha256,
+        "manifest_degraded": scan.manifest_degraded,
+    }
 
 
 @dataclass

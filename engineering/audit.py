@@ -15,9 +15,10 @@ from .analyzers.docs import DocsAnalyzer
 from .analyzers.python_flake8 import PythonFlake8Analyzer
 from .analyzers.shell_bash import ShellBashAnalyzer
 from .analyzers.typescript_tsc import TypeScriptTscAnalyzer
-from .config import EngineeringConfig
+from .config import EngineeringConfig, config_fingerprint
 from .discovery import discover
 from .fingerprint import apply_instance_keys
+from . import RULES_VERSION
 from .run_dir import assert_owned_run_dir
 from .models import (
     AnalyzerReport,
@@ -28,7 +29,7 @@ from .models import (
     ScanResult,
     TargetRecord,
 )
-from .util import EngineeringError, now_iso, sha256_text, write_json
+from .util import EngineeringError, now_iso, sha256_file, sha256_text, write_json
 
 
 def _select_repos(
@@ -369,44 +370,98 @@ def _repo_coverage(results: list[AnalyzerResult]) -> dict[str, Any]:
     return totals
 
 
-def _inherited_scan(
-    target: Any, previous_scan: ScanResult | None
-) -> tuple[RepoScan, list[Finding]]:
-    previous_repo = None
-    inherited: list[Finding] = []
-    if previous_scan is not None:
-        previous_repo = next(
-            (repo for repo in previous_scan.repos if repo.repo == target.repo),
-            None,
-        )
-        inherited = [
-            Finding.from_dict(finding.to_dict())
-            for finding in previous_scan.findings
-            if finding.repo == target.repo
-        ]
-        for finding in inherited:
-            finding.observation = "inherited"
-            finding.baseline_state = "existing"
-    if previous_repo is None:
-        return (
-            RepoScan(
-                repo=target.repo,
-                commit=target.commit,
-                status="partial",
-                target_source=target.source,
-                analyzers=[],
-                coverage={"not_rescanned": True, "reason": "no matching previous scan"},
-                errors=[
-                    "repository was not rescanned and no baseline findings were inherited"
-                ],
-            ),
-            inherited,
-        )
+def _not_rescanned_scan(target: Any, reason: str) -> tuple[RepoScan, list[Finding]]:
     return (
         RepoScan(
             repo=target.repo,
             commit=target.commit,
-            status=previous_repo.status,
+            status="partial",
+            target_source=target.source,
+            analyzers=[],
+            coverage={"not_rescanned": True, "reason": reason},
+            errors=[reason],
+        ),
+        [],
+    )
+
+
+def _inheritance_error(
+    target: Any,
+    previous_scan: ScanResult | None,
+    context: dict[str, Any],
+    tool_versions: dict[str, str],
+) -> str | None:
+    if previous_scan is None:
+        return "no previous scan was supplied for an unchanged repository"
+    previous_repo = next(
+        (repo for repo in previous_scan.repos if repo.repo == target.repo), None
+    )
+    if previous_repo is None:
+        return "the previous scan has no record for this repository"
+    if previous_repo.commit != target.commit:
+        return "the previous scan target commit differs from the current target"
+    if previous_scan.mode != target.mode:
+        return "the previous scan target mode differs from the current target"
+    if previous_scan.manifest_degraded:
+        return "the previous scan target manifest is degraded"
+    previous_target = next(
+        (item for item in previous_scan.targets if item.get("repo") == target.repo),
+        None,
+    )
+    if (
+        previous_target is None
+        or not previous_target.get("available", False)
+        or previous_target.get("degraded")
+        or previous_target.get("freshness") not in {"fresh", "worktree", "locked"}
+    ):
+        return "the previous scan target is unavailable, degraded or stale"
+    if previous_scan.status != "complete":
+        return "the previous scan was not complete"
+    if previous_scan.config_hash != context["config_hash"]:
+        return "the previous scan configuration hash differs"
+    if previous_scan.policy_hash != context["policy_hash"]:
+        return "the previous scan policy hash differs"
+    if previous_scan.rules_version != context["rules_version"]:
+        return "the previous scan rule version differs"
+    if previous_scan.fingerprint_version != "v2":
+        return "the previous scan fingerprint version is not v2"
+    if previous_scan.tool_versions != tool_versions:
+        return "the previous scan tool versions differ"
+    analyzer_status = {item.analyzer: item.status for item in previous_repo.analyzers}
+    if previous_repo.status != "complete" or not analyzer_status:
+        return "the previous scan coverage is incomplete"
+    if any(
+        status not in {"complete", "not_applicable"}
+        for status in analyzer_status.values()
+    ):
+        return "the previous scan has an incomplete analyzer"
+    return None
+
+
+def _inherited_scan(
+    target: Any,
+    previous_scan: ScanResult | None,
+    context: dict[str, Any],
+    tool_versions: dict[str, str],
+) -> tuple[RepoScan, list[Finding]]:
+    error = _inheritance_error(target, previous_scan, context, tool_versions)
+    if error:
+        return _not_rescanned_scan(target, error)
+    assert previous_scan is not None
+    previous_repo = next(repo for repo in previous_scan.repos if repo.repo == target.repo)
+    inherited = [
+        Finding.from_dict(finding.to_dict())
+        for finding in previous_scan.findings
+        if finding.repo == target.repo
+    ]
+    for finding in inherited:
+        finding.observation = "inherited"
+        finding.baseline_state = "existing"
+    return (
+        RepoScan(
+            repo=target.repo,
+            commit=target.commit,
+            status="complete",
             target_source=target.source,
             analyzers=previous_repo.analyzers,
             coverage={
@@ -416,11 +471,61 @@ def _inherited_scan(
                 "not_rescanned": True,
             },
             errors=[
-                "repository was not rescanned; findings inherited from the baseline scan"
+                "repository was not rescanned; findings inherited from a compatible baseline scan"
             ],
         ),
         inherited,
     )
+
+
+def _scan_context(config: EngineeringConfig, manifest: AuditManifest) -> dict[str, Any]:
+    analyzer_config = {
+        "python": {
+            "enabled": config.analyzers.python.enabled,
+            "select": config.analyzers.python.select,
+            "max_complexity": config.analyzers.python.max_complexity,
+        },
+        "cpp": config.analyzers.cpp.enabled,
+        "typescript": config.analyzers.typescript.enabled,
+        "shell": config.analyzers.shell.enabled,
+        "docs": config.analyzers.docs_enabled,
+    }
+    config_hash = config_fingerprint(config)
+    fingerprint_version = "v2"
+    policy_hash = sha256_text(
+        json.dumps(
+            {
+                "config_hash": config_hash,
+                "analyzer_config": analyzer_config,
+                "rules_version": RULES_VERSION,
+                "fingerprint_version": fingerprint_version,
+            },
+            sort_keys=True,
+        )
+    )
+    waiver_path = config.workspace.root / ".github" / "boundary-waivers.yaml"
+    return {
+        "config_hash": config_hash,
+        "analyzer_config": analyzer_config,
+        "rules_version": RULES_VERSION,
+        "policy_hash": policy_hash,
+        "fingerprint_version": fingerprint_version,
+        "waiver_source": str(waiver_path) if waiver_path.is_file() else None,
+        "waiver_sha256": sha256_file(waiver_path) if waiver_path.is_file() else None,
+        "manifest_degraded": manifest.degraded,
+    }
+
+
+def _probe_versions(analyses: list[Any]) -> dict[str, str]:
+    versions = {"python": platform.python_version()}
+    for analyzer in analyses:
+        try:
+            available, version, _ = analyzer.probe()
+        except Exception:  # noqa: BLE001 - tool probing is best effort
+            continue
+        if available and version:
+            versions[getattr(analyzer, "id", "unknown")] = version
+    return versions
 
 
 def run_audit(
@@ -437,9 +542,10 @@ def run_audit(
         config, manifest, out_dir, online=online
     )
     analyses = _analyzer_list(config)
+    context = _scan_context(config, manifest)
     repo_scans: list[RepoScan] = []
     all_findings: list[Finding] = []
-    tool_versions: dict[str, str] = {"python": platform.python_version()}
+    tool_versions = _probe_versions(analyses)
     errors: list[str] = []
     scan_id = ""
 
@@ -471,7 +577,9 @@ def run_audit(
         if changed_since:
             baseline = workspace.resolve_ref(config.workspace.root / target.repo, changed_since)
             if baseline and target.commit and baseline == target.commit:
-                inherited_scan, inherited = _inherited_scan(target, previous_scan)
+                inherited_scan, inherited = _inherited_scan(
+                    target, previous_scan, context, tool_versions
+                )
                 all_findings.extend(inherited)
                 repo_scans.append(inherited_scan)
                 continue
@@ -549,6 +657,9 @@ def run_audit(
             "tool_versions": tool_versions,
             "changed_only": bool(changed_since),
             "baseline_scan_id": previous_scan.scan_id if previous_scan else None,
+            "config_hash": context["config_hash"],
+            "policy_hash": context["policy_hash"],
+            "rules_version": context["rules_version"],
         }
         scan_id = sha256_text(json.dumps(scan_payload, sort_keys=True))[:32]
     for finding in all_findings:
@@ -582,9 +693,11 @@ def run_audit(
                 "commit": target.commit,
                 "freshness": target.freshness,
                 "degraded": target.degraded,
+                "available": target.available,
             }
             for target in manifest.targets
         ],
+        **context,
     )
     write_json(out_dir / "scan.json", scan.to_dict())
     (out_dir / "findings.jsonl").write_text(

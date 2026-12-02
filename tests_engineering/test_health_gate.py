@@ -4,10 +4,11 @@ from pathlib import Path
 
 from engineering.audit import create_manifest, run_audit
 from engineering.compare import compare_snapshots
-from engineering.config import config_fingerprint, load_config
+from engineering.config import load_config
 from engineering.discovery import discover
 from engineering.gate import evaluate
 from engineering.health import build_snapshot
+from engineering.models import scan_baseline
 from engineering.run_dir import claim_run_dir
 
 
@@ -26,23 +27,13 @@ def _scan(config, tmp_path: Path, name: str):
 
 
 def _baseline(scan, config, finding_index=None):
-    return {
-        "mode": scan.mode,
-        "scan_status": "complete",
-        "changed_only": False,
-        "repos": {repo.repo: repo.commit for repo in scan.repos},
-        "fingerprint_version": "v2",
-        "config_hash": config_fingerprint(config),
-        "tool_versions": dict(scan.tool_versions),
-        "analyzer_coverage": {
-            repo.repo: {analyzer.analyzer: analyzer.status for analyzer in repo.analyzers}
-            for repo in scan.repos
-        },
-        "targets": {item["repo"]: item for item in scan.targets},
-        "waiver_source": "none",
-        "mixed_baseline": False,
-        "finding_index": finding_index or [],
+    baseline = scan_baseline(scan)
+    baseline["finding_index"] = finding_index or []
+    baseline["evidence_baselines"] = {
+        "source_scan": {"mode": scan.mode, "frozen": scan.mode != "worktree"}
     }
+    baseline["mixed_baseline"] = False
+    return baseline
 
 
 def _fingerprint_index(scan, severity=None):
@@ -96,7 +87,7 @@ def test_gate_blocks_new_high_findings(repo_factory, tmp_path: Path) -> None:
     )
     config = _config(tmp_path)
     scan = _scan(config, tmp_path, "out")
-    result = evaluate(scan, _baseline(scan, config), baseline_ref="empty", config_hash=config_fingerprint(config))
+    result = evaluate(scan, _baseline(scan, config), baseline_ref="empty")
     assert result.result == "fail"
     assert result.exit_code == 1
     assert any(finding["severity"] == "High" for finding in result.new_findings)
@@ -119,7 +110,7 @@ def test_gate_does_not_block_historical_findings(repo_factory, tmp_path: Path) -
     scan = _scan(config, tmp_path, "out")
     baseline = _baseline(scan, config, _fingerprint_index(scan))
     result = evaluate(
-        scan, baseline, baseline_ref="same", config_hash=config_fingerprint(config)
+        scan, baseline, baseline_ref="same"
     )
     assert result.result == "pass"
     assert result.exit_code == 0
@@ -146,7 +137,7 @@ def test_gate_fails_on_an_expired_waiver(repo_factory, tmp_path: Path) -> None:
         _baseline(scan, config, _fingerprint_index(scan)),
         baseline_ref="same",
         expired_waivers=["W-EXPIRED"],
-        config_hash=config_fingerprint(config),
+
     )
     assert result.result == "fail"
     assert result.exit_code == 1
@@ -167,7 +158,7 @@ def test_gate_is_unknown_for_a_partial_scan(repo_factory, tmp_path: Path) -> Non
     )
     config = _config(tmp_path)
     scan = _scan(config, tmp_path, "out")
-    result = evaluate(scan, _baseline(scan, config), baseline_ref="empty", config_hash=config_fingerprint(config))
+    result = evaluate(scan, _baseline(scan, config), baseline_ref="empty")
     assert result.result == "unknown"
     assert result.exit_code == 3
 
@@ -218,15 +209,16 @@ def test_gate_is_unknown_for_an_incomparable_baseline(repo_factory, tmp_path: Pa
     scan = _scan(config, tmp_path, "out")
     baseline = _baseline(scan, config)
     baseline["mode"] = "remote-default"
-    result = evaluate(scan, baseline, baseline_ref="bad", config_hash=config_fingerprint(config))
+    result = evaluate(scan, baseline, baseline_ref="bad")
     assert result.result == "unknown"
     assert result.exit_code == 3
     assert any("mode" in reason for reason in result.incomparable_reasons)
 
     baseline = _baseline(scan, config)
-    result = evaluate(scan, baseline, baseline_ref="bad", config_hash="sha256:different")
+    baseline["config_hash"] = "sha256:different"
+    result = evaluate(scan, baseline, baseline_ref="bad")
     assert result.result == "unknown"
-    assert any("hash" in reason for reason in result.incomparable_reasons)
+    assert any("configuration hash" in reason for reason in result.incomparable_reasons)
 
 
 def test_gate_fails_on_a_severity_escalation(repo_factory, tmp_path: Path) -> None:
@@ -245,7 +237,7 @@ def test_gate_fails_on_a_severity_escalation(repo_factory, tmp_path: Path) -> No
     config = _config(tmp_path)
     scan = _scan(config, tmp_path, "out")
     baseline = _baseline(scan, config, _fingerprint_index(scan, severity="Medium"))
-    result = evaluate(scan, baseline, baseline_ref="same", config_hash=config_fingerprint(config))
+    result = evaluate(scan, baseline, baseline_ref="same")
     assert result.result == "fail"
     assert result.escalated_findings
 
@@ -278,7 +270,7 @@ def test_health_marks_mixed_baseline_and_gate_refuses_it(repo_factory, tmp_path:
         scan,
         snapshot.baseline,
         baseline_ref="mixed",
-        config_hash=config_fingerprint(config),
+
     )
     assert result.result == "unknown"
     assert any("worktree diagnostic" in reason for reason in result.incomparable_reasons)
@@ -344,7 +336,129 @@ def test_changed_only_scan_is_not_gate_eligible(repo_factory, tmp_path: Path) ->
         second,
         baseline,
         baseline_ref="same",
-        config_hash=config_fingerprint(config),
+
     )
     assert result.result == "unknown"
     assert any("changed-only" in reason for reason in result.incomparable_reasons)
+
+
+def test_health_baseline_uses_scan_evidence_not_current_config(repo_factory, tmp_path: Path) -> None:
+    _repo_for_health(repo_factory)
+    config = _config(tmp_path)
+    scan = _scan(config, tmp_path, "out")
+    discovery = discover(config)
+    snapshot = build_snapshot(scan, discovery, {"items": [], "next_id": 1}, config=config)
+    original = snapshot.baseline["config_hash"]
+    config.analyzers.python.select = "F"
+    snapshot2 = build_snapshot(scan, discovery, {"items": [], "next_id": 1}, config=config)
+    assert snapshot2.baseline["config_hash"] == original
+    assert snapshot2.baseline["policy_hash"] == scan.policy_hash
+
+
+def test_gate_unknown_for_missing_or_changed_scan_evidence(repo_factory, tmp_path: Path) -> None:
+    _repo_for_health(repo_factory)
+    config = _config(tmp_path)
+    scan = _scan(config, tmp_path, "out")
+    baseline = _baseline(scan, config)
+    for key in ("policy_hash", "rules_version", "config_hash", "analyzer_config"):
+        broken = dict(baseline)
+        broken.pop(key, None)
+        result = evaluate(scan, broken, baseline_ref="bad")
+        assert result.result == "unknown"
+    broken = _baseline(scan, config)
+    broken["policy_hash"] = "sha256:different"
+    assert evaluate(scan, broken, baseline_ref="bad").result == "unknown"
+    broken = _baseline(scan, config)
+    broken["waiver_sha256"] = "sha256:different"
+    assert evaluate(scan, broken, baseline_ref="bad").result == "unknown"
+
+
+def test_gate_unknown_for_degraded_or_stale_current_target(repo_factory, tmp_path: Path) -> None:
+    _repo_for_health(repo_factory)
+    config = _config(tmp_path)
+    scan = _scan(config, tmp_path, "out")
+    baseline = _baseline(scan, config)
+    scan.manifest_degraded = True
+    assert evaluate(scan, baseline, baseline_ref="bad").result == "unknown"
+    scan.manifest_degraded = False
+    scan.targets[0]["degraded"] = True
+    assert evaluate(scan, baseline, baseline_ref="bad").result == "unknown"
+    scan.targets[0]["degraded"] = False
+    scan.targets[0]["freshness"] = "stale"
+    assert evaluate(scan, baseline, baseline_ref="bad").result == "unknown"
+
+
+def _repo_for_health(repo_factory) -> None:
+    repo_factory(
+        "repo-a",
+        files={
+            "a.py": "print('x')\n",
+            "README.md": "# a\n",
+            "README.zh-CN.md": "# a\n",
+            "ROADMAP.md": "# r\n",
+            "CHANGELOG.md": "# c\n",
+            "ACCEPTANCE.md": "> Status: **pass**\n",
+            "VERSION": "0.1.0\n",
+        },
+    )
+
+
+def test_compare_requires_closure_evidence_for_verified_fixed(repo_factory, tmp_path: Path) -> None:
+    repo = repo_factory(
+        "repo-a",
+        files={
+            "a.py": "import os\n",
+            "README.md": "# a\n",
+            "README.zh-CN.md": "# a\n",
+            "ROADMAP.md": "# r\n",
+            "CHANGELOG.md": "# c\n",
+            "ACCEPTANCE.md": "> Status: **pass**\n",
+            "VERSION": "0.1.0\n",
+        },
+    )
+    config = _config(tmp_path)
+    first_scan = _scan(config, tmp_path, "one")
+    left = build_snapshot(first_scan, discover(config), {"items": [], "next_id": 1}, config=config)
+    (repo / "a.py").write_text("print('clean')\n", encoding="utf-8")
+    from engineering import workspace
+
+    workspace.git(repo, "add", "a.py")
+    workspace.git(repo, "commit", "-m", "remove finding")
+    second_scan = _scan(config, tmp_path, "two")
+    right = build_snapshot(second_scan, discover(config), {"items": [], "next_id": 1}, config=config)
+    fingerprint = left.finding_index[0]["fingerprint"]
+    no_closure = compare_snapshots(left, right)
+    assert no_closure["findings"]["verified_fixed_count"] == 0
+    assert no_closure["findings"]["needs_revalidation_count"] >= 1
+    closure = {
+        fingerprint: {
+            "kind": "reproduction",
+            "target_commit": right.baseline["repos"]["repo-a"],
+            "sha256": "sha256:" + "a" * 64,
+        }
+    }
+    with_closure = compare_snapshots(left, right, closures=closure)
+    assert with_closure["findings"]["verified_fixed_count"] == 1
+    wrong_target = {
+        fingerprint: {
+            "kind": "reproduction",
+            "target_commit": "deadbeef",
+            "sha256": "sha256:" + "a" * 64,
+        }
+    }
+    assert compare_snapshots(left, right, closures=wrong_target)["findings"]["verified_fixed_count"] == 0
+
+
+def test_compare_reuses_comparability_and_degrades_on_policy_change(
+    repo_factory, tmp_path: Path
+) -> None:
+    _repo_for_health(repo_factory)
+    config = _config(tmp_path)
+    first_scan = _scan(config, tmp_path, "one")
+    left = build_snapshot(first_scan, discover(config), {"items": [], "next_id": 1}, config=config)
+    second_scan = _scan(config, tmp_path, "two")
+    right = build_snapshot(second_scan, discover(config), {"items": [], "next_id": 1}, config=config)
+    right.baseline["policy_hash"] = "sha256:different"
+    result = compare_snapshots(left, right)
+    assert result["reasons"]
+    assert result["findings"]["verified_fixed_count"] == 0

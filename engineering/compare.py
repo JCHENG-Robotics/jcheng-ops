@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from .gate import comparability_reasons
 from .models import HealthSnapshot
 
 
@@ -11,46 +12,39 @@ def _metric_map(snapshot: HealthSnapshot) -> dict[str, Any]:
     return {metric.id: metric.value for metric in snapshot.metrics}
 
 
-def _coverage_complete(snapshot: HealthSnapshot, repo: str) -> bool:
-    baseline = snapshot.baseline or {}
-    if baseline.get("scan_status") != "complete":
-        return False
-    if repo in (baseline.get("not_rescanned_repos") or []):
-        return False
-    coverage = (baseline.get("analyzer_coverage") or {}).get(repo)
-    if not coverage:
-        return False
-    return all(status in {"complete", "not_applicable"} for status in coverage.values())
-
-
-def compare_snapshots(left: HealthSnapshot, right: HealthSnapshot) -> dict[str, Any]:
+def compare_snapshots(
+    left: HealthSnapshot,
+    right: HealthSnapshot,
+    closures: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     left_findings = {item["fingerprint"]: item for item in left.finding_index}
     right_findings = {item["fingerprint"]: item for item in right.finding_index}
     added_keys = sorted(right_findings.keys() - left_findings.keys())
     removed_keys = sorted(left_findings.keys() - right_findings.keys())
     persisting_keys = sorted(right_findings.keys() & left_findings.keys())
 
-    version_comparable = (
-        left.baseline.get("fingerprint_version")
-        == right.baseline.get("fingerprint_version")
-    )
+    reasons = comparability_reasons(right.baseline, left.baseline)
     not_observed: list[dict[str, Any]] = []
     needs_revalidation: list[dict[str, Any]] = []
     verified_fixed: list[dict[str, Any]] = []
-    reasons: list[str] = []
-    if not version_comparable:
-        reasons.append("fingerprint versions differ; removals are not comparable")
+    closures = closures or {}
     for key in removed_keys:
         item = left_findings[key]
         repo = item.get("repo", "")
-        if not version_comparable:
-            needs_revalidation.append(item)
-        elif repo in (right.baseline.get("not_rescanned_repos") or []):
+        closure = closures.get(key)
+        target_commit = (right.baseline.get("repos") or {}).get(repo)
+        if repo in (right.baseline.get("not_rescanned_repos") or []):
             not_observed.append(item)
-        elif not _coverage_complete(right, repo):
-            needs_revalidation.append(item)
-        else:
+        elif (
+            not reasons
+            and closure
+            and closure.get("target_commit") == target_commit
+            and closure.get("sha256")
+            and closure.get("kind") in {"reproduction", "independent_review", "regression_test"}
+        ):
             verified_fixed.append(item)
+        else:
+            needs_revalidation.append(item)
 
     added = [right_findings[key] for key in added_keys if right_findings[key].get("observation") != "inherited"]
     persisting = [right_findings[key] for key in persisting_keys]

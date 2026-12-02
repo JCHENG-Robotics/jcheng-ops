@@ -26,7 +26,7 @@ from .analyzers.architecture import ArchitectureAnalyzer
 from .analyzers.contracts import ContractsAnalyzer
 from .audit import create_manifest, prepare_targets, read_scan, run_audit, write_manifest
 from .compare import compare_snapshots
-from .config import EngineeringConfig, config_fingerprint, load_config
+from .config import EngineeringConfig, load_config
 from .debt import (
     import_audit,
     items as debt_items,
@@ -35,7 +35,7 @@ from .debt import (
     summary as debt_summary,
 )
 from .discovery import discover
-from .gate import evaluate as evaluate_gate
+from .gate import baseline_from_snapshot, evaluate as evaluate_gate
 from .health import build_snapshot
 from .models import DiscoveryResult, HealthSnapshot
 from .run_dir import claim_run_dir
@@ -312,6 +312,7 @@ def cmd_debt_set_status(args: argparse.Namespace) -> int:
         path=path,
         note=args.note or "",
         closed_evidence=closed_evidence,
+        allowed_root=config.registry_write_root,
     )
     print(f"{item.debt_id}: {item.status}")
     return 0
@@ -356,7 +357,10 @@ def cmd_health(args: argparse.Namespace) -> int:
 def cmd_compare(args: argparse.Namespace) -> int:
     left = HealthSnapshot.from_dict(json.loads(Path(args.left).read_text(encoding="utf-8")))
     right = HealthSnapshot.from_dict(json.loads(Path(args.right).read_text(encoding="utf-8")))
-    result = compare_snapshots(left, right)
+    closures = None
+    if args.closures:
+        closures = json.loads(Path(args.closures).expanduser().read_text(encoding="utf-8"))
+    result = compare_snapshots(left, right, closures=closures)
     out_dir = _out_dir(_config(args), args.out, "compare")
     write_json(out_dir / "compare.json", result)
     write_markdown(out_dir / "compare.md", render_compare_markdown(result))
@@ -415,11 +419,10 @@ def cmd_gate(args: argparse.Namespace) -> int:
             )
     result = evaluate_gate(
         scan,
-        baseline.get("baseline") if baseline else None,
+        baseline_from_snapshot(baseline) if baseline else None,
         baseline_ref=baseline_ref,
         block_severities=tuple(args.block or ("Critical", "High")),
         expired_waivers=_expired_waivers(_workspace_root(config)),
-        config_hash=config_fingerprint(config),
     )
     out_dir = _out_dir(config, args.out, "gate")
     write_json(out_dir / "gate.json", result.to_dict())
@@ -517,6 +520,7 @@ def build_parser() -> argparse.ArgumentParser:
     add_common(compare_parser)
     compare_parser.add_argument("--from", dest="left", required=True)
     compare_parser.add_argument("--to", dest="right", required=True)
+    compare_parser.add_argument("--closures", help="fingerprint -> closure evidence JSON")
     compare_parser.set_defaults(func=cmd_compare)
 
     gate_parser = sub.add_parser("gate", help="evaluate new findings against a baseline")

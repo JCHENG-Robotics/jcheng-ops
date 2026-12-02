@@ -8,17 +8,16 @@ passing value.
 from __future__ import annotations
 
 from collections import Counter
-from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .config import config_fingerprint
 from .debt import summary as debt_summary
 from .models import (
     DiscoveryResult,
     HealthSnapshot,
     Metric,
     ScanResult,
+    scan_baseline,
 )
 from .util import now_iso, sha256_text
 
@@ -273,10 +272,9 @@ def _build_baseline(
     discovery: DiscoveryResult,
     contracts: dict[str, Any] | None,
     architecture: dict[str, Any] | None,
-    config: Any,
 ) -> dict[str, Any]:
-    waiver_path = Path(discovery.root) / ".github" / "boundary-waivers.yaml"
-    evidence_baselines = {
+    baseline = scan_baseline(scan)
+    baseline["evidence_baselines"] = {
         "source_scan": {
             "mode": scan.mode,
             "target_ref": scan.target_ref,
@@ -284,46 +282,28 @@ def _build_baseline(
             "status": scan.status,
             "changed_only": scan.changed_only,
             "frozen": scan.mode != "worktree",
+            "policy_hash": scan.policy_hash,
         },
         "architecture": (
-            {"scope": "worktree", "frozen": False, "note": "report-only; not part of the source scan"}
+            {
+                "scope": "worktree",
+                "frozen": False,
+                "note": "report-only; not part of the source scan",
+            }
             if architecture
             else None
         ),
         "contracts": (
-            {"scope": "worktree", "frozen": False, "note": "lock values read from the worktree"}
+            {
+                "scope": "worktree",
+                "frozen": False,
+                "note": "lock values read from the worktree",
+            }
             if contracts
             else None
         ),
     }
-    baseline = {
-        "mode": scan.mode,
-        "target_ref": scan.target_ref,
-        "manifest_id": scan.manifest_id,
-        "scan_id": scan.scan_id,
-        "scan_status": scan.status,
-        "changed_only": scan.changed_only,
-        "baseline_scan_id": scan.baseline_scan_id,
-        "fingerprint_version": "v2",
-        "config_hash": config_fingerprint(config) if config is not None else None,
-        "tool_versions": dict(scan.tool_versions),
-        "repos": {
-            repo.repo: repo.commit for repo in scan.repos
-        },
-        "targets": {
-            item.get("repo"): item for item in scan.targets
-        },
-        "analyzer_coverage": {
-            repo.repo: {analyzer.analyzer: analyzer.status for analyzer in repo.analyzers}
-            for repo in scan.repos
-        },
-        "not_rescanned_repos": [
-            repo.repo for repo in scan.repos if repo.coverage.get("not_rescanned")
-        ],
-        "waiver_source": str(waiver_path) if waiver_path.is_file() else None,
-        "evidence_baselines": evidence_baselines,
-        "mixed_baseline": bool(architecture or contracts),
-    }
+    baseline["mixed_baseline"] = bool(architecture or contracts)
     return baseline
 
 
@@ -366,7 +346,7 @@ def build_snapshot(
     if scan.status != "complete":
         unknowns.append(f"scan status is {scan.status}")
 
-    baseline = _build_baseline(scan, discovery, contracts, architecture, config)
+    baseline = _build_baseline(scan, discovery, contracts, architecture)
     snapshot_id = sha256_text(
         f"{scan.scan_id}:{debt['total']}:{len(scan.findings)}:{__version__}"
     )[:32]
