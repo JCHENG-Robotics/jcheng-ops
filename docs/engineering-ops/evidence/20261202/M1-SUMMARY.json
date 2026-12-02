@@ -16,114 +16,112 @@
       "attempted": true,
       "results": {
         "LRN-001": {
-          "duration_ms": 9484,
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
           "exit_code": 1,
           "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
           "reason": "all pre-registered tests passed",
           "runner": "docker",
           "runner_version": "29.9.3",
           "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
-          "status": "passed"
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
         },
         "LRN-002": {
-          "duration_ms": 9484,
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
           "exit_code": 1,
           "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
           "reason": "all pre-registered tests passed",
           "runner": "docker",
           "runner_version": "29.9.3",
           "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
-          "status": "passed"
-        },
-        "STD-001": {
-          "duration_ms": 9484,
-          "exit_code": 1,
-          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
-          "reason": "expected test was not collected: test_std001_router_fail_open_when_piper_replay_status_raises",
-          "runner": "docker",
-          "runner_version": "29.9.3",
-          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
-          "status": "missing"
-        },
-        "STD-002": {
-          "duration_ms": 9484,
-          "exit_code": 1,
-          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
-          "reason": "expected test was not collected: test_std002_websocket_stays_bound_to_old_device_after_switch",
-          "runner": "docker",
-          "runner_version": "29.9.3",
-          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
-          "status": "missing"
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
         },
         "SYS-001": {
-          "duration_ms": 9484,
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
           "exit_code": 1,
           "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
           "reason": "all pre-registered tests passed",
           "runner": "docker",
           "runner_version": "29.9.3",
           "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
-          "status": "passed"
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
         },
         "SYS-002": {
-          "duration_ms": 9484,
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
           "exit_code": 1,
           "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
           "reason": "all pre-registered tests passed",
           "runner": "docker",
           "runner_version": "29.9.3",
           "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
-          "status": "passed"
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
         },
         "SYS-003": {
-          "duration_ms": 9484,
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
           "exit_code": 1,
           "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
           "reason": "all pre-registered tests passed",
           "runner": "docker",
           "runner_version": "29.9.3",
           "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
-          "status": "passed"
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
         },
         "SYS-004": {
-          "duration_ms": 9484,
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
           "exit_code": 1,
           "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
           "reason": "all pre-registered tests passed",
           "runner": "docker",
           "runner_version": "29.9.3",
           "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
-          "status": "passed"
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
         },
         "SYS-005": {
-          "duration_ms": 9484,
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
           "exit_code": 1,
           "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
           "reason": "all pre-registered tests passed",
           "runner": "docker",
           "runner_version": "29.9.3",
           "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
-          "status": "passed"
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
         },
         "TLP-001": {
-          "duration_ms": 9484,
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
           "exit_code": 1,
           "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
           "reason": "failed expected tests: test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion",
           "runner": "docker",
           "runner_version": "29.9.3",
           "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
-          "status": "failed"
+          "status": "failed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
         },
         "TLP-002": {
-          "duration_ms": 9484,
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
           "exit_code": 1,
           "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
           "reason": "all pre-registered tests passed",
           "runner": "docker",
           "runner_version": "29.9.3",
           "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
-          "status": "passed"
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
         }
       }
     },
@@ -159,7 +157,9 @@
   },
   "gate": {
     "complete_source": {
+      "existing_findings": 2,
       "exit_code": 0,
+      "new_findings": 0,
       "result": "pass"
     },
     "mixed_baseline": {
@@ -178,10 +178,21 @@
     "no coverage history, flaky tracking, dependency graph or cleanup candidates",
     "no schedule, dashboard, database, composite score or automatic remediation"
   ],
-  "phase": "M1.1",
-  "qa_report": "docs/engineering-ops/M1.1-QA-REPORT.md",
+  "phase": "M1.2",
+  "qa_reports": [
+    "docs/engineering-ops/M1.1-QA-REPORT.md",
+    "docs/engineering-ops/M1.2-QA-REPORT.md"
+  ],
   "scan": {
     "changed_only": false,
+    "evidence": {
+      "config_hash": "sha256:186c41aad20c4ed07bbd899704e06a6be43ed99888840eae10a81e700b711ee7",
+      "fingerprint_version": "v2",
+      "manifest_degraded": false,
+      "policy_hash": "sha256:4efac5a9b91914ca1933de5d8c5a41bb21f30e2f46dbc4d75a5125243fe094b8",
+      "rules_version": "m1.2",
+      "waiver_sha256": "sha256:40f0c6a8170a3338cac0b02bb5eca1a67931271b47d913b1a7c40aa3dd279840"
+    },
     "findings_by_severity": {
       "High": 4,
       "Low": 51,
@@ -191,7 +202,7 @@
     "fingerprint_versions": {
       "v2": 107
     },
-    "manifest_id": "sha256:4cd85dba453e99a0fc549ab3e",
+    "manifest_id": "sha256:0140cfcc0dec348c963f6a50e",
     "mode": "remote-default",
     "repositories": [
       {
@@ -327,10 +338,10 @@
             "status": "complete"
           }
         ],
-        "commit": "dd991a0222be6860446b0b412f752c1a36ca06c9",
-        "files_applicable": 196,
+        "commit": "529a1caee881f64cd0c2a0cff20a26e0002c3d84",
+        "files_applicable": 199,
         "files_failed": 0,
-        "files_succeeded": 196,
+        "files_succeeded": 199,
         "repo": "jcheng-system",
         "status": "complete"
       },
@@ -370,19 +381,19 @@
         "status": "complete"
       }
     ],
-    "scan_id": "sha256:fbdf0ced8f1ebb423e9beac89",
+    "scan_id": "sha256:6981bc02c5b35a8c4797eca68",
     "status": "partial",
     "target_ref": "origin/main"
   },
-  "schema_version": "m1.1-evidence-summary.v1",
+  "schema_version": "m1.2-evidence-summary.v1",
   "status": {
-    "acceptance": "pending_independent_review",
+    "acceptance": "pending_final_independent_review",
     "evidence_confirmed": "8_of_11_currently_confirmed",
-    "implementation": "complete_for_m1.1_scope",
+    "implementation": "complete_for_m1.2_scope",
     "m2_started": false,
     "runtime_ops_tests": "9_passed",
     "scan": "partial",
-    "tests": "82_passed"
+    "tests": "97_passed"
   },
   "worktrees": {
     "detached": 17,

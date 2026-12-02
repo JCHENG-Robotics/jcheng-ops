@@ -9,8 +9,8 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 上的 ArmPi Debug Studio。平台已于 2026-11-28 **冻结**（ADR-0007）；这些探针保留为
 参考部署，不再安装到新主机。
 
-> 状态：**Runtime Ops 已部署（遗留参考）；Engineering Ops M1.1 已实现，等待独立
-> 复审** — v0.1.0 + Engineering Ops M1（未发布，2026-12-02）。机器人侧的四层防护（15 s
+> 状态：**Runtime Ops 已部署（遗留参考）；Engineering Ops M1.2 已实现，等待最终
+> 独立复审** — v0.1.0 + Engineering Ops M1（未发布，2026-12-02）。机器人侧的四层防护（15 s
 > 硬件看门狗、30 s 健康巡检、重启策略、OOM 保护）已安装并逐项验证；笔记本侧
 > Studio 看护已安装并跑通“重启/拒绝重启”两条分支。只读网关的相机 stale 重启与
 > `/dev/rrc` 等待于 2026-11-27 加入，仅有离线/静态测试，尚未在机器人上观察到。
@@ -21,7 +21,7 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 > 平台于 2026-11-28 冻结（ADR-0007）后，ArmPi 探针部署已标记为**遗留**。
 > **看门狗尚未在真实卡死中自动触发过**——装机当天没有复现事故，所以这里是
 > “按设计可用”，不是“已经救过一次场”。
-> **Engineering Ops M1.1** 在 `engineering/` 下新增主机侧、只读的发现、审计、技术债
+> **Engineering Ops M1.2** 在 `engineering/` 下新增主机侧、只读的发现、审计、技术债
 > 与报告能力；不安装到机器人，尚未完成独立 QA，也不整改任何仓库。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
@@ -179,7 +179,7 @@ scripts/  仓库门禁（Runtime Ops 与 Engineering Ops 各一套）
 - [`evidence/20261124/`](evidence/20261124/README.md) — journal 摘录与命令输出
 - [`ACCEPTANCE.md`](ACCEPTANCE.md) — 验收结论与未验证项
 
-## 8. Engineering Ops（M1.1）
+## 8. Engineering Ops（M1.2）
 
 Engineering Ops 是本仓库的第二条能力主线。Runtime Ops（`robot/`、`studio/`）
 不变。Engineering Ops 只在主机侧运行：发现生态资产、执行只读静态分析、标准化
@@ -196,7 +196,7 @@ python3 -m engineering health --scan ~/.local/state/jcheng/engineering/<scan>/sc
 
 四种审计基线为 `remote-default`（默认）、`cached-default`（显式标记缓存与新鲜度）、
 `locked-baseline`（生态锁组合）和 `worktree`（显式本地状态）。分析器缺失或扫描
-不完整会报告 `partial`/`Unknown`，绝不当作通过。M1.1 状态与限制见
+不完整会报告 `partial`/`Unknown`，绝不当作通过。M1.2 状态与限制见
 [`docs/engineering-ops/M0-DECISIONS.md`](docs/engineering-ops/M0-DECISIONS.md) 与
 [`docs/engineering-ops/METRICS.md`](docs/engineering-ops/METRICS.md)。
 

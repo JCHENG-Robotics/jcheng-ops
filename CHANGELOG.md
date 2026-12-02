@@ -25,7 +25,7 @@ All notable changes to this project are documented here. Format based on
     new-Critical/High-only gate;
   - repo-local Finding/Debt/Inventory/Scan/Health/Audit-Manifest/Gate schemas;
   - `scripts/check_engineering_gate.sh` and an `engineering-gate` CI job with
-    offline tests (82 passed on 2026-12-02).
+    offline tests (97 passed on 2026-12-02).
 
 - **Engineering Ops M1.1 — correctness and safety hardening (2026-12-02)**:
   - bounded, owned run directories under `~/.local/state/jcheng/engineering`;
@@ -47,6 +47,23 @@ All notable changes to this project are documented here. Format based on
   - worktree states `protected`/`inactive` with classification basis;
   - revalidation result: 8 `Currently Confirmed`, 3 `Needs Revalidation`;
   - 82 offline tests; Runtime Ops remains unchanged.
+
+- **Engineering Ops M1.2 — final hardening (2026-12-02)**:
+  - gate CLI now merges the health snapshot's top-level `finding_index`;
+    complete-source gate passes with existing findings and fails on new High or
+    severity escalation;
+  - scans capture config/policy/rules/tool/fingerprint/target/waiver evidence at
+    scan start; health consumes the scan record, not the current config;
+  - compare requires closure evidence for `Verified Fixed`; removed findings
+    default to Not Observed/Needs Revalidation and reuse gate comparability;
+  - changed-only inheritance validates target commit/mode/freshness, config,
+    policy, rules, tools, fingerprint and coverage;
+  - reproduction hardening: full JUnit IDs, duplicate-name ambiguity, runner
+    exit codes, timeout container cleanup, verification SHA-256, exact expected
+    test set, required image ID and executed-script hash;
+  - registry writes are restricted to the Ops root, reject symlink/business-repo
+    targets and serialize concurrent updates;
+  - 97 offline tests; TLP-001 and studio remain Needs Revalidation.
 
 - Camera-stale restart for the read-only gateway (2026-11-27): the health check
   probes `/aux-camera/status` and restarts `armpi-gateway` after three

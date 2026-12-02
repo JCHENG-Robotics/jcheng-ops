@@ -84,7 +84,7 @@ safety:
 engineering_ops:
   host: developer workstation or CI (never the robot)
   plane: engineering-evidence
-  status: m1.1-implemented-pending-independent-review
+  status: m1.2-implemented-pending-final-review
   responsibilities:
     - discover ecosystem repositories and development worktrees
     - freeze an Audit Manifest before every scan
@@ -106,7 +106,7 @@ verification:
   unit_tests: 9
   repo_gate: passed (scripts/check_repo_gate.sh, required check ops-gate)
   engineering_gate: >-
-    passed 2026-12-02 (scripts/check_engineering_gate.sh; 82 offline tests)
+    passed 2026-12-02 (scripts/check_engineering_gate.sh; 97 offline tests)
   engineering_audit: >-
     five-pilot remote-default baseline 2026-12-02: 4 complete / 1 partial
     (jcheng-studio has no frozen tsc); 107 findings; 11 verified audit items

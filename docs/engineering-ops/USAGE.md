@@ -102,7 +102,9 @@ python3 -m engineering gate --scan m1.1-gate-scan/scan.json \
 | `--all` | Audit every discovered repository instead of the pilot set. |
 | `--changed-only` | Skip repositories whose frozen commit equals `--baseline`; requires `--previous-scan` and is **not** gate-eligible. |
 | `--online` | Allow read-only GitHub API/tarball access. Off by default. |
-| `--allow-repro` | Opt in to the trusted, isolated Docker reproduction. Default: no external code is executed. |
+| `--allow-repro` | Opt in to the trusted, isolated Docker reproduction. Default: no external code is executed. The trust file pins the script, verification evidence and exact expected test set. |
+| `--registry` | Debt registry path. Writes must stay under `registry_write_root` and must not target another git repository or escape through a symlink. |
+| `--closures` | `compare` only: fingerprint → closure evidence JSON. Without it, disappeared findings are Not Observed/Needs Revalidation, never Verified Fixed. |
 
 ## 4. Exit codes
 

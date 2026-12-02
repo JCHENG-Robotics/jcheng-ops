@@ -54,6 +54,7 @@ schemas/gate-result.v1.schema.json
 SCHEMA_OWNERSHIP.md
 docs/engineering-ops/M0-ASSESSMENT.md
 docs/engineering-ops/M1.1-QA-REPORT.md
+docs/engineering-ops/M1.2-QA-REPORT.md
 docs/engineering-ops/M0-DECISIONS.md
 docs/engineering-ops/README.md
 EOF

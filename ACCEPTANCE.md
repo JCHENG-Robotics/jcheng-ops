@@ -1,6 +1,6 @@
 # Acceptance report — jcheng-ops
 
-> Status: **inconclusive** as of 2026-12-02 for v0.1.0 + Engineering Ops M1.1
+> Status: **inconclusive** as of 2026-12-02 for v0.1.0 + Engineering Ops M1.2
 > (unreleased).
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the robot-side guards, the camera-stale restart for the read-only
@@ -87,7 +87,7 @@
 
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
-| Engineering unit/integration tests | `python3 -m pytest -q tests_engineering` | pass (82 tests, 2026-12-02) | `tests_engineering/` |
+| Engineering unit/integration tests | `python3 -m pytest -q tests_engineering` | pass (97 tests, 2026-12-02) | `tests_engineering/` |
 | Engineering repository gate | `bash scripts/check_engineering_gate.sh` | pass (2026-12-02) | `scripts/check_engineering_gate.sh` |
 | Runtime Ops regression gate | `bash scripts/check_repo_gate.sh` | pass (9 tests; links resolve, 2026-12-02) | `tests/test_ops_health.py` |
 | Four baseline modes | `pytest tests_engineering/test_audit_manifest.py` | pass | `remote-default` fallback is marked degraded; `locked-baseline` uses the lock commit; `worktree` records its source |
@@ -100,6 +100,12 @@
 | Contract check | `python3 -m engineering contracts` | lock OK; 7 v1-valid, 1 v1-invalid, 3 legacy, 5 missing | `contracts.json` |
 | Architecture checker | `python3 -m engineering architecture` | 25 open + 1 waived (report-only) | `architecture.json` |
 | Runtime isolation | `pytest tests_engineering/test_boundaries.py` | pass | no DDS/device/motion tokens; no Runtime Ops import |
+| RQA-01 gate CLI index | `pytest tests_engineering/test_gate_cli.py` | pass | existing High preserved; new High/severity escalation fail |
+| RQA-02 scan evidence | `pytest tests_engineering/test_health_gate.py` | pass | baseline from scan; missing/degraded evidence unknown |
+| RQA-03 compare closures | `pytest tests_engineering/test_health_gate.py` | pass | no closure → needs; valid closure → verified fixed |
+| RQA-04 inheritance | `pytest tests_engineering/test_audit.py` | pass | incompatible previous scan → not_rescanned |
+| RQA-05 repro integrity | `pytest tests_engineering/test_repro.py` | pass | full IDs, runner errors, verification hash, image ID |
+| RQA-06 registry writes | `pytest tests_engineering/test_debt.py` | pass | root/symlink/business/config/concurrency |
 | QA-01 output safety | `pytest tests_engineering/test_run_dir.py` | pass | escape/symlink/concurrency rejected; no recursive delete |
 | QA-02/03 trusted repro | `pytest tests_engineering/test_repro.py` | pass | hash/image pin; skipped/missing never pass; Docker isolation |
 | QA-04 fingerprint v2 | `pytest tests_engineering/test_fingerprint.py` | pass | duplicate F821/code move/new instance |
@@ -109,7 +115,7 @@
 | QA-09 closure evidence | `pytest tests_engineering/test_debt.py` | pass | no auto Fixed; Resolved requires evidence |
 | QA-10 worktree states | `pytest tests_engineering/test_discovery.py` | pass | protected/inactive/basis; no deletion |
 
-Not verified in M1.1: full coverage measurement, CI history/flaky analysis,
+Not verified in M1.2: full coverage measurement, CI history/flaky analysis,
 frozen architecture checking, contract impact analysis, cleanup candidates,
 scheduled workflows and any automatic remediation. The `jcheng-studio`
 TypeScript analyzer is `unavailable` on a frozen tree; the report is `partial`.

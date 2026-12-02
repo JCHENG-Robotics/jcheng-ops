@@ -75,7 +75,9 @@ Rules:
 ## 4. Closure evidence
 
 `Resolved` requires `closed_evidence`; the CLI rejects the transition without
-it. A `Resolved` item records at least one of:
+it. Registry writes are restricted to the Ops root, reject another git
+repository or symlink escape, and serialize concurrent read-modify-write
+updates with a file lock. A `Resolved` item records at least one of:
 
 - the target `repo@commit` and scan id where the finding is absent;
 - a linked PR/commit plus a regression test or acceptance evidence;

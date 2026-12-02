@@ -1,8 +1,8 @@
 # Engineering Ops M1 report
 
-> Status: **M1.1 implementation complete; tests pass; five-pilot scan executed;
-> independent re-review and human acceptance are pending.** M2 has not started.
-> The QA-01…QA-10 matrix is in [`M1.1-QA-REPORT.md`](M1.1-QA-REPORT.md).
+> Status: **M1.2 implementation complete; tests pass; five-pilot scan executed;
+> final independent review and human acceptance are pending.** M2 has not started.
+> The QA-01…QA-10 matrix is in [`M1.1-QA-REPORT.md`](M1.1-QA-REPORT.md); the RQA-01…RQA-06 final-hardening matrix is in [`M1.2-QA-REPORT.md`](M1.2-QA-REPORT.md).
 > Date: 2026-12-02. Host: the ecosystem workspace; no robot or device access.
 
 This report separates five states that must not be conflated:
@@ -10,7 +10,7 @@ This report separates five states that must not be conflated:
 | State | Result |
 |---|---|
 | Implementation complete | Yes, for the M1 scope below |
-| Tests passing | Yes: 82 Engineering Ops tests, 9 Runtime Ops tests |
+| Tests passing | Yes: 97 Engineering Ops tests, 9 Runtime Ops tests |
 | Scan successful | Five repositories scanned at frozen remote-default commits; the set is `partial` because `jcheng-studio` has no frozen `tsc` |
 | Evidence confirmed | 8 of 11 imported audit findings are `Currently Confirmed`; 3 items (2 studio, TLP-001) are `Needs Revalidation` |
 | Acceptance complete | **No**; independent QA and human approval are pending |
@@ -45,7 +45,7 @@ This report separates five states that must not be conflated:
    `unknown` (exit 3), never a pass.
 8. **Unified CLI.** `discover`, `audit`, `architecture`, `contracts`, `debt`,
    `health`, `compare`, `gate`, `report` with deterministic exit codes.
-9. **Tests and CI.** 82 offline tests, `scripts/check_engineering_gate.sh`, and
+9. **Tests and CI.** 97 offline tests, `scripts/check_engineering_gate.sh`, and
    a separate `engineering-gate` CI job. No scheduled workflow is enabled.
 10. **Five-pilot real baseline.** `studio`, `applications`, `learning`,
     `system`, `interfaces` at remote-default commits.
@@ -61,7 +61,7 @@ Added:
 - `schemas/` — Finding, Debt, Inventory, Scan, Health, Audit Manifest and Gate
   schemas.
 - `SCHEMA_OWNERSHIP.md` — repo-local schema ownership.
-- `tests_engineering/` — 82 offline tests and a forbidden-token fixture.
+- `tests_engineering/` — 97 offline tests and a forbidden-token fixture.
 - `scripts/check_engineering_gate.sh` — host-only repository gate.
 - `docs/engineering-ops/` — M0 assessment, decisions, usage, metrics,
   boundaries, debt lifecycle, ADR-0001 and this report.
@@ -76,7 +76,7 @@ Changed:
   inconclusive.
 - `capability.yaml` — `engineering_ops` role, host-only and read-only.
 - `.github/workflows/ci.yml` — separate `engineering-gate` job.
-- `.gitignore` — `reports/engineering/` (legacy), `*.egg-info/`; the M1.1 state root is outside the repository.
+- `.gitignore` — `reports/engineering/` (legacy), `*.egg-info/`; the M1.2 state root is outside the repository.
 
 `robot/` and `studio/` are unchanged.
 
@@ -107,10 +107,10 @@ Changed:
 cd ~/jcheng/jcheng-ops
 
 python3 -m pytest -q -p no:cacheprovider tests_engineering
-# 82 passed (2026-12-02)
+# 97 passed (2026-12-02)
 
 bash scripts/check_engineering_gate.sh
-# required files, syntax, no-runtime-dependency, 82 tests, CLI help: pass
+# required files, syntax, no-runtime-dependency, 97 tests, CLI help: pass
 
 bash scripts/check_repo_gate.sh
 # 9 Runtime Ops tests pass; shell syntax, secret scan and links pass

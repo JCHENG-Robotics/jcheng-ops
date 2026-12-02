@@ -19,6 +19,10 @@
   or a GitHub tarball with `--online`. The target checkout is never switched.
 - A worktree scan records a before/after file/size/mtime hash. A change during
   the scan marks the repository `partial`.
+- Registry writes are additionally restricted to `registry_write_root`
+  (`engineering/technical_debt` by default), reject paths inside another git
+  repository, reject symlink escapes and take a process lock around
+  read-modify-write. Reads of historical/audit evidence remain allowed.
 - Output paths are resolved and checked against the state root. Path escape,
   symlink escape, an existing non-directory and a foreign run directory are
   rejected. Each command claims a unique run directory; concurrent runs cannot
@@ -33,7 +37,9 @@
   requires a reviewed trust entry (script SHA-256 and image ID) and runs the
   script in Docker with `--network none`, a read-only root filesystem, dropped
   capabilities, a non-root UID, no host credential mount and read-only target
-  mounts. Missing Docker/image/trust → `Needs Revalidation`, not a forced
+  mounts. The trust entry pins the script SHA-256, verification-evidence
+  SHA-256, exact expected test set and container image ID; the executed copy
+  hash is recorded. Missing Docker/image/trust → `Needs Revalidation`, not a forced
   result.
 - No `ExecuteMotion`, servo write path, `/motion/dispatch` or control lease.
 - No robot IP address or SSH connection.
