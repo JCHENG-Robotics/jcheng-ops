@@ -25,7 +25,28 @@ All notable changes to this project are documented here. Format based on
     new-Critical/High-only gate;
   - repo-local Finding/Debt/Inventory/Scan/Health/Audit-Manifest/Gate schemas;
   - `scripts/check_engineering_gate.sh` and an `engineering-gate` CI job with
-    offline tests (52 passed on 2026-12-02).
+    offline tests (82 passed on 2026-12-02).
+
+- **Engineering Ops M1.1 — correctness and safety hardening (2026-12-02)**:
+  - bounded, owned run directories under `~/.local/state/jcheng/engineering`;
+    path escape, symlink, existing-directory and concurrent-run protections;
+  - external reproduction is opt-in only, pinned by script SHA-256 and container
+    image ID, and runs with `--network none`, a read-only root filesystem,
+    dropped capabilities and read-only target mounts;
+  - strict JUnit statuses; skipped/missing/error/xfail never count as pass;
+  - fingerprint v2 with an instance key; duplicate findings in one file are no
+    longer collapsed; mixed v1/v2 baselines are not compared;
+  - gate comparability checks (mode, scope, config hash, analyzer versions and
+    coverage, target freshness, completeness, waiver source); severity
+    escalation fails; mixed/partial/changed-only baselines are `unknown`;
+  - changed-only inherits prior findings or marks `not_rescanned`; compare
+    distinguishes new/persisting/not observed/needs revalidation/verified fixed;
+  - per-analyzer coverage with failed files excluded from successes;
+  - no automatic `Fixed` from a missing evidence path; `Resolved` requires
+    closed evidence;
+  - worktree states `protected`/`inactive` with classification basis;
+  - revalidation result: 8 `Currently Confirmed`, 3 `Needs Revalidation`;
+  - 82 offline tests; Runtime Ops remains unchanged.
 
 - Camera-stale restart for the read-only gateway (2026-11-27): the health check
   probes `/aux-camera/status` and restarts `armpi-gateway` after three

@@ -6,12 +6,127 @@
   "audit_import": {
     "batch_set_sha256": "sha256:b30c98899547f6f517cefc1aa3365b38a69052677e54d5ef0e0a51b585c44165",
     "by_revalidation": {
-      "Currently Confirmed": 9,
-      "Needs Revalidation": 2
+      "Currently Confirmed": 8,
+      "Needs Revalidation": 3
     },
     "m0_reference": 1191,
     "progress_recorded": 962,
     "raw_findings_at_import": 1240,
+    "repro_run": {
+      "attempted": true,
+      "results": {
+        "LRN-001": {
+          "duration_ms": 9484,
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed"
+        },
+        "LRN-002": {
+          "duration_ms": 9484,
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed"
+        },
+        "STD-001": {
+          "duration_ms": 9484,
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "expected test was not collected: test_std001_router_fail_open_when_piper_replay_status_raises",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "missing"
+        },
+        "STD-002": {
+          "duration_ms": 9484,
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "expected test was not collected: test_std002_websocket_stays_bound_to_old_device_after_switch",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "missing"
+        },
+        "SYS-001": {
+          "duration_ms": 9484,
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed"
+        },
+        "SYS-002": {
+          "duration_ms": 9484,
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed"
+        },
+        "SYS-003": {
+          "duration_ms": 9484,
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed"
+        },
+        "SYS-004": {
+          "duration_ms": 9484,
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed"
+        },
+        "SYS-005": {
+          "duration_ms": 9484,
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed"
+        },
+        "TLP-001": {
+          "duration_ms": 9484,
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "failed expected tests: test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "failed"
+        },
+        "TLP-002": {
+          "duration_ms": 9484,
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed"
+        }
+      }
+    },
     "source": "~/JCHENG-AUDIT/2026-11-30",
     "verified_imported": 11
   },
@@ -27,8 +142,8 @@
   },
   "debt": {
     "by_revalidation": {
-      "Currently Confirmed": 9,
-      "Needs Revalidation": 2
+      "Currently Confirmed": 8,
+      "Needs Revalidation": 3
     },
     "by_severity": {
       "Critical": 2,
@@ -36,26 +151,46 @@
       "Medium": 2
     },
     "by_status": {
-      "Confirmed": 9,
-      "Discovered": 2
+      "Confirmed": 8,
+      "Discovered": 3
     },
     "imported_audit_items": 11,
     "total": 11
   },
+  "gate": {
+    "complete_source": {
+      "exit_code": 0,
+      "result": "pass"
+    },
+    "mixed_baseline": {
+      "exit_code": 3,
+      "reasons": [
+        "baseline mixes a frozen source scan with a worktree diagnostic"
+      ],
+      "result": "unknown"
+    }
+  },
   "generated_at": "2026-12-02",
   "limitations": [
-    "Static analysis is evidence, not proof of a defect or of runtime safety.",
-    "The composite maturity score is intentionally not produced in M1.",
-    "Missing tools and partial scans are Unknown and must not be read as a pass.",
-    "No robot, device, DDS domain or motion path is contacted."
+    "studio TypeScript unavailable on a frozen tree; five-pilot scan is partial",
+    "architecture and contracts remain worktree diagnostics; mixed baseline is not gate-eligible",
+    "TLP-001 reproduction fails under the Python 3.10 image fixture; STD-001/002 need a studio runner",
+    "no coverage history, flaky tracking, dependency graph or cleanup candidates",
+    "no schedule, dashboard, database, composite score or automatic remediation"
   ],
+  "phase": "M1.1",
+  "qa_report": "docs/engineering-ops/M1.1-QA-REPORT.md",
   "scan": {
+    "changed_only": false,
     "findings_by_severity": {
       "High": 4,
       "Low": 51,
       "Medium": 52
     },
     "findings_total": 107,
+    "fingerprint_versions": {
+      "v2": 107
+    },
     "manifest_id": "sha256:4cd85dba453e99a0fc549ab3e",
     "mode": "remote-default",
     "repositories": [
@@ -88,6 +223,9 @@
           }
         ],
         "commit": "f06a631e19c0a934a904bdbc183d5d970fc83a49",
+        "files_applicable": 173,
+        "files_failed": 0,
+        "files_succeeded": 120,
         "repo": "jcheng-studio",
         "status": "partial"
       },
@@ -120,6 +258,9 @@
           }
         ],
         "commit": "9181f98a2292f219e47a7888114cdd3cb100ec57",
+        "files_applicable": 55,
+        "files_failed": 0,
+        "files_succeeded": 55,
         "repo": "jcheng-applications",
         "status": "complete"
       },
@@ -152,6 +293,9 @@
           }
         ],
         "commit": "738a3ff569942bfc56a5724aa30ee232e37d0190",
+        "files_applicable": 73,
+        "files_failed": 0,
+        "files_succeeded": 73,
         "repo": "jcheng-learning",
         "status": "complete"
       },
@@ -184,6 +328,9 @@
           }
         ],
         "commit": "dd991a0222be6860446b0b412f752c1a36ca06c9",
+        "files_applicable": 196,
+        "files_failed": 0,
+        "files_succeeded": 196,
         "repo": "jcheng-system",
         "status": "complete"
       },
@@ -216,42 +363,45 @@
           }
         ],
         "commit": "3c31994e8755f4a7f5f80c03a5bf45a90b327f58",
+        "files_applicable": 25,
+        "files_failed": 0,
+        "files_succeeded": 25,
         "repo": "jcheng-interfaces",
         "status": "complete"
       }
     ],
-    "scan_id": "sha256:a28d33ca1b04a309417c91576",
+    "scan_id": "sha256:fbdf0ced8f1ebb423e9beac89",
     "status": "partial",
     "target_ref": "origin/main"
   },
-  "schema_version": "m1-evidence-summary.v1",
+  "schema_version": "m1.1-evidence-summary.v1",
   "status": {
-    "acceptance": "pending_independent_qa",
-    "evidence_confirmed": "9_of_11_currently_confirmed",
-    "implementation": "complete_for_m1_scope",
+    "acceptance": "pending_independent_review",
+    "evidence_confirmed": "8_of_11_currently_confirmed",
+    "implementation": "complete_for_m1.1_scope",
     "m2_started": false,
     "runtime_ops_tests": "9_passed",
     "scan": "partial",
-    "tests": "52_passed"
+    "tests": "82_passed"
   },
-  "unknowns": [
-    "jcheng-studio/typescript-tsc: unavailable",
-    "CI history was not queried (offline)",
-    "scan status is partial"
-  ],
   "worktrees": {
     "detached": 17,
-    "dirty": 2,
+    "dirty": 3,
     "duplicates": 0,
+    "linked_worktrees": 174,
+    "main_checkouts": 16,
+    "nested_worktrees": 90,
     "outside_approved_root": 92,
     "recommendations": [
       "keep (active)",
       "review and relocate (worktree is outside the approved root)"
     ],
+    "root_worktrees_dir_entries": 73,
     "states": {
-      "active": 173
+      "active": 172,
+      "protected": 2
     },
     "tmp_paths": 81,
-    "total": 173
+    "total": 174
   }
 }

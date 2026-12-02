@@ -32,6 +32,8 @@ engineering/health.py
 engineering/compare.py
 engineering/gate.py
 engineering/reporting.py
+engineering/run_dir.py
+engineering/repro.py
 engineering/analyzers/base.py
 engineering/analyzers/python_flake8.py
 engineering/analyzers/cpp_cppcheck.py
@@ -41,6 +43,7 @@ engineering/analyzers/docs.py
 engineering/analyzers/architecture.py
 engineering/analyzers/contracts.py
 configs/engineering.yaml
+configs/repro_trust.yaml
 schemas/finding.v1.schema.json
 schemas/debt.v1.schema.json
 schemas/inventory.v1.schema.json
@@ -50,6 +53,7 @@ schemas/audit-manifest.v1.schema.json
 schemas/gate-result.v1.schema.json
 SCHEMA_OWNERSHIP.md
 docs/engineering-ops/M0-ASSESSMENT.md
+docs/engineering-ops/M1.1-QA-REPORT.md
 docs/engineering-ops/M0-DECISIONS.md
 docs/engineering-ops/README.md
 EOF

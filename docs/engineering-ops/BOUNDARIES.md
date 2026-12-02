@@ -6,8 +6,11 @@
 ## 1. Read-only by construction
 
 - No function in `engineering/` writes to a target repository.
-- The only writable locations are `jcheng-ops/reports/`, the debt registry
-  under `jcheng-ops/engineering/technical_debt/`, and temporary directories.
+- The only writable locations are the Ops state root
+  `~/.local/state/jcheng/engineering/`, the debt registry under
+  `jcheng-ops/engineering/technical_debt/`, and temporary directories.
+  Every run directory carries `.engineering-run.json` (`owner`,
+  `jcheng-ops-engineering`); foreign directories are never removed.
 - Git commands are read-only: `rev-parse`, `show`, `log`, `ls-files`,
   `merge-base`, `worktree list`, `archive`, and
   `--no-optional-locks status`. The package never runs `checkout`, `reset`,
@@ -16,10 +19,22 @@
   or a GitHub tarball with `--online`. The target checkout is never switched.
 - A worktree scan records a before/after file/size/mtime hash. A change during
   the scan marks the repository `partial`.
+- Output paths are resolved and checked against the state root. Path escape,
+  symlink escape, an existing non-directory and a foreign run directory are
+  rejected. Each command claims a unique run directory; concurrent runs cannot
+  overwrite each other.
+- `prepare_targets` never recursively deletes a prior `targets/` directory; it
+  uses a `targets-reused*` directory instead.
 
 ## 2. No robot, device or motion path
 
 - No `rclpy`, DDS, serial, CAN, GPIO, camera or `/dev/*` access.
+- External reproduction scripts are never executed by default. `--allow-repro`
+  requires a reviewed trust entry (script SHA-256 and image ID) and runs the
+  script in Docker with `--network none`, a read-only root filesystem, dropped
+  capabilities, a non-root UID, no host credential mount and read-only target
+  mounts. Missing Docker/image/trust → `Needs Revalidation`, not a forced
+  result.
 - No `ExecuteMotion`, servo write path, `/motion/dispatch` or control lease.
 - No robot IP address or SSH connection.
 - The package does not import `robot/`, `studio/` or any Runtime Ops module.
@@ -62,7 +77,7 @@
 ## 6. Data handling
 
 - Raw scan output and `targets/` stay under the git-ignored
-  `reports/engineering/` tree.
+  `~/.local/state/jcheng/engineering/` tree (outside every business repository).
 - Committed reports use repository-relative paths, rule ids, counts and
   evidence hashes. They do not contain source snippets, tokens or private
   absolute paths.
@@ -79,6 +94,10 @@
 | Repository or commit unavailable | `failed` for that repository |
 | Worktree changes during a scan | `partial` |
 | Baseline missing for `gate` | `unknown`, exit 3 |
+| Gate baseline differs in mode/scope/config/analyzer/target/waiver | `unknown`, exit 3 |
+| Gate baseline mixes source with worktree diagnostics | `unknown`, exit 3 |
+| Changed-only scan | `unknown`; not eligible for a formal gate |
+| External repro trust/isolation unavailable | `Needs Revalidation` |
 | Tool version or schema unavailable | `Unknown`, never a pass |
 
 ## 8. Operation limits

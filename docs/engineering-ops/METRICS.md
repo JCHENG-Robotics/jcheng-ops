@@ -45,17 +45,23 @@ Code lines, commit count and test-file count are **not** maturity metrics.
 These are observations from the five-pilot scan, not targets:
 
 - 16 discovered repositories; 0 unregistered.
-- 173 linked worktrees; 2 dirty; 17 detached; 92 outside the approved
-  `<workspace>/.worktrees` root; 81 under `/tmp`; 0 suspected abandoned by the
-  activity/merge rule.
+- 174 linked worktrees; 3 dirty; 17 detached; 2 protected (frozen lifecycle);
+  92 outside the approved `<workspace>/.worktrees` root; 81 under `/tmp`;
+  73 root `.worktrees` entries; 90 nested worktrees; 0 suspected abandoned by
+  the activity/merge rule.
 - 107 source findings at the five remote-default targets: 4 High, 52 Medium,
   51 Low. `jcheng-studio` is `partial` because the frozen tree has no local
-  `tsc`; the other four pilots are complete.
+  `tsc`; the other four pilots are complete. Per-repository file coverage:
+  studio 120/173, applications 55/55, learning 73/73, system 196/196,
+  interfaces 25/25.
 - 15/16 repositories have the four-document set.
-- 11 imported audit items: 9 `Currently Confirmed` by reproduction tests,
-  2 `Needs Revalidation` (studio, no reproduction runner).
+- 11 imported audit items: 8 `Currently Confirmed` by the trusted reproduction,
+  3 `Needs Revalidation` (STD-001/002 no runner; TLP-001 test fails under the
+  Python 3.10 image fixture).
 - Contract lock check OK for the local locked combination (`2026.11.2`,
   interfaces 0.5.0); 7 v1-valid, 1 v1-invalid, 3 legacy, 5 missing manifests.
+- Architecture/contract checks are worktree diagnostics; a health snapshot that
+  includes them is `mixed_baseline=true` and is not gate-eligible.
 
 These numbers are a snapshot. Re-running against a different target or after a
 repository change is expected to produce different counts.

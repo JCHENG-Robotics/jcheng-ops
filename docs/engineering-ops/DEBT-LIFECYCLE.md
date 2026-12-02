@@ -12,6 +12,11 @@
   auto-registered.
 - A finding's fingerprint excludes line/column numbers. A re-scan after a line
   shift updates the location but keeps the same fingerprint.
+- M1.1 uses fingerprint **v2**: enclosing symbol + normalized line context +
+  ordinal among identical diagnostics. This keeps two identical findings in one
+  file separate. v1 is retained only for the imported audit debt; a gate
+  baseline with a different fingerprint version is `Unknown`. There is no
+  silent v1→v2 migration: a new scan produces v2 identities.
 - Multiple findings can link to one debt item through `fingerprints` and
   `debt_key`.
 
@@ -51,15 +56,17 @@ The 11 independently verified audit findings are imported with:
 |---|---|
 | `Historical Confirmed` | Confirmed at the historical audit baseline; no current claim |
 | `Currently Confirmed` | Reproduction evidence still passes on the frozen target |
-| `Fixed` | Original evidence files are absent; still requires human review before `Resolved` |
+| `Fixed` | A valid, explicit reproduction or independent review proves the fix; a missing file alone is **not** `Fixed` |
 | `Needs Revalidation` | Target unavailable, reproduction failed/errored, or evidence is ambiguous |
 
 Rules:
 
 - An old confirmation is never treated as a current defect without revalidation.
-- A missing file is `Fixed` but the lifecycle stays `Verification`; a human
-  confirms closure.
+- A missing evidence file is `Needs Revalidation`, not `Fixed`.
 - A failing reproduction test is `Needs Revalidation`, not `Fixed`.
+- Without any current isolated reproduction, an imported item is
+  `Historical Confirmed`: the old audit verdict is preserved, but no current
+  claim is made.
 - The 2 Critical and 7 High items are `P0`/`P1` in the priority queue.
 - The raw 1,191 (M0) / 1,240 (M1 import) findings are kept as statistics and
   provenance; they are not auto-registered. The count difference and the
@@ -67,7 +74,8 @@ Rules:
 
 ## 4. Closure evidence
 
-A `Resolved` item records at least one of:
+`Resolved` requires `closed_evidence`; the CLI rejects the transition without
+it. A `Resolved` item records at least one of:
 
 - the target `repo@commit` and scan id where the finding is absent;
 - a linked PR/commit plus a regression test or acceptance evidence;

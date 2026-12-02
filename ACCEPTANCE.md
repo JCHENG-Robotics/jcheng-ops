@@ -1,6 +1,6 @@
 # Acceptance report — jcheng-ops
 
-> Status: **inconclusive** as of 2026-12-02 for v0.1.0 + Engineering Ops M1
+> Status: **inconclusive** as of 2026-12-02 for v0.1.0 + Engineering Ops M1.1
 > (unreleased).
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the robot-side guards, the camera-stale restart for the read-only
@@ -87,21 +87,29 @@
 
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
-| Engineering unit/integration tests | `python3 -m pytest -q tests_engineering` | pass (52 tests, 2026-12-02) | `tests_engineering/` |
+| Engineering unit/integration tests | `python3 -m pytest -q tests_engineering` | pass (82 tests, 2026-12-02) | `tests_engineering/` |
 | Engineering repository gate | `bash scripts/check_engineering_gate.sh` | pass (2026-12-02) | `scripts/check_engineering_gate.sh` |
 | Runtime Ops regression gate | `bash scripts/check_repo_gate.sh` | pass (9 tests; links resolve, 2026-12-02) | `tests/test_ops_health.py` |
 | Four baseline modes | `pytest tests_engineering/test_audit_manifest.py` | pass | `remote-default` fallback is marked degraded; `locked-baseline` uses the lock commit; `worktree` records its source |
 | Frozen target extraction | `pytest tests_engineering/test_audit_manifest.py` | pass | a later commit is absent from the extracted target |
 | No target writes | `pytest tests_engineering/test_audit.py` | pass | before/after worktree hash is identical |
 | Partial is not a pass | `pytest tests_engineering/test_health_gate.py` | pass | a TS-only repo is `partial`; gate exits 3 |
-| Five-pilot remote baseline | `python3 -m engineering audit --online` | 4 complete / 1 partial; 107 findings (4 High, 52 Medium, 51 Low) | local `reports/engineering/`; `jcheng-studio` has no frozen `tsc` |
-| Verified audit import | `python3 -m engineering debt import-audit` | 11 imported: 9 `Currently Confirmed`, 2 `Needs Revalidation` | `engineering/technical_debt/registry.yaml`; reproduction tests |
-| Worktree health | `python3 -m engineering discover` | 173 linked worktrees; 2 dirty; 92 outside the approved root; 81 under `/tmp`; 0 deleted | `discovery.md` / `inventory.json` |
+| Five-pilot remote baseline | `python3 -m engineering audit --online` | 4 complete / 1 partial; 107 findings (4 High, 52 Medium, 51 Low) | local `~/.local/state/jcheng/engineering/`; `jcheng-studio` has no frozen `tsc` |
+| Verified audit import | `python3 -m engineering debt import-audit` | 11 imported: 8 `Currently Confirmed`, 3 `Needs Revalidation` | `engineering/technical_debt/registry.yaml`; reproduction tests |
+| Worktree health | `python3 -m engineering discover` | 174 linked worktrees; 3 dirty; 2 protected; 92 outside the approved root; 81 under `/tmp`; 73 root entries; 90 nested; 0 deleted | `discovery.md` / `inventory.json` |
 | Contract check | `python3 -m engineering contracts` | lock OK; 7 v1-valid, 1 v1-invalid, 3 legacy, 5 missing | `contracts.json` |
 | Architecture checker | `python3 -m engineering architecture` | 25 open + 1 waived (report-only) | `architecture.json` |
 | Runtime isolation | `pytest tests_engineering/test_boundaries.py` | pass | no DDS/device/motion tokens; no Runtime Ops import |
+| QA-01 output safety | `pytest tests_engineering/test_run_dir.py` | pass | escape/symlink/concurrency rejected; no recursive delete |
+| QA-02/03 trusted repro | `pytest tests_engineering/test_repro.py` | pass | hash/image pin; skipped/missing never pass; Docker isolation |
+| QA-04 fingerprint v2 | `pytest tests_engineering/test_fingerprint.py` | pass | duplicate F821/code move/new instance |
+| QA-05 gate comparability | `pytest tests_engineering/test_health_gate.py` | pass | mixed/partial/changed-only unknown; severity escalation fails |
+| QA-06 changed-only/compare | `pytest tests_engineering/test_audit.py`; compare test | pass | inherited/not observed; no removed=resolved |
+| QA-08 coverage | `pytest tests_engineering/test_coverage.py` | pass | no max aggregation; failed files not successes |
+| QA-09 closure evidence | `pytest tests_engineering/test_debt.py` | pass | no auto Fixed; Resolved requires evidence |
+| QA-10 worktree states | `pytest tests_engineering/test_discovery.py` | pass | protected/inactive/basis; no deletion |
 
-Not verified in M1: full coverage measurement, CI history/flaky analysis,
+Not verified in M1.1: full coverage measurement, CI history/flaky analysis,
 frozen architecture checking, contract impact analysis, cleanup candidates,
 scheduled workflows and any automatic remediation. The `jcheng-studio`
 TypeScript analyzer is `unavailable` on a frozen tree; the report is `partial`.

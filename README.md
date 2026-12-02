@@ -11,8 +11,8 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 2026-11-28 (ADR-0007); these probes stay as a reference deployment and are not
 installed on new hosts.
 
-> Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1
-> implemented, pending independent QA** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-02). The four
+> Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1.1
+> implemented, pending independent re-review** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-02). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
 > policies, OOM protection) are installed and verified item by item; the laptop
 > Studio watchdog is installed and both the restart and refuse-to-restart
@@ -27,7 +27,7 @@ installed on new hosts.
 > **The watchdog has never fired in a real wedge.** No incident was reproduced
 > on installation day, so this is "correct by design", not "it has saved a
 > session".
-> **Engineering Ops M1** adds a host-side, read-only discovery, audit, debt and
+> **Engineering Ops M1.1** adds a host-side, read-only discovery, audit, debt and
 > reporting plane under `engineering/`. It is not installed on the robot, has
 > not completed independent QA and does not remediate any repository.
 > English canonical; the Chinese README is a translation.
@@ -208,7 +208,7 @@ scripts/  the CI-equivalent repository gates
   command output
 - [`ACCEPTANCE.md`](ACCEPTANCE.md) — results and open items
 
-## 8. Engineering Ops (M1)
+## 8. Engineering Ops (M1.1)
 
 Engineering Ops is the second capability plane in this repository. Runtime Ops
 (`robot/`, `studio/`) is unchanged. Engineering Ops is host-side only: it
@@ -222,13 +222,13 @@ cd ~/jcheng/jcheng-ops
 python3 -m engineering discover
 python3 -m engineering audit --online
 python3 -m engineering debt import-audit --online
-python3 -m engineering health --scan reports/engineering/<scan>/scan.json
+python3 -m engineering health --scan ~/.local/state/jcheng/engineering/<scan>/scan.json
 ```
 
 The four audit baselines are `remote-default` (default), `cached-default`
 (explicit staleness), `locked-baseline` (ecosystem lock) and `worktree`
 (explicit local state). A missing analyzer or an incomplete scan is reported as
-`partial`/`Unknown`, never as a pass. The M1 status and limitations are in
+`partial`/`Unknown`, never as a pass. The M1.1 status and limitations are in
 [`docs/engineering-ops/M0-DECISIONS.md`](docs/engineering-ops/M0-DECISIONS.md)
 and [`docs/engineering-ops/METRICS.md`](docs/engineering-ops/METRICS.md).
 

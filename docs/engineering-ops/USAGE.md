@@ -47,10 +47,10 @@ the target.
 
 ```bash
 # Discover repositories and worktrees (no network, no source scan)
-python3 -m engineering discover --out reports/engineering/discover
+python3 -m engineering discover --out m1.1-discover
 
 # Five-pilot baseline at the remote default, if the network is available
-python3 -m engineering audit --online --out reports/engineering/audit
+python3 -m engineering audit --online --out m1.1-audit
 
 # One repository, local worktree
 python3 -m engineering audit --target worktree --repo jcheng-studio
@@ -65,22 +65,30 @@ python3 -m engineering contracts
 python3 -m engineering architecture
 
 # Import the 11 independently verified historical findings and revalidate them
-python3 -m engineering debt import-audit --online
+python3 -m engineering debt import-audit --online --allow-repro
 
 # List and inspect debt
 python3 -m engineering debt list
 python3 -m engineering debt show TD-0001
 python3 -m engineering debt set-status TD-0001 Planned --note "scheduled for review"
 
-# Build and compare health snapshots
-python3 -m engineering health --scan reports/engineering/audit/scan.json \
-  --inventory reports/engineering/audit/inventory.json \
-  --with-contracts --with-architecture
+# Paths below are relative to the state root
+cd ~/.local/state/jcheng/engineering
+
+# Source-only snapshot (gate-eligible)
+python3 -m engineering health --scan m1.1-audit/scan.json \
+  --inventory m1.1-audit/inventory.json --out m1.1-health-source
+
+# Diagnostic snapshot (mixed worktree baseline; gate will return Unknown)
+python3 -m engineering health --scan m1.1-audit/scan.json \
+  --inventory m1.1-audit/inventory.json \
+  --with-contracts --with-architecture --out m1.1-health-diagnostic
+
 python3 -m engineering compare --from old/health.json --to new/health.json
 
 # Gate new Critical/High findings only
-python3 -m engineering gate --scan reports/engineering/audit/scan.json \
-  --baseline reports/engineering/baseline.json
+python3 -m engineering gate --scan m1.1-gate-scan/scan.json \
+  --baseline m1.1-health-gate/health.json
 ```
 
 ### Common options
@@ -89,12 +97,12 @@ python3 -m engineering gate --scan reports/engineering/audit/scan.json \
 |---|---|
 | `--root` | Ecosystem workspace root (default: current directory, or the parent when run inside `jcheng-ops`). |
 | `--config` | Alternative `configs/engineering.yaml`. |
-| `--out` | Output directory; defaults to `reports/engineering/<timestamp>-<command>/`. |
+| `--out` | Output directory; relative paths are under `~/.local/state/jcheng/engineering/`; absolute paths must stay inside that root. A new run directory is claimed; an existing directory gets a unique child. |
 | `--repo` | Restrict to a repository; repeatable. |
 | `--all` | Audit every discovered repository instead of the pilot set. |
-| `--changed-only` | Skip repositories whose frozen commit equals `--baseline`. |
+| `--changed-only` | Skip repositories whose frozen commit equals `--baseline`; requires `--previous-scan` and is **not** gate-eligible. |
 | `--online` | Allow read-only GitHub API/tarball access. Off by default. |
-| `--no-repro` | Import the audit without running the reproduction tests. |
+| `--allow-repro` | Opt in to the trusted, isolated Docker reproduction. Default: no external code is executed. |
 
 ## 4. Exit codes
 
@@ -112,7 +120,7 @@ partial scan is never mapped to 0 as a pass.
 ## 5. Outputs
 
 ```text
-reports/engineering/<timestamp>-<command>/
+~/.local/state/jcheng/engineering/<run>/
   audit-manifest.json     frozen targets and source/freshness
   inventory.json          repositories, worktrees, languages, docs, manifests
   scan.json               per-repo analyzer status and findings
@@ -121,7 +129,7 @@ reports/engineering/<timestamp>-<command>/
   targets/<repo>/         frozen extraction used for scanning
 ```
 
-`reports/engineering/` is git-ignored. Raw tool output stays local. Committed
+The state root is outside every business repository and is git-ignored. Raw tool output stays local. Committed
 summaries must not contain source snippets, tokens or private absolute paths.
 
 ## 6. What M1 does not do

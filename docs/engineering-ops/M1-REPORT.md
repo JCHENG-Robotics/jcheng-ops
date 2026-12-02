@@ -1,7 +1,8 @@
 # Engineering Ops M1 report
 
-> Status: **M1 implementation complete; tests pass; five-pilot scan executed;
-> independent QA and human acceptance are pending.** M2 has not started.
+> Status: **M1.1 implementation complete; tests pass; five-pilot scan executed;
+> independent re-review and human acceptance are pending.** M2 has not started.
+> The QA-01…QA-10 matrix is in [`M1.1-QA-REPORT.md`](M1.1-QA-REPORT.md).
 > Date: 2026-12-02. Host: the ecosystem workspace; no robot or device access.
 
 This report separates five states that must not be conflated:
@@ -9,9 +10,9 @@ This report separates five states that must not be conflated:
 | State | Result |
 |---|---|
 | Implementation complete | Yes, for the M1 scope below |
-| Tests passing | Yes: 52 Engineering Ops tests, 9 Runtime Ops tests |
+| Tests passing | Yes: 82 Engineering Ops tests, 9 Runtime Ops tests |
 | Scan successful | Five repositories scanned at frozen remote-default commits; the set is `partial` because `jcheng-studio` has no frozen `tsc` |
-| Evidence confirmed | 9 of 11 imported audit findings are `Currently Confirmed`; 2 studio items are `Needs Revalidation` |
+| Evidence confirmed | 8 of 11 imported audit findings are `Currently Confirmed`; 3 items (2 studio, TLP-001) are `Needs Revalidation` |
 | Acceptance complete | **No**; independent QA and human approval are pending |
 
 ## 1. Delivered capabilities
@@ -44,7 +45,7 @@ This report separates five states that must not be conflated:
    `unknown` (exit 3), never a pass.
 8. **Unified CLI.** `discover`, `audit`, `architecture`, `contracts`, `debt`,
    `health`, `compare`, `gate`, `report` with deterministic exit codes.
-9. **Tests and CI.** 52 offline tests, `scripts/check_engineering_gate.sh`, and
+9. **Tests and CI.** 82 offline tests, `scripts/check_engineering_gate.sh`, and
    a separate `engineering-gate` CI job. No scheduled workflow is enabled.
 10. **Five-pilot real baseline.** `studio`, `applications`, `learning`,
     `system`, `interfaces` at remote-default commits.
@@ -60,7 +61,7 @@ Added:
 - `schemas/` — Finding, Debt, Inventory, Scan, Health, Audit Manifest and Gate
   schemas.
 - `SCHEMA_OWNERSHIP.md` — repo-local schema ownership.
-- `tests_engineering/` — 52 offline tests and a forbidden-token fixture.
+- `tests_engineering/` — 82 offline tests and a forbidden-token fixture.
 - `scripts/check_engineering_gate.sh` — host-only repository gate.
 - `docs/engineering-ops/` — M0 assessment, decisions, usage, metrics,
   boundaries, debt lifecycle, ADR-0001 and this report.
@@ -75,7 +76,7 @@ Changed:
   inconclusive.
 - `capability.yaml` — `engineering_ops` role, host-only and read-only.
 - `.github/workflows/ci.yml` — separate `engineering-gate` job.
-- `.gitignore` — `reports/engineering/`, `*.egg-info/`.
+- `.gitignore` — `reports/engineering/` (legacy), `*.egg-info/`; the M1.1 state root is outside the repository.
 
 `robot/` and `studio/` are unchanged.
 
@@ -88,8 +89,13 @@ Changed:
 | Architecture | Reuse `.github` checker | Adapter runs the checker on the workspace worktree | Not yet frozen against the manifest; M2 |
 | Contracts | Locked baseline first | Reads lock values, validates manifests, invokes `verify_lock` | Uses the local lock (`2026.11.2`); teleop pin mismatch is marked `baseline_stale`; M2 pins the checker to lock commits |
 | TypeScript | Local tsc | Adapter uses only a repo-local tsc | Frozen trees have no `node_modules`, so studio is `unavailable` |
-| Worktree count | M0 recorded 72 root worktrees | 173 linked worktrees from per-repo `git worktree list`, including nested and `/tmp` paths | M0 counted only the root `.worktrees` directory; the larger number is the real set |
-| Audit import | 11 verified items | 9 `Currently Confirmed`, 2 `Needs Revalidation` | Studio needs a backend-venv reproduction runner; M2 |
+| Worktree count | M0 recorded 72 root worktrees | 174 linked worktrees from per-repo `git worktree list`; 73 root entries, 90 nested, 81 `/tmp`, 2 protected | M0 counted only the root `.worktrees` directory; the larger number is the real set |
+| Audit import | 11 verified items | 8 `Currently Confirmed`, 3 `Needs Revalidation` | TLP-001 fails under the Python 3.10 image fixture; studio needs a backend-venv runner; M2 |
+| Output root | Reports inside `jcheng-ops` | `~/.local/state/jcheng/engineering`, owned and bounded | The old in-repo reports made the boundary checker scan copied targets (453 false findings); relocation restored 25 + 1 |
+| Fingerprint | v1 path/message | v2 instance key; v1 retained for imported audit debt | Gate rejects mixed versions |
+| Gate baseline | Fingerprint set | Full comparability metadata; severity escalation; mixed/partial/changed-only → unknown | Requires a health snapshot |
+| Changed-only | Skip unchanged repo | Inherit or `not_rescanned`; compare categories; not gate eligible | Previous scan required |
+| External repro | Executed by location | Trusted hash + image ID; Docker network-none isolation; default no execution | Isolation unavailable → Needs Revalidation |
 | Audit statistics | 962 vs 1,191 | 1,240 at import, with batch-set hash and both prior counts | The external audit changed during M1; the delta is recorded |
 | Health score | No composite score in M1 | No composite score | Same |
 | Remediation | M5 only | No remediation | Same |
@@ -101,10 +107,10 @@ Changed:
 cd ~/jcheng/jcheng-ops
 
 python3 -m pytest -q -p no:cacheprovider tests_engineering
-# 52 passed in 8.6s (2026-12-02)
+# 82 passed (2026-12-02)
 
 bash scripts/check_engineering_gate.sh
-# required files, syntax, no-runtime-dependency, 52 tests, CLI help: pass
+# required files, syntax, no-runtime-dependency, 82 tests, CLI help: pass
 
 bash scripts/check_repo_gate.sh
 # 9 Runtime Ops tests pass; shell syntax, secret scan and links pass
@@ -140,12 +146,12 @@ coverage run and no cross-language duplication analysis. These are `Unknown`.
 
 From `python3 -m engineering discover`:
 
-- **173** linked worktrees across 16 repositories.
-- **2** dirty; **17** detached.
+- **174** linked worktrees across 16 repositories.
+- **3** dirty; **17** detached; **2** protected.
 - **92** outside the approved `<workspace>/.worktrees` root.
 - **81** under `/tmp`.
 - **0** classified `suspected_abandoned` by the clean + merged + inactive rule;
-  all 173 met the activity rule.
+  all 174 met the activity rule.
 - **0** deleted, moved or modified.
 
 The `/tmp` and outside-root worktrees are policy findings, not deletion
@@ -180,7 +186,7 @@ Only the 11 verified items are registered as debt.
 
 - 11 items; 2 Critical, 7 High, 2 Medium.
 - Lifecycle: 9 `Confirmed`, 2 `Discovered`.
-- Revalidation: 9 `Currently Confirmed`, 2 `Needs Revalidation`.
+- Revalidation: 8 `Currently Confirmed`, 3 `Needs Revalidation`.
 - Priority: 2 `P0`, 7 `P1`, 2 `P2`.
 - No item is `Resolved`; no automatic closure was performed.
 
@@ -245,7 +251,7 @@ Only the 11 verified items are registered as debt.
 
 ## 13. Evidence paths
 
-Local (not committed, git-ignored): `reports/engineering/` and the review
+Local (not committed, outside the workspace): `~/.local/state/jcheng/engineering/` and the review
 workspace copies of `audit-manifest.json`, `inventory.json`, `scan.json`,
 `findings.jsonl`, `audit.md`, `health.json`, `health.md`, `contracts.json`,
 `architecture.json` and `discovery.md`.
