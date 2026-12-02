@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import EngineeringConfig
-from .docmeta import declared_version
+from .docmeta import declared_version, version_matches
 from .fingerprint import canonical_rule, fingerprint, finding_id
 from .models import DiscoveryResult, Finding, RepoRecord, WorktreeRecord
 from . import workspace
@@ -168,7 +168,7 @@ def _read_docs(root: Path, version: str | None) -> dict[str, Any]:
         readme_version = declared_version(
             readme_path.read_text(encoding="utf-8", errors="replace")
         )
-    drift = bool(version and readme_version and not version.startswith(readme_version))
+    drift = bool(version and readme_version and not version_matches(readme_version, version))
     return {
         "files": present,
         "acceptance_status": acceptance_status,
