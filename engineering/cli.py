@@ -25,6 +25,7 @@ from . import __version__
 from .analyzers.architecture import ArchitectureAnalyzer
 from .analyzers.contracts import ContractsAnalyzer
 from .audit import create_manifest, prepare_targets, read_scan, run_audit, write_manifest
+from .closure import load_trusted_index
 from .compare import compare_snapshots
 from .config import EngineeringConfig, load_config
 from .debt import (
@@ -360,7 +361,12 @@ def cmd_compare(args: argparse.Namespace) -> int:
     closures = None
     if args.closures:
         closures = json.loads(Path(args.closures).expanduser().read_text(encoding="utf-8"))
-    result = compare_snapshots(left, right, closures=closures)
+    result = compare_snapshots(
+        left,
+        right,
+        closures=closures,
+        trusted_index=load_trusted_index() if closures else None,
+    )
     out_dir = _out_dir(_config(args), args.out, "compare")
     write_json(out_dir / "compare.json", result)
     write_markdown(out_dir / "compare.md", render_compare_markdown(result))

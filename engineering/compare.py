@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from .closure import verify_closure
 from .gate import comparability_reasons
 from .models import HealthSnapshot
 
@@ -16,6 +17,7 @@ def compare_snapshots(
     left: HealthSnapshot,
     right: HealthSnapshot,
     closures: dict[str, dict[str, Any]] | None = None,
+    trusted_index: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     left_findings = {item["fingerprint"]: item for item in left.finding_index}
     right_findings = {item["fingerprint"]: item for item in right.finding_index}
@@ -35,13 +37,13 @@ def compare_snapshots(
         target_commit = (right.baseline.get("repos") or {}).get(repo)
         if repo in (right.baseline.get("not_rescanned_repos") or []):
             not_observed.append(item)
-        elif (
-            not reasons
-            and closure
-            and closure.get("target_commit") == target_commit
-            and closure.get("sha256")
-            and closure.get("kind") in {"reproduction", "independent_review", "regression_test"}
-        ):
+        elif not reasons and closure and verify_closure(
+            closure,
+            fingerprint=key,
+            repo=repo,
+            target_commit=target_commit,
+            index=trusted_index,
+        )[0]:
             verified_fixed.append(item)
         else:
             needs_revalidation.append(item)
