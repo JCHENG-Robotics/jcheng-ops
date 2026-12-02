@@ -1,0 +1,13 @@
+Wave B2 CI evidence
+===================
+T04 PR #135: push 46848129528 Success; PR 46848217759 Success (6/6 each).
+T08 system PR #136: push 46848146370 Success; PR 46848268980 Success (6/6 each).
+T08 studio PR #36: run 46848320093 Success (studio-gate, console-tests, backend tests).
+All PRs are Draft; none queued/merged as of final check.
+T04 B2QA final head 1975835: push 46850874765 Success; PR 46850880714 Success.
+T04 B2QA-R final head 685aa50: push 46853414411 Success; PR 46853419296 Success (6/6 each).
+All PRs remain Draft; none queued or merged.
+T04 final head 9e96ddc: push 46854938290 Success; PR 46854932654 Success (6/6 each).
+All PRs remain Draft; none queued or merged.
+T04 B2QA-R2 final head ad29738: push 46858097549 Success; PR 46858091429 Success (6/6 each).
+All PRs remain Draft; none queued or merged.

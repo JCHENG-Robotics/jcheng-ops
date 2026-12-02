@@ -1,0 +1,20 @@
+
+==================================== ERRORS ====================================
+__________ ERROR collecting tests_ros/test_sim_bridge_annotations.py ___________
+ImportError while importing test module '/tmp/wave-b2-final-system/tests_ros/test_sim_bridge_annotations.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests_ros/test_sim_bridge_annotations.py:7: in <module>
+    from jcheng_runtime.sim_bridge import RosSimHardwareBridge
+ros2_ws/src/jcheng_runtime/jcheng_runtime/__init__.py:3: in <module>
+    from .conversions import (
+ros2_ws/src/jcheng_runtime/jcheng_runtime/conversions.py:7: in <module>
+    from builtin_interfaces.msg import Time
+E   ModuleNotFoundError: No module named 'builtin_interfaces'
+=========================== short test summary info ============================
+ERROR tests_ros/test_sim_bridge_annotations.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.05s
+exit=2

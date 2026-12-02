@@ -1,5 +1,5 @@
 schema_version: 1
-updated_at: '2026-12-02T01:39:45+00:00'
+updated_at: '2026-12-02T10:30:00+00:00'
 next_id: 12
 audit_stats:
   source: ~/JCHENG-AUDIT/2026-11-30
@@ -814,6 +814,23 @@ items:
       status: passed
     - name: test_sys005_idempotency_cache_unbounded_growth_across_executors
       status: passed
+  - kind: remediation_verification
+    at: '2026-12-02T10:30:00+00:00'
+    wave: B2
+    task: T04
+    pr: 135
+    qa_head: ad29738e73189f54c39c0c06b3cd026ad1c9d0f1
+    merge_commit: ffbd20ebf6627c641afc191de915a558c02da3eb
+    final_main: 1347735ba8890ba722d3affeb42f5512925350db
+    status: Merged / offline verified within executor-local scope
+    red_regression: d12bab6 enable_calls=2; a3758bc 5 failed/1 passed; 1975835 6 failed; 9e96ddc 2 failed
+    green_regression: full 589 passed; T04 targeted 29 passed; Wave A-B1 83 passed; streaming/UNKNOWN guard 3 passed; repository gate OK
+    ci: system main run 46861138176 success 6/6 (m5 ROS)
+    ops_scan_id: sha256:7ada2493ad8ec1ce9304349fd
+    ops_scan_findings: 36 = baseline 36 (complete, non-degraded)
+    scope: executor-instance-local idempotency; no cross-process or restart exactly-once
+    residual_risks: capacity exhaustion availability; evidence_failures growth/observability; command mutability; streaming hold failure recovery; hold timeout not physical stop; UNKNOWN recovery needs hardware safety verification
+    final_acceptance: ~/.local/state/jcheng/engineering/pilot01-waveB2/final/WAVE-B2-FINAL-ACCEPTANCE.md
   prerequisites: []
   links: {}
   audit_source:

@@ -1,0 +1,90 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_streaming_poll_failure_holds_and_defers_release _____________
+
+root = PosixPath('/home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/sys-t04-idempotency-20261202')
+
+    def test_streaming_poll_failure_holds_and_defers_release(root) -> None:
+        stack, bridge, clock = _stream_stack(root)
+        lease = _stream_lease(stack)
+        command = _stream_command(stack, lease.lease_id)
+        command.idempotency_key = "t04-stream-poll-lifecycle"
+        port = RecordingPort()
+        session = _stream_session(port, clock)
+        assert (
+            stack.arbiter.start_streaming(
+                command, session, [_segment(stack)], 0, 0.0
+            )
+            is None
+        )
+        assert len(port.plans) == 1
+    
+        original_poll = session.poll
+        calls = {"count": 0}
+    
+        def flaky_poll():  # type: ignore[no-untyped-def]
+            if calls["count"] == 0:
+                calls["count"] += 1
+                raise RuntimeError("streaming poll adapter failed")
+            return original_poll()
+    
+        session.poll = flaky_poll  # type: ignore[method-assign]
+        with pytest.raises(RuntimeError):
+            stack.arbiter.tick()
+    
+        # The cache terminal must not stand in for a physical stop: the approved
+        # hold path is still requested and the active slot is retained.
+>       assert [reason for _, reason in port.holds] == ["SAFETY"]
+E       AssertionError: assert [] == ['SAFETY']
+E         Right contains one more item: 'SAFETY'
+E         Use -v to get more diff
+
+tests/test_idempotency.py:584: AssertionError
+_______________ test_unknown_fallback_guard_blocks_reset_and_arm _______________
+
+    def test_unknown_fallback_guard_blocks_reset_and_arm() -> None:
+        profile, contract, executor, bridge, lease = _piper_setup()
+        command = _command(profile, contract, lease)
+        command.idempotency_key = "t04-piper-fallback-guard"
+        entered = threading.Event()
+        release = threading.Event()
+        failures: list[BaseException] = []
+    
+        def fail_run(*args, **kwargs):  # type: ignore[no-untyped-def]
+            raise RuntimeError("run crashed")
+    
+        def fail_unknown(*args, **kwargs):  # type: ignore[no-untyped-def]
+            raise RuntimeError("unknown failed before guard")
+    
+        original_latch = executor.safety.latch
+    
+        def blocking_latch(*args, **kwargs):  # type: ignore[no-untyped-def]
+            entered.set()
+            assert release.wait(3.0)
+            return original_latch(*args, **kwargs)
+    
+        executor._run = fail_run  # type: ignore[method-assign]
+        executor._unknown = fail_unknown  # type: ignore[method-assign]
+        executor.safety.latch = blocking_latch  # type: ignore[method-assign]
+    
+        def work():  # type: ignore[no-untyped-def]
+            try:
+                executor.execute(command)
+            except BaseException as exc:  # noqa: BLE001 - asserted below
+                failures.append(exc)
+    
+        worker = threading.Thread(target=work)
+        worker.start()
+        assert entered.wait(3.0)
+    
+        # Reset/Arm must not be able to clear or arm during the fallback window;
+        # the stop-hold guard is established before the fallback latch.
+>       with pytest.raises(MotionRejected) as reset_exc:
+E       Failed: DID NOT RAISE <class 'jcheng_system_core.errors.MotionRejected'>
+
+tests/test_idempotency.py:685: Failed
+=========================== short test summary info ============================
+FAILED tests/test_idempotency.py::test_streaming_poll_failure_holds_and_defers_release
+FAILED tests/test_idempotency.py::test_unknown_fallback_guard_blocks_reset_and_arm
+2 failed, 27 deselected in 0.20s
+exit=1
