@@ -7,11 +7,12 @@ import pytest
 
 from engineering.analyzers.python_flake8 import PythonFlake8Analyzer
 from engineering.audit import create_manifest, run_audit
-from engineering.config import load_config
+from engineering.config import config_fingerprint, load_config
 from engineering.debt import import_audit
 from engineering.discovery import discover
 from engineering.gate import evaluate
 from engineering.health import build_snapshot
+from engineering.run_dir import claim_run_dir
 
 SCHEMAS = Path(__file__).resolve().parents[1] / "schemas"
 jsonschema = pytest.importorskip("jsonschema")
@@ -26,6 +27,7 @@ def _config(tmp_path: Path):
     config = load_config(root=tmp_path)
     config.workspace.root = tmp_path
     config.pilot_repos = ("repo-a",)
+    config.reports_dir = tmp_path
     config.debt_registry = tmp_path / "debt" / "registry.yaml"
     return config
 
@@ -55,12 +57,32 @@ def test_manifest_scan_health_and_gate_schemas(repo_factory, tmp_path: Path) -> 
     config = _config(tmp_path)
     manifest, discovery = create_manifest(config, mode="worktree", repos=["repo-a"])
     validate("audit-manifest.v1.schema.json", manifest.to_dict())
-    scan = run_audit(config, manifest, tmp_path / "out")
+    out = claim_run_dir(tmp_path / "out", config.reports_dir, command="audit")
+    scan = run_audit(config, manifest, out)
     validate("scan.v1.schema.json", scan.to_dict())
     validate("inventory.v1.schema.json", discovery.to_dict())
-    snapshot = build_snapshot(scan, discovery, {"items": [], "next_id": 1})
+    snapshot = build_snapshot(scan, discovery, {"items": [], "next_id": 1}, config=config)
     validate("health-snapshot.v1.schema.json", snapshot.to_dict())
-    gate = evaluate(scan, set(), baseline_ref="empty")
+    baseline = {
+        "mode": scan.mode,
+        "scan_status": "complete",
+        "changed_only": False,
+        "repos": {repo.repo: repo.commit for repo in scan.repos},
+        "fingerprint_version": "v2",
+        "config_hash": config_fingerprint(config),
+        "tool_versions": dict(scan.tool_versions),
+        "analyzer_coverage": {
+            repo.repo: {analyzer.analyzer: analyzer.status for analyzer in repo.analyzers}
+            for repo in scan.repos
+        },
+        "targets": {item["repo"]: item for item in scan.targets},
+        "waiver_source": "none",
+        "mixed_baseline": False,
+        "finding_index": [],
+    }
+    gate = evaluate(
+        scan, baseline, baseline_ref="empty", config_hash=config_fingerprint(config)
+    )
     validate("gate-result.v1.schema.json", gate.to_dict())
 
 
@@ -100,6 +122,5 @@ def test_debt_schema(repo_factory, tmp_path: Path) -> None:
         audit,
         {"repo-a": repo},
         registry_path=config.debt_registry,
-        run_repro=False,
     )
     validate("debt.v1.schema.json", imported[0].to_dict())

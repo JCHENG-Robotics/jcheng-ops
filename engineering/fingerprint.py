@@ -7,9 +7,12 @@ deliberately excluded from the fingerprint; they are updated on re-scan.
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import re
+from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 _RULE_ALIASES = {
     "F401": "unused-import",
@@ -86,17 +89,109 @@ def fingerprint(
     symbol: str | None,
     message: str,
     root: str | Path | None = None,
+    instance_key: str | None = None,
+    version: str = "v2",
 ) -> str:
-    payload = "\x00".join(
-        (
-            canonical_rule(rule_id),
-            repo,
-            normalize_path(path, root),
-            symbol or "",
-            normalize_message(message, root),
+    """Return a stable fingerprint.
+
+    v1 is the historical format used by imported audit debt. v2 adds a
+    line-shift-stable instance key so two identical diagnostics in one file
+    are not collapsed into one identity.
+    """
+    parts = [
+        canonical_rule(rule_id),
+        repo,
+        normalize_path(path, root),
+        symbol or "",
+        normalize_message(message, root),
+    ]
+    if version == "v2":
+        parts.extend(["v2", instance_key or ""])
+    else:
+        version = "v1"
+    return hashlib.sha256("\x00".join(parts).encode("utf-8")).hexdigest()[:32]
+
+
+def line_context(root: str | Path | None, path: str | None, line: int | None) -> str:
+    if not root or not path or not line or line < 1:
+        return ""
+    try:
+        lines = (Path(root) / path).read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return ""
+    if line > len(lines):
+        return ""
+    value = lines[line - 1].split("#", 1)[0]
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def enclosing_symbol(root: str | Path | None, path: str | None, line: int | None) -> str | None:
+    if not root or not path or not line or not str(path).endswith(".py"):
+        return None
+    try:
+        tree = ast.parse(
+            (Path(root) / path).read_text(encoding="utf-8", errors="replace")
         )
-    )
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:32]
+    except (OSError, SyntaxError):
+        return None
+    candidates: list[tuple[int, str]] = []
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            end = getattr(node, "end_lineno", node.lineno)
+            if node.lineno <= line <= end:
+                candidates.append((end - node.lineno, node.name))
+    if not candidates:
+        return None
+    return min(candidates, key=lambda item: item[0])[1]
+
+
+def message_key(message: str) -> str:
+    quoted = re.findall(r"'([^']+)'|\"([^\"]+)\"", message or "")
+    tokens = [left or right for left, right in quoted]
+    if tokens:
+        return "|".join(tokens)
+    return normalize_message(message)
+
+
+def apply_instance_keys(findings: list[Any], root: str | Path | None) -> None:
+    """Recompute v2 identities for a repo's findings in place.
+
+    Line numbers are not part of the identity. The enclosing symbol, normalized
+    line text and the ordinal among identical diagnostics in that scope keep
+    duplicate instances separate while allowing code to move.
+    """
+    groups: dict[tuple[str, str, str, str, str, str], list[Any]] = defaultdict(list)
+    for finding in findings:
+        finding.fingerprint_version = "v2"
+        finding.symbol = finding.symbol or enclosing_symbol(root, finding.file, finding.line)
+        context = line_context(root, finding.file, finding.line)
+        key = (
+            finding.rule_id,
+            finding.repo,
+            finding.file or "",
+            finding.symbol or "",
+            message_key(finding.message),
+            context,
+        )
+        finding.instance_key = context
+        groups[key].append(finding)
+    for key, group in groups.items():
+        context = key[5]
+        for ordinal, finding in enumerate(
+            sorted(group, key=lambda item: (item.line or 0, item.message)), 1
+        ):
+            finding.instance_key = f"{finding.symbol or ''}|{context}|{ordinal}"
+            finding.fingerprint = fingerprint(
+                rule_id=finding.rule_id,
+                repo=finding.repo,
+                path=finding.file,
+                symbol=finding.symbol,
+                message=finding.message,
+                root=root,
+                instance_key=finding.instance_key,
+                version="v2",
+            )
+            finding.finding_id = finding_id(finding.fingerprint)
 
 
 def finding_id(fp: str) -> str:

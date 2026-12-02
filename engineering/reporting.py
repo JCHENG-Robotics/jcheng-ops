@@ -195,6 +195,7 @@ def render_health_markdown(snapshot: HealthSnapshot) -> str:
 
 
 def render_compare_markdown(result: dict[str, Any]) -> str:
+    findings = result["findings"]
     lines = [
         "# Engineering comparison",
         "",
@@ -203,13 +204,20 @@ def render_compare_markdown(result: dict[str, Any]) -> str:
         "",
         "## Findings",
         "",
-        f"- Added: {result['findings']['added_count']}",
-        f"- Removed: {result['findings']['removed_count']}",
-        f"- Persisting: {result['findings']['persisting_count']}",
+        f"- New: {findings['new_count']}",
+        f"- Persisting: {findings['persisting_count']}",
+        f"- Not observed: {findings['not_observed_count']}",
+        f"- Needs revalidation: {findings['needs_revalidation_count']}",
+        f"- Verified fixed: {findings['verified_fixed_count']}",
         "",
     ]
-    for label, key in (("Added", "added"), ("Removed", "removed")):
-        items = result["findings"][key]
+    for label, key in (
+        ("New", "new"),
+        ("Not observed", "not_observed"),
+        ("Needs revalidation", "needs_revalidation"),
+        ("Verified fixed", "verified_fixed"),
+    ):
+        items = findings[key]
         if not items:
             continue
         lines += [f"### {label}", ""]
@@ -226,6 +234,8 @@ def render_compare_markdown(result: dict[str, Any]) -> str:
         )
     else:
         lines.append("- no metric change")
+    if result.get("reasons"):
+        lines += ["", "## Comparability", ""] + [f"- {reason}" for reason in result["reasons"]]
     return "\n".join(lines) + "\n"
 
 
@@ -240,6 +250,15 @@ def render_gate_markdown(result: GateResult) -> str:
         f"- Existing findings: {result.existing_findings}",
         "",
     ]
+    if result.incomparable_reasons:
+        lines += ["", "## Incomparable baseline", ""]
+        lines += [f"- {reason}" for reason in result.incomparable_reasons]
+    if result.escalated_findings:
+        lines += ["", "## Severity escalations", ""]
+        lines += _table(
+            ["Repository", "Rule", "From", "To"],
+            [[item["repo"], item["rule"], item["from"], item["to"]] for item in result.escalated_findings],
+        )
     if result.new_findings:
         lines += _table(
             ["Repository", "Rule", "Severity", "File", "Line", "Message"],

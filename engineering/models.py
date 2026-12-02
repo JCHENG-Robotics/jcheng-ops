@@ -66,6 +66,9 @@ class Finding:
     triage_status: str = "candidate"
     source_kind: str = "analyzer"
     source_ref: str | None = None
+    fingerprint_version: str = "v2"
+    instance_key: str | None = None
+    observation: str = "scanned"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -95,6 +98,9 @@ class Finding:
             "baseline_state": self.baseline_state,
             "triage_status": self.triage_status,
             "source": {"kind": self.source_kind, "ref": self.source_ref},
+            "fingerprint_version": self.fingerprint_version,
+            "instance_key": self.instance_key,
+            "observation": self.observation,
         }
 
     @classmethod
@@ -126,6 +132,9 @@ class Finding:
             triage_status=str(data.get("triage_status", "candidate")),
             source_kind=str(source.get("kind", "analyzer")),
             source_ref=source.get("ref"),
+            fingerprint_version=str(data.get("fingerprint_version", "v1")),
+            instance_key=data.get("instance_key"),
+            observation=str(data.get("observation", "scanned")),
         )
 
 
@@ -323,6 +332,7 @@ class WorktreeRecord:
     state: str
     recommendation: str
     policy_note: str | None = None
+    basis: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -342,6 +352,7 @@ class WorktreeRecord:
             "state": self.state,
             "recommendation": self.recommendation,
             "policy_note": self.policy_note,
+            "basis": dict(self.basis),
         }
 
 
@@ -552,6 +563,9 @@ class ScanResult:
     status: str
     tool_versions: dict[str, str]
     errors: list[str] = field(default_factory=list)
+    changed_only: bool = False
+    baseline_scan_id: str | None = None
+    targets: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -566,6 +580,9 @@ class ScanResult:
             "repos": [repo.to_dict() for repo in self.repos],
             "findings": [finding.to_dict() for finding in self.findings],
             "errors": list(self.errors),
+            "changed_only": self.changed_only,
+            "baseline_scan_id": self.baseline_scan_id,
+            "targets": list(self.targets),
         }
 
     @classmethod
@@ -581,6 +598,9 @@ class ScanResult:
             status=str(data.get("status", "failed")),
             tool_versions=dict(data.get("tool_versions") or {}),
             errors=list(data.get("errors") or []),
+            changed_only=bool(data.get("changed_only", False)),
+            baseline_scan_id=data.get("baseline_scan_id"),
+            targets=list(data.get("targets") or []),
         )
 
 
@@ -673,6 +693,10 @@ class GateResult:
     existing_findings: int
     waivers_applied: list[str]
     unknowns: list[str]
+    escalated_findings: list[dict[str, Any]] = field(default_factory=list)
+    incomparable_reasons: list[str] = field(default_factory=list)
+    candidate_findings: list[dict[str, Any]] = field(default_factory=list)
+    confirmed_findings: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -685,4 +709,8 @@ class GateResult:
             "existing_findings": self.existing_findings,
             "waivers_applied": list(self.waivers_applied),
             "unknowns": list(self.unknowns),
+            "escalated_findings": list(self.escalated_findings),
+            "incomparable_reasons": list(self.incomparable_reasons),
+            "candidate_findings": list(self.candidate_findings),
+            "confirmed_findings": list(self.confirmed_findings),
         }
