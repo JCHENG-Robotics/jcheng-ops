@@ -18,7 +18,7 @@ Ops #24 (`dee9285` -> `77ff508`) contains the full version-core comparison and
 fenced-code suppression. Ops #25 (`1a0479e` -> `09d6b55`) contains Transition 02
 documentation. Learning #24 merged as `d720d29`.
 
-Ops #23 is open, now Draft, head `8805857`; its checks were re-triggered after
+Ops #23 is open, now Draft, head `bece86f`; its checks were re-triggered after
 the trust-index revision. It must not merge before independent QA.
 
 ## 2. OPS-01 M2QA revision
