@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from engineering.config import load_config
+from engineering.run_dir import claim_run_dir
 
 
 def git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
@@ -53,8 +54,16 @@ def repo_factory(tmp_path: Path):
 def config(tmp_path: Path):
     value = load_config(root=tmp_path)
     value.workspace.root = tmp_path
-    value.reports_dir = tmp_path / "reports"
+    value.reports_dir = tmp_path
     value.debt_registry = tmp_path / "debt" / "registry.yaml"
     value.pilot_repos = ()
     value.audit_dir = tmp_path / "audit"
     return value
+
+
+@pytest.fixture
+def run_dir(tmp_path: Path):
+    def make(name: str = "out", command: str = "audit") -> Path:
+        return claim_run_dir(tmp_path / name, tmp_path, command=command)
+
+    return make
