@@ -1,0 +1,39 @@
+{
+  "schema_version": "governance-pilot-01-retrospective.v1",
+  "generated_at": "2026-12-02T13:10:00Z",
+  "final_mains": {
+    "system": "1347735ba8890ba722d3affeb42f5512925350db",
+    "learning": "f7dc69e4bf2f8cbfd24d3f961d03f24762cf0339",
+    "studio": "bbf8a2317be2a89bd942dc60a34a82f89d3bb409",
+    "teleop": "e02cdc620dc811f417d48218d6d412dc28d1afed",
+    "ops": "a7f6f208c3cfb9a88f7a1b5b7938cd6a9508aa31"
+  },
+  "remediation_prs": 16,
+  "qa_rounds": 8,
+  "debts": {"imported": 11, "offline_accepted": 10, "resolved": 0, "independent": ["TD-0004"]},
+  "production_lines": {"added": 2144, "deleted": 526},
+  "test_lines": {"added": 3847, "deleted": 27},
+  "new_test_functions": {"total": 152, "system": 114, "learning": 9, "studio": 15, "teleop": 14},
+  "suite_growth": {"system": "430 -> 463 -> 560 -> 589", "learning": "177 -> 188", "studio": "266 -> 286", "teleop": "218 -> 243"},
+  "static_findings": {"system_45fbb64": 33, "system_3fdd8f8": 36, "system_1347735": 36, "studio_bbf8a23": 34, "teleop": "22 -> 21", "ops_a7f6f20": 3},
+  "current_c901": {"system": 9, "learning": 9},
+  "teleop_main_complexity": "24 -> 36",
+  "premature_merges": {
+    "wave_a": ["#97", "#100", "#101", "#102"],
+    "wave_b1": ["#114 queue", "#123 before timing revision"],
+    "followups": ["#106", "#108", "#111", "#131"]
+  },
+  "residual_risks": [
+    "DB-01..DB-04 deployment blockers",
+    "real gateway deadline not verified",
+    "physical stop not verified",
+    "idempotency lifetime and 1024 capacity",
+    "evidence failure growth",
+    "command object mutability",
+    "streaming hold failure and hold-timeout non-proof",
+    "dataset path TOCTOU",
+    "reset confirmation policy",
+    "Teleop CLI complexity 24->36"
+  ],
+  "boundaries": ["no debt closure", "no deployment", "no robot access", "no motion command", "no worktree cleanup", "no schedule", "no M2 implementation"]
+}

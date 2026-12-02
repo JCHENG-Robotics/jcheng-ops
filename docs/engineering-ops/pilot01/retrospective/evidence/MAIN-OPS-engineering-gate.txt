@@ -1,0 +1,11 @@
+== required files
+== python syntax
+== no runtime dependency
+engineering package has no runtime dependency
+== offline tests
+........................................................................ [ 74%]
+.........................                                                [100%]
+97 passed in 25.52s
+== CLI help
+== gate OK
+exit=0

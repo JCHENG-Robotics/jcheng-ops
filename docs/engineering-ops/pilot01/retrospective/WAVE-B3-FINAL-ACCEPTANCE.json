@@ -1,0 +1,30 @@
+{
+  "schema_version": "wave-b3-final-acceptance.v1",
+  "generated_at": "2026-12-02T13:10:00Z",
+  "final_mains": {
+    "studio": "bbf8a2317be2a89bd942dc60a34a82f89d3bb409",
+    "ops": "a7f6f208c3cfb9a88f7a1b5b7938cd6a9508aa31",
+    "teleop": "e02cdc620dc811f417d48218d6d412dc28d1afed"
+  },
+  "prs": [
+    {"repo": "jcheng-studio", "number": 37, "qa_head": "f4a82fa83c1b8d52a848cdca570d72a8ac9af0cf", "merge_commit": "bbf8a2317be2a89bd942dc60a34a82f89d3bb409", "tree_equal": true},
+    {"repo": "jcheng-ops", "number": 19, "qa_head": "662f45e2bbb137a5676c3de799fd3be16bfbe1d9", "merge_commit": "a7f6f208c3cfb9a88f7a1b5b7938cd6a9508aa31", "tree_equal": true},
+    {"repo": "jcheng-teleop", "number": 21, "qa_head": "c0d8142fa374735053d4801104e0599c46dc13cf", "merge_commit": "e02cdc620dc811f417d48218d6d412dc28d1afed", "tree_equal": true}
+  ],
+  "main_verification": {
+    "studio": {"gate": "OK", "backend": 286, "frontend": "OK", "ci": 46882524921, "ci_jobs": 3, "ops_scan": {"findings": 34, "scan_id": "sha256:d3c32ca704063aaae040dae63", "status": "complete"}},
+    "teleop": {"gate": "OK", "t07": 15, "full": 243, "runner": "isolated Python 3.12.3", "ci": 46882901174, "ci_jobs": 1, "ci_note": "gate only; 243 tests are not remote CI", "ops_scan": {"findings": 21, "scan_id": "sha256:6e1a9945ca898ce9e58d6bda3", "status": "complete"}},
+    "ops": {"gate": "OK", "engineering_gate": "OK", "ci": 46882685157, "ci_jobs": 2, "ops_scan": {"findings": 3, "scan_id": "sha256:55e3862db07a079d0332d62bc", "status": "complete"}}
+  },
+  "status": {
+    "wave_b3": "COMPLETE — OFFLINE ACCEPTED ON MAIN",
+    "real_gateway_deadline": "NOT VERIFIED",
+    "physical_stop": "NOT VERIFIED",
+    "deployment": "NO",
+    "debts_closed": 0,
+    "TD-0006": "Discovered/Needs Revalidation",
+    "TD-0007": "Discovered/Needs Revalidation",
+    "TD-0010": "Discovered/Needs Revalidation",
+    "TD-0011": "Confirmed/Currently Confirmed"
+  }
+}

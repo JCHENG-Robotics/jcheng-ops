@@ -1,0 +1,11 @@
+== required files
+== shell syntax
+== python syntax
+== secret scan
+== tests
+.........                                                                [100%]
+9 passed in 0.03s
+== docs links
+all relative links resolve
+== gate OK
+exit=0
