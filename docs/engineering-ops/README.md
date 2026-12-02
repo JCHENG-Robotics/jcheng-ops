@@ -1,11 +1,12 @@
 # Engineering Ops
 
-> Status: **M0 approved (2026-12-01); M1.2 implemented (2026-12-02), pending
-> final independent review.** Engineering Ops is a host-side, read-only evidence
-> plane. It does not run on the robot, does not join DDS, does not open devices
-> and does not send motion commands. M1.2 stops after the review package; M2 has
-> not started. English canonical for this index; the M0 assessment is recorded in
-> Chinese as the review artifact.
+> Status: **M0 approved (2026-12-01); M1.2 merged to main at `11125ed`
+> (2026-12-02); Governance Pilot 01 plan complete (2026-12-02), awaiting human
+> approval of remediation tasks.** Engineering Ops is a host-side, read-only
+> evidence plane. It does not run on the robot, does not join DDS, does not open
+> devices and does not send motion commands. M2 has not started. English
+> canonical for this index; the M0 assessment and the pilot reports are recorded
+> in Chinese as review artifacts.
 
 Engineering Ops is the second capability plane of `jcheng-ops`. Runtime Ops
 (`robot/`, `studio/`) keeps its existing behaviour: probes, watchdog, systemd
@@ -22,6 +23,13 @@ technical debt, compares baselines and reports ecosystem health.
 | [`M1-REPORT.md`](M1-REPORT.md) | M1 delivered capabilities, test results, five-pilot coverage, revalidation, limitations and M2 recommendations. |
 | [`M1.1-QA-REPORT.md`](M1.1-QA-REPORT.md) | QA-01…QA-10 matrix: original problem, reproduction, fix, regression tests, final state and residual risk. |
 | [`M1.2-QA-REPORT.md`](M1.2-QA-REPORT.md) | RQA-01…RQA-06 final-hardening matrix, scan evidence binding, compare/inheritance/repro/registry boundaries and residual limits. |
+| [`pilot01/GOVERNANCE-PILOT-01.md`](pilot01/GOVERNANCE-PILOT-01.md) | First real ecosystem governance pilot: fixed baseline, 107-finding triage, 11-item debt review, worktree triage, Studio/Applications refactor candidates and the first remediation proposal. |
+| [`pilot01/DEBT-REVIEW.md`](pilot01/DEBT-REVIEW.md) | Per-item review of the 11 historical audit findings with impact, minimal fix, regression tests, hardware needs and risk/prerequisites. |
+| [`pilot01/FINDINGS-TRIAGE.md`](pilot01/FINDINGS-TRIAGE.md) | 107 findings separated into real defects, technical debt, style, false positives and documentation; C901 decisions explained per function. |
+| [`pilot01/WORKTREE-TRIAGE.md`](pilot01/WORKTREE-TRIAGE.md) | Active/protected/cleanup/outside-root worktree triage, protection list and cleanup candidates; no deletion performed. |
+| [`pilot01/STUDIO-APPLICATIONS.md`](pilot01/STUDIO-APPLICATIONS.md) | Focused Studio/Applications review and minimal refactor plans with behavior-preservation requirements and acceptance tests. |
+| [`pilot01/REMEDIATION-TASKS.md`](pilot01/REMEDIATION-TASKS.md) | First remediation tasks T01–T18, batch ordering, acceptance criteria, hardware boundaries and definition of done. |
+| [`pilot01/evidence/summary.json`](pilot01/evidence/summary.json) | Machine-readable pilot summary: baseline, findings, debt, worktrees, open PRs, limitations and raw-evidence hashes. |
 | [`evidence/20261202/M1-SUMMARY.json`](evidence/20261202/M1-SUMMARY.json) | Redacted machine-readable M1 evidence summary (no source snippets or private paths). |
 | [`USAGE.md`](USAGE.md) | CLI reference, audit baseline modes, exit codes and outputs. |
 | [`METRICS.md`](METRICS.md) | Metric definitions, coverage and Unknown semantics. |

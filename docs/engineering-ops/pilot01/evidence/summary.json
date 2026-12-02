@@ -1,0 +1,450 @@
+{
+  "schema_version": "governance-pilot.v1",
+  "pilot": "GOVERNANCE-PILOT-01",
+  "date": "2026-12-02",
+  "branch": "docs/governance-pilot-01-20261202",
+  "base_merge_commit": "11125edbdae0b6d854097504e79f0a7466662486",
+  "scope": [
+    "jcheng-studio",
+    "jcheng-applications",
+    "jcheng-learning",
+    "jcheng-system",
+    "jcheng-interfaces"
+  ],
+  "baseline": {
+    "mode": "remote-default",
+    "target_ref": "origin/main",
+    "status": "partial",
+    "scan_id": "sha256:6981bc02c5b35a8c4797eca68",
+    "manifest_id": "sha256:0140cfcc0dec348c963f6a50e",
+    "manifest_degraded": false,
+    "rules_version": "m1.2",
+    "config_hash": "sha256:186c41aad20c4ed07bbd899704e06a6be43ed99888840eae10a81e700b711ee7",
+    "policy_hash": "sha256:4efac5a9b91914ca1933de5d8c5a41bb21f30e2f46dbc4d75a5125243fe094b8",
+    "fingerprint_version": "v2",
+    "scan_created_at": "2026-12-02T01:37:22+00:00",
+    "targets": {
+      "jcheng-studio": {
+        "commit": "f06a631e19c0a934a904bdbc183d5d970fc83a49",
+        "source": "github-api",
+        "freshness": "fresh",
+        "degraded": false
+      },
+      "jcheng-applications": {
+        "commit": "9181f98a2292f219e47a7888114cdd3cb100ec57",
+        "source": "github-api",
+        "freshness": "fresh",
+        "degraded": false
+      },
+      "jcheng-learning": {
+        "commit": "738a3ff569942bfc56a5724aa30ee232e37d0190",
+        "source": "github-api",
+        "freshness": "fresh",
+        "degraded": false
+      },
+      "jcheng-system": {
+        "commit": "529a1caee881f64cd0c2a0cff20a26e0002c3d84",
+        "source": "github-api",
+        "freshness": "fresh",
+        "degraded": false
+      },
+      "jcheng-interfaces": {
+        "commit": "3c31994e8755f4a7f5f80c03a5bf45a90b327f58",
+        "source": "github-api",
+        "freshness": "fresh",
+        "degraded": false
+      }
+    },
+    "coverage": {
+      "jcheng-studio": {
+        "python-flake8": "complete",
+        "cpp-cppcheck": "not_applicable",
+        "typescript-tsc": "unavailable",
+        "shell-bash": "complete",
+        "docs": "complete"
+      },
+      "jcheng-applications": {
+        "python-flake8": "complete",
+        "cpp-cppcheck": "not_applicable",
+        "typescript-tsc": "not_applicable",
+        "shell-bash": "complete",
+        "docs": "complete"
+      },
+      "jcheng-learning": {
+        "python-flake8": "complete",
+        "cpp-cppcheck": "not_applicable",
+        "typescript-tsc": "not_applicable",
+        "shell-bash": "complete",
+        "docs": "complete"
+      },
+      "jcheng-system": {
+        "python-flake8": "complete",
+        "cpp-cppcheck": "complete",
+        "typescript-tsc": "not_applicable",
+        "shell-bash": "complete",
+        "docs": "complete"
+      },
+      "jcheng-interfaces": {
+        "python-flake8": "complete",
+        "cpp-cppcheck": "not_applicable",
+        "typescript-tsc": "not_applicable",
+        "shell-bash": "complete",
+        "docs": "complete"
+      }
+    }
+  },
+  "findings": {
+    "total": 107,
+    "by_severity": {
+      "High": 4,
+      "Medium": 52,
+      "Low": 51
+    },
+    "by_rule": {
+      "F811": 1,
+      "F821": 3,
+      "C901": 50,
+      "F402": 2,
+      "DOC-STATUS": 1,
+      "DOC-VERSION-DRIFT": 3,
+      "F401": 44,
+      "F841": 3
+    },
+    "by_repo": {
+      "jcheng-applications": 21,
+      "jcheng-studio": 36,
+      "jcheng-system": 31,
+      "jcheng-interfaces": 2,
+      "jcheng-learning": 17
+    },
+    "by_category": {
+      "style": 47,
+      "real_defect": 3,
+      "technical_debt": 53,
+      "documentation": 1,
+      "false_positive": 3
+    },
+    "by_decision": {
+      "batch_cleanup": 51,
+      "fix_now": 3,
+      "plan_refactor": 27,
+      "accept_monitor": 16,
+      "defer_tooling": 7,
+      "close_false_positive": 3
+    },
+    "by_priority": {
+      "P4": 71,
+      "P2": 15,
+      "P3": 17,
+      "P1": 4
+    },
+    "real_defects": [
+      {
+        "repo": "jcheng-studio",
+        "rule": "F821",
+        "file": "backend/app/adapters/base.py",
+        "line": "78",
+        "symbol": "aux_camera_status",
+        "message": "undefined name 'Truth'"
+      },
+      {
+        "repo": "jcheng-studio",
+        "rule": "F821",
+        "file": "backend/app/adapters/base.py",
+        "line": "79",
+        "symbol": "aux_camera_status",
+        "message": "undefined name 'Validity'"
+      },
+      {
+        "repo": "jcheng-system",
+        "rule": "F821",
+        "file": "ros2_ws/src/jcheng_runtime/jcheng_runtime/sim_bridge.py",
+        "line": "87",
+        "symbol": "publish",
+        "message": "undefined name 'MotionCommand'"
+      }
+    ]
+  },
+  "debt": {
+    "by_revalidation": {
+      "Currently Confirmed": 8,
+      "Needs Revalidation": 3
+    },
+    "by_severity": {
+      "Critical": 2,
+      "High": 7,
+      "Medium": 2
+    },
+    "by_status": {
+      "Confirmed": 8,
+      "Discovered": 3
+    },
+    "imported_audit_items": 11,
+    "total": 11
+  },
+  "debt_items": [
+    {
+      "debt_id": "TD-0001",
+      "audit_id": "SYS-001",
+      "repo": "jcheng-system",
+      "severity": "Critical",
+      "priority": "P0",
+      "revalidation_status": "Currently Confirmed"
+    },
+    {
+      "debt_id": "TD-0002",
+      "audit_id": "SYS-002",
+      "repo": "jcheng-system",
+      "severity": "Critical",
+      "priority": "P0",
+      "revalidation_status": "Currently Confirmed"
+    },
+    {
+      "debt_id": "TD-0003",
+      "audit_id": "SYS-003",
+      "repo": "jcheng-system",
+      "severity": "High",
+      "priority": "P1",
+      "revalidation_status": "Currently Confirmed"
+    },
+    {
+      "debt_id": "TD-0004",
+      "audit_id": "SYS-004",
+      "repo": "jcheng-system",
+      "severity": "High",
+      "priority": "P1",
+      "revalidation_status": "Currently Confirmed"
+    },
+    {
+      "debt_id": "TD-0005",
+      "audit_id": "SYS-005",
+      "repo": "jcheng-system",
+      "severity": "High",
+      "priority": "P1",
+      "revalidation_status": "Currently Confirmed"
+    },
+    {
+      "debt_id": "TD-0006",
+      "audit_id": "STD-001",
+      "repo": "jcheng-studio",
+      "severity": "High",
+      "priority": "P1",
+      "revalidation_status": "Needs Revalidation"
+    },
+    {
+      "debt_id": "TD-0007",
+      "audit_id": "STD-002",
+      "repo": "jcheng-studio",
+      "severity": "High",
+      "priority": "P1",
+      "revalidation_status": "Needs Revalidation"
+    },
+    {
+      "debt_id": "TD-0008",
+      "audit_id": "LRN-001",
+      "repo": "jcheng-learning",
+      "severity": "High",
+      "priority": "P1",
+      "revalidation_status": "Currently Confirmed"
+    },
+    {
+      "debt_id": "TD-0009",
+      "audit_id": "LRN-002",
+      "repo": "jcheng-learning",
+      "severity": "Medium",
+      "priority": "P2",
+      "revalidation_status": "Currently Confirmed"
+    },
+    {
+      "debt_id": "TD-0010",
+      "audit_id": "TLP-001",
+      "repo": "jcheng-teleop",
+      "severity": "Medium",
+      "priority": "P2",
+      "revalidation_status": "Needs Revalidation"
+    },
+    {
+      "debt_id": "TD-0011",
+      "audit_id": "TLP-002",
+      "repo": "jcheng-teleop",
+      "severity": "High",
+      "priority": "P1",
+      "revalidation_status": "Currently Confirmed"
+    }
+  ],
+  "architecture": {
+    "status": "complete",
+    "summary": {
+      "open": 26,
+      "waived": 1
+    },
+    "by_rule": {
+      "ARCH-B5": 5,
+      "ARCH-B7": 3,
+      "ARCH-B6": 2,
+      "ARCH-B11": 3,
+      "ARCH-B8": 7,
+      "ARCH-B10": 5,
+      "ARCH-B3": 1,
+      "ARCH-B4": 1
+    }
+  },
+  "contracts": {
+    "status": "complete",
+    "lock_ok": true,
+    "lock_release": "2026.11.2",
+    "findings_by_rule": {
+      "CONTRACT-MANIFEST-MISSING": 5,
+      "CONTRACT-MANIFEST-LEGACY": 3,
+      "CONTRACT-NOT-IN-LOCK": 2,
+      "CONTRACT-MANIFEST-INVALID": 1,
+      "CONTRACT-PIN-MISMATCH": 2
+    }
+  },
+  "worktrees": {
+    "total": 174,
+    "by_triage_class": {
+      "protection": 28,
+      "cleanup_candidate": 17,
+      "outside_root_review": 60,
+      "active_review": 69
+    },
+    "by_location": {
+      "approved_root": 82,
+      "tmp": 81,
+      "workspace_clone": 3,
+      "nested_repo_worktrees": 8
+    },
+    "dirty": 2,
+    "merged": 20,
+    "detached": 17,
+    "open_pr_worktrees": 22
+  },
+  "open_prs": [
+    {
+      "repo": "jcheng-perception",
+      "number": 38,
+      "branch": "docs/depth-tray-20261201",
+      "title": "docs(depth): record the reagent-tray depth limitation",
+      "url": "https://github.com/JCHENG-Robotics/jcheng-perception/pull/38",
+      "draft": false
+    },
+    {
+      "repo": "jcheng-research",
+      "number": 27,
+      "branch": "docs/progress-sync-20261201",
+      "title": "docs: sync the 2026-11-30 Manifold report",
+      "url": "https://github.com/JCHENG-Robotics/jcheng-research/pull/27",
+      "draft": false
+    },
+    {
+      "repo": "jcheng-research",
+      "number": 26,
+      "branch": "docs/progress-sync-20261130b",
+      "title": "docs: sync post-merge progress to 2026-11-30",
+      "url": "https://github.com/JCHENG-Robotics/jcheng-research/pull/26",
+      "draft": false
+    },
+    {
+      "repo": "jcheng-research",
+      "number": 23,
+      "branch": "research/nanoastra-20261130",
+      "title": "docs(research): add nanoAstra investigation report",
+      "url": "https://github.com/JCHENG-Robotics/jcheng-research/pull/23",
+      "draft": false
+    },
+    {
+      "repo": "jcheng-research",
+      "number": 18,
+      "branch": "docs/ultralytics-appendix-20261127",
+      "title": "docs(research): add detector-alternatives appendix",
+      "url": "https://github.com/JCHENG-Robotics/jcheng-research/pull/18",
+      "draft": false
+    },
+    {
+      "repo": "jcheng-scenarios",
+      "number": 11,
+      "branch": "docs/progress-sync-20261201",
+      "title": "docs: sync the reagent task record status",
+      "url": "https://github.com/JCHENG-Robotics/jcheng-scenarios/pull/11",
+      "draft": false
+    },
+    {
+      "repo": "jcheng-system",
+      "number": 94,
+      "branch": "docs/progress-sync-20261201",
+      "title": "docs: sync the 2026-12-01 PiPER evidence",
+      "url": "https://github.com/JCHENG-Robotics/jcheng-system/pull/94",
+      "draft": false
+    }
+  ],
+  "limitations": [
+    "scan status partial: jcheng-studio frozen tree has no local tsc",
+    "tests.coverage and ci.pass_rate are unknown (offline)",
+    "architecture/contracts are worktree diagnostics, not manifest-bound",
+    "STD-001/002 and TLP-001 remain Needs Revalidation",
+    "worktree occupancy/open-PR association is a manual pilot enrichment, not an Ops capability",
+    "external audit source drifted from 1240 to 1285 raw findings during the pilot"
+  ],
+  "no_changes": {
+    "business_repos_modified": false,
+    "worktrees_deleted_or_moved": false,
+    "robots_accessed": false,
+    "scheduled_workflows_enabled": false,
+    "remediation_prs_created": false,
+    "m2_started": false
+  },
+  "registry": {
+    "updated_at": "2026-12-02T01:39:45+00:00",
+    "audit_stats": {
+      "batches": 175,
+      "raw_findings_total": 1240,
+      "progress_recorded": 962,
+      "batch_set_sha256": "sha256:b30c98899547f6f517cefc1aa3365b38a69052677e54d5ef0e0a51b585c44165"
+    },
+    "note": "audit_stats remains the frozen import snapshot; the live external audit directory drifted to 179 batches / 1285 raw findings during the pilot. Revalidation history was appended; batch_set_sha256 was not rebound."
+  },
+  "verification": {
+    "engineering_tests": "97 passed",
+    "engineering_gate": "pass",
+    "pilot_docs_pr": "plan-only; no remediation",
+    "raw_evidence_sha256": {
+      "pilot01-audit/scan.json": {
+        "sha256": "sha256:6d1ea3e8bc590a087d2002720e3cffc2dd4f1a62eb8492533598149044670f08",
+        "bytes": 156699
+      },
+      "pilot01-audit/audit-manifest.json": {
+        "sha256": "sha256:2dc7a9ee53c5628873a0e82cfcab403288b0869969a085de5f1892a2390d2803",
+        "bytes": 3374
+      },
+      "pilot01-audit/findings.jsonl": {
+        "sha256": "sha256:d25524069e35b5ef9603909d5e30b991cb17619f827d51ec2e29930747b168f6",
+        "bytes": 108460
+      },
+      "pilot01-health-source/health.json": {
+        "sha256": "sha256:51e76ab19ed0147806f0fd7ceea248a441eef741c0703b57e23f85517b352e55",
+        "bytes": 63712
+      },
+      "pilot01-architecture/architecture.json": {
+        "sha256": "sha256:620ea1d55f8aea16589aebb47e542f0834ceafddd51c1e55d1ffaed732876a99",
+        "bytes": 32507
+      },
+      "pilot01-contracts/contracts.json": {
+        "sha256": "sha256:2ab56aaa0de90ac0afd382850d2f453f3f3c1c78a6f6278afb3f9fb174866777",
+        "bytes": 15968
+      },
+      "pilot01-revalidation/debt-import.json": {
+        "sha256": "sha256:c883a339fecd81c2626ee151e76afb0f33452b1d4cfb9b0fc2e4d445ba2a8cf4",
+        "bytes": 90286
+      },
+      "pilot01-discover/inventory.json": {
+        "sha256": "sha256:0eb24c20e36e73b6c46be030e7a58330eafd73c26df2246377cd680a1c0836bf",
+        "bytes": 232991
+      },
+      "pilot01-worktrees.csv": {
+        "sha256": "sha256:59f745d3aaac8196ab104f29b2502e51d836bb893a5c21b4944c2499b39347d3",
+        "bytes": 43635
+      }
+    }
+  }
+}
