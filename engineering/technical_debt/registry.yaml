@@ -1,0 +1,1091 @@
+schema_version: 1
+updated_at: '2026-12-02T01:23:28+00:00'
+next_id: 12
+audit_stats:
+  source: ~/JCHENG-AUDIT/2026-11-30
+  captured_at: '2026-12-02T01:23:28+00:00'
+  batches: 175
+  batch_set_sha256: sha256:b30c98899547f6f517cefc1aa3365b38a69052677e54d5ef0e0a51b585c44165
+  raw_findings_total: 1240
+  raw_by_severity:
+    Critical: 8
+    High: 300
+    Info: 69
+    Low: 303
+    Medium: 560
+  raw_by_repo:
+    .github: 49
+    jcheng-applications: 74
+    jcheng-benchmark: 23
+    jcheng-devices: 42
+    jcheng-interfaces: 73
+    jcheng-learning: 75
+    jcheng-manipulation: 126
+    jcheng-mobile: 19
+    jcheng-ops: 17
+    jcheng-perception: 118
+    jcheng-research: 49
+    jcheng-scenarios: 44
+    jcheng-simulation: 38
+    jcheng-studio: 232
+    jcheng-system: 193
+    jcheng-teleop: 68
+  progress_recorded: 962
+  verified_confirmed: 11
+  m0_reference_total: 1191
+  count_delta_note: M0 reported 1,191 raw findings; the batch set captured at import has 1240; AUDIT_PROGRESS.md
+    records 962. The audit directory was updated between M0 and M1, so the counts are not interchangeable.
+    Imported debt is limited to the 11 independently verified findings.
+  counting_basis: raw_findings_total counts every finding object in batches/*/*.json; progress_recorded
+    is the last value written in AUDIT_PROGRESS.md. The batch set hash makes the imported snapshot reproducible.
+  repro_run:
+    attempted: true
+    results:
+      LRN-001:
+        status: passed
+        reason: all pre-registered tests passed
+        script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+        image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+        runner: docker
+        runner_version: 29.9.3
+        exit_code: 1
+        duration_ms: 9245
+        executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+        verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+      LRN-002:
+        status: passed
+        reason: all pre-registered tests passed
+        script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+        image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+        runner: docker
+        runner_version: 29.9.3
+        exit_code: 1
+        duration_ms: 9245
+        executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+        verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+      SYS-001:
+        status: passed
+        reason: all pre-registered tests passed
+        script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+        image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+        runner: docker
+        runner_version: 29.9.3
+        exit_code: 1
+        duration_ms: 9245
+        executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+        verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+      SYS-002:
+        status: passed
+        reason: all pre-registered tests passed
+        script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+        image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+        runner: docker
+        runner_version: 29.9.3
+        exit_code: 1
+        duration_ms: 9245
+        executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+        verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+      SYS-003:
+        status: passed
+        reason: all pre-registered tests passed
+        script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+        image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+        runner: docker
+        runner_version: 29.9.3
+        exit_code: 1
+        duration_ms: 9245
+        executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+        verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+      SYS-004:
+        status: passed
+        reason: all pre-registered tests passed
+        script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+        image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+        runner: docker
+        runner_version: 29.9.3
+        exit_code: 1
+        duration_ms: 9245
+        executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+        verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+      SYS-005:
+        status: passed
+        reason: all pre-registered tests passed
+        script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+        image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+        runner: docker
+        runner_version: 29.9.3
+        exit_code: 1
+        duration_ms: 9245
+        executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+        verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+      TLP-001:
+        status: failed
+        reason: 'failed expected tests: test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion'
+        script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+        image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+        runner: docker
+        runner_version: 29.9.3
+        exit_code: 1
+        duration_ms: 9245
+        executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+        verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+      TLP-002:
+        status: passed
+        reason: all pre-registered tests passed
+        script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+        image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+        runner: docker
+        runner_version: 29.9.3
+        exit_code: 1
+        duration_ms: 9245
+        executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+        verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+  imported_ids:
+  - LRN-001
+  - LRN-002
+  - STD-001
+  - STD-002
+  - SYS-001
+  - SYS-002
+  - SYS-003
+  - SYS-004
+  - SYS-005
+  - TLP-001
+  - TLP-002
+items:
+- schema_version: debt.v1
+  debt_id: TD-0001
+  debt_key: audit:SYS-001
+  title: PiPER CAN 历史反馈缓存被错误标记为新鲜状态并持续续命安全看门狗
+  source:
+    repo: jcheng-system
+  status: Confirmed
+  severity: Critical
+  confidence: high
+  priority: P0
+  revalidation_status: Currently Confirmed
+  description: PiPER CAN 历史反馈缓存被错误标记为新鲜状态并持续续命安全看门狗
+  impact: Independent audit finding; see audit evidence and reproduction tests.
+  remediation: Review the finding in the owning repository; remediation requires separate authorization.
+  effort:
+    size: M
+    estimate_days: 2.0
+  risk: Unknown until the owning repository reviews the fix.
+  owner: jcheng-system
+  first_seen: '2026-12-02'
+  last_confirmed: '2026-12-02'
+  fingerprints:
+  - b9f595c499a9a6c0603da871b0ddc47a
+  locations:
+  - file: ros2_ws/src/jcheng_vendor/jcheng_vendor/piper_control.py
+    lines: 201, 280-311
+  - file: ros2_ws/src/jcheng_vendor/jcheng_vendor/piper_readonly.py
+    lines: 185-215
+  - file: ros2_ws/src/jcheng_vendor/jcheng_vendor/piper_stack.py
+    lines: 87-95, 116-148, 240-267
+  - file: ros2_ws/src/jcheng_vendor/jcheng_vendor/piper_executor.py
+    lines: 215-258
+  evidence:
+  - kind: imported_audit
+    audit_id: SYS-001
+    audit_dir: ~/JCHENG-AUDIT/2026-11-30
+    audit_baseline_commit: 3f490922ed840c359f92438977978ee7060d80bd
+    target_commit: 529a1caee881f64cd0c2a0cff20a26e0002c3d84
+    verification: phase3_independent_verification.json
+    revalidation_reason: all pre-registered tests passed
+    repro_status: passed
+    repro_script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+    repro_image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+    repro_runner_version: 29.9.3
+    repro_exit_code: 1
+    repro_duration_ms: 9245
+    repro_executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+    repro_container_name: engineering-repro-3194722-7f7e7244
+    repro_verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+    repro_target_commits: &id001
+      jcheng-system: 529a1caee881f64cd0c2a0cff20a26e0002c3d84
+      jcheng-learning: 738a3ff569942bfc56a5724aa30ee232e37d0190
+      jcheng-teleop: 6d1a7a93518d3c2d993104805115fcda3f883a7c
+    repro_expected:
+    - test_sys001_piper_control_bus_returns_stale_cache_as_complete_when_bus_silent
+    - test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
+    repro_actual:
+    - test_repro::test_lrn001_episode_image_path_relative_and_absolute_traversal
+    - test_repro::test_lrn001_native_dataset_reader_episode_id_path_traversal
+    - test_repro::test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
+    - test_repro::test_lrn002_verify_sha256sums_reads_outside_files_and_passes_complete_check
+    - test_repro::test_sys001_piper_control_bus_returns_stale_cache_as_complete_when_bus_silent
+    - test_repro::test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
+    - test_repro::test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
+    - test_repro::test_sys002_new_motion_penetrates_during_stop_hold_window_and_clears_stop_event
+    - test_repro::test_sys003_hold_write_failure_reports_false_quick_stop_fallback
+    - test_repro::test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
+    - test_repro::test_sys004_measured_hold_sends_out_of_envelope_joint_targets_unchecked
+    - test_repro::test_sys005_hardware_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_sys005_idempotency_cache_unbounded_growth_across_executors
+    - test_repro::test_sys005_piper_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[runtime_error]
+    repro_tests:
+    - name: test_sys001_piper_control_bus_returns_stale_cache_as_complete_when_bus_silent
+      status: passed
+    - name: test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
+      status: passed
+  prerequisites: []
+  links: {}
+  audit_source:
+    id: SYS-001
+    path: ~/JCHENG-AUDIT/2026-11-30
+    baseline_commit: 3f490922ed840c359f92438977978ee7060d80bd
+    target_commit: 529a1caee881f64cd0c2a0cff20a26e0002c3d84
+    verdict: CONFIRMED
+  repro_tests:
+  - name: test_sys001_piper_control_bus_returns_stale_cache_as_complete_when_bus_silent
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  - name: test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  closed_evidence: null
+  waiver: null
+- schema_version: debt.v1
+  debt_id: TD-0002
+  debt_key: audit:SYS-002
+  title: PiPER 停止锁存滞后于 500ms 保持循环导致新运动穿透与 settle 写入交错竞态
+  source:
+    repo: jcheng-system
+  status: Confirmed
+  severity: Critical
+  confidence: high
+  priority: P0
+  revalidation_status: Currently Confirmed
+  description: PiPER 停止锁存滞后于 500ms 保持循环导致新运动穿透与 settle 写入交错竞态
+  impact: Independent audit finding; see audit evidence and reproduction tests.
+  remediation: Review the finding in the owning repository; remediation requires separate authorization.
+  effort:
+    size: M
+    estimate_days: 2.0
+  risk: Unknown until the owning repository reviews the fix.
+  owner: jcheng-system
+  first_seen: '2026-12-02'
+  last_confirmed: '2026-12-02'
+  fingerprints:
+  - dfcac837c7f6dd5cda40e098829fab83
+  locations:
+  - file: ros2_ws/src/jcheng_vendor/jcheng_vendor/piper_executor.py
+    lines: 316-352, 814-851
+  - file: ros2_ws/src/jcheng_vendor/jcheng_vendor/piper_executor.py
+    lines: 543-573, 665-682
+  - file: ros2_ws/src/jcheng_system_core/jcheng_system_core/hardware_authority.py
+    lines: 273-329, 343-361
+  evidence:
+  - kind: imported_audit
+    audit_id: SYS-002
+    audit_dir: ~/JCHENG-AUDIT/2026-11-30
+    audit_baseline_commit: 3f490922ed840c359f92438977978ee7060d80bd
+    target_commit: 529a1caee881f64cd0c2a0cff20a26e0002c3d84
+    verification: phase3_independent_verification.json
+    revalidation_reason: all pre-registered tests passed
+    repro_status: passed
+    repro_script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+    repro_image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+    repro_runner_version: 29.9.3
+    repro_exit_code: 1
+    repro_duration_ms: 9245
+    repro_executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+    repro_container_name: engineering-repro-3194722-7f7e7244
+    repro_verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+    repro_target_commits: *id001
+    repro_expected:
+    - test_sys002_new_motion_penetrates_during_stop_hold_window_and_clears_stop_event
+    - test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
+    repro_actual:
+    - test_repro::test_lrn001_episode_image_path_relative_and_absolute_traversal
+    - test_repro::test_lrn001_native_dataset_reader_episode_id_path_traversal
+    - test_repro::test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
+    - test_repro::test_lrn002_verify_sha256sums_reads_outside_files_and_passes_complete_check
+    - test_repro::test_sys001_piper_control_bus_returns_stale_cache_as_complete_when_bus_silent
+    - test_repro::test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
+    - test_repro::test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
+    - test_repro::test_sys002_new_motion_penetrates_during_stop_hold_window_and_clears_stop_event
+    - test_repro::test_sys003_hold_write_failure_reports_false_quick_stop_fallback
+    - test_repro::test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
+    - test_repro::test_sys004_measured_hold_sends_out_of_envelope_joint_targets_unchecked
+    - test_repro::test_sys005_hardware_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_sys005_idempotency_cache_unbounded_growth_across_executors
+    - test_repro::test_sys005_piper_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[runtime_error]
+    repro_tests:
+    - name: test_sys002_new_motion_penetrates_during_stop_hold_window_and_clears_stop_event
+      status: passed
+    - name: test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
+      status: passed
+  prerequisites: []
+  links: {}
+  audit_source:
+    id: SYS-002
+    path: ~/JCHENG-AUDIT/2026-11-30
+    baseline_commit: 3f490922ed840c359f92438977978ee7060d80bd
+    target_commit: 529a1caee881f64cd0c2a0cff20a26e0002c3d84
+    verdict: CONFIRMED
+  repro_tests:
+  - name: test_sys002_new_motion_penetrates_during_stop_hold_window_and_clears_stop_event
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  - name: test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  closed_evidence: null
+  waiver: null
+- schema_version: debt.v1
+  debt_id: TD-0003
+  debt_key: audit:SYS-003
+  title: PiPER 停止失败时报告语义失真（未触发 quick_stop 却谎称 fallback 且吞掉停止写入失败）
+  source:
+    repo: jcheng-system
+  status: Confirmed
+  severity: High
+  confidence: high
+  priority: P1
+  revalidation_status: Currently Confirmed
+  description: PiPER 停止失败时报告语义失真（未触发 quick_stop 却谎称 fallback 且吞掉停止写入失败）
+  impact: Independent audit finding; see audit evidence and reproduction tests.
+  remediation: Review the finding in the owning repository; remediation requires separate authorization.
+  effort:
+    size: M
+    estimate_days: 2.0
+  risk: Unknown until the owning repository reviews the fix.
+  owner: jcheng-system
+  first_seen: '2026-12-02'
+  last_confirmed: '2026-12-02'
+  fingerprints:
+  - 3b504befd5f9a9a0f45bdaf1f665034c
+  locations:
+  - file: ros2_ws/src/jcheng_vendor/jcheng_vendor/piper_executor.py
+    lines: 316-352, 833-851
+  - file: ros2_ws/src/jcheng_system_core/jcheng_system_core/hardware_authority.py
+    lines: 343-373
+  evidence:
+  - kind: imported_audit
+    audit_id: SYS-003
+    audit_dir: ~/JCHENG-AUDIT/2026-11-30
+    audit_baseline_commit: 3f490922ed840c359f92438977978ee7060d80bd
+    target_commit: 529a1caee881f64cd0c2a0cff20a26e0002c3d84
+    verification: phase3_independent_verification.json
+    revalidation_reason: all pre-registered tests passed
+    repro_status: passed
+    repro_script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+    repro_image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+    repro_runner_version: 29.9.3
+    repro_exit_code: 1
+    repro_duration_ms: 9245
+    repro_executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+    repro_container_name: engineering-repro-3194722-7f7e7244
+    repro_verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+    repro_target_commits: *id001
+    repro_expected:
+    - test_sys003_hold_write_failure_reports_false_quick_stop_fallback
+    - test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
+    repro_actual:
+    - test_repro::test_lrn001_episode_image_path_relative_and_absolute_traversal
+    - test_repro::test_lrn001_native_dataset_reader_episode_id_path_traversal
+    - test_repro::test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
+    - test_repro::test_lrn002_verify_sha256sums_reads_outside_files_and_passes_complete_check
+    - test_repro::test_sys001_piper_control_bus_returns_stale_cache_as_complete_when_bus_silent
+    - test_repro::test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
+    - test_repro::test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
+    - test_repro::test_sys002_new_motion_penetrates_during_stop_hold_window_and_clears_stop_event
+    - test_repro::test_sys003_hold_write_failure_reports_false_quick_stop_fallback
+    - test_repro::test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
+    - test_repro::test_sys004_measured_hold_sends_out_of_envelope_joint_targets_unchecked
+    - test_repro::test_sys005_hardware_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_sys005_idempotency_cache_unbounded_growth_across_executors
+    - test_repro::test_sys005_piper_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[runtime_error]
+    repro_tests:
+    - name: test_sys003_hold_write_failure_reports_false_quick_stop_fallback
+      status: passed
+    - name: test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
+      status: passed
+  prerequisites: []
+  links: {}
+  audit_source:
+    id: SYS-003
+    path: ~/JCHENG-AUDIT/2026-11-30
+    baseline_commit: 3f490922ed840c359f92438977978ee7060d80bd
+    target_commit: 529a1caee881f64cd0c2a0cff20a26e0002c3d84
+    verdict: CONFIRMED
+  repro_tests:
+  - name: test_sys003_hold_write_failure_reports_false_quick_stop_fallback
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  - name: test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  closed_evidence: null
+  waiver: null
+- schema_version: debt.v1
+  debt_id: TD-0004
+  debt_key: audit:SYS-004
+  title: PiPER Measured Hold 下发关节目标前缺少独立运动包络检查（违背 R38 固件约束）
+  source:
+    repo: jcheng-system
+  status: Confirmed
+  severity: High
+  confidence: high
+  priority: P1
+  revalidation_status: Currently Confirmed
+  description: PiPER Measured Hold 下发关节目标前缺少独立运动包络检查（违背 R38 固件约束）
+  impact: Independent audit finding; see audit evidence and reproduction tests.
+  remediation: Review the finding in the owning repository; remediation requires separate authorization.
+  effort:
+    size: M
+    estimate_days: 2.0
+  risk: Unknown until the owning repository reviews the fix.
+  owner: jcheng-system
+  first_seen: '2026-12-02'
+  last_confirmed: '2026-12-02'
+  fingerprints:
+  - 4c8aa7d6202f3792303054b002a32f9c
+  locations:
+  - file: ros2_ws/src/jcheng_vendor/jcheng_vendor/piper_control.py
+    lines: 22-25, 129-140, 244-248
+  - file: ros2_ws/src/jcheng_vendor/jcheng_vendor/piper_executor.py
+    lines: 151-160, 171-185, 337-338, 354-360
+  - file: ros2_ws/src/jcheng_system_core/jcheng_system_core/hardware_authority.py
+    lines: 343-361
+  evidence:
+  - kind: imported_audit
+    audit_id: SYS-004
+    audit_dir: ~/JCHENG-AUDIT/2026-11-30
+    audit_baseline_commit: 3f490922ed840c359f92438977978ee7060d80bd
+    target_commit: 529a1caee881f64cd0c2a0cff20a26e0002c3d84
+    verification: phase3_independent_verification.json
+    revalidation_reason: all pre-registered tests passed
+    repro_status: passed
+    repro_script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+    repro_image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+    repro_runner_version: 29.9.3
+    repro_exit_code: 1
+    repro_duration_ms: 9245
+    repro_executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+    repro_container_name: engineering-repro-3194722-7f7e7244
+    repro_verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+    repro_target_commits: *id001
+    repro_expected:
+    - test_sys004_measured_hold_sends_out_of_envelope_joint_targets_unchecked
+    repro_actual:
+    - test_repro::test_lrn001_episode_image_path_relative_and_absolute_traversal
+    - test_repro::test_lrn001_native_dataset_reader_episode_id_path_traversal
+    - test_repro::test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
+    - test_repro::test_lrn002_verify_sha256sums_reads_outside_files_and_passes_complete_check
+    - test_repro::test_sys001_piper_control_bus_returns_stale_cache_as_complete_when_bus_silent
+    - test_repro::test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
+    - test_repro::test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
+    - test_repro::test_sys002_new_motion_penetrates_during_stop_hold_window_and_clears_stop_event
+    - test_repro::test_sys003_hold_write_failure_reports_false_quick_stop_fallback
+    - test_repro::test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
+    - test_repro::test_sys004_measured_hold_sends_out_of_envelope_joint_targets_unchecked
+    - test_repro::test_sys005_hardware_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_sys005_idempotency_cache_unbounded_growth_across_executors
+    - test_repro::test_sys005_piper_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[runtime_error]
+    repro_tests:
+    - name: test_sys004_measured_hold_sends_out_of_envelope_joint_targets_unchecked
+      status: passed
+  prerequisites: []
+  links: {}
+  audit_source:
+    id: SYS-004
+    path: ~/JCHENG-AUDIT/2026-11-30
+    baseline_commit: 3f490922ed840c359f92438977978ee7060d80bd
+    target_commit: 529a1caee881f64cd0c2a0cff20a26e0002c3d84
+    verdict: CONFIRMED
+  repro_tests:
+  - name: test_sys004_measured_hold_sends_out_of_envelope_joint_targets_unchecked
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  closed_evidence: null
+  waiver: null
+- schema_version: debt.v1
+  debt_id: TD-0005
+  debt_key: audit:SYS-005
+  title: 硬件执行器幂等缓存存在并发 TOCTOU 竞态（重复物理执行）且全执行器缓存无界增长
+  source:
+    repo: jcheng-system
+  status: Confirmed
+  severity: High
+  confidence: high
+  priority: P1
+  revalidation_status: Currently Confirmed
+  description: 硬件执行器幂等缓存存在并发 TOCTOU 竞态（重复物理执行）且全执行器缓存无界增长
+  impact: Independent audit finding; see audit evidence and reproduction tests.
+  remediation: Review the finding in the owning repository; remediation requires separate authorization.
+  effort:
+    size: M
+    estimate_days: 2.0
+  risk: Unknown until the owning repository reviews the fix.
+  owner: jcheng-system
+  first_seen: '2026-12-02'
+  last_confirmed: '2026-12-02'
+  fingerprints:
+  - 3ced928f9a35011e143670b22be099bf
+  locations:
+  - file: ros2_ws/src/jcheng_vendor/jcheng_vendor/piper_executor.py
+    lines: 134, 295-299, 532-543
+  - file: ros2_ws/src/jcheng_vendor/jcheng_vendor/executor.py
+    lines: 108, 181, 208-219
+  - file: ros2_ws/src/jcheng_system_core/jcheng_system_core/motion.py
+    lines: 59, 128-131, 166-172
+  evidence:
+  - kind: imported_audit
+    audit_id: SYS-005
+    audit_dir: ~/JCHENG-AUDIT/2026-11-30
+    audit_baseline_commit: 3f490922ed840c359f92438977978ee7060d80bd
+    target_commit: 529a1caee881f64cd0c2a0cff20a26e0002c3d84
+    verification: phase3_independent_verification.json
+    revalidation_reason: all pre-registered tests passed
+    repro_status: passed
+    repro_script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+    repro_image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+    repro_runner_version: 29.9.3
+    repro_exit_code: 1
+    repro_duration_ms: 9245
+    repro_executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+    repro_container_name: engineering-repro-3194722-7f7e7244
+    repro_verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+    repro_target_commits: *id001
+    repro_expected:
+    - test_sys005_piper_executor_idempotency_toctou_allows_duplicate_execution
+    - test_sys005_hardware_executor_idempotency_toctou_allows_duplicate_execution
+    - test_sys005_idempotency_cache_unbounded_growth_across_executors
+    repro_actual:
+    - test_repro::test_lrn001_episode_image_path_relative_and_absolute_traversal
+    - test_repro::test_lrn001_native_dataset_reader_episode_id_path_traversal
+    - test_repro::test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
+    - test_repro::test_lrn002_verify_sha256sums_reads_outside_files_and_passes_complete_check
+    - test_repro::test_sys001_piper_control_bus_returns_stale_cache_as_complete_when_bus_silent
+    - test_repro::test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
+    - test_repro::test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
+    - test_repro::test_sys002_new_motion_penetrates_during_stop_hold_window_and_clears_stop_event
+    - test_repro::test_sys003_hold_write_failure_reports_false_quick_stop_fallback
+    - test_repro::test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
+    - test_repro::test_sys004_measured_hold_sends_out_of_envelope_joint_targets_unchecked
+    - test_repro::test_sys005_hardware_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_sys005_idempotency_cache_unbounded_growth_across_executors
+    - test_repro::test_sys005_piper_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[runtime_error]
+    repro_tests:
+    - name: test_sys005_piper_executor_idempotency_toctou_allows_duplicate_execution
+      status: passed
+    - name: test_sys005_hardware_executor_idempotency_toctou_allows_duplicate_execution
+      status: passed
+    - name: test_sys005_idempotency_cache_unbounded_growth_across_executors
+      status: passed
+  prerequisites: []
+  links: {}
+  audit_source:
+    id: SYS-005
+    path: ~/JCHENG-AUDIT/2026-11-30
+    baseline_commit: 3f490922ed840c359f92438977978ee7060d80bd
+    target_commit: 529a1caee881f64cd0c2a0cff20a26e0002c3d84
+    verdict: CONFIRMED
+  repro_tests:
+  - name: test_sys005_piper_executor_idempotency_toctou_allows_duplicate_execution
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  - name: test_sys005_hardware_executor_idempotency_toctou_allows_duplicate_execution
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  - name: test_sys005_idempotency_cache_unbounded_growth_across_executors
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  closed_evidence: null
+  waiver: null
+- schema_version: debt.v1
+  debt_id: TD-0006
+  debt_key: audit:STD-001
+  title: Console Router 在 PiPER 状态查询异常或网关不可达时 Fail-open 放行设备切换
+  source:
+    repo: jcheng-studio
+  status: Discovered
+  severity: High
+  confidence: high
+  priority: P1
+  revalidation_status: Needs Revalidation
+  description: Console Router 在 PiPER 状态查询异常或网关不可达时 Fail-open 放行设备切换
+  impact: Independent audit finding; see audit evidence and reproduction tests.
+  remediation: Review the finding in the owning repository; remediation requires separate authorization.
+  effort:
+    size: M
+    estimate_days: 2.0
+  risk: Unknown until the owning repository reviews the fix.
+  owner: jcheng-studio
+  first_seen: '2026-12-02'
+  last_confirmed: '2026-12-02'
+  fingerprints:
+  - 7c83438a026be59648a7118c8c7b22ff
+  locations:
+  - file: backend/app/router.py
+    lines: 110-131, 294-315
+  - file: backend/app/application/piper_replay_ops.py
+    lines: 668-701
+  evidence:
+  - kind: imported_audit
+    audit_id: STD-001
+    audit_dir: ~/JCHENG-AUDIT/2026-11-30
+    audit_baseline_commit: 2e134fcbc1a855ceb87dbf62c639e0010697ac4b
+    target_commit: f06a631e19c0a934a904bdbc183d5d970fc83a49
+    verification: phase3_independent_verification.json
+    revalidation_reason: no reproduction result exists for this finding
+    repro_status: null
+    repro_script_sha256: null
+    repro_image_id: null
+    repro_runner_version: null
+    repro_exit_code: null
+    repro_duration_ms: null
+    repro_executed_script_sha256: null
+    repro_container_name: null
+    repro_verification_sha256: null
+    repro_target_commits: null
+    repro_expected: null
+    repro_actual: null
+    repro_tests: null
+  prerequisites: []
+  links: {}
+  audit_source:
+    id: STD-001
+    path: ~/JCHENG-AUDIT/2026-11-30
+    baseline_commit: 2e134fcbc1a855ceb87dbf62c639e0010697ac4b
+    target_commit: f06a631e19c0a934a904bdbc183d5d970fc83a49
+    verdict: CONFIRMED
+  repro_tests:
+  - name: test_std001_router_fail_open_when_piper_replay_status_raises
+    script: test_phase3_studio.py
+    status: PASSED
+  - name: test_std001_router_fail_open_when_piper_gateway_returns_unreachable_dict
+    script: test_phase3_studio.py
+    status: PASSED
+  closed_evidence: null
+  waiver: null
+- schema_version: debt.v1
+  debt_id: TD-0007
+  debt_key: audit:STD-002
+  title: Console Router 设备切换存在并发 TOCTOU 竞态且已建 WebSocket 持续绑定旧设备
+  source:
+    repo: jcheng-studio
+  status: Discovered
+  severity: High
+  confidence: high
+  priority: P1
+  revalidation_status: Needs Revalidation
+  description: Console Router 设备切换存在并发 TOCTOU 竞态且已建 WebSocket 持续绑定旧设备
+  impact: Independent audit finding; see audit evidence and reproduction tests.
+  remediation: Review the finding in the owning repository; remediation requires separate authorization.
+  effort:
+    size: M
+    estimate_days: 2.0
+  risk: Unknown until the owning repository reviews the fix.
+  owner: jcheng-studio
+  first_seen: '2026-12-02'
+  last_confirmed: '2026-12-02'
+  fingerprints:
+  - 6dcdd8857c0dadde89eea9ec0ac7e13e
+  locations:
+  - file: backend/app/router.py
+    lines: 134-156, 277-320
+  - file: backend/app/api/routes.py
+    lines: 705-740
+  evidence:
+  - kind: imported_audit
+    audit_id: STD-002
+    audit_dir: ~/JCHENG-AUDIT/2026-11-30
+    audit_baseline_commit: 2e134fcbc1a855ceb87dbf62c639e0010697ac4b
+    target_commit: f06a631e19c0a934a904bdbc183d5d970fc83a49
+    verification: phase3_independent_verification.json
+    revalidation_reason: no reproduction result exists for this finding
+    repro_status: null
+    repro_script_sha256: null
+    repro_image_id: null
+    repro_runner_version: null
+    repro_exit_code: null
+    repro_duration_ms: null
+    repro_executed_script_sha256: null
+    repro_container_name: null
+    repro_verification_sha256: null
+    repro_target_commits: null
+    repro_expected: null
+    repro_actual: null
+    repro_tests: null
+  prerequisites: []
+  links: {}
+  audit_source:
+    id: STD-002
+    path: ~/JCHENG-AUDIT/2026-11-30
+    baseline_commit: 2e134fcbc1a855ceb87dbf62c639e0010697ac4b
+    target_commit: f06a631e19c0a934a904bdbc183d5d970fc83a49
+    verdict: CONFIRMED
+  repro_tests:
+  - name: test_std002_websocket_stays_bound_to_old_device_after_switch
+    script: test_phase3_studio.py
+    status: PASSED
+  - name: test_std002_device_switch_and_lease_acquire_toctou_race
+    script: test_phase3_studio.py
+    status: PASSED
+  closed_evidence: null
+  waiver: null
+- schema_version: debt.v1
+  debt_id: TD-0008
+  debt_key: audit:LRN-001
+  title: NativeDatasetReader 与 Episode.image_path 缺少路径边界校验导致目录穿越读取任意外部文件
+  source:
+    repo: jcheng-learning
+  status: Confirmed
+  severity: High
+  confidence: high
+  priority: P1
+  revalidation_status: Currently Confirmed
+  description: NativeDatasetReader 与 Episode.image_path 缺少路径边界校验导致目录穿越读取任意外部文件
+  impact: Independent audit finding; see audit evidence and reproduction tests.
+  remediation: Review the finding in the owning repository; remediation requires separate authorization.
+  effort:
+    size: M
+    estimate_days: 2.0
+  risk: Unknown until the owning repository reviews the fix.
+  owner: jcheng-learning
+  first_seen: '2026-12-02'
+  last_confirmed: '2026-12-02'
+  fingerprints:
+  - 54a31e5137cdefe5e61b8f18780d6a0a
+  locations:
+  - file: src/jcheng_learning/native/reader.py
+    lines: 26-37, 79-85
+  evidence:
+  - kind: imported_audit
+    audit_id: LRN-001
+    audit_dir: ~/JCHENG-AUDIT/2026-11-30
+    audit_baseline_commit: cf03b7fbdfa2ca0bf78f4a20384127e4b6b96186
+    target_commit: 738a3ff569942bfc56a5724aa30ee232e37d0190
+    verification: phase3_independent_verification.json
+    revalidation_reason: all pre-registered tests passed
+    repro_status: passed
+    repro_script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+    repro_image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+    repro_runner_version: 29.9.3
+    repro_exit_code: 1
+    repro_duration_ms: 9245
+    repro_executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+    repro_container_name: engineering-repro-3194722-7f7e7244
+    repro_verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+    repro_target_commits: *id001
+    repro_expected:
+    - test_lrn001_native_dataset_reader_episode_id_path_traversal
+    - test_lrn001_episode_image_path_relative_and_absolute_traversal
+    repro_actual:
+    - test_repro::test_lrn001_episode_image_path_relative_and_absolute_traversal
+    - test_repro::test_lrn001_native_dataset_reader_episode_id_path_traversal
+    - test_repro::test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
+    - test_repro::test_lrn002_verify_sha256sums_reads_outside_files_and_passes_complete_check
+    - test_repro::test_sys001_piper_control_bus_returns_stale_cache_as_complete_when_bus_silent
+    - test_repro::test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
+    - test_repro::test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
+    - test_repro::test_sys002_new_motion_penetrates_during_stop_hold_window_and_clears_stop_event
+    - test_repro::test_sys003_hold_write_failure_reports_false_quick_stop_fallback
+    - test_repro::test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
+    - test_repro::test_sys004_measured_hold_sends_out_of_envelope_joint_targets_unchecked
+    - test_repro::test_sys005_hardware_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_sys005_idempotency_cache_unbounded_growth_across_executors
+    - test_repro::test_sys005_piper_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[runtime_error]
+    repro_tests:
+    - name: test_lrn001_native_dataset_reader_episode_id_path_traversal
+      status: passed
+    - name: test_lrn001_episode_image_path_relative_and_absolute_traversal
+      status: passed
+  prerequisites: []
+  links: {}
+  audit_source:
+    id: LRN-001
+    path: ~/JCHENG-AUDIT/2026-11-30
+    baseline_commit: cf03b7fbdfa2ca0bf78f4a20384127e4b6b96186
+    target_commit: 738a3ff569942bfc56a5724aa30ee232e37d0190
+    verdict: CONFIRMED
+  repro_tests:
+  - name: test_lrn001_native_dataset_reader_episode_id_path_traversal
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  - name: test_lrn001_episode_image_path_relative_and_absolute_traversal
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  closed_evidence: null
+  waiver: null
+- schema_version: debt.v1
+  debt_id: TD-0009
+  debt_key: audit:LRN-002
+  title: verify_sha256sums 缺少文件路径边界限制，允许校验数据集外部文件并充当存在性/哈希 Oracle
+  source:
+    repo: jcheng-learning
+  status: Confirmed
+  severity: Medium
+  confidence: high
+  priority: P2
+  revalidation_status: Currently Confirmed
+  description: verify_sha256sums 缺少文件路径边界限制，允许校验数据集外部文件并充当存在性/哈希 Oracle
+  impact: Independent audit finding; see audit evidence and reproduction tests.
+  remediation: Review the finding in the owning repository; remediation requires separate authorization.
+  effort:
+    size: M
+    estimate_days: 2.0
+  risk: Unknown until the owning repository reviews the fix.
+  owner: jcheng-learning
+  first_seen: '2026-12-02'
+  last_confirmed: '2026-12-02'
+  fingerprints:
+  - b1293563bf3b8489162ff4cf3534fe22
+  locations:
+  - file: src/jcheng_learning/io/hashing.py
+    lines: 59-76, 79-99
+  evidence:
+  - kind: imported_audit
+    audit_id: LRN-002
+    audit_dir: ~/JCHENG-AUDIT/2026-11-30
+    audit_baseline_commit: cf03b7fbdfa2ca0bf78f4a20384127e4b6b96186
+    target_commit: 738a3ff569942bfc56a5724aa30ee232e37d0190
+    verification: phase3_independent_verification.json
+    revalidation_reason: all pre-registered tests passed
+    repro_status: passed
+    repro_script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+    repro_image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+    repro_runner_version: 29.9.3
+    repro_exit_code: 1
+    repro_duration_ms: 9245
+    repro_executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+    repro_container_name: engineering-repro-3194722-7f7e7244
+    repro_verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+    repro_target_commits: *id001
+    repro_expected:
+    - test_lrn002_verify_sha256sums_reads_outside_files_and_passes_complete_check
+    - test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
+    repro_actual:
+    - test_repro::test_lrn001_episode_image_path_relative_and_absolute_traversal
+    - test_repro::test_lrn001_native_dataset_reader_episode_id_path_traversal
+    - test_repro::test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
+    - test_repro::test_lrn002_verify_sha256sums_reads_outside_files_and_passes_complete_check
+    - test_repro::test_sys001_piper_control_bus_returns_stale_cache_as_complete_when_bus_silent
+    - test_repro::test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
+    - test_repro::test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
+    - test_repro::test_sys002_new_motion_penetrates_during_stop_hold_window_and_clears_stop_event
+    - test_repro::test_sys003_hold_write_failure_reports_false_quick_stop_fallback
+    - test_repro::test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
+    - test_repro::test_sys004_measured_hold_sends_out_of_envelope_joint_targets_unchecked
+    - test_repro::test_sys005_hardware_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_sys005_idempotency_cache_unbounded_growth_across_executors
+    - test_repro::test_sys005_piper_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[runtime_error]
+    repro_tests:
+    - name: test_lrn002_verify_sha256sums_reads_outside_files_and_passes_complete_check
+      status: passed
+    - name: test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
+      status: passed
+  prerequisites: []
+  links: {}
+  audit_source:
+    id: LRN-002
+    path: ~/JCHENG-AUDIT/2026-11-30
+    baseline_commit: cf03b7fbdfa2ca0bf78f4a20384127e4b6b96186
+    target_commit: 738a3ff569942bfc56a5724aa30ee232e37d0190
+    verdict: CONFIRMED
+  repro_tests:
+  - name: test_lrn002_verify_sha256sums_reads_outside_files_and_passes_complete_check
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  - name: test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  closed_evidence: null
+  waiver: null
+- schema_version: debt.v1
+  debt_id: TD-0010
+  debt_key: audit:TLP-001
+  title: TeleopRunner._observe 吞掉 observer 异常并返回 True，导致录制器异常时未触发停机保护
+  source:
+    repo: jcheng-teleop
+  status: Discovered
+  severity: Medium
+  confidence: high
+  priority: P2
+  revalidation_status: Needs Revalidation
+  description: TeleopRunner._observe 吞掉 observer 异常并返回 True，导致录制器异常时未触发停机保护
+  impact: Independent audit finding; see audit evidence and reproduction tests.
+  remediation: Review the finding in the owning repository; remediation requires separate authorization.
+  effort:
+    size: M
+    estimate_days: 2.0
+  risk: Unknown until the owning repository reviews the fix.
+  owner: jcheng-teleop
+  first_seen: '2026-12-02'
+  last_confirmed: '2026-12-02'
+  fingerprints:
+  - 74fe8db9daa6ee027e8e116cfdab4bfe
+  locations:
+  - file: src/jcheng_teleop/core/runner.py
+    lines: 36-44, 92-94
+  - file: src/jcheng_teleop/cli.py
+    lines: 206-210
+  evidence:
+  - kind: imported_audit
+    audit_id: TLP-001
+    audit_dir: ~/JCHENG-AUDIT/2026-11-30
+    audit_baseline_commit: ed92142cde7d8350ce08338e29a1e98271595587
+    target_commit: 6d1a7a93518d3c2d993104805115fcda3f883a7c
+    verification: phase3_independent_verification.json
+    revalidation_reason: 'failed: failed expected tests: test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion'
+    repro_status: failed
+    repro_script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+    repro_image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+    repro_runner_version: 29.9.3
+    repro_exit_code: 1
+    repro_duration_ms: 9245
+    repro_executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+    repro_container_name: engineering-repro-3194722-7f7e7244
+    repro_verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+    repro_target_commits: *id001
+    repro_expected:
+    - test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
+    repro_actual:
+    - test_repro::test_lrn001_episode_image_path_relative_and_absolute_traversal
+    - test_repro::test_lrn001_native_dataset_reader_episode_id_path_traversal
+    - test_repro::test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
+    - test_repro::test_lrn002_verify_sha256sums_reads_outside_files_and_passes_complete_check
+    - test_repro::test_sys001_piper_control_bus_returns_stale_cache_as_complete_when_bus_silent
+    - test_repro::test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
+    - test_repro::test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
+    - test_repro::test_sys002_new_motion_penetrates_during_stop_hold_window_and_clears_stop_event
+    - test_repro::test_sys003_hold_write_failure_reports_false_quick_stop_fallback
+    - test_repro::test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
+    - test_repro::test_sys004_measured_hold_sends_out_of_envelope_joint_targets_unchecked
+    - test_repro::test_sys005_hardware_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_sys005_idempotency_cache_unbounded_growth_across_executors
+    - test_repro::test_sys005_piper_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[runtime_error]
+    repro_tests:
+    - name: test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
+      status: failed
+  prerequisites: []
+  links: {}
+  audit_source:
+    id: TLP-001
+    path: ~/JCHENG-AUDIT/2026-11-30
+    baseline_commit: ed92142cde7d8350ce08338e29a1e98271595587
+    target_commit: 6d1a7a93518d3c2d993104805115fcda3f883a7c
+    verdict: CONFIRMED
+  repro_tests:
+  - name: test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  closed_evidence: null
+  waiver: null
+- schema_version: debt.v1
+  debt_id: TD-0011
+  debt_key: audit:TLP-002
+  title: TeleopRunner.run_ticks 异常退出（含设备断连与 Ctrl+C）未停止 ACTIVE 会话且未释放租约
+  source:
+    repo: jcheng-teleop
+  status: Confirmed
+  severity: High
+  confidence: high
+  priority: P1
+  revalidation_status: Currently Confirmed
+  description: TeleopRunner.run_ticks 异常退出（含设备断连与 Ctrl+C）未停止 ACTIVE 会话且未释放租约
+  impact: Independent audit finding; see audit evidence and reproduction tests.
+  remediation: Review the finding in the owning repository; remediation requires separate authorization.
+  effort:
+    size: M
+    estimate_days: 2.0
+  risk: Unknown until the owning repository reviews the fix.
+  owner: jcheng-teleop
+  first_seen: '2026-12-02'
+  last_confirmed: '2026-12-02'
+  fingerprints:
+  - c7e38653b26d1f447715d29062b94e72
+  locations:
+  - file: src/jcheng_teleop/core/runner.py
+    lines: 62-98
+  - file: src/jcheng_teleop/cli.py
+    lines: 211-220
+  evidence:
+  - kind: imported_audit
+    audit_id: TLP-002
+    audit_dir: ~/JCHENG-AUDIT/2026-11-30
+    audit_baseline_commit: ed92142cde7d8350ce08338e29a1e98271595587
+    target_commit: 6d1a7a93518d3c2d993104805115fcda3f883a7c
+    verification: phase3_independent_verification.json
+    revalidation_reason: all pre-registered tests passed
+    repro_status: passed
+    repro_script_sha256: sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735
+    repro_image_id: sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f
+    repro_runner_version: 29.9.3
+    repro_exit_code: 1
+    repro_duration_ms: 9245
+    repro_executed_script_sha256: sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a
+    repro_container_name: engineering-repro-3194722-7f7e7244
+    repro_verification_sha256: sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9
+    repro_target_commits: *id001
+    repro_expected:
+    - test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[runtime_error]
+    - test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
+    repro_actual:
+    - test_repro::test_lrn001_episode_image_path_relative_and_absolute_traversal
+    - test_repro::test_lrn001_native_dataset_reader_episode_id_path_traversal
+    - test_repro::test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
+    - test_repro::test_lrn002_verify_sha256sums_reads_outside_files_and_passes_complete_check
+    - test_repro::test_sys001_piper_control_bus_returns_stale_cache_as_complete_when_bus_silent
+    - test_repro::test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
+    - test_repro::test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
+    - test_repro::test_sys002_new_motion_penetrates_during_stop_hold_window_and_clears_stop_event
+    - test_repro::test_sys003_hold_write_failure_reports_false_quick_stop_fallback
+    - test_repro::test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
+    - test_repro::test_sys004_measured_hold_sends_out_of_envelope_joint_targets_unchecked
+    - test_repro::test_sys005_hardware_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_sys005_idempotency_cache_unbounded_growth_across_executors
+    - test_repro::test_sys005_piper_executor_idempotency_toctou_allows_duplicate_execution
+    - test_repro::test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
+    - test_repro::test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[runtime_error]
+    repro_tests:
+    - name: test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[runtime_error]
+      status: passed
+    - name: test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
+      status: passed
+  prerequisites: []
+  links: {}
+  audit_source:
+    id: TLP-002
+    path: ~/JCHENG-AUDIT/2026-11-30
+    baseline_commit: ed92142cde7d8350ce08338e29a1e98271595587
+    target_commit: 6d1a7a93518d3c2d993104805115fcda3f883a7c
+    verdict: CONFIRMED
+  repro_tests:
+  - name: test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[runtime_error]
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  - name: test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
+    script: test_phase3_sys_lrn_tlp.py
+    status: PASSED
+  closed_evidence: null
+  waiver: null

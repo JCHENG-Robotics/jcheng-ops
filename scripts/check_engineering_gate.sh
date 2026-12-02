@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Engineering Ops repository gate. Read-only; it never scans a real robot.
+#
+#   bash scripts/check_engineering_gate.sh
+#
+# It checks the package structure, compiles the modules, runs the offline unit
+# and integration tests, and verifies that no runtime dependency leaked in.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+fail() { printf 'ENGINEERING GATE FAIL: %s\n' "$*" >&2; exit 1; }
+step() { printf '== %s\n' "$*"; }
+
+step "required files"
+while IFS= read -r path; do
+    [[ -e "$path" ]] || fail "missing $path"
+done <<'EOF'
+engineering/__init__.py
+engineering/__main__.py
+engineering/cli.py
+engineering/config.py
+engineering/workspace.py
+engineering/discovery.py
+engineering/models.py
+engineering/fingerprint.py
+engineering/audit.py
+engineering/debt.py
+engineering/health.py
+engineering/compare.py
+engineering/gate.py
+engineering/reporting.py
+engineering/run_dir.py
+engineering/repro.py
+engineering/analyzers/base.py
+engineering/analyzers/python_flake8.py
+engineering/analyzers/cpp_cppcheck.py
+engineering/analyzers/typescript_tsc.py
+engineering/analyzers/shell_bash.py
+engineering/analyzers/docs.py
+engineering/analyzers/architecture.py
+engineering/analyzers/contracts.py
+configs/engineering.yaml
+configs/repro_trust.yaml
+schemas/finding.v1.schema.json
+schemas/debt.v1.schema.json
+schemas/inventory.v1.schema.json
+schemas/scan.v1.schema.json
+schemas/health-snapshot.v1.schema.json
+schemas/audit-manifest.v1.schema.json
+schemas/gate-result.v1.schema.json
+SCHEMA_OWNERSHIP.md
+docs/engineering-ops/M0-ASSESSMENT.md
+docs/engineering-ops/M1.1-QA-REPORT.md
+docs/engineering-ops/M1.2-QA-REPORT.md
+docs/engineering-ops/M0-DECISIONS.md
+docs/engineering-ops/README.md
+EOF
+
+step "python syntax"
+python3 -m py_compile engineering/*.py engineering/analyzers/*.py
+
+step "no runtime dependency"
+python3 - <<'PY'
+from pathlib import Path
+import sys
+for path in Path("engineering").rglob("*.py"):
+    text = path.read_text(encoding="utf-8")
+    for token in ("import rclpy", "from rclpy", "import serial", "import cv2", "ExecuteMotion"):
+        if token in text:
+            print(f"forbidden runtime token {token!r} in {path}", file=sys.stderr)
+            sys.exit(1)
+print("engineering package has no runtime dependency")
+PY
+
+step "offline tests"
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests_engineering
+
+step "CLI help"
+PYTHONDONTWRITEBYTECODE=1 python3 -m engineering --help >/dev/null
+
+step "gate OK"

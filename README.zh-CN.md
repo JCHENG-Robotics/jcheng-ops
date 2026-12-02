@@ -9,7 +9,8 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 上的 ArmPi Debug Studio。平台已于 2026-11-28 **冻结**（ADR-0007）；这些探针保留为
 参考部署，不再安装到新主机。
 
-> 状态：**已部署（遗留参考）** — v0.1.0（2026-12-01）。机器人侧的四层防护（15 s
+> 状态：**Runtime Ops 已部署（遗留参考）；Engineering Ops M1.2 已实现，等待最终
+> 独立复审** — v0.1.0 + Engineering Ops M1（未发布，2026-12-02）。机器人侧的四层防护（15 s
 > 硬件看门狗、30 s 健康巡检、重启策略、OOM 保护）已安装并逐项验证；笔记本侧
 > Studio 看护已安装并跑通“重启/拒绝重启”两条分支。只读网关的相机 stale 重启与
 > `/dev/rrc` 等待于 2026-11-27 加入，仅有离线/静态测试，尚未在机器人上观察到。
@@ -20,6 +21,8 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 > 平台于 2026-11-28 冻结（ADR-0007）后，ArmPi 探针部署已标记为**遗留**。
 > **看门狗尚未在真实卡死中自动触发过**——装机当天没有复现事故，所以这里是
 > “按设计可用”，不是“已经救过一次场”。
+> **Engineering Ops M1.2** 在 `engineering/` 下新增主机侧、只读的发现、审计、技术债
+> 与报告能力；不安装到机器人，尚未完成独立 QA，也不整改任何仓库。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 本仓库**不发送任何运动命令**，不拥有相机/串口/总线设备，也不替代急停。
@@ -132,6 +135,12 @@ tail -f ~/.local/state/armpi-studio/watchdog.log
 bash scripts/check_repo_gate.sh
 ```
 
+Engineering Ops 门禁（主机侧、离线测试，同样不接触机器人）：
+
+```bash
+bash scripts/check_engineering_gate.sh
+```
+
 完整验证记录：[docs/VERIFICATION.md](docs/VERIFICATION.md)；结论与未验证项见
 [ACCEPTANCE.md](ACCEPTANCE.md)。
 
@@ -152,10 +161,14 @@ bash scripts/check_repo_gate.sh
 capability.yaml  组织准入清单：layer ops、无硬件访问、motion_authority: none
 robot/    机器人侧：健康巡检（Python，仅标准库）、service/timer、安装器
 studio/   笔记本侧：Studio 后端看护、systemd user 单元、安装器
-docs/     事故记录、架构、运维手册、验证记录
+engineering/  主机侧、只读的 Engineering Ops（发现、审计、技术债、报告）
+configs/  engineering.yaml（注册表、目标模式、分析器配置）
+schemas/  仓库内 Finding/Debt/Inventory/Scan/Health/Gate Schema
+docs/     事故记录、架构、运维手册、验证记录、engineering-ops
 evidence/ 事故当时的 journal 摘录与验证输出（已脱敏）
 tests/    巡检决策逻辑的单元测试（不接触机器人）
-scripts/  CI 同款仓库门禁
+tests_engineering/  Engineering Ops 的离线测试（不写目标仓库）
+scripts/  仓库门禁（Runtime Ops 与 Engineering Ops 各一套）
 ```
 
 ## 7. 证据
@@ -166,7 +179,28 @@ scripts/  CI 同款仓库门禁
 - [`evidence/20261124/`](evidence/20261124/README.md) — journal 摘录与命令输出
 - [`ACCEPTANCE.md`](ACCEPTANCE.md) — 验收结论与未验证项
 
-## 8. 许可
+## 8. Engineering Ops（M1.2）
+
+Engineering Ops 是本仓库的第二条能力主线。Runtime Ops（`robot/`、`studio/`）
+不变。Engineering Ops 只在主机侧运行：发现生态资产、执行只读静态分析、标准化
+Finding、登记技术债、冻结 Audit Manifest 并生成健康报告。它不加入 DDS、不打开
+设备、不发送运动、不修改其他仓库、不删除 worktree、不启用定时工作流。
+
+```bash
+cd ~/jcheng/jcheng-ops
+python3 -m engineering discover
+python3 -m engineering audit --online
+python3 -m engineering debt import-audit --online
+python3 -m engineering health --scan ~/.local/state/jcheng/engineering/<scan>/scan.json
+```
+
+四种审计基线为 `remote-default`（默认）、`cached-default`（显式标记缓存与新鲜度）、
+`locked-baseline`（生态锁组合）和 `worktree`（显式本地状态）。分析器缺失或扫描
+不完整会报告 `partial`/`Unknown`，绝不当作通过。M1.2 状态与限制见
+[`docs/engineering-ops/M0-DECISIONS.md`](docs/engineering-ops/M0-DECISIONS.md) 与
+[`docs/engineering-ops/METRICS.md`](docs/engineering-ops/METRICS.md)。
+
+## 9. 许可
 
 **pending。** 本仓库与 JCHENG-Robotics 其他仓库一致，暂不附带 `LICENSE`；
 审查状态见 [`LICENSE-REVIEW.md`](LICENSE-REVIEW.md)。代码只依赖 Python 标准库、

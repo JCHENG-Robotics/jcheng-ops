@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+reports/engineering/
+*.egg-info/
+engineering/technical_debt/*.lock

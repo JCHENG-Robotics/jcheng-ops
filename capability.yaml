@@ -81,9 +81,37 @@ safety:
   - The guards are not an emergency stop and do not read the arm's physical
     state.
 
+engineering_ops:
+  host: developer workstation or CI (never the robot)
+  plane: engineering-evidence
+  status: m1.2-implemented-pending-final-review
+  responsibilities:
+    - discover ecosystem repositories and development worktrees
+    - freeze an Audit Manifest before every scan
+    - run read-only source and documentation analyzers
+    - standardise findings and track technical debt
+    - import and revalidate independently verified historical findings
+    - generate JSON and Markdown health reports and compare snapshots
+  forbidden:
+    - modifying another repository, its contracts or its lock
+    - deleting worktrees, branches or uncommitted work
+    - auto-remediation, auto-merge or dependency upgrades
+    - joining DDS, opening a device or sending motion
+    - enabling a scheduled workflow without separate approval
+  hardware_access: none
+  motion_authority: none
+  network: offline-by-default; optional read-only GitHub API
+
 verification:
-  unit_tests: 5
+  unit_tests: 9
   repo_gate: passed (scripts/check_repo_gate.sh, required check ops-gate)
+  engineering_gate: >-
+    passed 2026-12-02 (scripts/check_engineering_gate.sh; 97 offline tests)
+  engineering_audit: >-
+    five-pilot remote-default baseline 2026-12-02: 4 complete / 1 partial
+    (jcheng-studio has no frozen tsc); 107 findings; 11 verified audit items
+    imported (8 Currently Confirmed, 3 Needs Revalidation); trusted Docker
+    reproduction; output root outside the workspace
   robot_install: >-
     passed 2026-11-24 (RuntimeWatchdogUSec=15s, PID 1 holds /dev/watchdog0,
     health timer active, status summary=ok, actions=[])

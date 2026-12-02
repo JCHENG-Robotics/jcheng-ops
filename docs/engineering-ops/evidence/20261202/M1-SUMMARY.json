@@ -1,0 +1,418 @@
+{
+  "architecture": {
+    "open": 25,
+    "waived": 1
+  },
+  "audit_import": {
+    "batch_set_sha256": "sha256:b30c98899547f6f517cefc1aa3365b38a69052677e54d5ef0e0a51b585c44165",
+    "by_revalidation": {
+      "Currently Confirmed": 8,
+      "Needs Revalidation": 3
+    },
+    "m0_reference": 1191,
+    "progress_recorded": 962,
+    "raw_findings_at_import": 1240,
+    "repro_run": {
+      "attempted": true,
+      "results": {
+        "LRN-001": {
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
+        },
+        "LRN-002": {
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
+        },
+        "SYS-001": {
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
+        },
+        "SYS-002": {
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
+        },
+        "SYS-003": {
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
+        },
+        "SYS-004": {
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
+        },
+        "SYS-005": {
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
+        },
+        "TLP-001": {
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "failed expected tests: test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "failed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
+        },
+        "TLP-002": {
+          "duration_ms": 9245,
+          "executed_script_sha256": "sha256:8441466527e758a638f461a1efdb34082ec5ca64ec82efe00bd120bf5bdc801a",
+          "exit_code": 1,
+          "image_id": "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f",
+          "reason": "all pre-registered tests passed",
+          "runner": "docker",
+          "runner_version": "29.9.3",
+          "script_sha256": "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735",
+          "status": "passed",
+          "verification_sha256": "sha256:ac89b8c19849860f2840e71f62185398d86d662e9c9a119afbabaedc13d0b7d9"
+        }
+      }
+    },
+    "source": "~/JCHENG-AUDIT/2026-11-30",
+    "verified_imported": 11
+  },
+  "contracts": {
+    "lock_check": true,
+    "manifest_counts": {
+      "legacy": 3,
+      "missing": 5,
+      "total": 16,
+      "v1_invalid": 1,
+      "v1_valid": 7
+    }
+  },
+  "debt": {
+    "by_revalidation": {
+      "Currently Confirmed": 8,
+      "Needs Revalidation": 3
+    },
+    "by_severity": {
+      "Critical": 2,
+      "High": 7,
+      "Medium": 2
+    },
+    "by_status": {
+      "Confirmed": 8,
+      "Discovered": 3
+    },
+    "imported_audit_items": 11,
+    "total": 11
+  },
+  "gate": {
+    "complete_source": {
+      "existing_findings": 2,
+      "exit_code": 0,
+      "new_findings": 0,
+      "result": "pass"
+    },
+    "mixed_baseline": {
+      "exit_code": 3,
+      "reasons": [
+        "baseline mixes a frozen source scan with a worktree diagnostic"
+      ],
+      "result": "unknown"
+    }
+  },
+  "generated_at": "2026-12-02",
+  "limitations": [
+    "studio TypeScript unavailable on a frozen tree; five-pilot scan is partial",
+    "architecture and contracts remain worktree diagnostics; mixed baseline is not gate-eligible",
+    "TLP-001 reproduction fails under the Python 3.10 image fixture; STD-001/002 need a studio runner",
+    "no coverage history, flaky tracking, dependency graph or cleanup candidates",
+    "no schedule, dashboard, database, composite score or automatic remediation"
+  ],
+  "phase": "M1.2",
+  "qa_reports": [
+    "docs/engineering-ops/M1.1-QA-REPORT.md",
+    "docs/engineering-ops/M1.2-QA-REPORT.md"
+  ],
+  "scan": {
+    "changed_only": false,
+    "evidence": {
+      "config_hash": "sha256:186c41aad20c4ed07bbd899704e06a6be43ed99888840eae10a81e700b711ee7",
+      "fingerprint_version": "v2",
+      "manifest_degraded": false,
+      "policy_hash": "sha256:4efac5a9b91914ca1933de5d8c5a41bb21f30e2f46dbc4d75a5125243fe094b8",
+      "rules_version": "m1.2",
+      "waiver_sha256": "sha256:40f0c6a8170a3338cac0b02bb5eca1a67931271b47d913b1a7c40aa3dd279840"
+    },
+    "findings_by_severity": {
+      "High": 4,
+      "Low": 51,
+      "Medium": 52
+    },
+    "findings_total": 107,
+    "fingerprint_versions": {
+      "v2": 107
+    },
+    "manifest_id": "sha256:0140cfcc0dec348c963f6a50e",
+    "mode": "remote-default",
+    "repositories": [
+      {
+        "analyzers": [
+          {
+            "analyzer": "python-flake8",
+            "findings": 35,
+            "status": "complete"
+          },
+          {
+            "analyzer": "cpp-cppcheck",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "typescript-tsc",
+            "findings": 0,
+            "status": "unavailable"
+          },
+          {
+            "analyzer": "shell-bash",
+            "findings": 0,
+            "status": "complete"
+          },
+          {
+            "analyzer": "docs",
+            "findings": 1,
+            "status": "complete"
+          }
+        ],
+        "commit": "f06a631e19c0a934a904bdbc183d5d970fc83a49",
+        "files_applicable": 173,
+        "files_failed": 0,
+        "files_succeeded": 120,
+        "repo": "jcheng-studio",
+        "status": "partial"
+      },
+      {
+        "analyzers": [
+          {
+            "analyzer": "python-flake8",
+            "findings": 20,
+            "status": "complete"
+          },
+          {
+            "analyzer": "cpp-cppcheck",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "typescript-tsc",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "shell-bash",
+            "findings": 0,
+            "status": "complete"
+          },
+          {
+            "analyzer": "docs",
+            "findings": 1,
+            "status": "complete"
+          }
+        ],
+        "commit": "9181f98a2292f219e47a7888114cdd3cb100ec57",
+        "files_applicable": 55,
+        "files_failed": 0,
+        "files_succeeded": 55,
+        "repo": "jcheng-applications",
+        "status": "complete"
+      },
+      {
+        "analyzers": [
+          {
+            "analyzer": "python-flake8",
+            "findings": 15,
+            "status": "complete"
+          },
+          {
+            "analyzer": "cpp-cppcheck",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "typescript-tsc",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "shell-bash",
+            "findings": 0,
+            "status": "complete"
+          },
+          {
+            "analyzer": "docs",
+            "findings": 2,
+            "status": "complete"
+          }
+        ],
+        "commit": "738a3ff569942bfc56a5724aa30ee232e37d0190",
+        "files_applicable": 73,
+        "files_failed": 0,
+        "files_succeeded": 73,
+        "repo": "jcheng-learning",
+        "status": "complete"
+      },
+      {
+        "analyzers": [
+          {
+            "analyzer": "python-flake8",
+            "findings": 31,
+            "status": "complete"
+          },
+          {
+            "analyzer": "cpp-cppcheck",
+            "findings": 0,
+            "status": "complete"
+          },
+          {
+            "analyzer": "typescript-tsc",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "shell-bash",
+            "findings": 0,
+            "status": "complete"
+          },
+          {
+            "analyzer": "docs",
+            "findings": 0,
+            "status": "complete"
+          }
+        ],
+        "commit": "529a1caee881f64cd0c2a0cff20a26e0002c3d84",
+        "files_applicable": 199,
+        "files_failed": 0,
+        "files_succeeded": 199,
+        "repo": "jcheng-system",
+        "status": "complete"
+      },
+      {
+        "analyzers": [
+          {
+            "analyzer": "python-flake8",
+            "findings": 2,
+            "status": "complete"
+          },
+          {
+            "analyzer": "cpp-cppcheck",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "typescript-tsc",
+            "findings": 0,
+            "status": "not_applicable"
+          },
+          {
+            "analyzer": "shell-bash",
+            "findings": 0,
+            "status": "complete"
+          },
+          {
+            "analyzer": "docs",
+            "findings": 0,
+            "status": "complete"
+          }
+        ],
+        "commit": "3c31994e8755f4a7f5f80c03a5bf45a90b327f58",
+        "files_applicable": 25,
+        "files_failed": 0,
+        "files_succeeded": 25,
+        "repo": "jcheng-interfaces",
+        "status": "complete"
+      }
+    ],
+    "scan_id": "sha256:6981bc02c5b35a8c4797eca68",
+    "status": "partial",
+    "target_ref": "origin/main"
+  },
+  "schema_version": "m1.2-evidence-summary.v1",
+  "status": {
+    "acceptance": "pending_final_independent_review",
+    "evidence_confirmed": "8_of_11_currently_confirmed",
+    "implementation": "complete_for_m1.2_scope",
+    "m2_started": false,
+    "runtime_ops_tests": "9_passed",
+    "scan": "partial",
+    "tests": "97_passed"
+  },
+  "worktrees": {
+    "detached": 17,
+    "dirty": 3,
+    "duplicates": 0,
+    "linked_worktrees": 174,
+    "main_checkouts": 16,
+    "nested_worktrees": 90,
+    "outside_approved_root": 92,
+    "recommendations": [
+      "keep (active)",
+      "review and relocate (worktree is outside the approved root)"
+    ],
+    "root_worktrees_dir_entries": 73,
+    "states": {
+      "active": 172,
+      "protected": 2
+    },
+    "tmp_paths": 81,
+    "total": 174
+  }
+}

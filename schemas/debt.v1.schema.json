@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/debt.v1.schema.json",
+  "title": "Engineering Ops technical debt item",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version", "debt_id", "debt_key", "title", "source", "status",
+    "severity", "confidence", "priority", "revalidation_status",
+    "description", "impact", "remediation", "effort", "risk", "owner",
+    "first_seen", "last_confirmed", "fingerprints", "locations", "evidence"
+  ],
+  "properties": {
+    "schema_version": {"const": "debt.v1"},
+    "debt_id": {"type": "string", "pattern": "^TD-[0-9]{4}$"},
+    "debt_key": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object",
+      "required": ["repo"],
+      "properties": {"repo": {"type": "string", "minLength": 1}}
+    },
+    "status": {"enum": ["Discovered", "Confirmed", "Planned", "In Progress", "Verification", "Resolved", "Accepted Risk", "Deferred", "False Positive"]},
+    "severity": {"enum": ["Critical", "High", "Medium", "Low", "Info"]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "priority": {"type": "string"},
+    "revalidation_status": {"enum": ["Historical Confirmed", "Currently Confirmed", "Fixed", "Needs Revalidation"]},
+    "description": {"type": "string"},
+    "impact": {"type": "string"},
+    "remediation": {"type": "string"},
+    "effort": {
+      "type": "object",
+      "required": ["size", "estimate_days"],
+      "properties": {
+        "size": {"enum": ["S", "M", "L"]},
+        "estimate_days": {"type": "number", "minimum": 0}
+      }
+    },
+    "risk": {"type": "string"},
+    "owner": {"type": "string"},
+    "first_seen": {"type": "string"},
+    "last_confirmed": {"type": "string"},
+    "fingerprints": {"type": "array", "items": {"type": "string"}},
+    "locations": {"type": "array", "items": {"type": "object"}},
+    "evidence": {"type": "array", "items": {"type": "object"}},
+    "audit_source": {"type": "object"},
+    "repro_tests": {"type": "array", "items": {"type": "object"}},
+    "closed_evidence": {"type": ["object", "null"]},
+    "waiver": {"type": ["object", "null"]}
+  }
+}

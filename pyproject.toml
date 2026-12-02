@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jcheng-engineering-ops"
+version = "0.1.0"
+description = "Host-side, read-only engineering governance for the JCHENG Robotics ecosystem"
+readme = "docs/engineering-ops/README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+engineering = [
+  "PyYAML>=6.0,<7",
+  "jsonschema>=4.0,<5",
+]
+test = [
+  "pytest>=7.4,<9",
+  "PyYAML>=6.0,<7",
+  "jsonschema>=4.0,<5",
+]
+
+[project.scripts]
+jcheng-ops = "engineering.cli:main"
+
+[tool.setuptools]
+packages = ["engineering", "engineering.analyzers"]

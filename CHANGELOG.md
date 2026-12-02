@@ -8,6 +8,63 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **Engineering Ops M1 (2026-12-02)**: a host-side, read-only evidence plane
+  under `engineering/` with a unified `jcheng-ops engineering` CLI:
+  - four explicit audit baselines (`remote-default`, `cached-default`,
+    `locked-baseline`, `worktree`) and a frozen `audit-manifest.json`;
+  - ecosystem and worktree discovery, including policy findings for worktrees
+    outside `<workspace>/.worktrees` (no deletion);
+  - read-only adapters for flake8, cppcheck, repository-local `tsc`, `bash -n`,
+    docs and the organization boundary checker;
+  - a stable Finding fingerprint and a Technical Debt registry with lifecycle
+    transitions and provenance;
+  - import of the 11 independently verified historical audit findings, with
+    `Currently Confirmed` / `Needs Revalidation` / `Fixed` / `Historical
+    Confirmed` states (9/2/0/0 at the 2026-12-02 cached baseline);
+  - JSON and Markdown health reports, snapshot comparison and a
+    new-Critical/High-only gate;
+  - repo-local Finding/Debt/Inventory/Scan/Health/Audit-Manifest/Gate schemas;
+  - `scripts/check_engineering_gate.sh` and an `engineering-gate` CI job with
+    offline tests (97 passed on 2026-12-02).
+
+- **Engineering Ops M1.1 — correctness and safety hardening (2026-12-02)**:
+  - bounded, owned run directories under `~/.local/state/jcheng/engineering`;
+    path escape, symlink, existing-directory and concurrent-run protections;
+  - external reproduction is opt-in only, pinned by script SHA-256 and container
+    image ID, and runs with `--network none`, a read-only root filesystem,
+    dropped capabilities and read-only target mounts;
+  - strict JUnit statuses; skipped/missing/error/xfail never count as pass;
+  - fingerprint v2 with an instance key; duplicate findings in one file are no
+    longer collapsed; mixed v1/v2 baselines are not compared;
+  - gate comparability checks (mode, scope, config hash, analyzer versions and
+    coverage, target freshness, completeness, waiver source); severity
+    escalation fails; mixed/partial/changed-only baselines are `unknown`;
+  - changed-only inherits prior findings or marks `not_rescanned`; compare
+    distinguishes new/persisting/not observed/needs revalidation/verified fixed;
+  - per-analyzer coverage with failed files excluded from successes;
+  - no automatic `Fixed` from a missing evidence path; `Resolved` requires
+    closed evidence;
+  - worktree states `protected`/`inactive` with classification basis;
+  - revalidation result: 8 `Currently Confirmed`, 3 `Needs Revalidation`;
+  - 82 offline tests; Runtime Ops remains unchanged.
+
+- **Engineering Ops M1.2 — final hardening (2026-12-02)**:
+  - gate CLI now merges the health snapshot's top-level `finding_index`;
+    complete-source gate passes with existing findings and fails on new High or
+    severity escalation;
+  - scans capture config/policy/rules/tool/fingerprint/target/waiver evidence at
+    scan start; health consumes the scan record, not the current config;
+  - compare requires closure evidence for `Verified Fixed`; removed findings
+    default to Not Observed/Needs Revalidation and reuse gate comparability;
+  - changed-only inheritance validates target commit/mode/freshness, config,
+    policy, rules, tools, fingerprint and coverage;
+  - reproduction hardening: full JUnit IDs, duplicate-name ambiguity, runner
+    exit codes, timeout container cleanup, verification SHA-256, exact expected
+    test set, required image ID and executed-script hash;
+  - registry writes are restricted to the Ops root, reject symlink/business-repo
+    targets and serialize concurrent updates;
+  - 97 offline tests; TLP-001 and studio remain Needs Revalidation.
+
 - Camera-stale restart for the read-only gateway (2026-11-27): the health check
   probes `/aux-camera/status` and restarts `armpi-gateway` after three
   consecutive stale probes (60 s stale, 900 s cooldown by default), under the

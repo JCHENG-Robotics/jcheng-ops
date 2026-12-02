@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/audit-manifest.v1.schema.json",
+  "title": "Engineering Ops frozen audit manifest",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "manifest_id", "created_at", "mode", "ref", "root", "degraded", "notes", "targets"],
+  "properties": {
+    "schema_version": {"const": "audit-manifest.v1"},
+    "manifest_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "mode": {"enum": ["remote-default", "cached-default", "locked-baseline", "worktree"]},
+    "ref": {"type": "string"},
+    "root": {"type": "string"},
+    "degraded": {"type": "boolean"},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repo", "mode", "ref", "commit", "branch", "dirty", "available", "source", "fetched_at", "freshness", "degraded", "reason"],
+        "properties": {
+          "repo": {"type": "string"},
+          "mode": {"enum": ["remote-default", "cached-default", "locked-baseline", "worktree"]},
+          "ref": {"type": "string"},
+          "commit": {"type": ["string", "null"]},
+          "branch": {"type": ["string", "null"]},
+          "dirty": {"type": "boolean"},
+          "available": {"type": "boolean"},
+          "source": {"type": "string"},
+          "fetched_at": {"type": ["string", "null"]},
+          "freshness": {"type": "string"},
+          "degraded": {"type": "boolean"},
+          "reason": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

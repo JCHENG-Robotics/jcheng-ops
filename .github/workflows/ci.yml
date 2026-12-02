@@ -22,3 +22,21 @@ jobs:
       - name: Repository gate
         shell: bash
         run: bash scripts/check_repo_gate.sh
+
+  engineering-gate:
+    name: engineering-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install test dependencies
+        shell: bash
+        run: |
+          python3 -m pip install --quiet \
+            'pytest==8.3.4' 'PyYAML==6.0.2' 'jsonschema==4.23.0' 'flake8==7.0.0' || \
+          python3 -m pip install --user --break-system-packages --quiet \
+            'pytest==8.3.4' 'PyYAML==6.0.2' 'jsonschema==4.23.0' 'flake8==7.0.0'
+      - name: Engineering gate
+        shell: bash
+        run: bash scripts/check_engineering_gate.sh

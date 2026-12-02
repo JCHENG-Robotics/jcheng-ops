@@ -1,0 +1,553 @@
+"""Unified Engineering Ops CLI.
+
+Run from the ecosystem workspace root:
+
+    python3 -m engineering discover
+    python3 -m engineering audit --online
+    python3 -m engineering debt import-audit --online
+
+The CLI never writes to a target repository. Output defaults to an owned run
+directory under ``~/.local/state/jcheng/engineering``, outside every business
+repository.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import traceback
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from . import __version__
+from .analyzers.architecture import ArchitectureAnalyzer
+from .analyzers.contracts import ContractsAnalyzer
+from .audit import create_manifest, prepare_targets, read_scan, run_audit, write_manifest
+from .compare import compare_snapshots
+from .config import EngineeringConfig, load_config
+from .debt import (
+    import_audit,
+    items as debt_items,
+    load_registry,
+    set_status,
+    summary as debt_summary,
+)
+from .discovery import discover
+from .gate import baseline_from_snapshot, evaluate as evaluate_gate
+from .health import build_snapshot
+from .models import DiscoveryResult, HealthSnapshot
+from .run_dir import claim_run_dir
+from .repro import run_trusted_repro
+from .reporting import (
+    render_audit_markdown,
+    render_compare_markdown,
+    render_discovery_markdown,
+    render_gate_markdown,
+    render_health_markdown,
+    write_markdown,
+)
+from .util import EngineeringError, sha256_file, write_json
+
+
+def _workspace_root(config: EngineeringConfig) -> Path:
+    root = config.workspace.root
+    if root.name == "jcheng-ops" and (root.parent / "jcheng-system").is_dir():
+        return root.parent
+    return root
+
+
+def _config(args: argparse.Namespace) -> EngineeringConfig:
+    root = Path(args.root).expanduser().resolve() if getattr(args, "root", None) else None
+    config = load_config(getattr(args, "config", None), root=root)
+    if root is None and config.workspace.root.name == "jcheng-ops":
+        parent = config.workspace.root.parent
+        if (parent / "jcheng-system").is_dir():
+            config.workspace.root = parent
+    return config
+
+
+def _out_dir(config: EngineeringConfig, value: str | None, prefix: str) -> Path:
+    allowed = config.reports_dir.expanduser().resolve()
+    if value:
+        path = Path(value).expanduser()
+        if not path.is_absolute():
+            path = allowed / path
+    else:
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        path = allowed / f"{stamp}-{prefix}"
+    return claim_run_dir(path, allowed, command=prefix)
+
+
+def _save_inventory(config: EngineeringConfig, discovery: DiscoveryResult, out_dir: Path) -> Path:
+    path = out_dir / "inventory.json"
+    write_json(path, discovery.to_dict())
+    write_markdown(out_dir / "discovery.md", render_discovery_markdown(discovery))
+    return path
+
+
+def _analyzer_payload(result: Any) -> dict[str, Any]:
+    return {
+        "schema_version": "analyzer-result.v1",
+        "analyzer": result.analyzer,
+        "version": result.version,
+        "status": result.status,
+        "duration_ms": result.duration_ms,
+        "coverage": result.coverage,
+        "error": result.error,
+        "findings": [finding.to_dict() for finding in result.findings],
+    }
+
+
+def _analyzer_markdown(title: str, result: Any) -> str:
+    lines = [
+        f"# {title}",
+        "",
+        f"- Analyzer: `{result.analyzer}`",
+        f"- Status: **{result.status}**",
+        f"- Findings: {len(result.findings)}",
+        f"- Duration: {result.duration_ms} ms",
+        "",
+    ]
+    if result.error:
+        lines += [f"- Error: {result.error}", ""]
+    if result.findings:
+        lines += ["| Severity | Repository | Rule | File | Message |", "|---|---|---|---|---|"]
+        for finding in result.findings:
+            lines.append(
+                f"| {finding.severity} | {finding.repo} | {finding.rule_id} | "
+                f"{finding.file or '-'} | {finding.message[:160]} |"
+            )
+    return "\n".join(lines) + "\n"
+
+
+def cmd_discover(args: argparse.Namespace) -> int:
+    config = _config(args)
+    discovery = discover(config, include_private=args.include_private)
+    out_dir = _out_dir(config, args.out, "discover")
+    path = _save_inventory(config, discovery, out_dir)
+    print(f"discovered {len(discovery.repos)} repositories; inventory: {path}")
+    print(f"worktrees: {json.dumps(discovery.worktree_summary, sort_keys=True)}")
+    return 0
+
+
+def cmd_audit(args: argparse.Namespace) -> int:
+    config = _config(args)
+    manifest, discovery = create_manifest(
+        config,
+        mode=args.target,
+        repos=args.repo,
+        online=args.online,
+        all_repos=args.all,
+    )
+    out_dir = _out_dir(config, args.out, "audit")
+    _save_inventory(config, discovery, out_dir)
+    write_manifest(manifest, out_dir)
+    previous_scan = None
+    if args.changed_only:
+        if not args.previous_scan:
+            raise EngineeringError(
+                "--changed-only requires --previous-scan with a complete baseline scan",
+                exit_code=2,
+            )
+        previous_scan = read_scan(Path(args.previous_scan).expanduser())
+    scan = run_audit(
+        config,
+        manifest,
+        out_dir,
+        online=args.online,
+        changed_since=args.baseline if args.changed_only else None,
+        previous_scan=previous_scan,
+    )
+    write_markdown(out_dir / "audit.md", render_audit_markdown(scan))
+    print(f"scan {scan.scan_id} status={scan.status} findings={len(scan.findings)}")
+    print(f"report: {out_dir / 'audit.md'}")
+    if manifest.degraded:
+        print("target manifest is degraded; see audit-manifest.json", file=sys.stderr)
+    return 0 if scan.status == "complete" else 3
+
+
+def cmd_architecture(args: argparse.Namespace) -> int:
+    config = _config(args)
+    root = _workspace_root(config)
+    result = ArchitectureAnalyzer().run_ecosystem(root=root, scan_id="architecture", config=config)
+    out_dir = _out_dir(config, args.out, "architecture")
+    write_json(out_dir / "architecture.json", _analyzer_payload(result))
+    write_markdown(
+        out_dir / "architecture.md",
+        _analyzer_markdown("Architecture boundary check (workspace scope)", result),
+    )
+    print(f"architecture status={result.status} findings={len(result.findings)}")
+    print("scope: workspace worktree; the checker is report-only and is not a runtime proof")
+    return 0 if result.status == "complete" else 3
+
+
+def cmd_contracts(args: argparse.Namespace) -> int:
+    config = _config(args)
+    root = _workspace_root(config)
+    result = ContractsAnalyzer().run_ecosystem(root=root, scan_id="contracts", config=config)
+    out_dir = _out_dir(config, args.out, "contracts")
+    write_json(out_dir / "contracts.json", _analyzer_payload(result))
+    write_markdown(
+        out_dir / "contracts.md",
+        _analyzer_markdown("Contract and ecosystem-lock check", result),
+    )
+    print(f"contracts status={result.status} findings={len(result.findings)}")
+    print(f"coverage: {json.dumps(result.coverage, sort_keys=True)}")
+    return 0 if result.status == "complete" else 3
+
+
+def cmd_debt_list(args: argparse.Namespace) -> int:
+    config = _config(args)
+    path = Path(args.registry).expanduser() if args.registry else config.debt_registry
+    registry = load_registry(path)
+    current = debt_items(registry)
+    if args.json:
+        print(json.dumps([item.to_dict() for item in current], indent=2, ensure_ascii=False))
+        return 0
+    summary = debt_summary(registry)
+    print(f"registry: {path}")
+    print(f"total={summary['total']} by_status={summary['by_status']}")
+    print(f"by_revalidation={summary['by_revalidation']}")
+    print("| ID | Status | Severity | Repo | Revalidation | Title |")
+    print("|---|---|---|---|---|---|")
+    for item in current:
+        print(
+            f"| {item.debt_id} | {item.status} | {item.severity} | {item.repo} | "
+            f"{item.revalidation_status} | {item.title[:100]} |"
+        )
+    return 0
+
+
+def cmd_debt_show(args: argparse.Namespace) -> int:
+    config = _config(args)
+    path = Path(args.registry).expanduser() if args.registry else config.debt_registry
+    for item in debt_items(load_registry(path)):
+        if item.debt_id == args.id:
+            print(json.dumps(item.to_dict(), indent=2, ensure_ascii=False))
+            return 0
+    raise EngineeringError(f"unknown debt id {args.id}", exit_code=2)
+
+
+def cmd_debt_import(args: argparse.Namespace) -> int:
+    config = _config(args)
+    audit_dir = Path(args.audit_dir).expanduser() if args.audit_dir else config.audit_dir
+    if audit_dir is None or not audit_dir.is_dir():
+        raise EngineeringError(f"audit directory not found: {audit_dir}", exit_code=3)
+    repos = args.repo or ["jcheng-system", "jcheng-studio", "jcheng-learning", "jcheng-teleop"]
+    manifest, discovery = create_manifest(
+        config,
+        mode=args.target,
+        repos=repos,
+        online=args.online,
+    )
+    out_dir = _out_dir(config, args.out, "debt-import")
+    _save_inventory(config, discovery, out_dir)
+    write_manifest(manifest, out_dir)
+    roots, errors = prepare_targets(config, manifest, out_dir, online=args.online)
+    if errors:
+        print(f"target preparation warnings: {errors}", file=sys.stderr)
+    target_commits = {target.repo: target.commit for target in manifest.targets if target.commit}
+    repro_results = None
+    if args.allow_repro:
+        verification = json.loads(
+            (audit_dir / "reproduction" / "phase3_independent_verification.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        repro_results = run_trusted_repro(
+            audit_dir=audit_dir,
+            target_roots=roots,
+            target_commits=target_commits,
+            verification=verification,
+            trust_path=config.repro_trust,
+            out_dir=out_dir,
+        )
+        print(
+            "reproduction statuses: "
+            + json.dumps(
+                {audit_id: item.get("status") for audit_id, item in sorted(repro_results.items())},
+                sort_keys=True,
+            )
+        )
+    registry, imported = import_audit(
+        config,
+        audit_dir,
+        roots,
+        target_commits=target_commits,
+        registry_path=Path(args.registry).expanduser() if args.registry else None,
+        repro_results=repro_results,
+    )
+    summary = debt_summary(registry)
+    write_json(out_dir / "debt-import.json", {"summary": summary, "items": [item.to_dict() for item in imported]})
+    print(f"imported/revalidated {len(imported)} verified audit findings")
+    print(json.dumps(summary, indent=2, sort_keys=True))
+    if not args.allow_repro:
+        print(
+            "no external reproduction was executed; historical items are marked "
+            "Historical Confirmed, not Currently Confirmed",
+            file=sys.stderr,
+        )
+    return 0
+
+
+def cmd_debt_set_status(args: argparse.Namespace) -> int:
+    config = _config(args)
+    path = Path(args.registry).expanduser() if args.registry else config.debt_registry
+    registry = load_registry(path)
+    closed_evidence = None
+    if args.evidence:
+        evidence_path = Path(args.evidence).expanduser()
+        if not evidence_path.is_file():
+            raise EngineeringError(f"closed evidence not found: {evidence_path}", exit_code=2)
+        closed_evidence = {
+            "path": evidence_path.name,
+            "sha256": sha256_file(evidence_path),
+        }
+    item = set_status(
+        registry,
+        args.id,
+        args.status,
+        path=path,
+        note=args.note or "",
+        closed_evidence=closed_evidence,
+        allowed_root=config.registry_write_root,
+    )
+    print(f"{item.debt_id}: {item.status}")
+    return 0
+
+
+def cmd_health(args: argparse.Namespace) -> int:
+    config = _config(args)
+    scan_path = Path(args.scan).expanduser()
+    if not scan_path.is_file():
+        raise EngineeringError(f"scan not found: {scan_path}", exit_code=2)
+    scan = read_scan(scan_path)
+    inventory_path = Path(args.inventory).expanduser() if args.inventory else scan_path.parent / "inventory.json"
+    if not inventory_path.is_file():
+        raise EngineeringError(f"inventory not found: {inventory_path}", exit_code=2)
+    discovery = DiscoveryResult.from_dict(json.loads(inventory_path.read_text(encoding="utf-8")))
+    registry_path = Path(args.registry).expanduser() if args.registry else config.debt_registry
+    registry = load_registry(registry_path)
+    contracts = None
+    architecture = None
+    root = _workspace_root(config)
+    if args.with_contracts:
+        result = ContractsAnalyzer().run_ecosystem(root=root, scan_id="contracts", config=config)
+        contracts = _analyzer_payload(result)
+    if args.with_architecture:
+        result = ArchitectureAnalyzer().run_ecosystem(root=root, scan_id="architecture", config=config)
+        architecture = _analyzer_payload(result)
+    snapshot = build_snapshot(
+        scan,
+        discovery,
+        registry,
+        contracts=contracts,
+        architecture=architecture,
+        config=config,
+    )
+    out_dir = _out_dir(config, args.out, "health")
+    write_json(out_dir / "health.json", snapshot.to_dict())
+    write_markdown(out_dir / "health.md", render_health_markdown(snapshot))
+    print(f"health snapshot {snapshot.snapshot_id}; report: {out_dir / 'health.md'}")
+    return 0 if scan.status == "complete" else 3
+
+
+def cmd_compare(args: argparse.Namespace) -> int:
+    left = HealthSnapshot.from_dict(json.loads(Path(args.left).read_text(encoding="utf-8")))
+    right = HealthSnapshot.from_dict(json.loads(Path(args.right).read_text(encoding="utf-8")))
+    closures = None
+    if args.closures:
+        closures = json.loads(Path(args.closures).expanduser().read_text(encoding="utf-8"))
+    result = compare_snapshots(left, right, closures=closures)
+    out_dir = _out_dir(_config(args), args.out, "compare")
+    write_json(out_dir / "compare.json", result)
+    write_markdown(out_dir / "compare.md", render_compare_markdown(result))
+    print(
+        f"new={result['findings']['new_count']} "
+        f"not_observed={result['findings']['not_observed_count']} "
+        f"needs_revalidation={result['findings']['needs_revalidation_count']} "
+        f"verified_fixed={result['findings']['verified_fixed_count']} "
+        f"persisting={result['findings']['persisting_count']}"
+    )
+    print(f"report: {out_dir / 'compare.md'}")
+    return 0
+
+
+def _expired_waivers(root: Path) -> list[str]:
+    path = root / ".github" / "boundary-waivers.yaml"
+    if not path.is_file():
+        return []
+    try:
+        import yaml
+    except ImportError:
+        return []
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except Exception:  # noqa: BLE001 - a broken waiver file becomes a gate unknown
+        return ["boundary-waivers.yaml is not parseable"]
+    expired = []
+    for entry in data.get("waivers", []) or []:
+        if not isinstance(entry, dict):
+            continue
+        expires = entry.get("expires")
+        if not expires:
+            continue
+        try:
+            if date.fromisoformat(str(expires)) < date.today():
+                expired.append(str(entry.get("id", "unknown-waiver")))
+        except ValueError:
+            expired.append(f"{entry.get('id', 'unknown-waiver')}: invalid expiry")
+    return expired
+
+
+def cmd_gate(args: argparse.Namespace) -> int:
+    config = _config(args)
+    scan = read_scan(Path(args.scan).expanduser())
+    baseline = None
+    baseline_ref = args.baseline or "none"
+    if args.baseline:
+        baseline_path = Path(args.baseline).expanduser()
+        if not baseline_path.is_file():
+            raise EngineeringError(f"baseline snapshot not found: {baseline_path}", exit_code=2)
+        baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+        if "finding_index" not in baseline or "baseline" not in baseline:
+            raise EngineeringError(
+                "gate baseline must be a health snapshot, not a raw scan",
+                exit_code=2,
+            )
+    result = evaluate_gate(
+        scan,
+        baseline_from_snapshot(baseline) if baseline else None,
+        baseline_ref=baseline_ref,
+        block_severities=tuple(args.block or ("Critical", "High")),
+        expired_waivers=_expired_waivers(_workspace_root(config)),
+    )
+    out_dir = _out_dir(config, args.out, "gate")
+    write_json(out_dir / "gate.json", result.to_dict())
+    write_markdown(out_dir / "gate.md", render_gate_markdown(result))
+    print(f"gate result={result.result} exit={result.exit_code}")
+    return result.exit_code
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    config = _config(args)
+    snapshot = HealthSnapshot.from_dict(json.loads(Path(args.snapshot).read_text(encoding="utf-8")))
+    out_dir = _out_dir(config, args.out, "report")
+    write_markdown(out_dir / "health.md", render_health_markdown(snapshot))
+    print(f"report: {out_dir / 'health.md'}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="jcheng-ops engineering",
+        description="Host-side, read-only engineering governance for the JCHENG ecosystem.",
+    )
+    parser.add_argument("--version", action="version", version=f"engineering {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    def add_common(target: argparse.ArgumentParser) -> None:
+        target.add_argument("--root", help="ecosystem workspace root")
+        target.add_argument("--config", help="path to configs/engineering.yaml")
+        target.add_argument("--out", help="output directory (default: reports/engineering/<timestamp>-<cmd>)")
+
+    discover_parser = sub.add_parser("discover", help="discover repositories and worktrees")
+    add_common(discover_parser)
+    discover_parser.add_argument("--include-private", action="store_true", help="include private copies (default: excluded)")
+    discover_parser.set_defaults(func=cmd_discover)
+
+    audit_parser = sub.add_parser("audit", help="run the read-only source audit")
+    add_common(audit_parser)
+    audit_parser.add_argument("--repo", action="append", help="restrict to a repository (repeatable)")
+    audit_parser.add_argument("--all", action="store_true", help="scan every discovered repository")
+    audit_parser.add_argument("--target", choices=("remote-default", "cached-default", "locked-baseline", "worktree"))
+    audit_parser.add_argument("--online", action="store_true", help="read remote-default SHAs from GitHub")
+    audit_parser.add_argument("--changed-only", action="store_true", help="skip repositories unchanged since --baseline")
+    audit_parser.add_argument("--previous-scan", help="baseline scan.json used to inherit unchanged findings")
+    audit_parser.add_argument("--baseline", default="origin/main", help="baseline ref for --changed-only")
+    audit_parser.set_defaults(func=cmd_audit)
+
+    architecture_parser = sub.add_parser("architecture", help="run the organization boundary checker")
+    add_common(architecture_parser)
+    architecture_parser.set_defaults(func=cmd_architecture)
+
+    contracts_parser = sub.add_parser("contracts", help="check manifests and the ecosystem lock")
+    add_common(contracts_parser)
+    contracts_parser.set_defaults(func=cmd_contracts)
+
+    debt_parser = sub.add_parser("debt", help="technical-debt registry")
+    debt_sub = debt_parser.add_subparsers(dest="debt_command", required=True)
+    debt_list = debt_sub.add_parser("list", help="list registered debt")
+    add_common(debt_list)
+    debt_list.add_argument("--registry")
+    debt_list.add_argument("--json", action="store_true")
+    debt_list.set_defaults(func=cmd_debt_list)
+    debt_show = debt_sub.add_parser("show", help="show one debt item")
+    add_common(debt_show)
+    debt_show.add_argument("id")
+    debt_show.add_argument("--registry")
+    debt_show.set_defaults(func=cmd_debt_show)
+    debt_import = debt_sub.add_parser("import-audit", help="import verified historical findings")
+    add_common(debt_import)
+    debt_import.add_argument("--audit-dir")
+    debt_import.add_argument("--repo", action="append")
+    debt_import.add_argument("--target", choices=("remote-default", "cached-default", "locked-baseline", "worktree"))
+    debt_import.add_argument("--online", action="store_true")
+    debt_import.add_argument("--allow-repro", action="store_true", help="run the trusted isolated reproduction suite")
+    debt_import.add_argument("--registry")
+    debt_import.set_defaults(func=cmd_debt_import)
+    debt_status = debt_sub.add_parser("set-status", help="transition a debt item")
+    add_common(debt_status)
+    debt_status.add_argument("id")
+    debt_status.add_argument("status", choices=("Discovered", "Confirmed", "Planned", "In Progress", "Verification", "Resolved", "Accepted Risk", "Deferred", "False Positive"))
+    debt_status.add_argument("--note")
+    debt_status.add_argument("--evidence", help="closed evidence file (required for Resolved)")
+    debt_status.add_argument("--registry")
+    debt_status.set_defaults(func=cmd_debt_set_status)
+
+    health_parser = sub.add_parser("health", help="build a health snapshot")
+    add_common(health_parser)
+    health_parser.add_argument("--scan", required=True)
+    health_parser.add_argument("--inventory")
+    health_parser.add_argument("--registry")
+    health_parser.add_argument("--with-contracts", action="store_true")
+    health_parser.add_argument("--with-architecture", action="store_true")
+    health_parser.set_defaults(func=cmd_health)
+
+    compare_parser = sub.add_parser("compare", help="compare two health snapshots")
+    add_common(compare_parser)
+    compare_parser.add_argument("--from", dest="left", required=True)
+    compare_parser.add_argument("--to", dest="right", required=True)
+    compare_parser.add_argument("--closures", help="fingerprint -> closure evidence JSON")
+    compare_parser.set_defaults(func=cmd_compare)
+
+    gate_parser = sub.add_parser("gate", help="evaluate new findings against a baseline")
+    add_common(gate_parser)
+    gate_parser.add_argument("--scan", required=True)
+    gate_parser.add_argument("--baseline", help="baseline health snapshot JSON")
+    gate_parser.add_argument("--block", action="append", choices=("Critical", "High", "Medium", "Low", "Info"))
+    gate_parser.set_defaults(func=cmd_gate)
+
+    report_parser = sub.add_parser("report", help="render a health snapshot as Markdown")
+    add_common(report_parser)
+    report_parser.add_argument("--snapshot", required=True)
+    report_parser.set_defaults(func=cmd_report)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.func(args))
+    except EngineeringError as exc:
+        print(f"engineering: {exc}", file=sys.stderr)
+        return exc.exit_code
+    except KeyboardInterrupt:
+        return 130
+    except Exception:  # noqa: BLE001 - CLI boundary
+        traceback.print_exc()
+        return 4
