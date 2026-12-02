@@ -1,0 +1,103 @@
+{
+  "schema_version": "stop-safety-policy-validation.v1",
+  "generated_at": "2026-12-02T07:34:08Z",
+  "scope": {
+    "debt": "TD-0004",
+    "audit": "SYS-004",
+    "blocker": "DB-04",
+    "task": "T03"
+  },
+  "status": "open; risk analysis and policy decision record only; no hardware validation",
+  "source_refs": [
+    {
+      "path": "configs/robots/piper_x/profile.yaml",
+      "claim": "URDF-derived joint limits; simulation-only; no measured workspace/table"
+    },
+    {
+      "path": "ros2_ws/src/jcheng_vendor/jcheng_vendor/piper_control.py",
+      "claim": "R38 warning: firmware clamps joint targets to URDF limits; OOB measured pose pulled to limit"
+    },
+    {
+      "path": "docs/PIPER-EXECUTOR.md#6",
+      "claim": "R38 partially resolved; joint extremes/velocity/gripper unmeasured; profile limits simulation-only"
+    },
+    {
+      "path": "docs/PIPER-EXECUTOR.md#6.1",
+      "claim": "2026-11-29 quick stop was not a hold; arm sagged ~34 deg; raw OOB JointCtrl disabled motors"
+    },
+    {
+      "path": "deploy/piper-cell/evidence/20261129_stop_path_failure/README.md",
+      "claim": "failed stop evidence, resume replay 34.455 deg in 0.6 s, motor disable"
+    },
+    {
+      "path": "e2e/reports/20261201_piper_lease_loss_hold/README.md",
+      "claim": "one in-envelope lease-loss hold run stable; no out-of-envelope/quick-stop/hold-failure validation"
+    },
+    {
+      "path": "deploy/piper-cell/evidence/20261129_r38_calibration/",
+      "claim": "small-range j2/j3/j4 calibration only; extremes unmeasured"
+    },
+    {
+      "path": "PR #114 / d2b4589",
+      "claim": "owner no-gate rationale: OOB is post-stop/sag recovery; gating may worsen sag; design position, not hardware result"
+    }
+  ],
+  "distinctions": {
+    "normal_motion_envelope": "URDF RobotProfile limits + safety supervisor; simulation-only",
+    "device_physical_limits": "not established; joint extremes/torque/brake/collision unmeasured",
+    "stop_hold_target": "measured pose; may be OOB after sag; no approved send/block/clamp/quick-stop rule",
+    "fault_degradation": "quick stop/e-stop partially known; sag and resume replay observed; not safe by default"
+  },
+  "options": [
+    {
+      "id": "A",
+      "name": "block out-of-envelope hold",
+      "status": "not approved",
+      "risk": "may leave arm unheld and allow more sag"
+    },
+    {
+      "id": "B",
+      "name": "send measured out-of-envelope hold",
+      "status": "current #114 behavior, not validated",
+      "risk": "firmware may pull to limit or disable motors"
+    },
+    {
+      "id": "C",
+      "name": "clamp to profile limit",
+      "status": "not approved",
+      "risk": "deliberately commands motion toward a limit"
+    },
+    {
+      "id": "D",
+      "name": "quick stop after hold failure",
+      "status": "not approved as new policy",
+      "risk": "2026-11-29 quick stop caused sag/EMERGENCY_STOP"
+    }
+  ],
+  "decision": {
+    "restore_envelope_gate": false,
+    "owner_no_gate_is_safety_validation": false,
+    "add_quick_stop_on_hold_failure": false,
+    "sys004_status": "incomplete",
+    "td0004_status": "Confirmed / Currently Confirmed; not Resolved",
+    "db04_status": "open",
+    "deployment_ready": false,
+    "note": "SYS-003 follow-up reports no fallback attempted on hold failure; the fallback policy question is deferred here."
+  },
+  "hardware_acceptance_conditions": [
+    "controlled cell, power cutoff, external E-stop, operator support, firmware version recorded",
+    "joint-extreme and boundary characterization with bounded slow targets and bus/state logging",
+    "post-stop/sag out-of-envelope comparison of block/send/clamp/quick-stop with position/current/temperature evidence",
+    "stop latency, hold stability, feedback-loss and hold-failure fault paths",
+    "independent safety review of degradation policy, envelope margins and hold target rules",
+    "repeatability across joints/runs; evidence publication and residual limits"
+  ],
+  "linked_prs": [
+    114,
+    123
+  ],
+  "notes": [
+    "No physical stop policy is changed by this record.",
+    "CI/mock tests are not hardware safety validation."
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "schema_version": "wave-b1-stage.v1",
+  "generated_at": "2026-12-02T07:36:19Z",
+  "wave": "B1",
+  "status": "T06 merged at 7500853 and post-merge verified; T03 #114 queue-merged at 7e5bd41; SYS-003 BQA follow-up PR #123 open; SYS-004 unvalidated/DB-04 open",
+  "scope": [
+    "T03/SYS-003/TD-0003",
+    "T03/SYS-004/TD-0004",
+    "T06/LRN-001/TD-0008",
+    "T06/LRN-002/TD-0009"
+  ],
+  "tasks": {
+    "T03": {
+      "repository": "jcheng-system",
+      "base_sha": "1efc509390c229fa3df357edfe15a985f7fc0f04",
+      "branch": "fix/sys003-sys004-stop-envelope-20261202",
+      "head_sha": "6a8d804ef89273e17b9b97f4f8804620e842cbeb",
+      "pr": 114,
+      "pr_url": "https://github.com/JCHENG-Robotics/jcheng-system/pull/114",
+      "debt_ids": [
+        "TD-0003",
+        "TD-0004"
+      ],
+      "audit_ids": [
+        "SYS-003",
+        "SYS-004"
+      ],
+      "red": {
+        "failed": 5,
+        "passed": 8,
+        "evidence": "T03-BQA-prefix-7e5bd41.txt",
+        "note": "BQA test set on merged main before follow-up; original envelope test set was 9 failed/3 passed on 1efc509"
+      },
+      "green": {
+        "targeted_passed": 13,
+        "targeted_evidence": "T03-BQA-followup-targeted.txt",
+        "full_passed": 508,
+        "full_evidence": "T03-BQA-followup-full.txt",
+        "existing_regressions_passed": 67
+      },
+      "repo_gate": "ok",
+      "static": {
+        "f_e9": "clean",
+        "c901": "pre-existing _run complexity 18",
+        "evidence": "T03-BQA-followup-static.txt"
+      },
+      "ops_scan": {
+        "baseline_scan_id": "sha256:66bdf757a50be9057b54cce81",
+        "branch_scan_id": "sha256:ebd07129a613d39a9a0876746",
+        "system_findings_base": 37,
+        "system_findings_branch": 37,
+        "new_system_findings": 0
+      },
+      "ci": {
+        "status": "success",
+        "pr": 123,
+        "push_run": 46833476119,
+        "pull_request_run": 46833614173,
+        "jobs_total": 6,
+        "jobs_passed": 6,
+        "ros_jobs": [
+          "m5-mock",
+          "m5-vendor"
+        ]
+      },
+      "software_remediation": "candidate complete offline",
+      "offline_verification": "branch pass; merge pending",
+      "hardware_validation": "pending",
+      "deployment_eligibility": "not eligible",
+      "residual_risks": [
+        "physical_stop unverified",
+        "SYS-004 no-gate behavior unvalidated; out-of-envelope target still sent",
+        "quick stop may drop position hold; hold-failure fallback policy deferred",
+        "real stop latency/hold/firmware unverified (DB-03/DB-04)"
+      ],
+      "rollback": "revert PR #123 commit e46409e for SYS-003 QA fixes; SYS-004 policy remains unchanged; no public contract/schema change",
+      "post_verification_main": "ff709c65c9a3738a30c218f6d59ac1ef17ac583f",
+      "note": "system main advanced after T03 verification; open PR must be refreshed before merge",
+      "commits": [
+        "019a059",
+        "d2b4589",
+        "6a8d804 (merged as 7e5bd41)",
+        "73c57b8 -> follow-up e46409e"
+      ],
+      "initial_verified_head": "019a059",
+      "repo_gate_evidence": "T03-BQA-followup-gate.txt",
+      "sys003": "BQA-01/02/03 fixed in follow-up PR #123: window/feedback-loss state, per-request authority outputs, no new quick-stop-on-hold-failure policy",
+      "sys004": "NOT implemented/validated; #114 merged with owner no-gate behavior; policy report STOP-SAFETY-POLICY-VALIDATION; DB-04 open",
+      "merged": true,
+      "merge_sha": "7e5bd4122ca0bc3ed0cf33d2d10a7cbfdb16588f",
+      "followup": {
+        "pr": 123,
+        "url": "https://github.com/JCHENG-Robotics/jcheng-system/pull/123",
+        "branch": "fix/sys003-stop-reporting-bqa-20261202",
+        "base_sha": "7e5bd4122ca0bc3ed0cf33d2d10a7cbfdb16588f",
+        "head_sha": "e46409e",
+        "status": "open"
+      },
+      "policy_validation": "STOP-SAFETY-POLICY-VALIDATION.md/.json"
+    },
+    "T06": {
+      "repository": "jcheng-learning",
+      "base_sha": "dbd3dc971cf413399d11247dc4ea248b5041864f",
+      "branch": "fix/lrn001-lrn002-path-boundary-20261202",
+      "head_sha": "02932ea86f0319406428c7032e925cb799b89309",
+      "pr": 21,
+      "pr_url": "https://github.com/JCHENG-Robotics/jcheng-learning/pull/21",
+      "debt_ids": [
+        "TD-0008",
+        "TD-0009"
+      ],
+      "audit_ids": [
+        "LRN-001",
+        "LRN-002"
+      ],
+      "red": {
+        "failed": 10,
+        "passed": 1,
+        "evidence": "T06-prefix-tests-dbd3dc9.txt"
+      },
+      "green": {
+        "targeted_passed": 11,
+        "targeted_evidence": "T06-targeted-after.txt",
+        "native_validate_passed": 34,
+        "full_passed": 177,
+        "full_evidence": "T06-repo-gate.txt"
+      },
+      "repo_gate": "ok",
+      "static": {
+        "f_e9": "pre-existing F401/F841 in validate/engine.py",
+        "c901": "_check_episode 80 (base 82); _check_provenance 22 (same)",
+        "evidence": "T06-static-f-e9.txt"
+      },
+      "ops_scan": {
+        "baseline_scan_id": "sha256:999653ae88cc76e44da288157",
+        "branch_scan_id": "sha256:d23650043a31205a1531d93a2",
+        "learning_findings_base": 18,
+        "learning_findings_branch": 18,
+        "new_rules_or_locations": 0,
+        "note": "one C901 fingerprint changed because _check_episode complexity moved 82->80; same rule/file/function, complexity decrease"
+      },
+      "ci": {
+        "run": 46829855190,
+        "status": "success",
+        "jobs": [
+          "learning-gate",
+          "ros-jazzy"
+        ],
+        "jobs_passed": 2,
+        "jobs_total": 2,
+        "ros_job": "ros-jazzy"
+      },
+      "software_remediation": "candidate complete offline",
+      "offline_verification": "merged-main pass (7500853)",
+      "hardware_validation": "not required for path-boundary fix",
+      "deployment_eligibility": "n/a (no hardware path); merged",
+      "residual_risks": [
+        "TOCTOU between check and open by a local writer remains; static escapes rejected",
+        "dataset tree contents remain untrusted; no OS-level sandbox"
+      ],
+      "rollback": "revert 7500853; helper internal, no dataset format/API change",
+      "merged": true,
+      "merge_sha": "75008535fcd03291d6f0e0d7275cdec7a2d46e09",
+      "post_merge": {
+        "targeted_passed": 11,
+        "targeted_evidence": "T06-merged-main-targeted.txt",
+        "full_passed": 188,
+        "full_evidence": "T06-merged-main-gate.txt",
+        "repo_gate": "ok",
+        "ops_scan_id": "sha256:ca814b6a7f4606fd476b8a684",
+        "ops_findings": 19,
+        "ci_push_run": 46831094453,
+        "ci_merge_group_run": 46830557679,
+        "ci_jobs_passed": 2,
+        "ci_jobs_total": 2,
+        "note": "one new F401 from unrelated #22 test; C901 fingerprint 82->80 same function"
+      }
+    }
+  },
+  "debt_lifecycle": {
+    "TD-0003": {
+      "status": "Confirmed",
+      "revalidation_status": "Currently Confirmed",
+      "resolved": false,
+      "note": "SYS-003 reporting candidate in PR #123"
+    },
+    "TD-0004": {
+      "status": "Confirmed",
+      "revalidation_status": "Currently Confirmed",
+      "resolved": false,
+      "note": "SYS-004 unvalidated; policy validation open"
+    },
+    "TD-0008": {
+      "status": "Confirmed",
+      "revalidation_status": "Currently Confirmed",
+      "resolved": false
+    },
+    "TD-0009": {
+      "status": "Confirmed",
+      "revalidation_status": "Currently Confirmed",
+      "resolved": false
+    }
+  },
+  "deployment_blockers": {
+    "DB-01": {
+      "status": "open",
+      "title": "SocketCAN kernel receive timestamp/backlog"
+    },
+    "DB-02": {
+      "status": "open",
+      "title": "real CAN jitter/loss/disconnect/stability"
+    },
+    "DB-03": {
+      "status": "open",
+      "title": "real stop latency/hold/firmware behavior"
+    },
+    "DB-04": {
+      "status": "open",
+      "title": "stop failure and out-of-envelope holding"
+    }
+  },
+  "scope_discipline": {
+    "auto_merge": false,
+    "auto_debt_close": false,
+    "hardware_access": false,
+    "deployment": false,
+    "motion_commands": false,
+    "worktree_cleanup": false,
+    "scheduled_workflows": false,
+    "wave_c_d": false,
+    "engineering_ops_m2": false,
+    "t04_t05_t07": false
+  },
+  "evidence": {
+    "report": "WAVE-B1-STAGE-REPORT.md",
+    "ci": "WAVE-B1-CI.txt",
+    "files": {
+      "T03-prefix-tests-7d696fd.txt": "sha256:35af3195306aa807fd94fa06f5c61298381f6727fa6ca8d644d4a7b2684e7b0d",
+      "T03-targeted-after.txt": "sha256:e9df5468069e78664b22c2f929f5f1a7f2d744bebe2abdeb5d80e1d0aebeae83",
+      "T03-full-after.txt": "sha256:8313c9265fda0a359545b7724ee05a32508bc33cb41c70472e723c6016bf9c94",
+      "T03-repo-gate.txt": "sha256:99a148c44e30e9979ab1f6dc83ceadc12e0fcfb1531dd9afb5d686bc636d8a4a",
+      "T03-static-f-e9.txt": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "T06-prefix-tests-dbd3dc9.txt": "sha256:68644b3a23ee2d955667769bbaaf189b00e9a350b34b91e34b95ae6789634395",
+      "T06-targeted-after.txt": "sha256:549eb36bd17fc1d9f75b26ff95107782b74ab21ef0ff2a32c4a8d29afa8b3d03",
+      "T06-repo-gate.txt": "sha256:913d2e72b7cecbe28b26abc75be8016e0349bd057ab05b8c580622238450a96b",
+      "T06-static-f-e9.txt": "sha256:a737480b9b166777ed15716cbe40f402aa5f5efdc47a56ad8dc64bf883ab10db",
+      "WAVE-B1-CI.txt": "sha256:8a84391d805f7da1f440f28860a7570f4766de04f283eaac088a587ba2a8aa6c",
+      "T06-merged-main-targeted.txt": "sha256:f4314955aef6fe69f374b44521b2a62e444faed967e33ebae372b4758bdf2d1c",
+      "T06-merged-main-gate.txt": "sha256:51c56671bdbe40b278f2148f0320c8fddcee10ae152c7a902c12c161cc1c29ec",
+      "T03-targeted-after-user-edit.txt": "sha256:3b33f0c9fb7c76893fa76a145734c2dee80ebbff3314b13c5545b337956d558c",
+      "T03-full-after-user-edit.txt": "sha256:c92ec9f919909038b179a6269021aa60be5ef3c363c68e4845ec4cc5db5ac942",
+      "T03-repo-gate-user-edit.txt": "sha256:99a148c44e30e9979ab1f6dc83ceadc12e0fcfb1531dd9afb5d686bc636d8a4a",
+      "T03-static-f-e9-user-edit.txt": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "T03-targeted-after-merge-update.txt": "sha256:9456fa5c5cd4b4d610c867be05194abbab20a32b1be1be06442a9ea6cfeba46f",
+      "T03-full-after-merge-update.txt": "sha256:70c296b9c0f9a3681d9e58556f341424b383edef3b5ab69ad767e298b9e265e9",
+      "T03-repo-gate-after-merge-update.txt": "sha256:99a148c44e30e9979ab1f6dc83ceadc12e0fcfb1531dd9afb5d686bc636d8a4a",
+      "T03-BQA-prefix-7e5bd41.txt": "sha256:9cb77b7ba4ee2fc44a94456b06b30bb544d876e3966e9d14fd181ebdb0a88a48",
+      "T03-BQA-followup-targeted.txt": "sha256:ef87e8bb09671cc2d2b5769659fc4b63280c86428c5229b14f5e515ff0570707",
+      "T03-BQA-followup-full.txt": "sha256:0993b675f15bae96dbc56141cd14e86d472a1ef9321795d7d0726fd6d73b6c3c",
+      "T03-BQA-followup-gate.txt": "sha256:99a148c44e30e9979ab1f6dc83ceadc12e0fcfb1531dd9afb5d686bc636d8a4a",
+      "T03-BQA-followup-static.txt": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "STOP-SAFETY-POLICY-VALIDATION.md": "sha256:72f920552f04756a36212850f5afd28b264b3eb868aa44cde704eeeaed5c8f4a",
+      "STOP-SAFETY-POLICY-VALIDATION.json": "sha256:8b3aa8306cd8bde33b0a7e382af704fe0964bcf5a691b6aadc18a00db3068399",
+      "RESIDUAL-RISK-TOCTOU-DATASET.md": "sha256:61cbf545eba59715ae1ae39f9d24d30295131c4116e037a764e83064f925c436"
+    }
+  },
+  "residual_risks": [
+    {
+      "id": "TOCTOU-DATASET",
+      "title": "dataset member check-to-open race",
+      "linked_debts": [
+        "TD-0008",
+        "TD-0009"
+      ],
+      "status": "open residual risk",
+      "applicable": "dataset root writable by an untrusted process during verification/read",
+      "not_claimed": "defense against all concurrent filesystem attacks",
+      "evidence": "RESIDUAL-RISK-TOCTOU-DATASET.md"
+    }
+  ]
+}

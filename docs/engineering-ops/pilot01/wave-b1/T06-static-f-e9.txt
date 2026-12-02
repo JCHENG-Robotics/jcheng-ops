@@ -1,0 +1,2 @@
+src/jcheng_learning/validate/engine.py:26:1: F401 '..native.writer._profile_sha256' imported but unused
+src/jcheng_learning/validate/engine.py:440:9: F841 local variable 'truth_source' is assigned to but never used
