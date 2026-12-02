@@ -430,23 +430,38 @@ def test_compare_requires_closure_evidence_for_verified_fixed(repo_factory, tmp_
     no_closure = compare_snapshots(left, right)
     assert no_closure["findings"]["verified_fixed_count"] == 0
     assert no_closure["findings"]["needs_revalidation_count"] >= 1
-    closure = {
+    target = right.baseline["repos"]["repo-a"]
+    trusted = {
         fingerprint: {
+            "repo": "repo-a",
+            "target_commit": target,
+            "scope": "repo-a finding",
             "kind": "reproduction",
-            "target_commit": right.baseline["repos"]["repo-a"],
-            "sha256": "sha256:" + "a" * 64,
+            "evidence_path": "evidence.txt",
+            "evidence_sha256": "sha256:" + "a" * 64,
+            "approval": {
+                "reviewer": "qa",
+                "review_id": "r1",
+                "decision": "approved",
+            },
         }
     }
-    with_closure = compare_snapshots(left, right, closures=closure)
-    assert with_closure["findings"]["verified_fixed_count"] == 1
+    closure = {fingerprint: {"note": "reference only"}}
+    with_closure = compare_snapshots(
+        left, right, closures=closure, trusted_index=trusted
+    )
+    assert with_closure["findings"]["verified_fixed_count"] == 0
+    no_index = compare_snapshots(left, right, closures=closure)
+    assert no_index["findings"]["verified_fixed_count"] == 0
     wrong_target = {
-        fingerprint: {
-            "kind": "reproduction",
-            "target_commit": "deadbeef",
-            "sha256": "sha256:" + "a" * 64,
-        }
+        fingerprint: {**trusted[fingerprint], "target_commit": "deadbeef"}
     }
-    assert compare_snapshots(left, right, closures=wrong_target)["findings"]["verified_fixed_count"] == 0
+    assert (
+        compare_snapshots(left, right, closures=closure, trusted_index=wrong_target)[
+            "findings"
+        ]["verified_fixed_count"]
+        == 0
+    )
 
 
 def test_compare_reuses_comparability_and_degrades_on_policy_change(
