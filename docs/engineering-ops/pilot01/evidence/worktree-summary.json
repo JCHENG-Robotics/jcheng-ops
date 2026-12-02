@@ -1,0 +1,39 @@
+{
+  "total": 174,
+  "by_triage_class": {
+    "protection": 28,
+    "cleanup_candidate": 17,
+    "outside_root_review": 60,
+    "active_review": 69
+  },
+  "by_location": {
+    "approved_root": 82,
+    "tmp": 81,
+    "workspace_clone": 3,
+    "nested_repo_worktrees": 8
+  },
+  "by_repo": {
+    ".github": 27,
+    "jcheng-applications": 11,
+    "jcheng-benchmark": 5,
+    "jcheng-interfaces": 12,
+    "jcheng-learning": 9,
+    "jcheng-manipulation": 2,
+    "jcheng-ops": 4,
+    "jcheng-perception": 11,
+    "jcheng-research": 13,
+    "jcheng-scenarios": 9,
+    "jcheng-studio": 9,
+    "jcheng-system": 33,
+    "jcheng-teleop": 11,
+    "jcheng-devices": 8,
+    "jcheng-mobile": 4,
+    "jcheng-simulation": 6
+  },
+  "dirty": 2,
+  "merged_into_target": 20,
+  "detached": 17,
+  "open_pr_worktrees": 22,
+  "cleanup_candidate_count": 17,
+  "protection_count": 28
+}
