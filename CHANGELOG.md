@@ -8,6 +8,21 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **Governance Pilot 01 (2026-12-02)**: the first real ecosystem governance
+  pilot. It freezes a `remote-default` baseline for five repositories, triages
+  107 findings and 11 historical debts (8 `Currently Confirmed`, 3 `Needs
+  Revalidation`), triages 174 linked worktrees without deleting any, records
+  Studio/Applications refactor candidates and accepts Waves A/B1/B2/B3
+  **offline on main**. No debt is resolved, no worktree is removed, no robot is
+  accessed and no schedule is enabled. Evidence:
+  `docs/engineering-ops/pilot01/`.
+- **Post-pilot transition 01/02 (2026-12-02)**: transition inventories/reports,
+  the T17 version-core rule (full numeric-core comparison; fenced Markdown
+  examples ignored; shared `engineering/docmeta.py`) and the T12 legacy-motion
+  investigation. T12 implementation was stopped and reverted because the
+  legacy path is still used by mock task/pose features (32 failing tests); no
+  T12 production PR exists. Evidence:
+  `docs/engineering-ops/pilot01/transition/`, `transition-02/`.
 - **Engineering Ops M1 (2026-12-02)**: a host-side, read-only evidence plane
   under `engineering/` with a unified `jcheng-ops engineering` CLI:
   - four explicit audit baselines (`remote-default`, `cached-default`,
@@ -63,7 +78,7 @@ All notable changes to this project are documented here. Format based on
     test set, required image ID and executed-script hash;
   - registry writes are restricted to the Ops root, reject symlink/business-repo
     targets and serialize concurrent updates;
-  - 97 offline tests; TLP-001 and studio remain Needs Revalidation.
+  - 103 offline tests; TLP-001 and studio remain Needs Revalidation.
 
 - Camera-stale restart for the read-only gateway (2026-11-27): the health check
   probes `/aux-camera/status` and restarts `armpi-gateway` after three

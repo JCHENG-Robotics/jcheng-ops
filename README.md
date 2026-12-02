@@ -12,7 +12,8 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 installed on new hosts.
 
 > Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1.2
-> implemented, pending final independent review** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-02). The four
+> implemented with 103 offline tests, Governance Pilot 01 complete, pending
+> independent review** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-02). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
 > policies, OOM protection) are installed and verified item by item; the laptop
 > Studio watchdog is installed and both the restart and refuse-to-restart
@@ -29,7 +30,14 @@ installed on new hosts.
 > session".
 > **Engineering Ops M1.2** adds a host-side, read-only discovery, audit, debt and
 > reporting plane under `engineering/`. It is not installed on the robot, has
-> not completed independent QA and does not remediate any repository.
+> not completed independent review and does not remediate any repository.
+> Governance Pilot 01 (2026-12-02) froze a five-repository remote baseline,
+> triaged 107 findings and 11 historical debts (8 `Currently Confirmed`, 3
+> `Needs Revalidation`), triaged 174 linked worktrees without deleting any, and
+> accepted Waves A/B1/B2/B3 **offline on main**; no debt is resolved, real
+> gateway deadline and physical-stop verification remain not verified, and the
+> deployment readiness is **no**. Post-pilot transition 01/02 and the T17
+> version-core rule (103 engineering tests) are on main; M2 has not started.
 > English canonical; the Chinese README is a translation.
 
 This repository **sends no motion command**, owns no camera/serial/bus device

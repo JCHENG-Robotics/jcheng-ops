@@ -6,7 +6,7 @@
 > Scope: the robot-side guards, the camera-stale restart for the read-only
 > gateway, the `/dev/rrc` start wait, the frozen pose-gateway guard, the laptop
 > Studio watchdog and its `/v1` wiring, the repository gate, and Engineering
-> Ops M1 (host-side, read-only).
+> Ops M1.2 plus Governance Pilot 01 (host-side, read-only).
 > All installed-item gates pass; the failure-path drills have not run, so the
 > operational acceptance is not complete. The watchdog has never fired in a real
 > wedge and the reboot path has not been exercised. The camera-stale restart,
@@ -79,15 +79,17 @@
   unidentified.
 - The laptop watchdog depends on `linger` and on the gateway token file.
 
-## 5. Engineering Ops M1 evidence
+## 5. Engineering Ops M1.2 and Pilot 01 evidence
 
 > Implementation is complete and the offline tests pass. This is **not** an
 > independent acceptance: the PR review and a second-environment rerun are
-> pending. The Runtime Ops acceptance above is unchanged.
+> pending. Governance Pilot 01's Waves A/B1/B2/B3 are offline-accepted on main;
+> no debt is resolved and deployment readiness is **no**. The Runtime Ops
+> acceptance above is unchanged.
 
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
-| Engineering unit/integration tests | `python3 -m pytest -q tests_engineering` | pass (97 tests, 2026-12-02) | `tests_engineering/` |
+| Engineering unit/integration tests | `python3 -m pytest -q tests_engineering` | pass (103 tests, 2026-12-02) | `tests_engineering/` |
 | Engineering repository gate | `bash scripts/check_engineering_gate.sh` | pass (2026-12-02) | `scripts/check_engineering_gate.sh` |
 | Runtime Ops regression gate | `bash scripts/check_repo_gate.sh` | pass (9 tests; links resolve, 2026-12-02) | `tests/test_ops_health.py` |
 | Four baseline modes | `pytest tests_engineering/test_audit_manifest.py` | pass | `remote-default` fallback is marked degraded; `locked-baseline` uses the lock commit; `worktree` records its source |
@@ -114,11 +116,18 @@
 | QA-08 coverage | `pytest tests_engineering/test_coverage.py` | pass | no max aggregation; failed files not successes |
 | QA-09 closure evidence | `pytest tests_engineering/test_debt.py` | pass | no auto Fixed; Resolved requires evidence |
 | QA-10 worktree states | `pytest tests_engineering/test_discovery.py` | pass | protected/inactive/basis; no deletion |
+| Pilot 01 five-repo baseline | `python3 -m engineering audit --online` | 107 findings; 4 complete / 1 partial | `docs/engineering-ops/pilot01/GOVERNANCE-PILOT-01.md` |
+| Pilot 01 debt review | registry revalidation | 11 reviewed: 8 `Currently Confirmed`, 3 `Needs Revalidation`; 0 resolved | `docs/engineering-ops/pilot01/DEBT-REVIEW.md` |
+| Waves A/B1/B2/B3 final acceptance | merged mains re-checked | accepted offline; real gateway deadline and physical stop **not verified**; deployment readiness **no** | `docs/engineering-ops/pilot01/retrospective/WAVE-B3-FINAL-ACCEPTANCE.md` |
+| Post-pilot transition 01/02 | archive/transition report checks | pass; T17 full version-core rule merged; T12 stopped and reverted | `docs/engineering-ops/pilot01/transition/`; `transition-02/` |
+| No debt closure | registry review | TD-0001/0002/0011 Confirmed/Currently Confirmed; TD-0006/0007/0010 Discovered/Needs Revalidation; none Resolved | `engineering/technical_debt/registry.yaml` |
 
-Not verified in M1.2: full coverage measurement, CI history/flaky analysis,
-frozen architecture checking, contract impact analysis, cleanup candidates,
-scheduled workflows and any automatic remediation. The `jcheng-studio`
-TypeScript analyzer is `unavailable` on a frozen tree; the report is `partial`.
+Not verified in M1.2/Pilot 01: full coverage measurement, CI history/flaky
+analysis, frozen architecture checking, contract impact analysis, cleanup
+candidates, scheduled workflows and any automatic remediation. The
+`jcheng-studio` TypeScript analyzer is `unavailable` on a frozen tree; the
+report is `partial`. No real-gateway deadline, physical-stop or deployment
+claim is made.
 
 ## 6. Sign-off
 
