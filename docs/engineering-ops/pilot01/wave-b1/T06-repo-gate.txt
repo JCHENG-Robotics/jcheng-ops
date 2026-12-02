@@ -1,0 +1,10 @@
+== tests
+   Building jcheng-learning @ file:///home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/lrn-t06-path-boundary-20261202
+      Built jcheng-learning @ file:///home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/lrn-t06-path-boundary-20261202
+Uninstalled 1 package in 1ms
+Installed 1 package in 2ms
+........................................................................ [ 40%]
+........................................................................ [ 81%]
+.................................                                        [100%]
+177 passed in 13.55s
+Repository gate OK: document set, manifest, no LICENSE, no secrets, no weights, no recordings, links resolve

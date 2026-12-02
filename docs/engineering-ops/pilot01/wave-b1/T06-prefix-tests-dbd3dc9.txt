@@ -1,0 +1,248 @@
+.FFFFFFFFFF                                                              [100%]
+=================================== FAILURES ===================================
+_ test_image_member_traversal_and_absolute_paths_are_rejected[../../outside.png] _
+
+dataset = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_image_member_traversal_an0/synthetic-armpi_ultra-0000000b')
+relative = '../../outside.png'
+
+    @pytest.mark.parametrize(
+        "relative",
+        [
+            "../../outside.png",
+            "images/../../outside.png",
+            "/etc/passwd",
+        ],
+    )
+    def test_image_member_traversal_and_absolute_paths_are_rejected(
+        dataset: Path, relative: str
+    ) -> None:
+        _rewrite_first_image_path(dataset, relative)
+        episode = _episode(dataset)
+>       with pytest.raises(DatasetError):
+E       Failed: DID NOT RAISE <class 'jcheng_learning.errors.DatasetError'>
+
+tests/test_dataset_path_safety.py:76: Failed
+_ test_image_member_traversal_and_absolute_paths_are_rejected[images/../../outside.png] _
+
+dataset = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_image_member_traversal_an1/synthetic-armpi_ultra-0000000b')
+relative = 'images/../../outside.png'
+
+    @pytest.mark.parametrize(
+        "relative",
+        [
+            "../../outside.png",
+            "images/../../outside.png",
+            "/etc/passwd",
+        ],
+    )
+    def test_image_member_traversal_and_absolute_paths_are_rejected(
+        dataset: Path, relative: str
+    ) -> None:
+        _rewrite_first_image_path(dataset, relative)
+        episode = _episode(dataset)
+>       with pytest.raises(DatasetError):
+E       Failed: DID NOT RAISE <class 'jcheng_learning.errors.DatasetError'>
+
+tests/test_dataset_path_safety.py:76: Failed
+___ test_image_member_traversal_and_absolute_paths_are_rejected[/etc/passwd] ___
+
+dataset = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_image_member_traversal_an2/synthetic-armpi_ultra-0000000b')
+relative = '/etc/passwd'
+
+    @pytest.mark.parametrize(
+        "relative",
+        [
+            "../../outside.png",
+            "images/../../outside.png",
+            "/etc/passwd",
+        ],
+    )
+    def test_image_member_traversal_and_absolute_paths_are_rejected(
+        dataset: Path, relative: str
+    ) -> None:
+        _rewrite_first_image_path(dataset, relative)
+        episode = _episode(dataset)
+>       with pytest.raises(DatasetError):
+E       Failed: DID NOT RAISE <class 'jcheng_learning.errors.DatasetError'>
+
+tests/test_dataset_path_safety.py:76: Failed
+_________________ test_image_member_symlink_escape_is_rejected _________________
+
+dataset = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_image_member_symlink_esca0/synthetic-armpi_ultra-0000000b')
+tmp_path = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_image_member_symlink_esca0')
+
+    def test_image_member_symlink_escape_is_rejected(dataset: Path, tmp_path: Path) -> None:
+        outside = tmp_path / "outside.png"
+        outside.write_bytes(b"outside-secret")
+        link = dataset / "episodes" / "ep_0000" / "images" / "external" / "escape.png"
+        link.parent.mkdir(parents=True, exist_ok=True)
+        link.symlink_to(outside)
+        _rewrite_first_image_path(dataset, "images/external/escape.png")
+    
+        episode = _episode(dataset)
+>       with pytest.raises(DatasetError, match="symlink"):
+E       Failed: DID NOT RAISE <class 'jcheng_learning.errors.DatasetError'>
+
+tests/test_dataset_path_safety.py:89: Failed
+_____________ test_episode_id_traversal_is_rejected_before_reading _____________
+
+dataset = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_episode_id_traversal_is_r0/synthetic-armpi_ultra-0000000b')
+
+    def test_episode_id_traversal_is_rejected_before_reading(dataset: Path) -> None:
+        outside = dataset.parent / "outside"
+        outside.mkdir()
+        (outside / "meta.json").write_text(
+            json.dumps({"schema": "jcheng.episode.v1", "frames": 3}),
+            encoding="utf-8",
+        )
+        (outside / "frames.jsonl").write_text(
+            "\n".join(
+                json.dumps({"frame_index": index, "t_ns": index})
+                for index in range(3)
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+    
+        manifest = dataset / "dataset.yaml"
+        text = manifest.read_text(encoding="utf-8")
+        manifest.write_text(
+            text.replace("- id: ep_0000", "- id: ../../outside"),
+            encoding="utf-8",
+        )
+>       with pytest.raises(DatasetError):
+E       Failed: DID NOT RAISE <class 'jcheng_learning.errors.DatasetError'>
+
+tests/test_dataset_path_safety.py:117: Failed
+_________ test_sha256sums_absolute_member_is_rejected_without_hashing __________
+
+dataset = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_sha256sums_absolute_membe0/synthetic-armpi_ultra-0000000b')
+tmp_path = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_sha256sums_absolute_membe0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ef820131dc0>
+
+    def test_sha256sums_absolute_member_is_rejected_without_hashing(
+        dataset: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        outside = tmp_path / "outside.bin"
+        outside.write_bytes(b"outside-secret")
+        _append_sums(dataset, _sha256(outside), str(outside))
+    
+        calls: list[Path] = []
+        original = hashing.file_sha256
+    
+        def spy(path: Path) -> str:
+            calls.append(Path(path))
+            return original(path)
+    
+        monkeypatch.setattr(hashing, "file_sha256", spy)
+>       with pytest.raises(DatasetError):
+E       Failed: DID NOT RAISE <class 'jcheng_learning.errors.DatasetError'>
+
+tests/test_dataset_path_safety.py:136: Failed
+________ test_sha256sums_relative_traversal_is_rejected_without_hashing ________
+
+dataset = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_sha256sums_relative_trave0/synthetic-armpi_ultra-0000000b')
+tmp_path = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_sha256sums_relative_trave0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ef820141100>
+
+    def test_sha256sums_relative_traversal_is_rejected_without_hashing(
+        dataset: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        outside = tmp_path / "outside.bin"
+        outside.write_bytes(b"outside-secret")
+        _append_sums(dataset, _sha256(outside), "../../outside.bin")
+    
+        calls: list[Path] = []
+        original = hashing.file_sha256
+    
+        def spy(path: Path) -> str:
+            calls.append(Path(path))
+            return original(path)
+    
+        monkeypatch.setattr(hashing, "file_sha256", spy)
+>       with pytest.raises(DatasetError):
+E       Failed: DID NOT RAISE <class 'jcheng_learning.errors.DatasetError'>
+
+tests/test_dataset_path_safety.py:156: Failed
+______ test_sha256sums_symlink_member_is_reported_without_reading_target _______
+
+dataset = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_sha256sums_symlink_member0/synthetic-armpi_ultra-0000000b')
+tmp_path = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_sha256sums_symlink_member0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ef82016b740>
+
+    def test_sha256sums_symlink_member_is_reported_without_reading_target(
+        dataset: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        outside = tmp_path / "outside.bin"
+        outside.write_bytes(b"outside-secret")
+        link = dataset / "link.bin"
+        link.symlink_to(outside)
+        _append_sums(dataset, _sha256(outside), "link.bin")
+    
+        calls: list[Path] = []
+        original = hashing.file_sha256
+    
+        def spy(path: Path) -> str:
+            calls.append(Path(path))
+            return original(path)
+    
+        monkeypatch.setattr(hashing, "file_sha256", spy)
+>       problems = verify_sha256sums(dataset)
+
+tests/test_dataset_path_safety.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/jcheng_learning/io/hashing.py:95: in verify_sha256sums
+    for path in _payload_files(root):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_sha256sums_symlink_member0/synthetic-armpi_ultra-0000000b')
+
+    def _payload_files(root: Path) -> list[Path]:
+        root = Path(root)
+        files: list[Path] = []
+        for path in sorted(root.rglob("*")):
+            if path.name == SUMS_NAME:
+                continue
+            if path.is_symlink():
+>               raise DatasetError(f"symlink is not allowed in a dataset: {path}")
+E               jcheng_learning.errors.DatasetError: symlink is not allowed in a dataset: /tmp/pytest-of-jerichocheng/pytest-1547/test_sha256sums_symlink_member0/synthetic-armpi_ultra-0000000b/link.bin
+
+src/jcheng_learning/io/hashing.py:39: DatasetError
+_______________ test_error_text_does_not_reveal_external_content _______________
+
+dataset = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_error_text_does_not_revea0/synthetic-armpi_ultra-0000000b')
+
+    def test_error_text_does_not_reveal_external_content(dataset: Path) -> None:
+        _rewrite_first_image_path(dataset, "../outside-secret-name.png")
+        episode = _episode(dataset)
+        with pytest.raises(DatasetError) as excinfo:
+            episode.image(0, "external")
+>       assert "outside-secret" not in str(excinfo.value)
+E       AssertionError: assert 'outside-secret' not in 'missing ima...ret-name.png'
+E         'outside-secret' is contained here:
+E           p_0000/../outside-secret-name.png
+
+tests/test_dataset_path_safety.py:189: AssertionError
+_____________ test_duplicate_or_unnormalized_members_are_rejected ______________
+
+dataset = PosixPath('/tmp/pytest-of-jerichocheng/pytest-1547/test_duplicate_or_unnormalized0/synthetic-armpi_ultra-0000000b')
+
+    def test_duplicate_or_unnormalized_members_are_rejected(dataset: Path) -> None:
+        digest = "0" * 64
+        for rel in ("a//b", "./a", "a/./b", "a/"):
+>           with pytest.raises(DatasetError):
+E           Failed: DID NOT RAISE <class 'jcheng_learning.errors.DatasetError'>
+
+tests/test_dataset_path_safety.py:195: Failed
+=========================== short test summary info ============================
+FAILED tests/test_dataset_path_safety.py::test_image_member_traversal_and_absolute_paths_are_rejected[../../outside.png]
+FAILED tests/test_dataset_path_safety.py::test_image_member_traversal_and_absolute_paths_are_rejected[images/../../outside.png]
+FAILED tests/test_dataset_path_safety.py::test_image_member_traversal_and_absolute_paths_are_rejected[/etc/passwd]
+FAILED tests/test_dataset_path_safety.py::test_image_member_symlink_escape_is_rejected
+FAILED tests/test_dataset_path_safety.py::test_episode_id_traversal_is_rejected_before_reading
+FAILED tests/test_dataset_path_safety.py::test_sha256sums_absolute_member_is_rejected_without_hashing
+FAILED tests/test_dataset_path_safety.py::test_sha256sums_relative_traversal_is_rejected_without_hashing
+FAILED tests/test_dataset_path_safety.py::test_sha256sums_symlink_member_is_reported_without_reading_target
+FAILED tests/test_dataset_path_safety.py::test_error_text_does_not_reveal_external_content
+FAILED tests/test_dataset_path_safety.py::test_duplicate_or_unnormalized_members_are_rejected
+10 failed, 1 passed in 0.54s

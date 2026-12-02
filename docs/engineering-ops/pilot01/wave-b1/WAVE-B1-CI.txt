@@ -1,0 +1,63 @@
+Wave B1 CI evidence
+===================
+Date: 2026-12-02. No automatic merge, no deployment, no hardware. T03 was later changed by a maintainer commit (d2b4589); T06 was human-merged at 7500853.
+
+T03 / SYS-003 / SYS-004 / PR #114
+--------------------------------
+Branch: fix/sys003-sys004-stop-envelope-20261202
+Head: 6a8d804ef89273e17b9b97f4f8804620e842cbeb (3 commits; 019a059 + d2b4589 + merge of main ff709c6)
+Base at verification: 1efc509390c229fa3df357edfe15a985f7fc0f04
+
+Push run 46831848475:
+https://github.com/JCHENG-Robotics/jcheng-system/actions/runs/46831848475
+Status: Success
+Jobs: m1-gate, m3-mock, m4-readonly, m5-mock, m5-vendor, m6-replay
+Result: 6/6 success (includes ROS m5-mock/m5-vendor)
+
+Pull-request run 46831855475:
+https://github.com/JCHENG-Robotics/jcheng-system/actions/runs/46831855475
+Status: Success (2m 25s)
+Jobs: m1-gate, m3-mock, m4-readonly, m5-mock, m5-vendor, m6-replay
+Result: 6/6 success (includes ROS m5-mock/m5-vendor)
+
+PR checks: 12/12 success (push + pull_request).
+
+T06 / LRN-001 / LRN-002 / PR #21
+--------------------------------
+Branch: fix/lrn001-lrn002-path-boundary-20261202
+Head: 02932ea86f0319406428c7032e925cb799b89309
+Base at verification: dbd3dc971cf413399d11247dc4ea248b5041864f
+
+Run 46829855190:
+https://github.com/JCHENG-Robotics/jcheng-learning/actions/runs/46829855190
+Status: Success
+Jobs: learning-gate, ros-jazzy
+Result: 2/2 success (includes ROS Jazzy job)
+
+Local host notes
+----------------
+- T03 full suite: 497 passed; targeted 11 passed on the current head; the earlier 019a059 head had 12 targeted/498 full; repo gate OK.
+- T06 repo gate (uv test env with optional deps): 177 passed; targeted 11 passed;
+  native roundtrip + validate 34 passed.
+- Annotations observed are warnings (for example Node.js 20 deprecation and a
+  job warning); no failed check.
+
+T06 merged-main verification (75008535fcd03291d6f0e0d7275cdec7a2d46e09)
+--------------------------------------------------------------------
+Push run 46831094453:
+https://github.com/JCHENG-Robotics/jcheng-learning/actions/runs/46831094453
+Status: Success (2m 55s); learning-gate + ros-jazzy 2/2.
+
+Merge-group run 46830557679:
+https://github.com/JCHENG-Robotics/jcheng-learning/actions/runs/46830557679
+Status: Success (3m 24s); learning-gate + ros-jazzy 2/2.
+
+Merged-main local: targeted 11 passed; repository gate 188 passed, OK.
+
+T03 BQA follow-up PR #123 (7e5bd41 + e46409e)
+--------------------------------------------
+Push run 46833476119: Success.
+Pull-request run 46833614173: Success (2m 42s); 6/6 jobs, including
+m5-mock/m5-vendor ROS jobs.
+PR checks: 12/12 success.
+Local: targeted 13 passed; full 508 passed; repository gate OK.

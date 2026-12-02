@@ -1087,6 +1087,26 @@ items:
       status: passed
     - name: test_lrn001_episode_image_path_relative_and_absolute_traversal
       status: passed
+  - kind: remediation_verification
+    at: '2026-12-02T07:40:00+00:00'
+    wave: B1
+    task: T06
+    pr: 21
+    base_commit: dbd3dc971cf413399d11247dc4ea248b5041864f
+    branch_head: 02932ea86f0319406428c7032e925cb799b89309
+    merge_commit: 75008535fcd03291d6f0e0d7275cdec7a2d46e09
+    status: Merged / offline verified
+    red_regression: 10 failed / 1 passed
+    green_regression: targeted 11 passed; merged-main gate 188 passed
+    ci: learning-gate + ros-jazzy 2/2 success (push 46831094453, merge_group 46830557679)
+    ops_scan_id: sha256:ca814b6a7f4606fd476b8a684
+    threat_model:
+      untrusted: dataset tree contents and member paths
+      trusted: dataset root configuration
+      residual_risk: TOCTOU between path validation and file open by a local writer
+      qualification: not a defense against all concurrent filesystem attacks
+    hardware_validation: not required
+    note: Original Confirmed / Currently Confirmed history retained; debt not Resolved.
   prerequisites: []
   links: {}
   audit_source:
@@ -1214,6 +1234,26 @@ items:
       status: passed
     - name: test_lrn002_verify_sha256sums_acts_as_file_existence_and_hash_oracle
       status: passed
+  - kind: remediation_verification
+    at: '2026-12-02T07:40:00+00:00'
+    wave: B1
+    task: T06
+    pr: 21
+    base_commit: dbd3dc971cf413399d11247dc4ea248b5041864f
+    branch_head: 02932ea86f0319406428c7032e925cb799b89309
+    merge_commit: 75008535fcd03291d6f0e0d7275cdec7a2d46e09
+    status: Merged / offline verified
+    red_regression: 10 failed / 1 passed
+    green_regression: targeted 11 passed; merged-main gate 188 passed
+    ci: learning-gate + ros-jazzy 2/2 success (push 46831094453, merge_group 46830557679)
+    ops_scan_id: sha256:ca814b6a7f4606fd476b8a684
+    threat_model:
+      untrusted: dataset tree contents and member paths
+      trusted: dataset root configuration
+      residual_risk: TOCTOU between path validation and file open by a local writer
+      qualification: not a defense against all concurrent filesystem attacks
+    hardware_validation: not required
+    note: Original Confirmed / Currently Confirmed history retained; debt not Resolved.
   prerequisites: []
   links: {}
   audit_source:

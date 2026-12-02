@@ -1,0 +1,106 @@
+.F...F..FF..F                                                            [100%]
+=================================== FAILURES ===================================
+______ test_all_hold_writes_failing_reports_failure_without_new_fallback _______
+
+    def test_all_hold_writes_failing_reports_failure_without_new_fallback() -> None:
+        profile, contract, executor, bridge, lease = _stack()
+        bridge.fail_hold_pose = True
+    
+        result = executor.stop("operator", "hold failure")
+    
+        assert result.accepted is True
+>       assert result.message == "measured pose hold failed; no fallback attempted"
+E       AssertionError: assert 'measured pos...fallback sent' == 'measured pos...ack attempted'
+E         - measured pose hold failed; no fallback attempted
+E         ?                                        ^ -------
+E         + measured pose hold failed; vendor quick stop fallback sent
+E         ?                            ++ + ++++++++++++          ^^^
+
+tests/test_piper_stop_outcome.py:99: AssertionError
+______________ test_hold_failure_does_not_call_vendor_quick_stop _______________
+
+    def test_hold_failure_does_not_call_vendor_quick_stop() -> None:
+        profile, contract, executor, bridge, lease = _stack()
+        bridge.fail_hold_pose = True
+    
+        result = executor.stop("operator", "hold failure, no fallback")
+    
+>       assert result.message == "measured pose hold failed; no fallback attempted"
+E       AssertionError: assert 'measured pos...fallback sent' == 'measured pos...ack attempted'
+E         - measured pose hold failed; no fallback attempted
+E         ?                                        ^ -------
+E         + measured pose hold failed; vendor quick stop fallback sent
+E         ?                            ++ + ++++++++++++          ^^^
+
+tests/test_piper_stop_outcome.py:155: AssertionError
+_____________ test_feedback_loss_mid_window_is_not_a_complete_hold _____________
+
+    def test_feedback_loss_mid_window_is_not_a_complete_hold() -> None:
+        profile, contract, executor, bridge, lease = _stack()
+        bridge.fail_reads_after = 1
+    
+        outcome = executor._hold_at_measured(0.2)
+    
+        assert outcome.feedback_available is True
+>       assert outcome.feedback_lost is True
+E       AttributeError: '_HoldOutcome' object has no attribute 'feedback_lost'
+
+tests/test_piper_stop_outcome.py:209: AttributeError
+_____________ test_concurrent_authority_stop_results_are_isolated ______________
+
+    def test_concurrent_authority_stop_results_are_isolated() -> None:
+        profile, contract, executor, bridge, lease = _stack()
+        authority = executor.authority
+        shared = BlockingOutputs()
+        authority.last_stop_outputs = shared  # type: ignore[assignment]
+    
+        first_results: list[object] = []
+        first_thread = threading.Thread(
+            target=lambda: first_results.append(
+                authority.stop("first", "first stop")
+            )
+        )
+        first_thread.start()
+        # On the old implementation the first stop blocks on the shared read.
+        # On the fixed implementation it does not touch the shared map at all.
+        shared.first_get.wait(0.8)
+    
+        bridge.hold_ok = False
+        bridge.zero_ok = False
+        second = authority.stop("second", "second stop")
+        shared.release.set()
+        first_thread.join(3.0)
+        assert not first_thread.is_alive()
+        assert first_results
+        first = first_results[0]
+    
+>       assert "arm hold sent" in first.message
+E       AssertionError: assert 'arm hold sent' in 'software stop requested; arm hold failed; base zero failed; not an emergency stop'
+E        +  where 'software stop requested; arm hold failed; base zero failed; not an emergency stop' = StopResult(accepted=True, safety=SafetyState(state='STOP_LATCHED', stop_latched=True, violation_codes=('SAFETY_STOP_LA...quested_at=0.00034507899545133114, confirmation='request_accepted', physical_stop='unverified', stop_kind='CONTROLLED').message
+
+tests/test_piper_stop_outcome.py:264: AssertionError
+______ test_second_stop_after_a_failure_does_not_reuse_the_first_message _______
+
+    def test_second_stop_after_a_failure_does_not_reuse_the_first_message() -> None:
+        profile, contract, executor, bridge, lease = _stack()
+        first = executor.stop("operator", "first")
+        assert first.message == "measured pose hold sent"
+    
+        bridge.fail_hold_pose = True
+        second = executor.stop("operator", "second")
+    
+>       assert second.message == "measured pose hold failed; no fallback attempted"
+E       AssertionError: assert 'measured pos...fallback sent' == 'measured pos...ack attempted'
+E         - measured pose hold failed; no fallback attempted
+E         ?                                        ^ -------
+E         + measured pose hold failed; vendor quick stop fallback sent
+E         ?                            ++ + ++++++++++++          ^^^
+
+tests/test_piper_stop_outcome.py:302: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_piper_stop_outcome.py::test_all_hold_writes_failing_reports_failure_without_new_fallback
+FAILED tests/test_piper_stop_outcome.py::test_hold_failure_does_not_call_vendor_quick_stop
+FAILED tests/test_piper_stop_outcome.py::test_feedback_loss_mid_window_is_not_a_complete_hold
+FAILED tests/test_piper_stop_outcome.py::test_concurrent_authority_stop_results_are_isolated
+FAILED tests/test_piper_stop_outcome.py::test_second_stop_after_a_failure_does_not_reuse_the_first_message
+5 failed, 8 passed in 4.03s
