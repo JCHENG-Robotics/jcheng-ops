@@ -31,8 +31,8 @@ Final mains: studio `bbf8a23`, teleop `e02cdc6`, learning `f7dc69e`, ops
 - Red on base: 2 failed. Green: 100 Ops engineering tests, gates OK; real
   Studio/Teleop/Learning scans show no DOC-STATUS/DOC-VERSION-DRIFT.
 - Draft PRs: Ops #21 head `5138091`; Learning #24 head `204ed66`.
-  CI: Ops `ops-gate` success / `engineering-gate` pending at report time;
-  Learning `learning-gate` pending, `ros-jazzy` success. No auto-merge.
+  CI: Ops `ops-gate` and `engineering-gate` success; Learning `learning-gate`
+  and `ros-jazzy` success. No auto-merge.
 
 ## 3. T12 B4 inventory
 
@@ -64,7 +64,7 @@ Hash verification is explicitly not truth/provenance/physical safety proof.
 ## 5. Status
 
 - Ops #20: archive correction complete, Draft pending approval.
-- T17: Draft PRs open, checks in progress.
+- T17: Draft PRs open, all checks success.
 - T12: inventory only; no removal.
 - M2: design only; no implementation.
 - Wave C/D not started; worktrees untouched; debts not closed.

@@ -7,15 +7,31 @@
     "draft": true,
     "correction": "REGISTRY-EVIDENCE-DELTA TD-0001 adds PR #101",
     "registry_status_changes": 0,
-    "gates": {"repository": "OK", "engineering": "OK"}
+    "gates": {
+      "repository": "OK",
+      "engineering": "OK"
+    }
   },
   "t17": {
-    "ops_pr": {"number": 21, "head": "5138091"},
-    "learning_pr": {"number": 24, "head": "204ed66"},
+    "ops_pr": {
+      "number": 21,
+      "head": "5138091"
+    },
+    "learning_pr": {
+      "number": 24,
+      "head": "204ed66"
+    },
     "red": "2 failed on base",
-    "green": {"ops_engineering_tests": 100, "doc_findings_after": 0},
-    "revalidated_findings": ["DOC-VERSION-DRIFT false positives", "DOC-STATUS m1 pass (l1)"],
-    "rule": "only explicit Version: declaration compared; dependency/history text ignored"
+    "green": {
+      "ops_engineering_tests": 100,
+      "doc_findings_after": 0
+    },
+    "revalidated_findings": [
+      "DOC-VERSION-DRIFT false positives",
+      "DOC-STATUS m1 pass (l1)"
+    ],
+    "rule": "only explicit Version: declaration compared; dependency/history text ignored",
+    "ci": "Ops #21 and Learning #24 all checks success"
   },
   "t12": {
     "inventory": "T12-LEGACY-MOTION-INVENTORY.md",
@@ -27,8 +43,23 @@
   },
   "m2": {
     "design": "M2-MINIMUM-DESIGN.md",
-    "scope": ["OPS-01", "OPS-03", "OPS-06", "read-only multi-repo view design"],
+    "scope": [
+      "OPS-01",
+      "OPS-03",
+      "OPS-06",
+      "read-only multi-repo view design"
+    ],
     "implemented": false
   },
-  "boundaries": ["no Wave C/D", "no M2 implementation", "no debt closure", "no robot access", "no deployment", "no motion command", "no worktree cleanup", "no schedule", "no auto-merge"]
+  "boundaries": [
+    "no Wave C/D",
+    "no M2 implementation",
+    "no debt closure",
+    "no robot access",
+    "no deployment",
+    "no motion command",
+    "no worktree cleanup",
+    "no schedule",
+    "no auto-merge"
+  ]
 }
