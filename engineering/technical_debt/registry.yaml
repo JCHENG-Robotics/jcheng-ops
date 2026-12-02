@@ -1,5 +1,5 @@
 schema_version: 1
-updated_at: '2026-12-02T10:30:00+00:00'
+updated_at: '2026-12-02T12:45:00+00:00'
 next_id: 12
 audit_stats:
   source: ~/JCHENG-AUDIT/2026-11-30
@@ -272,6 +272,31 @@ items:
       status: passed
     - name: test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
       status: passed
+  - kind: remediation_verification
+    at: '2026-12-02T12:45:00+00:00'
+    wave: A
+    task: T01
+    prs:
+    - 97
+    - 101
+    - 106
+    - 111
+    qa_head: 9ca3219
+    merge_commits:
+    - 102b3ce
+    - ecf0386
+    - 9ba176c
+    - c077ea0
+    final_main: 45fbb64ab7dac32678bfe5ab8218ecabd262b391
+    status: Offline verification passed within declared scope; not Resolved
+    red_regression: provenance 6 failed / 2 passed on 2fdcccc; timestamp validity 17 failed / 10 passed on 9ba176c
+    green_regression: T01 48 passed on final main; full 463 passed; combined flow 465 passed
+    ci: push 46825634968 success 6/6 including m5 ROS
+    ops_scan_id: sha256:03ee90fdfad55294eab6046c4
+    ops_scan_findings: 33 complete
+    verified_scope: oldest required receipt drives freshness; every required timestamp validated; poison and fallback cannot extend the window
+    residual_risks: user-space recv timestamps are not kernel receive time; backlogged frames can appear fresh; real CAN jitter, loss and disconnect unverified
+    hardware_validation: Pending; no real CAN bus or robot
   prerequisites: []
   links: {}
   audit_source:
@@ -403,6 +428,29 @@ items:
       status: passed
     - name: test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
       status: passed
+  - kind: remediation_verification
+    at: '2026-12-02T12:45:00+00:00'
+    wave: A
+    task: T02
+    prs:
+    - 100
+    - 102
+    - 108
+    qa_head: 8b8fca3
+    merge_commits:
+    - dcd923a
+    - 1effed0
+    - 45fbb64
+    final_main: 45fbb64ab7dac32678bfe5ab8218ecabd262b391
+    status: Offline verification passed within declared scope; not Resolved
+    red_regression: lifecycle windows 4 failed / 1 passed on 9ba176c
+    green_regression: T02 26 passed on final main; full 463 passed; combined flow 465 passed
+    ci: push 46825634968 success 6/6 including m5 ROS
+    ops_scan_id: sha256:03ee90fdfad55294eab6046c4
+    ops_scan_findings: 33 complete
+    verified_scope: hold count is the linearization point; count and event share the count lock; unknown guard precedes latch; guard covers end_motion and terminal result for stop, aborted and unknown
+    residual_risks: real stop latency, holding effect and firmware behavior unverified; request_stop remains non-latching; physical_stop unverified
+    hardware_validation: Pending; no real stop, hold or firmware exercise
   prerequisites: []
   links: {}
   audit_source:
@@ -917,6 +965,23 @@ items:
     repro_expected: null
     repro_actual: null
     repro_tests: null
+  - kind: remediation_verification
+    at: '2026-12-02T12:45:00+00:00'
+    wave: B3
+    task: T05
+    pr: 37
+    qa_head: f4a82fa83c1b8d52a848cdca570d72a8ac9af0cf
+    merge_commit: bbf8a2317be2a89bd942dc60a34a82f89d3bb409
+    final_main: bbf8a2317be2a89bd942dc60a34a82f89d3bb409
+    status: Offline verification passed within declared scope; not Resolved
+    red_regression: B3QA targeted 10 failed / 9 passed on 26335be
+    green_regression: T05 20 passed; full 286 passed; repository gate OK
+    ci: PR 46877937007 success 3/3; main 46882524921 success 3/3
+    ops_scan_id: sha256:d3c32ca704063aaae040dae63
+    ops_scan_findings: 34 complete on main
+    verified_scope: probe exception, unreachable, non-dict status, missing or illegal reachable, malformed safety, unknown state, missing service and lease snapshot failure all fail closed as STATUS_UNKNOWN or SAFETY_FAULT; confirm cannot bypass
+    residual_risks: probe is in-process fail-closed, not an independent watchdog; no real gateway or live device validation
+    hardware_validation: Pending; no real robot or gateway
   prerequisites: []
   links: {}
   audit_source:
@@ -1000,6 +1065,23 @@ items:
     repro_expected: null
     repro_actual: null
     repro_tests: null
+  - kind: remediation_verification
+    at: '2026-12-02T12:45:00+00:00'
+    wave: B3
+    task: T05
+    pr: 37
+    qa_head: f4a82fa83c1b8d52a848cdca570d72a8ac9af0cf
+    merge_commit: bbf8a2317be2a89bd942dc60a34a82f89d3bb409
+    final_main: bbf8a2317be2a89bd942dc60a34a82f89d3bb409
+    status: Offline verification passed within declared scope; not Resolved
+    red_regression: B3QA targeted 10 failed / 9 passed on 26335be
+    green_regression: T05 20 passed; full 286 passed; repository gate OK
+    ci: PR 46877937007 success 3/3; main 46882524921 success 3/3
+    ops_scan_id: sha256:d3c32ca704063aaae040dae63
+    ops_scan_findings: 34 complete on main
+    verified_scope: switch lock covers current identity, same-device check, child resolution, busy probe, confirmation and commit; acquire uses the same lock; cancellation-safe acquisition; WebSockets bound to switch generation
+    residual_risks: lock serializes acquire admission but not release or heartbeat; generation is process-local; no distributed or multi-process guarantee; no live device validation
+    hardware_validation: Pending; no real robot or gateway
   prerequisites: []
   links: {}
   audit_source:
@@ -1417,6 +1499,23 @@ items:
     repro_tests:
     - name: test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
       status: failed
+  - kind: remediation_verification
+    at: '2026-12-02T12:45:00+00:00'
+    wave: B3
+    task: T07
+    pr: 21
+    qa_head: c0d8142fa374735053d4801104e0599c46dc13cf
+    merge_commit: e02cdc620dc811f417d48218d6d412dc28d1afed
+    final_main: e02cdc620dc811f417d48218d6d412dc28d1afed
+    status: Offline verification passed within declared scope; not Resolved
+    red_regression: 5 failed / 8 passed on e9362da
+    green_regression: T07 15 passed; full 243 passed in isolated Python 3.12 runner; repository gate OK
+    ci: main 46882901174 success; teleop-gate only
+    ops_scan_id: sha256:6e1a9945ca898ce9e58d6bda3
+    ops_scan_findings: 21 complete on main
+    verified_scope: safety-critical recorder observer faults request recorder_fault stop; non-critical observers stay counted and non-fatal
+    residual_risks: recorder criticality is opt-in via observer_required; no physical stop confirmation; only mock gateway exists
+    hardware_validation: Pending; no real robot or gateway
   prerequisites: []
   links: {}
   audit_source:
@@ -1543,6 +1642,23 @@ items:
       status: passed
     - name: test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
       status: passed
+  - kind: remediation_verification
+    at: '2026-12-02T12:45:00+00:00'
+    wave: B3
+    task: T07
+    pr: 21
+    qa_head: c0d8142fa374735053d4801104e0599c46dc13cf
+    merge_commit: e02cdc620dc811f417d48218d6d412dc28d1afed
+    final_main: e02cdc620dc811f417d48218d6d412dc28d1afed
+    status: Offline verification passed within declared scope; not Resolved
+    red_regression: 5 failed / 8 passed on e9362da; B3QA-04R 1 failed on 32dbe6b
+    green_regression: T07 15 passed; full 243 passed in isolated Python 3.12 runner; repository gate OK
+    ci: main 46882901174 success; teleop-gate only; 243 tests not remote CI
+    ops_scan_id: sha256:6e1a9945ca898ce9e58d6bda3
+    ops_scan_findings: 21 complete on main
+    verified_scope: abnormal exit, close-only failure and KeyboardInterrupt stop the control path, close the session and release the lease; original exception preserved; stop and release truth observable
+    residual_risks: synchronous stop and release have no explicit deadline; remote release failure is observable but not retried; no physical stop confirmation
+    hardware_validation: Pending; no real robot or gateway
   prerequisites: []
   links: {}
   audit_source:

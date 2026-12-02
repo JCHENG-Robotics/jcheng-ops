@@ -1,0 +1,302 @@
+{
+  "analyzer_config": {
+    "cpp": true,
+    "docs": true,
+    "python": {
+      "enabled": true,
+      "max_complexity": 15,
+      "select": "F,E9"
+    },
+    "shell": true,
+    "typescript": true
+  },
+  "baseline_scan_id": null,
+  "changed_only": false,
+  "config_hash": "sha256:186c41aad20c4ed07bbd899704e06a6be43ed99888840eae10a81e700b711ee7",
+  "created_at": "2026-12-02T12:37:49+00:00",
+  "errors": [],
+  "findings": [
+    {
+      "analyzer": "python-flake8",
+      "analyzer_version": null,
+      "baseline_state": "unknown",
+      "canonical_rule": "unused-import",
+      "category": "quality",
+      "confidence": "high",
+      "evidence_sha256": "sha256:e0a5441cf5fc1d71982cd05ec53d571384a0768a9c25ef794dfee3f369ae4b85",
+      "finding_id": "F-adf9c73cd5f98c1c",
+      "fingerprint": "adf9c73cd5f98c1c7cc2ed5718d188fa",
+      "fingerprint_version": "v2",
+      "instance_key": "|from pathlib import Path|1",
+      "location": {
+        "end_line": 3,
+        "file": "tests_engineering/test_analyzers.py",
+        "line": 3,
+        "symbol": null
+      },
+      "message": "'pathlib.Path' imported but unused",
+      "observation": "scanned",
+      "remediation": "Remove the unused import, or use it explicitly.",
+      "repo": "jcheng-ops",
+      "repo_commit": "a7f6f208c3cfb9a88f7a1b5b7938cd6a9508aa31",
+      "rule_id": "F401",
+      "scan_id": "sha256:55e3862db07a079d0332d62bc",
+      "schema_version": "finding.v1",
+      "severity": "Low",
+      "source": {
+        "kind": "analyzer",
+        "ref": null
+      },
+      "status": "open",
+      "triage_status": "candidate"
+    },
+    {
+      "analyzer": "python-flake8",
+      "analyzer_version": null,
+      "baseline_state": "unknown",
+      "canonical_rule": "unused-local",
+      "category": "quality",
+      "confidence": "high",
+      "evidence_sha256": "sha256:9351390ddb2f6231a5ee8584b1eadc18535d2007029cceb075b0e2d4f001d2af",
+      "finding_id": "F-d264cf74c96c7f74",
+      "fingerprint": "d264cf74c96c7f74150a1cd0f4702d47",
+      "fingerprint_version": "v2",
+      "instance_key": "test_gate_fails_on_an_expired_waiver|baseline = {finding.fingerprint for finding in scan.findings}|1",
+      "location": {
+        "end_line": 134,
+        "file": "tests_engineering/test_health_gate.py",
+        "line": 134,
+        "symbol": "test_gate_fails_on_an_expired_waiver"
+      },
+      "message": "local variable 'baseline' is assigned to but never used",
+      "observation": "scanned",
+      "remediation": "Remove the unused local, or use it in the intended logic.",
+      "repo": "jcheng-ops",
+      "repo_commit": "a7f6f208c3cfb9a88f7a1b5b7938cd6a9508aa31",
+      "rule_id": "F841",
+      "scan_id": "sha256:55e3862db07a079d0332d62bc",
+      "schema_version": "finding.v1",
+      "severity": "Low",
+      "source": {
+        "kind": "analyzer",
+        "ref": null
+      },
+      "status": "open",
+      "triage_status": "candidate"
+    },
+    {
+      "analyzer": "python-flake8",
+      "analyzer_version": null,
+      "baseline_state": "unknown",
+      "canonical_rule": "unused-import",
+      "category": "quality",
+      "confidence": "high",
+      "evidence_sha256": "sha256:0028a74e0a8217dcaae3a4de2cd08a4232516c5931214afad0926374edf71a36",
+      "finding_id": "F-216afce04eb4cd25",
+      "fingerprint": "216afce04eb4cd25296c9924c7e98dcc",
+      "fingerprint_version": "v2",
+      "instance_key": "|from engineering.discovery import discover|1",
+      "location": {
+        "end_line": 12,
+        "file": "tests_engineering/test_schemas.py",
+        "line": 12,
+        "symbol": null
+      },
+      "message": "'engineering.discovery.discover' imported but unused",
+      "observation": "scanned",
+      "remediation": "Remove the unused import, or use it explicitly.",
+      "repo": "jcheng-ops",
+      "repo_commit": "a7f6f208c3cfb9a88f7a1b5b7938cd6a9508aa31",
+      "rule_id": "F401",
+      "scan_id": "sha256:55e3862db07a079d0332d62bc",
+      "schema_version": "finding.v1",
+      "severity": "Low",
+      "source": {
+        "kind": "analyzer",
+        "ref": null
+      },
+      "status": "open",
+      "triage_status": "candidate"
+    }
+  ],
+  "fingerprint_version": "v2",
+  "manifest_degraded": false,
+  "manifest_id": "sha256:b2ede61fd4e2e6eb1052b8505",
+  "mode": "worktree",
+  "policy_hash": "sha256:4efac5a9b91914ca1933de5d8c5a41bb21f30e2f46dbc4d75a5125243fe094b8",
+  "repos": [
+    {
+      "analyzers": [
+        {
+          "analyzer": "python-flake8",
+          "coverage": {
+            "files_applicable": 44,
+            "files_excluded": 0,
+            "files_executed": 44,
+            "files_failed": 0,
+            "files_seen": 44,
+            "files_succeeded": 44,
+            "select": "F,E9,C901"
+          },
+          "duration_ms": 740,
+          "error": null,
+          "findings": 3,
+          "status": "complete",
+          "version": "7.0.0 (flake8-builtins: 2.1.0, flake8-comprehensions: 3.14.0,"
+        },
+        {
+          "analyzer": "cpp-cppcheck",
+          "coverage": {
+            "files_applicable": 0,
+            "files_excluded": 0,
+            "files_executed": 0,
+            "files_failed": 0,
+            "files_seen": 0,
+            "files_succeeded": 0
+          },
+          "duration_ms": 1,
+          "error": null,
+          "findings": 0,
+          "status": "not_applicable",
+          "version": null
+        },
+        {
+          "analyzer": "typescript-tsc",
+          "coverage": {
+            "files_applicable": 0,
+            "files_excluded": 0,
+            "files_executed": 0,
+            "files_failed": 0,
+            "files_seen": 0,
+            "files_succeeded": 0
+          },
+          "duration_ms": 1,
+          "error": null,
+          "findings": 0,
+          "status": "not_applicable",
+          "version": null
+        },
+        {
+          "analyzer": "shell-bash",
+          "coverage": {
+            "files_applicable": 5,
+            "files_excluded": 0,
+            "files_executed": 5,
+            "files_failed": 0,
+            "files_seen": 5,
+            "files_succeeded": 5,
+            "syntax_errors": 0
+          },
+          "duration_ms": 13,
+          "error": null,
+          "findings": 0,
+          "status": "complete",
+          "version": "GNU bash，版本 5.2.21(1)-release (x86_64-pc-linux-gnu)"
+        },
+        {
+          "analyzer": "docs",
+          "coverage": {
+            "documents_present": 5,
+            "evidence": "sha256:e3c023a4125dcc1abb950b4cf6fff31ff2d96f9a34524474d8da3250ec0de0db",
+            "files_applicable": 5,
+            "files_excluded": 0,
+            "files_executed": 5,
+            "files_failed": 0,
+            "files_seen": 5,
+            "files_succeeded": 5
+          },
+          "duration_ms": 0,
+          "error": null,
+          "findings": 0,
+          "status": "complete",
+          "version": null
+        }
+      ],
+      "commit": "a7f6f208c3cfb9a88f7a1b5b7938cd6a9508aa31",
+      "coverage": {
+        "by_analyzer": {
+          "cpp-cppcheck": {
+            "files_applicable": 0,
+            "files_excluded": 0,
+            "files_executed": 0,
+            "files_failed": 0,
+            "files_seen": 0,
+            "files_succeeded": 0
+          },
+          "docs": {
+            "documents_present": 5,
+            "evidence": "sha256:e3c023a4125dcc1abb950b4cf6fff31ff2d96f9a34524474d8da3250ec0de0db",
+            "files_applicable": 5,
+            "files_excluded": 0,
+            "files_executed": 5,
+            "files_failed": 0,
+            "files_seen": 5,
+            "files_succeeded": 5
+          },
+          "python-flake8": {
+            "files_applicable": 44,
+            "files_excluded": 0,
+            "files_executed": 44,
+            "files_failed": 0,
+            "files_seen": 44,
+            "files_succeeded": 44,
+            "select": "F,E9,C901"
+          },
+          "shell-bash": {
+            "files_applicable": 5,
+            "files_excluded": 0,
+            "files_executed": 5,
+            "files_failed": 0,
+            "files_seen": 5,
+            "files_succeeded": 5,
+            "syntax_errors": 0
+          },
+          "typescript-tsc": {
+            "files_applicable": 0,
+            "files_excluded": 0,
+            "files_executed": 0,
+            "files_failed": 0,
+            "files_seen": 0,
+            "files_succeeded": 0
+          }
+        },
+        "files_applicable": 54,
+        "files_excluded": 0,
+        "files_executed": 54,
+        "files_failed": 0,
+        "files_seen": 54,
+        "files_succeeded": 54,
+        "note": "Per-analyzer sums; a repository is not represented by a single-language ratio.",
+        "ratio": 1.0
+      },
+      "errors": [],
+      "repo": "jcheng-ops",
+      "status": "complete",
+      "target_source": "worktree"
+    }
+  ],
+  "rules_version": "m1.2",
+  "scan_id": "sha256:55e3862db07a079d0332d62bc",
+  "schema_version": "scan.v1",
+  "status": "complete",
+  "target_ref": "origin/main",
+  "targets": [
+    {
+      "available": true,
+      "commit": "a7f6f208c3cfb9a88f7a1b5b7938cd6a9508aa31",
+      "degraded": false,
+      "freshness": "worktree",
+      "mode": "worktree",
+      "repo": "jcheng-ops",
+      "source": "worktree"
+    }
+  ],
+  "tool_versions": {
+    "cpp-cppcheck": "Cppcheck 2.13.0",
+    "python": "3.12.3",
+    "python-flake8": "7.0.0 (flake8-builtins: 2.1.0, flake8-comprehensions: 3.14.0,",
+    "shell-bash": "GNU bash，版本 5.2.21(1)-release (x86_64-pc-linux-gnu)"
+  },
+  "waiver_sha256": null,
+  "waiver_source": null
+}
