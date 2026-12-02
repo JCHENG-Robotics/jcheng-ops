@@ -1,0 +1,25 @@
+{
+  "schema_version": "post-pilot-transition-02.v1",
+  "generated_at": "2026-12-02T13:35:00Z",
+  "ops_main": "c74dbdb8c66e8bc13943299257ca381e0a542998",
+  "archive": {
+    "ops_20": {"merged": "c74dbdb", "registry_evidence": 10, "gates": "OK"},
+    "ops_22": {"merged": "d2ea534", "docs_present": true},
+    "learning_24": {"head": "204ed66", "state": "Draft", "checks": "success", "merged": false}
+  },
+  "t17": {
+    "merged_ops_21": {"head": "5138091", "merge": "88aa277", "contains_final_rule": false},
+    "followup": {"pr": 24, "head": "dee9285", "red": "2 failed", "green_tests": 103},
+    "learning_pr": {"pr": 24, "head": "204ed66", "checks": "success"}
+  },
+  "t12": {
+    "status": "blocked compatibility dependency",
+    "production_pr": null,
+    "attempt_failed_tests": 32,
+    "waiver": "W-2026-11-27-01 retained",
+    "inventory": "T12-LEGACY-MOTION-INVENTORY.md"
+  },
+  "ops_01": {"pr": 23, "head": "478ce3b", "red": "collection error on base", "green_tests": 112, "gates": "OK"},
+  "m2": {"implemented": false, "next_preconditions": ["named owner", "written non-goals", "real cross-repo case", "explicit authorization"]},
+  "boundaries": ["no Wave C/D start", "no debt closure", "no deployment", "no robot access", "no motion command", "no worktree cleanup", "no schedule", "no auto-merge"]
+}
