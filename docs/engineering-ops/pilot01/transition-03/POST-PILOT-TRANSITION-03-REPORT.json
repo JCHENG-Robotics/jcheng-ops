@@ -1,0 +1,9 @@
+{
+  "schema_version": "post-pilot-transition-03.v1",
+  "generated_at": "2026-12-02T13:45:00Z",
+  "mains": {"ops": "77ff508", "learning": "d720d29", "studio": "bbf8a23", "teleop": "e02cdc6"},
+  "archive": {"ops_24": {"merge": "77ff508", "rule": "full core comparison + fences"}, "ops_25": {"merge": "09d6b55"}, "learning_24": {"merge": "d720d29"}},
+  "ops_01": {"pr": 23, "head": "8805857", "draft": true, "trusted_index": true, "green_tests": 115, "red": "caller-owned root/review accepted before revision", "residual": ["local privileged TOCTOU", "no PKI/signature", "hash is content consistency only"]},
+  "t12_a": {"status": "blocked compatibility dependency", "production_pr": null, "failed_attempt_tests": 32, "waiver": "W-2026-11-27-01 retained", "m2_2": "not started"},
+  "boundaries": ["no robot access", "no deployment", "no motion command", "no debt closure", "no worktree cleanup", "no schedule", "no auto-merge", "no Wave C/D expansion"]
+}
