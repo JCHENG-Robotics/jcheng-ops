@@ -1,0 +1,23 @@
+schema_version: 1
+
+# External reproduction scripts are executable third-party code. They are not
+# trusted by location. Add an entry only after reviewing the script and pinning
+# its exact SHA-256. The default M1.1 policy executes nothing.
+scripts:
+  - id: audit-2026-11-30-sys-lrn-tlp
+    path: "~/JCHENG-AUDIT/2026-11-30/reproduction/test_phase3_sys_lrn_tlp.py"
+    sha256: "sha256:b3df32962100cc24f60afbacc23316c76d0c9d2d660a55d20392b1b672e46735"
+    purpose: >-
+      Offline reproduction of SYS-001..005, LRN-001/002 and TLP-001/002 from
+      the 2026-11-30 independent audit. Approved for revalidation only.
+    repos:
+      - jcheng-system
+      - jcheng-learning
+      - jcheng-teleop
+    runner: docker
+    image: "armpi-ultra:flatten-20261125"
+    image_id: "sha256:d4e6f3901f1c43e08f4018ff7f7b55dec21b2955dba8b98404a440a1f89df15f"
+    expected_test_prefixes:
+      - test_sys
+      - test_lrn
+      - test_tlp

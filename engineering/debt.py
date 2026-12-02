@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import json
 import re
-import tempfile
-import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -16,7 +14,7 @@ from .models import (
     DEBT_STATUSES,
     DebtItem,
 )
-from .util import EngineeringError, atomic_write_text, now_iso, run_command, sha256_text
+from .util import EngineeringError, atomic_write_text, now_iso, sha256_text
 
 TRANSITIONS = {
     "Discovered": {"Confirmed", "False Positive", "Deferred", "Accepted Risk"},
@@ -94,9 +92,16 @@ def set_status(
     *,
     path: Path,
     note: str = "",
+    closed_evidence: dict[str, Any] | None = None,
 ) -> DebtItem:
     if new_status not in DEBT_STATUSES:
         raise EngineeringError(f"unknown debt status {new_status!r}", exit_code=2)
+    if new_status == "Resolved" and not closed_evidence:
+        raise EngineeringError(
+            "Resolved requires closed evidence (new source evidence, a valid "
+            "reproduction, or an independent review)",
+            exit_code=2,
+        )
     for index, item in enumerate(registry.get("items", [])):
         if item.get("debt_id") != debt_id:
             continue
@@ -107,6 +112,8 @@ def set_status(
             )
         item["status"] = new_status
         item["last_confirmed"] = now_iso()
+        if closed_evidence:
+            item["closed_evidence"] = closed_evidence
         if note:
             evidence = item.setdefault("evidence", [])
             evidence.append({"kind": "status_note", "note": note, "at": now_iso()})
@@ -219,84 +226,22 @@ def _relative_locations(
 def _classify(
     *,
     target_root: Path | None,
-    relative_locations: list[str],
     repro: dict[str, Any] | None,
+    repro_attempted: bool,
 ) -> tuple[str, str]:
     if target_root is None:
         return "Needs Revalidation", "target baseline is unavailable"
-    if relative_locations and not any((target_root / path).exists() for path in relative_locations):
-        return "Fixed", "none of the original evidence files exist at the target baseline"
+    if not repro_attempted:
+        return "Historical Confirmed", "no current isolated reproduction was run"
     if repro is None:
-        return "Needs Revalidation", "no reproduction result is available for this target"
-    if repro.get("passed") and repro.get("tests"):
-        return "Currently Confirmed", "all mapped reproduction tests passed at the target baseline"
-    return "Needs Revalidation", str(repro.get("reason") or "reproduction test failed or errored")
-
-
-def _repro_map(
-    audit_dir: Path,
-    target_roots: dict[str, Path],
-    *,
-    timeout: int = 180,
-) -> tuple[dict[str, dict[str, Any]], str | None]:
-    """Run the system/learning/teleop reproduction suite on frozen targets."""
-    script = audit_dir / "reproduction" / "test_phase3_sys_lrn_tlp.py"
-    if not script.is_file():
-        return {}, "reproduction script is missing"
-    required = ("jcheng-system", "jcheng-learning", "jcheng-teleop")
-    if any(repo not in target_roots for repo in required):
-        return {}, "a required repository is not available at the target baseline"
-    with tempfile.TemporaryDirectory(prefix="engineering-repro-") as temp_dir:
-        root = Path(temp_dir) / "root"
-        root.mkdir()
-        for repo in required:
-            (root / repo).symlink_to(target_roots[repo], target_is_directory=True)
-        text = script.read_text(encoding="utf-8")
-        text = re.sub(
-            r"^REPO_ROOT = Path\(.*\)$",
-            f'REPO_ROOT = Path("{root}")',
-            text,
-            count=1,
-            flags=re.MULTILINE,
-        )
-        patched = Path(temp_dir) / "test_repro.py"
-        patched.write_text(text, encoding="utf-8")
-        xml_path = Path(temp_dir) / "repro.xml"
-        result = run_command(
-            [
-                "python3",
-                "-m",
-                "pytest",
-                "-q",
-                "-p",
-                "no:cacheprovider",
-                f"--junitxml={xml_path}",
-                str(patched),
-            ],
-            cwd=Path(temp_dir),
-            timeout=timeout,
-        )
-        if not xml_path.is_file():
-            return {}, (result.stderr or result.stdout).strip()[:1000] or "pytest produced no XML"
-        return _parse_junit(xml_path), None
-
-
-def _parse_junit(path: Path) -> dict[str, dict[str, Any]]:
-    tree = ET.parse(path)
-    mapping: dict[str, dict[str, Any]] = {}
-    for case in tree.iter("testcase"):
-        name = case.attrib.get("name", "")
-        match = re.match(r"test_(sys|std|lrn|tlp)(\d+)", name)
-        if not match:
-            continue
-        audit_id = f"{match.group(1).upper()}-{int(match.group(2)):03d}"
-        entry = mapping.setdefault(audit_id, {"passed": True, "tests": [], "reason": None})
-        failed = any(child.tag in {"failure", "error"} for child in case)
-        entry["tests"].append({"name": name, "passed": not failed})
-        if failed:
-            entry["passed"] = False
-            entry["reason"] = f"reproduction test failed: {name}"
-    return mapping
+        return "Needs Revalidation", "no reproduction result exists for this finding"
+    status = str(repro.get("status", "unknown"))
+    reason = str(repro.get("reason") or f"reproduction status: {status}")
+    if status == "passed":
+        return "Currently Confirmed", reason
+    if status == "fixed":
+        return "Fixed", reason
+    return "Needs Revalidation", f"{status}: {reason}"
 
 
 def import_audit(
@@ -306,7 +251,7 @@ def import_audit(
     *,
     target_commits: dict[str, str] | None = None,
     registry_path: Path | None = None,
-    run_repro: bool = True,
+    repro_results: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], list[DebtItem]]:
     registry_path = registry_path or config.debt_registry
     registry = load_registry(registry_path)
@@ -314,9 +259,25 @@ def import_audit(
     baseline = audit_baseline_commits(audit_dir)
     stats = collect_audit_stats(audit_dir)
     registry["audit_stats"] = stats
-    repro, repro_error = ({}, None)
-    if run_repro:
-        repro, repro_error = _repro_map(audit_dir, target_roots)
+    repro_attempted = repro_results is not None
+    repro = repro_results or {}
+    if repro_attempted:
+        stats["repro_run"] = {
+            "attempted": True,
+            "results": {
+                audit_id: {
+                    "status": item.get("status"),
+                    "reason": item.get("reason"),
+                    "script_sha256": item.get("script_sha256"),
+                    "image_id": item.get("image_id"),
+                    "runner": item.get("runner"),
+                    "runner_version": item.get("runner_version"),
+                    "exit_code": item.get("exit_code"),
+                    "duration_ms": item.get("duration_ms"),
+                }
+                for audit_id, item in sorted(repro.items())
+            },
+        }
     existing = {item.get("debt_key"): item for item in registry.get("items", [])}
     imported: list[DebtItem] = []
     for finding in verified:
@@ -325,10 +286,11 @@ def import_audit(
         target_root = target_roots.get(repo)
         target_commit = (target_commits or {}).get(repo)
         relative = _relative_locations(finding, config.workspace.root, repo)
+        repro_item = repro.get(audit_id)
         outcome, reason = _classify(
             target_root=target_root,
-            relative_locations=relative,
-            repro=repro.get(audit_id),
+            repro=repro_item,
+            repro_attempted=repro_attempted,
         )
         original_locations = finding.get("exact_locations") or []
         locations = []
@@ -342,6 +304,7 @@ def import_audit(
             path=relative[0] if relative else None,
             symbol=audit_id,
             message=str(finding.get("title", "")),
+            version="v1",
         )
         debt_key = f"audit:{audit_id}"
         status = "Confirmed" if outcome in {"Currently Confirmed", "Historical Confirmed"} else "Verification" if outcome == "Fixed" else "Discovered"
@@ -378,6 +341,16 @@ def import_audit(
                         "target_commit": target_commit,
                         "verification": "phase3_independent_verification.json",
                         "revalidation_reason": reason,
+                        "repro_status": (repro_item or {}).get("status"),
+                        "repro_script_sha256": (repro_item or {}).get("script_sha256"),
+                        "repro_image_id": (repro_item or {}).get("image_id"),
+                        "repro_runner_version": (repro_item or {}).get("runner_version"),
+                        "repro_exit_code": (repro_item or {}).get("exit_code"),
+                        "repro_duration_ms": (repro_item or {}).get("duration_ms"),
+                        "repro_target_commits": (repro_item or {}).get("target_commits"),
+                        "repro_expected": (repro_item or {}).get("expected"),
+                        "repro_actual": (repro_item or {}).get("actual"),
+                        "repro_tests": (repro_item or {}).get("tests"),
                     }
                 ],
                 audit_source={
@@ -409,10 +382,18 @@ def import_audit(
                     "outcome": outcome,
                     "reason": reason,
                     "target_commit": target_commit,
+                    "repro_status": (repro_item or {}).get("status"),
+                    "repro_script_sha256": (repro_item or {}).get("script_sha256"),
+                    "repro_image_id": (repro_item or {}).get("image_id"),
+                    "repro_runner_version": (repro_item or {}).get("runner_version"),
+                    "repro_exit_code": (repro_item or {}).get("exit_code"),
+                    "repro_duration_ms": (repro_item or {}).get("duration_ms"),
+                    "repro_expected": (repro_item or {}).get("expected"),
+                    "repro_actual": (repro_item or {}).get("actual"),
+                    "repro_tests": (repro_item or {}).get("tests"),
                 }
             )
         imported.append(DebtItem.from_dict(existing[debt_key]))
-    registry["audit_stats"]["revalidation_error"] = repro_error
     registry["audit_stats"]["imported_ids"] = sorted(
         item.audit_source.get("id", "") for item in imported if item.audit_source
     )

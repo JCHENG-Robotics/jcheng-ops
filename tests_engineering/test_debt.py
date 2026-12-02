@@ -5,7 +5,6 @@ from pathlib import Path
 
 from engineering.debt import (
     _display_path,
-    _repro_map,
     collect_audit_stats,
     import_audit,
     load_registry,
@@ -65,13 +64,12 @@ def test_import_is_deduplicated_and_revalidated(repo_factory, config, tmp_path: 
         {"repo-a": repo},
         target_commits={"repo-a": "b" * 40},
         registry_path=config.debt_registry,
-        run_repro=False,
     )
     assert len(imported) == 1
     item = imported[0]
     assert item.debt_id == "TD-0001"
-    assert item.status == "Discovered"
-    assert item.revalidation_status == "Needs Revalidation"
+    assert item.status == "Confirmed"
+    assert item.revalidation_status == "Historical Confirmed"
     assert item.audit_source["target_commit"] == "b" * 40
     assert registry["audit_stats"]["raw_findings_total"] == 2
     assert registry["audit_stats"]["progress_recorded"] == 2
@@ -81,13 +79,12 @@ def test_import_is_deduplicated_and_revalidated(repo_factory, config, tmp_path: 
         audit,
         {"repo-a": repo},
         registry_path=config.debt_registry,
-        run_repro=False,
     )
     assert len(imported) == 1
     assert len(registry["items"]) == 1
 
 
-def test_missing_file_is_fixed_but_stays_in_verification(repo_factory, config, tmp_path: Path) -> None:
+def test_missing_file_does_not_auto_fix(repo_factory, config, tmp_path: Path) -> None:
     repo = repo_factory("repo-a")
     audit = _audit_dir(tmp_path, repo, file_exists=False)
     _, imported = import_audit(
@@ -95,10 +92,9 @@ def test_missing_file_is_fixed_but_stays_in_verification(repo_factory, config, t
         audit,
         {"repo-a": repo},
         registry_path=config.debt_registry,
-        run_repro=False,
     )
-    assert imported[0].revalidation_status == "Fixed"
-    assert imported[0].status == "Verification"
+    assert imported[0].revalidation_status == "Historical Confirmed"
+    assert imported[0].status == "Confirmed"
 
 
 def test_unavailable_target_is_needs_revalidation(repo_factory, config, tmp_path: Path) -> None:
@@ -109,7 +105,6 @@ def test_unavailable_target_is_needs_revalidation(repo_factory, config, tmp_path
         audit,
         {},
         registry_path=config.debt_registry,
-        run_repro=False,
     )
     assert imported[0].revalidation_status == "Needs Revalidation"
 
@@ -122,11 +117,10 @@ def test_status_transitions_are_checked(repo_factory, config, tmp_path: Path) ->
         audit,
         {"repo-a": repo},
         registry_path=config.debt_registry,
-        run_repro=False,
     )
     registry = load_registry(config.debt_registry)
-    item = set_status(registry, "TD-0001", "Confirmed", path=config.debt_registry)
-    assert item.status == "Confirmed"
+    item = set_status(registry, "TD-0001", "Planned", path=config.debt_registry)
+    assert item.status == "Planned"
     try:
         set_status(registry, "TD-0001", "Discovered", path=config.debt_registry)
     except Exception as exc:  # noqa: BLE001 - expected user-facing error
@@ -153,7 +147,6 @@ def test_imported_locations_are_relative(repo_factory, config, tmp_path: Path) -
         audit,
         {"repo-a": repo},
         registry_path=config.debt_registry,
-        run_repro=False,
     )
     registry = load_registry(config.debt_registry)
     for item in registry["items"]:
@@ -162,19 +155,31 @@ def test_imported_locations_are_relative(repo_factory, config, tmp_path: Path) -
     assert "~" in _display_path(Path("~").expanduser() / "audit")
 
 
-def test_reproduction_mapping_uses_junit(tmp_path: Path) -> None:
-    audit = tmp_path / "audit"
-    (audit / "reproduction").mkdir(parents=True)
-    (audit / "reproduction" / "test_phase3_sys_lrn_tlp.py").write_text(
-        'from pathlib import Path\nREPO_ROOT = Path("/nonexistent")\n'
-        "def test_sys001_passes():\n    assert True\n",
-        encoding="utf-8",
+def test_resolved_requires_closed_evidence(repo_factory, config, tmp_path: Path) -> None:
+    repo = repo_factory("repo-a", files={"a.py": "print('x')\n"})
+    audit = _audit_dir(tmp_path, repo)
+    import_audit(
+        config,
+        audit,
+        {"repo-a": repo},
+        registry_path=config.debt_registry,
     )
-    roots = {}
-    for name in ("jcheng-system", "jcheng-learning", "jcheng-teleop"):
-        path = tmp_path / name
-        path.mkdir()
-        roots[name] = path
-    mapping, error = _repro_map(audit, roots)
-    assert error is None
-    assert mapping["SYS-001"]["passed"] is True
+    registry = load_registry(config.debt_registry)
+    set_status(registry, "TD-0001", "Planned", path=config.debt_registry)
+    set_status(registry, "TD-0001", "In Progress", path=config.debt_registry)
+    set_status(registry, "TD-0001", "Verification", path=config.debt_registry)
+    try:
+        set_status(registry, "TD-0001", "Resolved", path=config.debt_registry)
+    except Exception as exc:  # noqa: BLE001 - expected guard
+        assert "closed evidence" in str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("Resolved without evidence was accepted")
+    item = set_status(
+        registry,
+        "TD-0001",
+        "Resolved",
+        path=config.debt_registry,
+        closed_evidence={"kind": "test", "sha256": "sha256:" + "a" * 64},
+    )
+    assert item.status == "Resolved"
+    assert item.closed_evidence
