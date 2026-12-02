@@ -132,7 +132,12 @@ class DocsAnalyzer(BaseAnalyzer):
             version=None,
             findings=findings,
             coverage={
-                "documents_checked": len(DOC_FILES),
+                "files_seen": len(DOC_FILES),
+                "files_applicable": len(DOC_FILES),
+                "files_executed": len(DOC_FILES),
+                "files_succeeded": len(DOC_FILES),
+                "files_failed": 0,
+                "files_excluded": 0,
                 "documents_present": sum(present.values()),
                 "evidence": sha256_text(str(present)),
             },

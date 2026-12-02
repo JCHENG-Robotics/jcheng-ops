@@ -45,7 +45,14 @@ class CppCppcheckAnalyzer(BaseAnalyzer):
                 status="not_applicable",
                 version=None,
                 findings=[],
-                coverage={"files_analyzed": 0, "files_seen": 0},
+                coverage={
+                    "files_seen": 0,
+                    "files_applicable": 0,
+                    "files_executed": 0,
+                    "files_succeeded": 0,
+                    "files_failed": 0,
+                    "files_excluded": 0,
+                },
                 error=None,
                 started=started,
             )
@@ -55,7 +62,14 @@ class CppCppcheckAnalyzer(BaseAnalyzer):
                 status="unavailable",
                 version=None,
                 findings=[],
-                coverage={"files_analyzed": 0, "files_seen": seen},
+                coverage={
+                    "files_seen": seen,
+                    "files_applicable": seen,
+                    "files_executed": 0,
+                    "files_succeeded": 0,
+                    "files_failed": 0,
+                    "files_excluded": 0,
+                },
                 error=reason,
                 started=started,
             )
@@ -95,18 +109,25 @@ class CppCppcheckAnalyzer(BaseAnalyzer):
                     category="quality",
                 )
             )
-        status = "complete" if result.returncode in (0, 1) else "partial"
+        ok = result.returncode in (0, 1)
+        status = "complete" if ok and seen <= len(files) else "partial"
         error = None
-        if result.returncode not in (0, 1):
+        if not ok:
             error = result.stderr.strip() or f"cppcheck exited {result.returncode}"
         if seen > len(files):
-            status = "partial"
             error = (error + "; " if error else "") + f"file budget truncation: {len(files)}/{seen}"
         return self.result(
             status=status,
             version=version,
             findings=findings,
-            coverage={"files_analyzed": len(files), "files_seen": seen},
+            coverage={
+                "files_seen": seen,
+                "files_applicable": len(files),
+                "files_executed": len(files),
+                "files_succeeded": len(files) if ok else 0,
+                "files_failed": 0 if ok else len(files),
+                "files_excluded": seen - len(files),
+            },
             error=error,
             started=started,
         )

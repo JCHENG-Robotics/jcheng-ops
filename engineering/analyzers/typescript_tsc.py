@@ -53,7 +53,14 @@ class TypeScriptTscAnalyzer(BaseAnalyzer):
                 status="not_applicable",
                 version=None,
                 findings=[],
-                coverage={"files_analyzed": 0, "files_seen": 0},
+                coverage={
+                    "files_seen": 0,
+                    "files_applicable": 0,
+                    "files_executed": 0,
+                    "files_succeeded": 0,
+                    "files_failed": 0,
+                    "files_excluded": 0,
+                },
                 error=None,
                 started=started,
             )
@@ -63,7 +70,14 @@ class TypeScriptTscAnalyzer(BaseAnalyzer):
                 status="unavailable",
                 version=None,
                 findings=[],
-                coverage={"files_analyzed": 0, "files_seen": len(files)},
+                coverage={
+                    "files_seen": len(files),
+                    "files_applicable": len(files),
+                    "files_executed": 0,
+                    "files_succeeded": 0,
+                    "files_failed": 0,
+                    "files_excluded": 0,
+                },
                 error="no repository-local node_modules/.bin/tsc; not installed by Engineering Ops",
                 started=started,
             )
@@ -95,17 +109,22 @@ class TypeScriptTscAnalyzer(BaseAnalyzer):
                     remediation="Fix the TypeScript error or document the exception; do not disable the check globally.",
                 )
             )
-        status = "complete" if result.returncode in (0, 1, 2) else "partial"
+        ok = result.returncode in (0, 1)
+        status = "complete" if ok else "partial"
         error = None
-        if result.returncode not in (0, 1, 2) and result.stderr.strip():
+        if not ok and result.stderr.strip():
             error = result.stderr.strip()
         return self.result(
             status=status,
             version=version,
             findings=findings,
             coverage={
-                "files_analyzed": len(files),
                 "files_seen": len(files),
+                "files_applicable": len(files),
+                "files_executed": len(files),
+                "files_succeeded": len(files) if ok else 0,
+                "files_failed": 0 if ok else len(files),
+                "files_excluded": 0,
                 "project_dir": safe_relpath(project_dir, repo_root),
             },
             error=error,

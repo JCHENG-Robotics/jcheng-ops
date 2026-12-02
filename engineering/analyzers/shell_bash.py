@@ -42,7 +42,14 @@ class ShellBashAnalyzer(BaseAnalyzer):
                 status="not_applicable",
                 version=None,
                 findings=[],
-                coverage={"files_analyzed": 0, "files_seen": 0},
+                coverage={
+                    "files_seen": 0,
+                    "files_applicable": 0,
+                    "files_executed": 0,
+                    "files_succeeded": 0,
+                    "files_failed": 0,
+                    "files_excluded": 0,
+                },
                 error=None,
                 started=started,
             )
@@ -52,12 +59,20 @@ class ShellBashAnalyzer(BaseAnalyzer):
                 status="unavailable",
                 version=None,
                 findings=[],
-                coverage={"files_analyzed": 0, "files_seen": seen},
+                coverage={
+                    "files_seen": seen,
+                    "files_applicable": seen,
+                    "files_executed": 0,
+                    "files_succeeded": 0,
+                    "files_failed": 0,
+                    "files_excluded": 0,
+                },
                 error=reason,
                 started=started,
             )
         findings = []
-        failures = 0
+        syntax_errors = 0
+        tool_failures = 0
         for path in files:
             result = run_command(
                 ["bash", "-n", str(path)],
@@ -66,7 +81,10 @@ class ShellBashAnalyzer(BaseAnalyzer):
             )
             if result.returncode == 0:
                 continue
-            failures += 1
+            if result.returncode in (1, 2):
+                syntax_errors += 1
+            else:
+                tool_failures += 1
             message = result.stderr.strip().splitlines()[-1] if result.stderr.strip() else "bash -n failed"
             findings.append(
                 self.finding(
@@ -83,13 +101,21 @@ class ShellBashAnalyzer(BaseAnalyzer):
                     remediation="Fix the shell syntax error and re-run bash -n.",
                 )
             )
-        status = "partial" if seen > len(files) else "complete"
+        status = "partial" if tool_failures or seen > len(files) else "complete"
         error = f"file budget truncation: {len(files)}/{seen}" if seen > len(files) else None
         return self.result(
             status=status,
             version=version,
             findings=findings,
-            coverage={"files_analyzed": len(files), "files_seen": seen, "failures": failures},
+            coverage={
+                "files_seen": seen,
+                "files_applicable": len(files),
+                "files_executed": len(files),
+                "files_succeeded": len(files) - tool_failures,
+                "files_failed": tool_failures,
+                "files_excluded": seen - len(files),
+                "syntax_errors": syntax_errors,
+            },
             error=error,
             started=started,
         )

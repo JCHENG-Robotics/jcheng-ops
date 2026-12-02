@@ -244,15 +244,26 @@ def _worktree_state(
     main_path: Path,
     active_days: int,
     residual_days: int,
-) -> tuple[str, str]:
-    if last_activity is None:
-        return "unknown", "inspect (missing activity data)"
-    age_days = _age_days(last_activity)
-    if dirty or (age_days is not None and age_days <= active_days):
-        return "active", "keep (active)"
-    if merged and age_days is not None and age_days > residual_days and path.resolve() != main_path.resolve():
-        return "suspected_abandoned", "review for removal (merged, clean, inactive)"
-    return "historical", "retain (historical; no deletion implied)"
+    protected: bool,
+) -> tuple[str, str, dict[str, Any]]:
+    age_days = _age_days(last_activity) if last_activity else None
+    basis = {
+        "age_days": age_days,
+        "dirty": dirty,
+        "merged_into_target": merged,
+        "last_activity": last_activity,
+        "data_complete": age_days is not None,
+        "protected": protected,
+    }
+    if protected:
+        return "protected", "retain (frozen/protected lifecycle)", basis
+    if last_activity is None or age_days is None:
+        return "unknown", "inspect (missing activity data)", basis
+    if dirty or age_days <= active_days:
+        return "active", "keep (active)", basis
+    if merged and age_days > residual_days and path.resolve() != main_path.resolve():
+        return "suspected_abandoned", "review for removal (merged, clean, inactive)", basis
+    return "inactive", "retain (inactive; no deletion implied)", basis
 
 
 def _age_days(timestamp: str) -> float | None:
@@ -430,7 +441,7 @@ def discover(
             )
 
     _mark_duplicates(repo_records)
-    summary = _worktree_summary(repo_records)
+    summary = _worktree_summary(repo_records, root)
     return DiscoveryResult(
         root=str(root),
         created_at=now_iso(),
@@ -459,7 +470,7 @@ def _collect_worktrees(
         branch = data.get("branch")
         head = data.get("head")
         merged = _merged_into(main_path, head, config.target.ref)
-        state, recommendation = _worktree_state(
+        state, recommendation, basis = _worktree_state(
             dirty=bool(data.get("dirty")),
             merged=merged,
             last_activity=data.get("last_activity") or first_activity,
@@ -467,6 +478,7 @@ def _collect_worktrees(
             main_path=main_path,
             active_days=config.workspace.active_days,
             residual_days=config.workspace.residual_days,
+            protected=config.registry_entry(repo_id).lifecycle == "frozen",
         )
         approved_root = config.workspace.root / ".worktrees"
         policy_note = None
@@ -495,6 +507,7 @@ def _collect_worktrees(
                 state=state,
                 recommendation=recommendation,
                 policy_note=policy_note,
+                basis=basis,
             )
         )
     return records
@@ -517,12 +530,22 @@ def _mark_duplicates(repos: list[RepoRecord]) -> None:
                 seen[key] = path_key
 
 
-def _worktree_summary(repos: list[RepoRecord]) -> dict[str, Any]:
+def _worktree_summary(repos: list[RepoRecord], root: Path) -> dict[str, Any]:
     worktrees = [worktree for repo in repos for worktree in repo.worktrees]
     states: dict[str, int] = {}
     for worktree in worktrees:
         states[worktree.state] = states.get(worktree.state, 0) + 1
+    root_worktrees = root / ".worktrees"
+    root_entries = (
+        sum(1 for path in root_worktrees.iterdir() if path.is_dir())
+        if root_worktrees.is_dir()
+        else 0
+    )
     return {
+        "main_checkouts": len(repos),
+        "linked_worktrees": len(worktrees),
+        "root_worktrees_dir_entries": root_entries,
+        "nested_worktrees": sum(1 for worktree in worktrees if "/.worktrees/" in worktree.path),
         "total": len(worktrees),
         "dirty": sum(1 for worktree in worktrees if worktree.dirty),
         "detached": sum(1 for worktree in worktrees if worktree.detached),

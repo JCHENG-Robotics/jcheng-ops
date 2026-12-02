@@ -54,7 +54,14 @@ class PythonFlake8Analyzer(BaseAnalyzer):
                 status="not_applicable",
                 version=None,
                 findings=[],
-                coverage={"files_analyzed": 0, "files_seen": 0},
+                coverage={
+                    "files_seen": 0,
+                    "files_applicable": 0,
+                    "files_executed": 0,
+                    "files_succeeded": 0,
+                    "files_failed": 0,
+                    "files_excluded": 0,
+                },
                 error=None,
                 started=started,
             )
@@ -64,7 +71,14 @@ class PythonFlake8Analyzer(BaseAnalyzer):
                 status="unavailable",
                 version=None,
                 findings=[],
-                coverage={"files_analyzed": 0, "files_seen": seen},
+                coverage={
+                    "files_seen": seen,
+                    "files_applicable": seen,
+                    "files_executed": 0,
+                    "files_succeeded": 0,
+                    "files_failed": 0,
+                    "files_excluded": 0,
+                },
                 error=reason,
                 started=started,
             )
@@ -73,7 +87,14 @@ class PythonFlake8Analyzer(BaseAnalyzer):
             select = f"{select},C901"
         findings = []
         errors: list[str] = []
-        analyzed = 0
+        coverage = {
+            "files_seen": seen,
+            "files_applicable": len(files),
+            "files_executed": 0,
+            "files_succeeded": 0,
+            "files_failed": 0,
+            "files_excluded": seen - len(files),
+        }
         for start in range(0, len(files), 80):
             chunk = files[start : start + 80]
             argv = [
@@ -90,10 +111,12 @@ class PythonFlake8Analyzer(BaseAnalyzer):
                 cwd=repo_root,
                 timeout=config.analyzers.python.timeout_s,
             )
-            analyzed += len(chunk)
+            coverage["files_executed"] += len(chunk)
             if result.returncode not in (0, 1):
+                coverage["files_failed"] += len(chunk)
                 errors.append(result.stderr.strip() or f"flake8 exited {result.returncode}")
                 continue
+            coverage["files_succeeded"] += len(chunk)
             for line in result.stdout.splitlines():
                 match = _LINE.match(line.strip())
                 if not match:
@@ -118,12 +141,9 @@ class PythonFlake8Analyzer(BaseAnalyzer):
                     )
                 )
         status = "complete"
-        if errors and analyzed < seen:
-            status = "partial"
-        elif errors:
+        if errors or seen > len(files):
             status = "partial"
         if seen > len(files):
-            status = "partial"
             errors.append(
                 f"file budget truncation: analyzed {len(files)} of {seen} Python files"
             )
@@ -131,7 +151,7 @@ class PythonFlake8Analyzer(BaseAnalyzer):
             status=status,
             version=version,
             findings=findings,
-            coverage={"files_analyzed": analyzed, "files_seen": seen, "select": select},
+            coverage={**coverage, "select": select},
             error="; ".join(errors) if errors else None,
             started=started,
         )
