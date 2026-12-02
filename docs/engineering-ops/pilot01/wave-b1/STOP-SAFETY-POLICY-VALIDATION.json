@@ -99,5 +99,32 @@
   "notes": [
     "No physical stop policy is changed by this record.",
     "CI/mock tests are not hardware safety validation."
-  ]
+  ],
+  "invalid_feedback_path": {
+    "initial_read_failure": "pre-existing piper_quick_stop fallback",
+    "missing_or_nonfinite_joint": "explicit piper_quick_stop in merged #123; new path, not hardware validated",
+    "hold_pose_from_state_invalid": "same quick-stop path",
+    "hold_failure": "no quick stop (BQA-03 removed new hold-failure policy)",
+    "decision": "unchanged in time-semantics PR; registered as open policy question"
+  },
+  "pr_124_analysis": {
+    "commit": "a80b7dc",
+    "scope": "normal motion path only; not stop hold",
+    "changes": [
+      "kinematics clamps measured start",
+      "servo clamps IK seed",
+      "safety removes hard within-limits rejection for trajectory points",
+      "piper_executor._hold_target unchanged"
+    ],
+    "not_validation": "no SYS-004 approval; no stop policy validation; no physical-limit measurement",
+    "status": "open; not rolled back; DB-04 remains open"
+  },
+  "time_semantics_pr": {
+    "pr": 131,
+    "state": "draft",
+    "scope": "hold-window timing only",
+    "changes_policy": false,
+    "invalid_feedback_path": "unchanged",
+    "note": "policy questions remain open"
+  }
 }

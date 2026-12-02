@@ -106,3 +106,59 @@ Until then, `physical_stop=unverified` remains the only honest claim.
 - Evidence: `deploy/piper-cell/evidence/20261129_stop_path_failure/`,
   `e2e/reports/20261201_piper_lease_loss_hold/`,
   `deploy/piper-cell/evidence/20261129_r38_calibration/`
+
+## 8. Invalid-feedback quick stop and #124 interaction (2026-12-02)
+
+### 8.1 Actual reachable paths
+
+- `_hold_at_measured` initial `_read()` failure (bus/feedback unavailable): calls
+  `piper_quick_stop()` (pre-existing fallback).
+- `_hold_target` detects missing/non-finite joint values: the current merged
+  code calls `piper_quick_stop()` (explicit invalid-feedback path). Before
+  #123, `_joint_mdeg` would raise on NaN rather than deliberately quick-stop;
+  this explicit branch is therefore a new policy path and is **not** hardware
+  validated.
+- `_hold_pose_from_state` invalid feedback: same quick-stop path.
+- `_unknown` no-state path with no fresh feedback: quick stop; with fresh
+  feedback but a failed hold, no new quick stop (BQA-03 removed that new
+  hold-failure policy).
+
+The invalid-feedback quick stop is left unchanged in the time-semantics PR
+(no policy selection). It is registered here as open.
+
+### 8.2 #124 actual diff and scope
+
+#124 (`a80b7dc`, "allow out-of-envelope arm targets and clamp them") changes
+the **normal motion path**, not the stop hold target:
+
+- `kinematics._clamp_limits` clamps a measured start into profile limits and
+  uses the clamped start for `plan_line`.
+- `servo._clamp_joints` clamps the IK seed/current target.
+- `SafetySupervisor` removes the hard `_within_limits` rejection for trajectory
+  points/positions (non-finite still rejects) and relies on start-distance and
+  other checks.
+- `piper_executor._hold_target` is not changed by #124; the stop hold still
+  sends the measured pose without an envelope gate or clamp.
+
+Distinctions that remain open:
+
+| Item | Current state |
+|---|---|
+| Ordinary motion target | #124 clamps start/IK seed/targets to profile limits |
+| Stop hold target | measured pose, no gate/clamp; unvalidated |
+| Software motion envelope | URDF/profile limits; simulation-only |
+| Device physical limits | still unmeasured |
+| Clamp behavior | introduced for ordinary motion, not stop hold; not hardware-validated |
+| Firmware response | still clamps OOB JointCtrl targets; actual response not re-measured |
+
+#124 must not be treated as SYS-004 validation or as approval of any stop
+policy. It is not rolled back here. TD-0004 / DB-04 remain Open, and
+`physical_stop=unverified` remains.
+
+## 9. Time-semantics follow-up (#131)
+
+Draft PR #131 only fixes the hold-window clock boundaries and the
+`_hold_pose_from_state` elapsed recording. It does not change the
+invalid-feedback quick-stop path, the stop hold target, the no-gate behavior,
+the #124 ordinary-motion clamp, or `physical_stop=unverified`. The policy
+questions in this record remain open.
