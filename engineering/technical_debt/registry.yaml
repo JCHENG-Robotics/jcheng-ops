@@ -1,5 +1,5 @@
 schema_version: 1
-updated_at: '2026-12-02T13:05:00+00:00'
+updated_at: '2026-12-02T12:45:00+00:00'
 next_id: 12
 audit_stats:
   source: ~/JCHENG-AUDIT/2026-11-30
@@ -273,7 +273,7 @@ items:
     - name: test_sys001_stale_cache_marked_fresh_and_refreshes_safety_watchdog
       status: passed
   - kind: remediation_verification
-    at: '2026-12-02T13:05:00+00:00'
+    at: '2026-12-02T12:45:00+00:00'
     wave: A
     task: T01
     prs:
@@ -429,7 +429,7 @@ items:
     - name: test_sys002_inflight_settle_writes_interleave_during_stop_hold_window
       status: passed
   - kind: remediation_verification
-    at: '2026-12-02T13:05:00+00:00'
+    at: '2026-12-02T12:45:00+00:00'
     wave: A
     task: T02
     prs:
@@ -966,7 +966,7 @@ items:
     repro_actual: null
     repro_tests: null
   - kind: remediation_verification
-    at: '2026-12-02T13:05:00+00:00'
+    at: '2026-12-02T12:45:00+00:00'
     wave: B3
     task: T05
     pr: 37
@@ -1066,7 +1066,7 @@ items:
     repro_actual: null
     repro_tests: null
   - kind: remediation_verification
-    at: '2026-12-02T13:05:00+00:00'
+    at: '2026-12-02T12:45:00+00:00'
     wave: B3
     task: T05
     pr: 37
@@ -1500,7 +1500,7 @@ items:
     - name: test_tlp001_runner_swallows_recorder_observer_exception_and_continues_motion
       status: failed
   - kind: remediation_verification
-    at: '2026-12-02T13:05:00+00:00'
+    at: '2026-12-02T12:45:00+00:00'
     wave: B3
     task: T07
     pr: 21
@@ -1643,7 +1643,7 @@ items:
     - name: test_tlp002_runner_exception_exit_leaves_active_session_and_lease_uncleaned[keyboard_interrupt]
       status: passed
   - kind: remediation_verification
-    at: '2026-12-02T13:05:00+00:00'
+    at: '2026-12-02T12:45:00+00:00'
     wave: B3
     task: T07
     pr: 21

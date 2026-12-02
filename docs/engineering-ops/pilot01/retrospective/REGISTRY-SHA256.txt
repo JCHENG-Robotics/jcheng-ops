@@ -1,1 +1,1 @@
-a94d7979afe2f237945be0b53346d7b6416aea1b0e0ad6d9c048b1b995f8a9ec  engineering/technical_debt/registry.yaml
+4483a74372807b3ac721ca71bde54b1ab121ef58e0a9417bfff94324ef2d854f  engineering/technical_debt/registry.yaml
