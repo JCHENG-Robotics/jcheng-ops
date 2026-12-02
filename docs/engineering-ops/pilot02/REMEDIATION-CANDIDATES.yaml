@@ -1,0 +1,66 @@
+schema_version: hxm-debt-candidates.v1
+run: HXM-20261202
+review: HXI-20261203
+note: Review input only. These are not auto-registered debt items; the Ops owner confirms and assigns TD ids.
+candidates:
+  - candidate_id: HXM-RE-01
+    finding: F5-05
+    title: Rate-limited stream frame is soft and finish() can report COMPLETED
+    classification: software_defect
+    confirmed: true
+    severity: High
+    priority: P1
+    owner: jcheng-system
+    branch: fix/stream-rate-limit-terminal-20261203
+    commit: 14bb129
+    pr: https://github.com/JCHENG-Robotics/jcheng-system/pull/139
+    regression: tests/test_stream_rate_limit_terminal.py
+    safety_threshold_changed: false
+    status: Verification
+  - candidate_id: HXM-RE-02
+    finding: F5-04
+    title: Default 20 commands/s cap is not part of the streaming contract
+    classification: interface_semantics
+    confirmed: false
+    severity: High
+    priority: P1
+    owner: [jcheng-system, jcheng-interfaces]
+    status: Needs Review
+  - candidate_id: HXM-RE-03
+    finding: F5-02
+    title: stream() has no frame-level idempotency admission
+    classification: interface_semantics
+    confirmed: false
+    severity: Medium
+    priority: P2
+    owner: [jcheng-interfaces, jcheng-system]
+    status: Needs Review
+  - candidate_id: HXM-RE-04
+    finding: F5-03
+    title: stream() does not enforce frame order
+    classification: interface_semantics
+    confirmed: false
+    severity: Low
+    priority: P2
+    owner: [jcheng-interfaces, jcheng-system]
+    status: Needs Review
+  - candidate_id: HXM-RE-05
+    finding: F5-01
+    title: 25 Hz teleop steps exceed the 0.08 rad start-distance rule
+    classification: data_execution_protocol
+    confirmed: false
+    severity: High
+    priority: P1
+    owner: [jcheng-learning, jcheng-system]
+    mitigation: jcheng_learning.experience.resample_for_stream
+    status: Planned
+  - candidate_id: HXM-RE-06
+    finding: F5-06
+    title: Artifact manifest referenced ignored action-model figures and pycache
+    classification: evidence_packaging
+    confirmed: true
+    severity: Medium
+    priority: P2
+    owner: jcheng-learning
+    commit: 6d8551a
+    status: Verification

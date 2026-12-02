@@ -29,6 +29,8 @@ technical debt, compares baselines and reports ecosystem health.
 | [`pilot01/WORKTREE-TRIAGE.md`](pilot01/WORKTREE-TRIAGE.md) | Active/protected/cleanup/outside-root worktree triage, protection list and cleanup candidates; no deletion performed. |
 | [`pilot01/STUDIO-APPLICATIONS.md`](pilot01/STUDIO-APPLICATIONS.md) | Focused Studio/Applications review and minimal refactor plans with behavior-preservation requirements and acceptance tests. |
 | [`pilot01/REMEDIATION-TASKS.md`](pilot01/REMEDIATION-TASKS.md) | First remediation tasks T01–T18, batch ordering, acceptance criteria, hardware boundaries and definition of done. |
+| [`pilot02/HXM-20261202-REVIEW.md`](pilot02/HXM-20261202-REVIEW.md) | Independent Ops triage of HXM-20261202 F5-01…F5-06: one confirmed defect (F5-05, fixed in system PR #139), one evidence-packaging defect, and four interface/protocol items. |
+| [`pilot02/REMEDIATION-CANDIDATES.yaml`](pilot02/REMEDIATION-CANDIDATES.yaml) | Review input for debt registration; candidates are not auto-registered. |
 | [`pilot01/evidence/summary.json`](pilot01/evidence/summary.json) | Machine-readable pilot summary: baseline, findings, debt, worktrees, open PRs, limitations and raw-evidence hashes. |
 | [`evidence/20261202/M1-SUMMARY.json`](evidence/20261202/M1-SUMMARY.json) | Redacted machine-readable M1 evidence summary (no source snippets or private paths). |
 | [`USAGE.md`](USAGE.md) | CLI reference, audit baseline modes, exit codes and outputs. |
