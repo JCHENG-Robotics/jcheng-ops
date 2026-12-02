@@ -1,0 +1,115 @@
+{
+  "schema_version": "wave-b2-final-acceptance.v1",
+  "generated_at": "2026-12-02T10:29:05Z",
+  "wave": "B2",
+  "system_main": "1347735ba8890ba722d3affeb42f5512925350db",
+  "studio_main": "a7be87ff30a35fca7c103d88fd50291f9fb63e5c",
+  "prs": [
+    {
+      "repo": "jcheng-system",
+      "number": 135,
+      "task": "T04/SYS-005",
+      "qa_head": "ad29738e73189f54c39c0c06b3cd026ad1c9d0f1",
+      "merge_commit": "ffbd20ebf6627c641afc191de915a558c02da3eb",
+      "final_main": "1347735ba8890ba722d3affeb42f5512925350db"
+    },
+    {
+      "repo": "jcheng-system",
+      "number": 136,
+      "task": "T08/F821",
+      "qa_head": "730c21645298f61166a1f1494a881a58c20a7c02",
+      "merge_commit": "1347735ba8890ba722d3affeb42f5512925350db",
+      "final_main": "1347735ba8890ba722d3affeb42f5512925350db"
+    },
+    {
+      "repo": "jcheng-studio",
+      "number": 36,
+      "task": "T08/F821",
+      "qa_head": "365821855fa76c96bdcf2b3112dee7dbcea11529",
+      "merge_commit": "a7be87ff30a35fca7c103d88fd50291f9fb63e5c",
+      "final_main": "a7be87ff30a35fca7c103d88fd50291f9fb63e5c"
+    }
+  ],
+  "system": {
+    "full_tests": 589,
+    "t04_targeted": 29,
+    "wave_a_b1": 83,
+    "streaming_unknown_guard": 3,
+    "f821_static": "clean",
+    "f821_annotation_local": "Unknown (ROS deps unavailable)",
+    "f821_annotation_ci": "passed in m5 ROS jobs",
+    "repo_gate": "OK",
+    "ops_scan": {
+      "status": "complete",
+      "findings": 36,
+      "baseline": 36,
+      "scan_id": "sha256:7ada2493ad8ec1ce9304349fd",
+      "commit": "1347735",
+      "degraded": false
+    },
+    "ci": {
+      "run": 46861138176,
+      "status": "success",
+      "jobs": 6,
+      "ros": true
+    }
+  },
+  "studio": {
+    "f821_static": "clean",
+    "backend_local": "Unknown (fastapi missing)",
+    "frontend_local": "Unknown (tsc missing)",
+    "repo_gate": "OK",
+    "ops_scan": {
+      "status": "partial",
+      "findings": 34,
+      "scan_id": "sha256:3b3a6af4c1bea0b5b32a4abff",
+      "commit": "a7be87f",
+      "degraded": false,
+      "reason": "tsc unavailable"
+    },
+    "ci": {
+      "run": 46860477518,
+      "status": "success",
+      "jobs": 3
+    }
+  },
+  "red_green": {
+    "initial_red": "d12bab6 enable_calls=2",
+    "b2qa_red": "a3758bc 5 failed / 1 passed",
+    "b2qa_r_red": "1975835 6 failed / 21 deselected",
+    "b2qa_r2_red": "9e96ddc 2 failed / 27 deselected",
+    "green": "system 589 full / 29 targeted / 83 wave A-B1; studio CI 3/3; ops 36=36 system, 34 partial studio"
+  },
+  "status": {
+    "SYS-005": "Passed within declared executor-local scope",
+    "system_F821": "Verified on final main",
+    "studio_F821": "Verified on final main within available runner scope",
+    "wave_b2_authorized_offline_scope": "Complete",
+    "deployment_ready": "No",
+    "DB-01": "Open",
+    "DB-02": "Open",
+    "DB-03": "Open",
+    "DB-04": "Open",
+    "TD-0005": "Confirmed / Currently Confirmed (not closed)",
+    "SYS-004": "retained as independent safety policy item"
+  },
+  "residual_risks": [
+    "idempotency limited to executor instance lifetime",
+    "1024 capacity exhaustion blocks new keys until executor restart",
+    "no cross-process or restart exactly-once",
+    "evidence_failures growth/observability/retention unresolved",
+    "command object mutability and execution content ownership",
+    "streaming hold failure/persistent communication faults limit recovery",
+    "hold timeout is not a verified physical stop",
+    "real device recovery after UNKNOWN requires independent hardware safety verification"
+  ],
+  "boundaries": [
+    "no additional production remediation",
+    "no debt closure",
+    "no robot access",
+    "no deployment",
+    "no motion commands",
+    "no worktree cleanup",
+    "no schedule"
+  ]
+}

@@ -1,0 +1,6 @@
+
+> armpi-debug-studio-frontend@1.0.0 build
+> tsc -b && vite build
+
+sh: 1: tsc: not found
+exit=127

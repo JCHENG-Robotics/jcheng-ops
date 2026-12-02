@@ -1,0 +1,187 @@
+{
+  "schema_version": "wave-b2-stage.v1",
+  "generated_at": "2026-12-02T10:29:26Z",
+  "status": "Wave B2 authorized offline scope complete; final acceptance in final/WAVE-B2-FINAL-ACCEPTANCE.md",
+  "baselines": {
+    "jcheng-system": "d12bab6336ccb1217e14b7f98f79a1f73ed99c67",
+    "jcheng-studio": "65ed96146972f0482ad3874f0b1ecfc32c64af19"
+  },
+  "tasks": {
+    "T04": {
+      "repo": "jcheng-system",
+      "pr": 135,
+      "url": "https://github.com/JCHENG-Robotics/jcheng-system/pull/135",
+      "branch": "fix/sys005-idempotency-20261202",
+      "head": "ad29738",
+      "state": "draft",
+      "red": {
+        "probe": "T04-red-main-d12bab6.txt",
+        "enable_calls": 2,
+        "results": [
+          "COMPLETED",
+          "COMPLETED"
+        ]
+      },
+      "green": {
+        "targeted_passed": 29,
+        "targeted_evidence": "T04-targeted-after.txt",
+        "full_passed": 589,
+        "full_evidence": "T04-full-after.txt",
+        "wave_a_b1_regression": {
+          "passed": 83,
+          "evidence": "T04-waveA-B1-regression.txt"
+        },
+        "repo_gate": "ok"
+      },
+      "ci": {
+        "status": "success",
+        "push_run": 46858097549,
+        "pull_request_run": 46858091429,
+        "note": "6/6 each on ad29738; Draft, not queued, no auto-merge"
+      },
+      "ops_scan": {
+        "status": "complete",
+        "findings": 36,
+        "baseline_findings": 36,
+        "scan_id": "sha256:1992c52d4eb187775d0b7ec3f",
+        "baseline_scan_id": "sha256:c682223f1c6d708fc400ecb05",
+        "note": "same finding count; HardwareExecutor complexity 29->22"
+      },
+      "design": "T04-IDEMPOTENCY-DESIGN.md",
+      "limits": [
+        "process-local only",
+        "no TTL/LRU eviction; terminal retained",
+        "cache full rejects new keys fail-closed",
+        "not cross-process/restart exactly-once"
+      ],
+      "rollback": "revert a3758bc / close #135",
+      "original_qa_head": "a3758bc",
+      "b2qa": {
+        "evidence_failure_terminal_first": true,
+        "post_write_unknown_terminal": true,
+        "capacity_message": "existing keys queryable; new keys unavailable until restart",
+        "payload_identity_captured": true,
+        "tests": 27,
+        "red": {
+          "failed": 5,
+          "passed": 1,
+          "evidence": "T04-B2QA-red-a3758bc.txt"
+        },
+        "red_b2qa_r": {
+          "failed": 6,
+          "evidence": "T04-B2QA-R-red-1975835.txt"
+        },
+        "red_b2qa_r2": {
+          "failed": 2,
+          "head": "9e96ddc",
+          "evidence": "T04-B2QA-R2-red-9e96ddc.txt"
+        }
+      },
+      "merged": true,
+      "merge_commit": "ffbd20e",
+      "final_main": "1347735"
+    },
+    "T08_system": {
+      "repo": "jcheng-system",
+      "pr": 136,
+      "url": "https://github.com/JCHENG-Robotics/jcheng-system/pull/136",
+      "branch": "fix/sys-f821-sim-bridge-20261202",
+      "head": "730c216",
+      "state": "draft",
+      "fix": "import MotionCommand in sim_bridge; tests_ros get_type_hints regression",
+      "f821": {
+        "before": 1,
+        "after": 0,
+        "findings_before": 36,
+        "findings_after": 35
+      },
+      "green": {
+        "full_passed": 560,
+        "gate": "ok"
+      },
+      "ci": {
+        "push_run": 46848146370,
+        "pull_request_run": 46848268980,
+        "status": "success",
+        "jobs": 6
+      },
+      "ops_scan_id": "sha256:714b1fff1f37561aeaa73d9a3",
+      "rollback": "revert 730c216",
+      "qa_status": "approved for Owner merge; Draft",
+      "merged": true
+    },
+    "T08_studio": {
+      "repo": "jcheng-studio",
+      "pr": 36,
+      "url": "https://github.com/JCHENG-Robotics/jcheng-studio/pull/36",
+      "branch": "fix/studio-f821-adapters-20261202",
+      "head": "3658218",
+      "state": "draft",
+      "fix": "import Truth, Validity in adapters/base; base aux-camera regression test",
+      "f821": {
+        "before": 2,
+        "after": 0
+      },
+      "green": {
+        "gate_passed": 13,
+        "compile": "ok"
+      },
+      "ci": {
+        "run": 46848320093,
+        "status": "success",
+        "jobs": 3
+      },
+      "ops_scan": {
+        "status": "partial",
+        "findings": 34,
+        "scan_id": "sha256:e391b47e0d45ce326150c2d9d",
+        "reason": "tsc unavailable"
+      },
+      "local_backend_tests": "Unknown (host lacks fastapi); CI backend tests passed",
+      "rollback": "revert 3658218",
+      "qa_status": "approved for Owner merge; Draft",
+      "merged": true
+    }
+  },
+  "debt": {
+    "TD-0005": {
+      "status": "Confirmed",
+      "revalidation_status": "Currently Confirmed",
+      "resolved": false
+    }
+  },
+  "scope_discipline": {
+    "auto_merge": false,
+    "merge_queue": false,
+    "auto_debt_close": false,
+    "hardware_access": false,
+    "deployment": false,
+    "motion_commands": false,
+    "worktree_cleanup": false,
+    "scheduled_workflows": false,
+    "wave_b3_c_d": false,
+    "engineering_ops_m2": false
+  },
+  "evidence": {
+    "report": "WAVE-B2-STAGE-REPORT.md",
+    "files": {
+      "WAVE-B2-STAGE-REPORT.md": "sha256:7b73b482e6178cad76ff6a5d6fbb7f52ae660c455f8186a3f4cdb2469fff24b8",
+      "T04-red-main-d12bab6.txt": "sha256:4434ccf1a0955ac34a6dc00c558649ab6641393489ca5f0757c680f91f345f9f",
+      "T04-targeted-after.txt": "sha256:945c7dd9539a5dd933d82226fedbcd2216140682ec98c5aa101504a689076978",
+      "T04-full-after.txt": "sha256:83ef3d4d0cfc45ddfddea0bc2f2e807164cda08fe60cc255d653d2eeafe8e283",
+      "T04-repo-gate.txt": "sha256:99a148c44e30e9979ab1f6dc83ceadc12e0fcfb1531dd9afb5d686bc636d8a4a",
+      "T04-static.txt": "sha256:28a0b3959accf87402327cc6511f79c80352e76f0a73e4c717a4069a143e2a2a",
+      "T04-IDEMPOTENCY-DESIGN.md": "sha256:4bb663a4ba6957c31a352508dfee2358df13d038a30ac890a9662b42bc287822",
+      "T08-system-full.txt": "sha256:2117b89a0e558899829b9863526a8220a914a2256aa9ae86c88d2d4577fa713f",
+      "T08-system-gate.txt": "sha256:99a148c44e30e9979ab1f6dc83ceadc12e0fcfb1531dd9afb5d686bc636d8a4a",
+      "T08-system-static.txt": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "T08-studio-gate.txt": "sha256:b20cd9851ad062d4bfd164bacb379285d40155c8496f011ab85b5c13f27846a8",
+      "WAVE-B2-CI.txt": "sha256:d34e5092bc37215a98d620b86c6a1ad1392ce61a5a642574def6fc3d79b84671",
+      "WAVE-B2-STAGE-REPORT.json": "sha256:55ec0f2f8daca4277b6c390a01aebbd6d0495cd61a10cee7411b557550dbc3f7",
+      "T04-B2QA-red-a3758bc.txt": "sha256:35e822e0cf334988c63dce18f1a32b7fcc7015b108b991f942c0613d51d4c115",
+      "T04-B2QA-R-red-1975835.txt": "sha256:15e17ccdb008fe693ac1defc26071a30a662a07c6288ec97c608e837eed69f93",
+      "T04-waveA-B1-regression.txt": "sha256:48282ee74197c9bd71f1de26d5284108c3d3b7ce444ebb3a4031782ace7635b2",
+      "T04-B2QA-R2-red-9e96ddc.txt": "sha256:7d290e70519bb2164bcde411d57033c1ddefb2a6b40aa6f8dee3dd28bb611555"
+    }
+  }
+}

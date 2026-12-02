@@ -1,0 +1,2 @@
+Repository gate OK: structure, 16 packages, no LICENSE, no secret material
+exit=0
