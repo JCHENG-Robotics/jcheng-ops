@@ -139,3 +139,57 @@ def test_declared_version_helper_ignores_dependency_and_history() -> None:
     assert declared_version("> Status: pass v0.8.0\n") is None
     assert declared_version("Version: 0.3.0\n") == "0.3.0"
     assert declared_version("**Version:** v0.10.0\n") == "0.10.0"
+
+
+def test_docs_version_components_are_not_prefix_matched(repo_factory, config) -> None:
+    repo = repo_factory(
+        "repo-a",
+        files={
+            "README.md": "# a\n\n> Version: v0.1.1\n",
+            "README.zh-CN.md": "# a\n",
+            "ROADMAP.md": "# r\n",
+            "CHANGELOG.md": "# c\n",
+            "ACCEPTANCE.md": "> Status: **pass**\n",
+            "VERSION": "0.1.10\n",
+        },
+    )
+    result = DocsAnalyzer().run(
+        repo_id="repo-a", repo_root=repo, commit="abc", scan_id="s", config=config
+    )
+    assert any(finding.rule_id == "DOC-VERSION-DRIFT" for finding in result.findings)
+
+
+def test_docs_version_suffix_is_compatible_with_core(repo_factory, config) -> None:
+    repo = repo_factory(
+        "repo-a",
+        files={
+            "README.md": "# a\n\n> Version: v0.3.0\n",
+            "README.zh-CN.md": "# a\n",
+            "ROADMAP.md": "# r\n",
+            "CHANGELOG.md": "# c\n",
+            "ACCEPTANCE.md": "> Status: **pass**\n",
+            "VERSION": "0.3.0-dev0\n",
+        },
+    )
+    result = DocsAnalyzer().run(
+        repo_id="repo-a", repo_root=repo, commit="abc", scan_id="s", config=config
+    )
+    assert not any(finding.rule_id == "DOC-VERSION-DRIFT" for finding in result.findings)
+
+
+def test_docs_fenced_version_examples_are_ignored(repo_factory, config) -> None:
+    repo = repo_factory(
+        "repo-a",
+        files={
+            "README.md": "# a\n\n```\nVersion: v0.5.0\n```\n",
+            "README.zh-CN.md": "# a\n",
+            "ROADMAP.md": "# r\n",
+            "CHANGELOG.md": "# c\n",
+            "ACCEPTANCE.md": "> Status: **pass**\n",
+            "VERSION": "0.10.0\n",
+        },
+    )
+    result = DocsAnalyzer().run(
+        repo_id="repo-a", repo_root=repo, commit="abc", scan_id="s", config=config
+    )
+    assert not any(finding.rule_id == "DOC-VERSION-DRIFT" for finding in result.findings)
