@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import EngineeringConfig
+from .docmeta import declared_version
 from .fingerprint import canonical_rule, fingerprint, finding_id
 from .models import DiscoveryResult, Finding, RepoRecord, WorktreeRecord
 from . import workspace
@@ -164,10 +165,9 @@ def _read_docs(root: Path, version: str | None) -> dict[str, Any]:
     readme_version = None
     readme_path = root / "README.md"
     if readme_path.is_file():
-        head = "\n".join(readme_path.read_text(encoding="utf-8", errors="replace").splitlines()[:25])
-        match = re.search(r"v(\d+\.\d+\.\d+)", head)
-        if match:
-            readme_version = match.group(1)
+        readme_version = declared_version(
+            readme_path.read_text(encoding="utf-8", errors="replace")
+        )
     drift = bool(version and readme_version and not version.startswith(readme_version))
     return {
         "files": present,
@@ -392,7 +392,7 @@ def discover(
                     file="README.md",
                     line=None,
                     symbol=version,
-                    message=f"README states v{docs['readme_version']} but VERSION is {version}",
+                    message=f"README declares v{docs['readme_version']} but VERSION is {version}",
                     remediation="Update the README status block to the released VERSION.",
                 )
             )

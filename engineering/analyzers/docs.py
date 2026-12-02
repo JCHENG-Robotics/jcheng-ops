@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 from ..config import EngineeringConfig
+from ..docmeta import declared_version
 from ..util import sha256_text
 from .base import AnalyzerResult, BaseAnalyzer
 
@@ -109,9 +110,10 @@ class DocsAnalyzer(BaseAnalyzer):
             version = (repo_root / "VERSION").read_text(encoding="utf-8").strip()
         readme = repo_root / "README.md"
         if version and readme.is_file():
-            head = "\n".join(readme.read_text(encoding="utf-8", errors="replace").splitlines()[:25])
-            match = re.search(r"v(\d+\.\d+\.\d+)", head)
-            if match and not version.startswith(match.group(1)):
+            readme_version = declared_version(
+                readme.read_text(encoding="utf-8", errors="replace")
+            )
+            if readme_version and not version.startswith(readme_version):
                 findings.append(
                     self.finding(
                         repo_id=repo_id,
@@ -123,8 +125,8 @@ class DocsAnalyzer(BaseAnalyzer):
                         file="README.md",
                         line=None,
                         symbol=version,
-                        message=f"README states v{match.group(1)} but VERSION is {version}",
-                        remediation="Update the README status block to the released VERSION.",
+                        message=f"README declares v{readme_version} but VERSION is {version}",
+                        remediation="Update the explicit README Version declaration to the released VERSION.",
                     )
                 )
         return self.result(

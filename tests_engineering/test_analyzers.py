@@ -81,7 +81,7 @@ def test_docs_version_drift_is_reported(repo_factory, config) -> None:
     repo = repo_factory(
         "repo-a",
         files={
-            "README.md": "# a\n\n> Status: v0.4.0\n",
+            "README.md": "# a\n\n> Version: v0.4.0\n",
             "README.zh-CN.md": "# a\n",
             "ROADMAP.md": "# r\n",
             "CHANGELOG.md": "# c\n",
@@ -93,3 +93,49 @@ def test_docs_version_drift_is_reported(repo_factory, config) -> None:
         repo_id="repo-a", repo_root=repo, commit="abc", scan_id="s", config=config
     )
     assert any(finding.rule_id == "DOC-VERSION-DRIFT" for finding in result.findings)
+
+
+def test_docs_version_declaration_requires_explicit_version_line(repo_factory, config) -> None:
+    repo = repo_factory(
+        "repo-a",
+        files={
+            "README.md": "# a\n\nRequires interfaces v0.8.0 and history v0.5.0\n"
+            "> Status: Experimental v0.8.0\n",
+            "README.zh-CN.md": "# a\n",
+            "ROADMAP.md": "# r\n",
+            "CHANGELOG.md": "# c\n",
+            "ACCEPTANCE.md": "> Status: **pass**\n",
+            "VERSION": "0.10.0\n",
+        },
+    )
+    result = DocsAnalyzer().run(
+        repo_id="repo-a", repo_root=repo, commit="abc", scan_id="s", config=config
+    )
+    assert not any(finding.rule_id == "DOC-VERSION-DRIFT" for finding in result.findings)
+
+
+def test_docs_explicit_version_declaration_still_reports_drift(repo_factory, config) -> None:
+    repo = repo_factory(
+        "repo-a",
+        files={
+            "README.md": "# a\n\n**Version:** v0.4.0\n",
+            "README.zh-CN.md": "# a\n",
+            "ROADMAP.md": "# r\n",
+            "CHANGELOG.md": "# c\n",
+            "ACCEPTANCE.md": "> Status: **pass**\n",
+            "VERSION": "0.10.0\n",
+        },
+    )
+    result = DocsAnalyzer().run(
+        repo_id="repo-a", repo_root=repo, commit="abc", scan_id="s", config=config
+    )
+    assert any(finding.rule_id == "DOC-VERSION-DRIFT" for finding in result.findings)
+
+
+def test_declared_version_helper_ignores_dependency_and_history() -> None:
+    from engineering.docmeta import declared_version
+
+    assert declared_version("Requires interfaces v0.8.0\nHistory v0.5.0\n") is None
+    assert declared_version("> Status: pass v0.8.0\n") is None
+    assert declared_version("Version: 0.3.0\n") == "0.3.0"
+    assert declared_version("**Version:** v0.10.0\n") == "0.10.0"
