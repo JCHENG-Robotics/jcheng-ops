@@ -233,6 +233,20 @@ def test_config_override_to_business_repo_is_rejected(repo_factory, config, tmp_
         raise AssertionError("business-repo registry override was accepted")
 
 
+def _update_status_worker(payload: tuple[str, str, str]) -> None:
+    from engineering.debt import load_registry, set_status
+
+    registry_path, allowed_root, debt_id = payload
+    registry = load_registry(Path(registry_path))
+    set_status(
+        registry,
+        debt_id,
+        "Confirmed",
+        path=Path(registry_path),
+        allowed_root=Path(allowed_root),
+    )
+
+
 def test_concurrent_status_updates_do_not_lose_data(repo_factory, config, tmp_path: Path) -> None:
     import multiprocessing
 
@@ -269,20 +283,11 @@ def test_concurrent_status_updates_do_not_lose_data(repo_factory, config, tmp_pa
     )
     import_audit(config, audit, {"repo-a": repo})
 
-    def update(debt_id: str) -> None:
-        from engineering.debt import load_registry, set_status
-
-        registry = load_registry(config.debt_registry)
-        set_status(
-            registry,
-            debt_id,
-            "Confirmed",
-            path=config.debt_registry,
-            allowed_root=config.registry_write_root,
-        )
-
     processes = [
-        multiprocessing.Process(target=update, args=(debt_id,))
+        multiprocessing.Process(
+            target=_update_status_worker,
+            args=((str(config.debt_registry), str(config.registry_write_root), debt_id),),
+        )
         for debt_id in ("TD-0001", "TD-0002")
     ]
     for process in processes:
