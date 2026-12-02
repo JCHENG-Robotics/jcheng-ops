@@ -6,8 +6,9 @@ Run from the ecosystem workspace root:
     python3 -m engineering audit --online
     python3 -m engineering debt import-audit --online
 
-The CLI never writes to a target repository. Output defaults to
-``reports/engineering/<timestamp>/`` inside ``jcheng-ops``.
+The CLI never writes to a target repository. Output defaults to an owned run
+directory under ``~/.local/state/jcheng/engineering``, outside every business
+repository.
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ from .analyzers.architecture import ArchitectureAnalyzer
 from .analyzers.contracts import ContractsAnalyzer
 from .audit import create_manifest, prepare_targets, read_scan, run_audit, write_manifest
 from .compare import compare_snapshots
-from .config import EngineeringConfig, load_config
+from .config import EngineeringConfig, config_fingerprint, load_config
 from .debt import (
     import_audit,
     items as debt_items,
@@ -37,6 +38,8 @@ from .discovery import discover
 from .gate import evaluate as evaluate_gate
 from .health import build_snapshot
 from .models import DiscoveryResult, HealthSnapshot
+from .run_dir import claim_run_dir
+from .repro import run_trusted_repro
 from .reporting import (
     render_audit_markdown,
     render_compare_markdown,
@@ -45,7 +48,7 @@ from .reporting import (
     render_health_markdown,
     write_markdown,
 )
-from .util import EngineeringError, write_json
+from .util import EngineeringError, sha256_file, write_json
 
 
 def _workspace_root(config: EngineeringConfig) -> Path:
@@ -66,15 +69,15 @@ def _config(args: argparse.Namespace) -> EngineeringConfig:
 
 
 def _out_dir(config: EngineeringConfig, value: str | None, prefix: str) -> Path:
+    allowed = config.reports_dir.expanduser().resolve()
     if value:
         path = Path(value).expanduser()
         if not path.is_absolute():
-            path = (_workspace_root(config) / path).resolve()
+            path = allowed / path
     else:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        path = config.reports_dir / f"{stamp}-{prefix}"
-    path.mkdir(parents=True, exist_ok=True)
-    return path
+        path = allowed / f"{stamp}-{prefix}"
+    return claim_run_dir(path, allowed, command=prefix)
 
 
 def _save_inventory(config: EngineeringConfig, discovery: DiscoveryResult, out_dir: Path) -> Path:
@@ -141,12 +144,21 @@ def cmd_audit(args: argparse.Namespace) -> int:
     out_dir = _out_dir(config, args.out, "audit")
     _save_inventory(config, discovery, out_dir)
     write_manifest(manifest, out_dir)
+    previous_scan = None
+    if args.changed_only:
+        if not args.previous_scan:
+            raise EngineeringError(
+                "--changed-only requires --previous-scan with a complete baseline scan",
+                exit_code=2,
+            )
+        previous_scan = read_scan(Path(args.previous_scan).expanduser())
     scan = run_audit(
         config,
         manifest,
         out_dir,
         online=args.online,
         changed_since=args.baseline if args.changed_only else None,
+        previous_scan=previous_scan,
     )
     write_markdown(out_dir / "audit.md", render_audit_markdown(scan))
     print(f"scan {scan.scan_id} status={scan.status} findings={len(scan.findings)}")
@@ -236,21 +248,45 @@ def cmd_debt_import(args: argparse.Namespace) -> int:
     roots, errors = prepare_targets(config, manifest, out_dir, online=args.online)
     if errors:
         print(f"target preparation warnings: {errors}", file=sys.stderr)
+    target_commits = {target.repo: target.commit for target in manifest.targets if target.commit}
+    repro_results = None
+    if args.allow_repro:
+        verification = json.loads(
+            (audit_dir / "reproduction" / "phase3_independent_verification.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        repro_results = run_trusted_repro(
+            audit_dir=audit_dir,
+            target_roots=roots,
+            target_commits=target_commits,
+            verification=verification,
+            trust_path=config.repro_trust,
+            out_dir=out_dir,
+        )
+        print(
+            "reproduction statuses: "
+            + json.dumps(
+                {audit_id: item.get("status") for audit_id, item in sorted(repro_results.items())},
+                sort_keys=True,
+            )
+        )
     registry, imported = import_audit(
         config,
         audit_dir,
         roots,
-        target_commits={target.repo: target.commit for target in manifest.targets if target.commit},
+        target_commits=target_commits,
         registry_path=Path(args.registry).expanduser() if args.registry else None,
-        run_repro=not args.no_repro,
+        repro_results=repro_results,
     )
     summary = debt_summary(registry)
     write_json(out_dir / "debt-import.json", {"summary": summary, "items": [item.to_dict() for item in imported]})
     print(f"imported/revalidated {len(imported)} verified audit findings")
     print(json.dumps(summary, indent=2, sort_keys=True))
-    if registry.get("audit_stats", {}).get("revalidation_error"):
+    if not args.allow_repro:
         print(
-            f"revalidation note: {registry['audit_stats']['revalidation_error']}",
+            "no external reproduction was executed; historical items are marked "
+            "Historical Confirmed, not Currently Confirmed",
             file=sys.stderr,
         )
     return 0
@@ -260,7 +296,23 @@ def cmd_debt_set_status(args: argparse.Namespace) -> int:
     config = _config(args)
     path = Path(args.registry).expanduser() if args.registry else config.debt_registry
     registry = load_registry(path)
-    item = set_status(registry, args.id, args.status, path=path, note=args.note or "")
+    closed_evidence = None
+    if args.evidence:
+        evidence_path = Path(args.evidence).expanduser()
+        if not evidence_path.is_file():
+            raise EngineeringError(f"closed evidence not found: {evidence_path}", exit_code=2)
+        closed_evidence = {
+            "path": evidence_path.name,
+            "sha256": sha256_file(evidence_path),
+        }
+    item = set_status(
+        registry,
+        args.id,
+        args.status,
+        path=path,
+        note=args.note or "",
+        closed_evidence=closed_evidence,
+    )
     print(f"{item.debt_id}: {item.status}")
     return 0
 
@@ -292,6 +344,7 @@ def cmd_health(args: argparse.Namespace) -> int:
         registry,
         contracts=contracts,
         architecture=architecture,
+        config=config,
     )
     out_dir = _out_dir(config, args.out, "health")
     write_json(out_dir / "health.json", snapshot.to_dict())
@@ -308,7 +361,10 @@ def cmd_compare(args: argparse.Namespace) -> int:
     write_json(out_dir / "compare.json", result)
     write_markdown(out_dir / "compare.md", render_compare_markdown(result))
     print(
-        f"added={result['findings']['added_count']} removed={result['findings']['removed_count']} "
+        f"new={result['findings']['new_count']} "
+        f"not_observed={result['findings']['not_observed_count']} "
+        f"needs_revalidation={result['findings']['needs_revalidation_count']} "
+        f"verified_fixed={result['findings']['verified_fixed_count']} "
         f"persisting={result['findings']['persisting_count']}"
     )
     print(f"report: {out_dir / 'compare.md'}")
@@ -345,26 +401,25 @@ def _expired_waivers(root: Path) -> list[str]:
 def cmd_gate(args: argparse.Namespace) -> int:
     config = _config(args)
     scan = read_scan(Path(args.scan).expanduser())
-    baseline_fingerprints = None
+    baseline = None
     baseline_ref = args.baseline or "none"
     if args.baseline:
         baseline_path = Path(args.baseline).expanduser()
-        if baseline_path.is_file():
-            baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
-            if "finding_index" in baseline:
-                baseline_fingerprints = {
-                    item["fingerprint"] for item in baseline.get("finding_index", [])
-                }
-            elif "findings" in baseline and isinstance(baseline["findings"], list):
-                baseline_fingerprints = {
-                    item.get("fingerprint") for item in baseline["findings"] if item.get("fingerprint")
-                }
+        if not baseline_path.is_file():
+            raise EngineeringError(f"baseline snapshot not found: {baseline_path}", exit_code=2)
+        baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+        if "finding_index" not in baseline or "baseline" not in baseline:
+            raise EngineeringError(
+                "gate baseline must be a health snapshot, not a raw scan",
+                exit_code=2,
+            )
     result = evaluate_gate(
         scan,
-        baseline_fingerprints,
+        baseline.get("baseline") if baseline else None,
         baseline_ref=baseline_ref,
         block_severities=tuple(args.block or ("Critical", "High")),
         expired_waivers=_expired_waivers(_workspace_root(config)),
+        config_hash=config_fingerprint(config),
     )
     out_dir = _out_dir(config, args.out, "gate")
     write_json(out_dir / "gate.json", result.to_dict())
@@ -407,6 +462,7 @@ def build_parser() -> argparse.ArgumentParser:
     audit_parser.add_argument("--target", choices=("remote-default", "cached-default", "locked-baseline", "worktree"))
     audit_parser.add_argument("--online", action="store_true", help="read remote-default SHAs from GitHub")
     audit_parser.add_argument("--changed-only", action="store_true", help="skip repositories unchanged since --baseline")
+    audit_parser.add_argument("--previous-scan", help="baseline scan.json used to inherit unchanged findings")
     audit_parser.add_argument("--baseline", default="origin/main", help="baseline ref for --changed-only")
     audit_parser.set_defaults(func=cmd_audit)
 
@@ -436,7 +492,7 @@ def build_parser() -> argparse.ArgumentParser:
     debt_import.add_argument("--repo", action="append")
     debt_import.add_argument("--target", choices=("remote-default", "cached-default", "locked-baseline", "worktree"))
     debt_import.add_argument("--online", action="store_true")
-    debt_import.add_argument("--no-repro", action="store_true", help="skip reproduction tests")
+    debt_import.add_argument("--allow-repro", action="store_true", help="run the trusted isolated reproduction suite")
     debt_import.add_argument("--registry")
     debt_import.set_defaults(func=cmd_debt_import)
     debt_status = debt_sub.add_parser("set-status", help="transition a debt item")
@@ -444,6 +500,7 @@ def build_parser() -> argparse.ArgumentParser:
     debt_status.add_argument("id")
     debt_status.add_argument("status", choices=("Discovered", "Confirmed", "Planned", "In Progress", "Verification", "Resolved", "Accepted Risk", "Deferred", "False Positive"))
     debt_status.add_argument("--note")
+    debt_status.add_argument("--evidence", help="closed evidence file (required for Resolved)")
     debt_status.add_argument("--registry")
     debt_status.set_defaults(func=cmd_debt_set_status)
 

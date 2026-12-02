@@ -130,5 +130,5 @@ pilot_repos:
   - jcheng-interfaces
 
 audit_dir: "~/JCHENG-AUDIT/2026-11-30"
-reports_dir: "reports/engineering"
+reports_dir: "~/.local/state/jcheng/engineering"
 debt_registry: "engineering/technical_debt/registry.yaml"

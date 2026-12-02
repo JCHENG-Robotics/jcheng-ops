@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import platform
-import shutil
+import re
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +17,8 @@ from .analyzers.shell_bash import ShellBashAnalyzer
 from .analyzers.typescript_tsc import TypeScriptTscAnalyzer
 from .config import EngineeringConfig
 from .discovery import discover
+from .fingerprint import apply_instance_keys
+from .run_dir import assert_owned_run_dir
 from .models import (
     AnalyzerReport,
     AuditManifest,
@@ -269,15 +271,23 @@ def prepare_targets(
     online: bool,
 ) -> tuple[dict[str, Path], dict[str, str]]:
     """Materialise frozen targets under the Ops output directory."""
+    assert_owned_run_dir(out_dir, config.reports_dir)
     snapshot_root = out_dir / "targets"
-    if snapshot_root.is_dir():
-        shutil.rmtree(snapshot_root)
-    snapshot_root.mkdir(parents=True, exist_ok=True)
+    if snapshot_root.exists():
+        snapshot_root = out_dir / "targets-reused"
+        suffix = 1
+        while snapshot_root.exists():
+            snapshot_root = out_dir / f"targets-reused-{suffix}"
+            suffix += 1
+    snapshot_root.mkdir(parents=True, exist_ok=False)
     roots: dict[str, Path] = {}
     errors: dict[str, str] = {}
     token = workspace.load_github_token() if online else None
 
     for target in manifest.targets:
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", target.repo) or target.repo in {".", ".."}:
+            errors[target.repo] = "unsafe repository name in the audit manifest"
+            continue
         if not target.available or not target.commit:
             errors[target.repo] = target.reason or "target commit is unavailable"
             continue
@@ -332,6 +342,87 @@ def _repo_status(results: list[AnalyzerResult]) -> str:
     return "partial"
 
 
+def _repo_coverage(results: list[AnalyzerResult]) -> dict[str, Any]:
+    """Per-analyzer coverage; never collapse different languages with max()."""
+    keys = (
+        "files_seen",
+        "files_applicable",
+        "files_executed",
+        "files_succeeded",
+        "files_failed",
+        "files_excluded",
+    )
+    totals: dict[str, Any] = {
+        key: sum(int(result.coverage.get(key, 0)) for result in results)
+        for key in keys
+    }
+    totals["by_analyzer"] = {
+        result.analyzer: dict(result.coverage) for result in results
+    }
+    applicable = totals["files_applicable"]
+    totals["ratio"] = (
+        round(totals["files_succeeded"] / applicable, 4) if applicable else None
+    )
+    totals["note"] = (
+        "Per-analyzer sums; a repository is not represented by a single-language ratio."
+    )
+    return totals
+
+
+def _inherited_scan(
+    target: Any, previous_scan: ScanResult | None
+) -> tuple[RepoScan, list[Finding]]:
+    previous_repo = None
+    inherited: list[Finding] = []
+    if previous_scan is not None:
+        previous_repo = next(
+            (repo for repo in previous_scan.repos if repo.repo == target.repo),
+            None,
+        )
+        inherited = [
+            Finding.from_dict(finding.to_dict())
+            for finding in previous_scan.findings
+            if finding.repo == target.repo
+        ]
+        for finding in inherited:
+            finding.observation = "inherited"
+            finding.baseline_state = "existing"
+    if previous_repo is None:
+        return (
+            RepoScan(
+                repo=target.repo,
+                commit=target.commit,
+                status="partial",
+                target_source=target.source,
+                analyzers=[],
+                coverage={"not_rescanned": True, "reason": "no matching previous scan"},
+                errors=[
+                    "repository was not rescanned and no baseline findings were inherited"
+                ],
+            ),
+            inherited,
+        )
+    return (
+        RepoScan(
+            repo=target.repo,
+            commit=target.commit,
+            status=previous_repo.status,
+            target_source=target.source,
+            analyzers=previous_repo.analyzers,
+            coverage={
+                **previous_repo.coverage,
+                "inherited": True,
+                "source_scan_id": previous_scan.scan_id,
+                "not_rescanned": True,
+            },
+            errors=[
+                "repository was not rescanned; findings inherited from the baseline scan"
+            ],
+        ),
+        inherited,
+    )
+
+
 def run_audit(
     config: EngineeringConfig,
     manifest: AuditManifest,
@@ -339,7 +430,9 @@ def run_audit(
     *,
     online: bool = False,
     changed_since: str | None = None,
+    previous_scan: ScanResult | None = None,
 ) -> ScanResult:
+    assert_owned_run_dir(out_dir, config.reports_dir)
     roots, preparation_errors = prepare_targets(
         config, manifest, out_dir, online=online
     )
@@ -362,7 +455,15 @@ def run_audit(
                     status="failed",
                     target_source=target.source,
                     analyzers=[],
-                    coverage={"files_seen": 0, "files_analyzed": 0},
+                    coverage={
+                        "files_seen": 0,
+                        "files_applicable": 0,
+                        "files_executed": 0,
+                        "files_succeeded": 0,
+                        "files_failed": 0,
+                        "files_excluded": 0,
+                        "ratio": None,
+                    },
                     errors=[reason],
                 )
             )
@@ -370,16 +471,9 @@ def run_audit(
         if changed_since:
             baseline = workspace.resolve_ref(config.workspace.root / target.repo, changed_since)
             if baseline and target.commit and baseline == target.commit:
-                repo_scans.append(
-                    RepoScan(
-                        repo=target.repo,
-                        commit=target.commit,
-                        status="complete",
-                        target_source=target.source,
-                        analyzers=[],
-                        coverage={"skipped": "unchanged since baseline"},
-                    )
-                )
+                inherited_scan, inherited = _inherited_scan(target, previous_scan)
+                all_findings.extend(inherited)
+                repo_scans.append(inherited_scan)
                 continue
         worktree_before = (
             workspace.tree_hash(repo_root) if target.mode == "worktree" else None
@@ -407,6 +501,7 @@ def run_audit(
             if result.version:
                 tool_versions[result.analyzer] = result.version
         repo_findings = [finding for result in results for finding in result.findings]
+        apply_instance_keys(repo_findings, repo_root)
         all_findings.extend(repo_findings)
         status = _repo_status(results)
         repo_errors = [result.error for result in results if result.error]
@@ -433,16 +528,7 @@ def run_audit(
                     )
                     for result in results
                 ],
-                coverage={
-                    "files_seen": max(
-                        (int(result.coverage.get("files_seen", 0)) for result in results),
-                        default=0,
-                    ),
-                    "files_analyzed": max(
-                        (int(result.coverage.get("files_analyzed", 0)) for result in results),
-                        default=0,
-                    ),
-                },
+                coverage=_repo_coverage(results),
                 errors=repo_errors,
             )
         )
@@ -461,6 +547,8 @@ def run_audit(
                 for target in manifest.targets
             ],
             "tool_versions": tool_versions,
+            "changed_only": bool(changed_since),
+            "baseline_scan_id": previous_scan.scan_id if previous_scan else None,
         }
         scan_id = sha256_text(json.dumps(scan_payload, sort_keys=True))[:32]
     for finding in all_findings:
@@ -484,6 +572,19 @@ def run_audit(
         status=overall,
         tool_versions=tool_versions,
         errors=errors,
+        changed_only=bool(changed_since),
+        baseline_scan_id=previous_scan.scan_id if previous_scan else None,
+        targets=[
+            {
+                "repo": target.repo,
+                "mode": target.mode,
+                "source": target.source,
+                "commit": target.commit,
+                "freshness": target.freshness,
+                "degraded": target.degraded,
+            }
+            for target in manifest.targets
+        ],
     )
     write_json(out_dir / "scan.json", scan.to_dict())
     (out_dir / "findings.jsonl").write_text(

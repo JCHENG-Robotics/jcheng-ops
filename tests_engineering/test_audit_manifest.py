@@ -5,12 +5,14 @@ from pathlib import Path
 from engineering import workspace
 from engineering.audit import create_manifest, prepare_targets
 from engineering.config import load_config
+from engineering.run_dir import claim_run_dir
 
 
 def _config_for(tmp_path: Path, *repos: str):
     config = load_config(root=tmp_path)
     config.workspace.root = tmp_path
     config.pilot_repos = tuple(repos)
+    config.reports_dir = tmp_path
     return config
 
 
@@ -103,9 +105,25 @@ def test_prepare_targets_extracts_the_frozen_commit(repo_factory, tmp_path: Path
     (repo / "added.txt").write_text("added\n", encoding="utf-8")
     workspace.git(repo, "add", "added.txt")
     workspace.git(repo, "commit", "-m", "later")
-    roots, errors = prepare_targets(config, manifest, tmp_path / "out", online=False)
+    out = claim_run_dir(tmp_path / "out", config.reports_dir, command="audit")
+    roots, errors = prepare_targets(config, manifest, out, online=False)
     assert not errors
     assert roots["repo-a"].is_dir()
     assert (roots["repo-a"] / "README.md").is_file()
     assert not (roots["repo-a"] / "added.txt").exists()
     assert frozen
+
+
+def test_prepare_targets_does_not_delete_existing_targets(repo_factory, tmp_path: Path) -> None:
+    repo_factory("repo-a", files={"README.md": "# a\n", "VERSION": "0.1.0\n"})
+    config = _config_for(tmp_path, "repo-a")
+    manifest, _ = create_manifest(config, mode="cached-default", repos=["repo-a"])
+    from engineering.run_dir import claim_run_dir
+
+    out = claim_run_dir(tmp_path / "out", config.reports_dir, command="audit")
+    (out / "targets").mkdir()
+    (out / "targets" / "keep.txt").write_text("keep\n", encoding="utf-8")
+    roots, errors = prepare_targets(config, manifest, out, online=False)
+    assert not errors
+    assert (out / "targets" / "keep.txt").read_text(encoding="utf-8") == "keep\n"
+    assert roots["repo-a"].parent.name.startswith("targets-reused")

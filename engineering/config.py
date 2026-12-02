@@ -9,6 +9,7 @@ governance scope without editing a count.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import os
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,9 @@ from .util import EngineeringError
 
 OPS_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG_PATH = OPS_ROOT / "configs" / "engineering.yaml"
+DEFAULT_REPORTS_DIR = Path(
+    os.environ.get("JCHENG_ENGINEERING_STATE", "~/.local/state/jcheng/engineering")
+).expanduser()
 
 DEFAULT_EXCLUDES = (
     ".worktrees",
@@ -101,8 +105,9 @@ class EngineeringConfig:
     budget: BudgetConfig
     pilot_repos: tuple[str, ...] = DEFAULT_PILOTS
     audit_dir: Path | None = None
-    reports_dir: Path = OPS_ROOT / "reports" / "engineering"
+    reports_dir: Path = DEFAULT_REPORTS_DIR
     debt_registry: Path = OPS_ROOT / "engineering" / "technical_debt" / "registry.yaml"
+    repro_trust: Path = OPS_ROOT / "configs" / "repro_trust.yaml"
 
     def registry_entry(self, repo: str) -> RegistryEntry:
         return self.registry.get(
@@ -122,6 +127,35 @@ def _as_tuple(value: Any, default: tuple[str, ...]) -> tuple[str, ...]:
 def _path(value: Any, base: Path) -> Path:
     path = Path(str(value)).expanduser()
     return path if path.is_absolute() else (base / path).resolve()
+
+
+def config_fingerprint(config: EngineeringConfig) -> str:
+    """Hash the scan-policy-relevant configuration, not absolute paths."""
+    import json
+
+    from .util import sha256_text
+
+    payload = {
+        "target_mode": config.target.mode,
+        "target_ref": config.target.ref,
+        "python": {
+            "enabled": config.analyzers.python.enabled,
+            "select": config.analyzers.python.select,
+            "max_complexity": config.analyzers.python.max_complexity,
+        },
+        "cpp": config.analyzers.cpp.enabled,
+        "typescript": config.analyzers.typescript.enabled,
+        "shell": config.analyzers.shell.enabled,
+        "docs": config.analyzers.docs_enabled,
+        "budget": {
+            "max_files_per_repo": config.budget.max_files_per_repo,
+            "max_seconds_per_repo": config.budget.max_seconds_per_repo,
+            "max_total_seconds": config.budget.max_total_seconds,
+        },
+        "pilot_repos": list(config.pilot_repos),
+        "exclude_repos": list(config.workspace.exclude_repos),
+    }
+    return sha256_text(json.dumps(payload, sort_keys=True))
 
 
 def load_config(
@@ -231,9 +265,16 @@ def load_config(
     audit_dir = _path(audit_dir_value, ops_root) if audit_dir_value else Path(
         "~/JCHENG-AUDIT/2026-11-30"
     ).expanduser()
-    reports_dir = _path(data.get("reports_dir", "reports/engineering"), ops_root)
+    reports_dir = _path(
+        data.get("reports_dir", str(DEFAULT_REPORTS_DIR)),
+        ops_root,
+    )
     debt_registry = _path(
         data.get("debt_registry", "engineering/technical_debt/registry.yaml"),
+        ops_root,
+    )
+    repro_trust = _path(
+        data.get("repro_trust", "configs/repro_trust.yaml"),
         ops_root,
     )
 
@@ -248,4 +289,5 @@ def load_config(
         audit_dir=audit_dir,
         reports_dir=reports_dir,
         debt_registry=debt_registry,
+        repro_trust=repro_trust,
     )
