@@ -532,6 +532,29 @@ items:
       status: passed
     - name: test_sys003_read_and_quick_stop_both_fail_still_reports_accepted_fallback
       status: passed
+  - kind: remediation_verification
+    at: '2026-12-02T08:30:00+00:00'
+    wave: B1
+    task: T03
+    prs:
+    - 114
+    - 123
+    - 131
+    merge_commits:
+    - 7e5bd41
+    - b9ed2fd
+    - 3fdd8f8
+    qa_head: 51131fa
+    final_main: 3fdd8f861541190dd00677df15e96ed49cdcdcb3
+    status: Passed within approved timing and reporting scope
+    red_regression: 5 failed / 13 passed on 574f41a before timing fix
+    green_regression: targeted 18 passed; full 544 passed on candidate; final main 560 passed/targeted 92
+    time_semantics: five fake-clock regressions passed on final main
+    wave_a_regression: stop lifecycle/freshness suites passed on final main
+    ci: 12/12 success on #131; final main 3 runs (46844633331/46844198167/46844198118) success
+    ops_scan_id: sha256:875a796838977fdcf8896d271
+    residual_risk: SYS-004 remains isolated/open; invalid-feedback quick-stop and reset-phrase policies need separate review; physical_stop=unverified
+    note: SYS-003 reporting/timing scope only; debt not Resolved.
   prerequisites: []
   links: {}
   audit_source:

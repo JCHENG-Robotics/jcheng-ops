@@ -1,0 +1,201 @@
+{
+  "schema_version": "wave-b1-final-acceptance.v3",
+  "generated_at": "2026-12-02T08:54:16Z",
+  "final_system_main": "3fdd8f861541190dd00677df15e96ed49cdcdcb3",
+  "final_learning_main": "f7dc69e4bf2f8cbfd24d3f961d03f24762cf0339",
+  "status": "Wave B1 Authorized Offline Scope Complete within approved SYS-003 timing/reporting scope; SYS-004 Open/Isolated; Deployment Ready No",
+  "prs": {
+    "t03_114": {
+      "state": "merged",
+      "merge_commit": "7e5bd41"
+    },
+    "t03_123": {
+      "state": "merged",
+      "merge_commit": "b9ed2fd",
+      "note": "queue-merged before time-semantics revision"
+    },
+    "t03_131": {
+      "state": "merged",
+      "merge_commit": "3fdd8f8",
+      "head_qa": "51131fa",
+      "note": "merged by Owner; relevant files identical to QA head"
+    },
+    "t06_21": {
+      "state": "merged",
+      "merge_commit": "7500853"
+    },
+    "ops_17": {
+      "state": "merged",
+      "merge_commit": "308bd0d"
+    }
+  },
+  "merge_control_investigation": {
+    "pr_123_timeline": "JerichoSwaine approved and added to merge queue; JerichoCheng removed once; after force-push/main merge JerichoSwaine added again, self-approved, and the queue merged",
+    "workflow_evidence": "ci.yml only has merge_group trigger; no workflow invoking auto-merge or gh pr merge found",
+    "config_changes": false,
+    "conclusion": "premature merges were human code-owner queue actions, not an agent auto-merge workflow; no ruleset/branch-protection changes made",
+    "qa_bound_record": "QA-BOUND-MERGE-AUTHORIZATION.md"
+  },
+  "draft_fix": {
+    "base_sha": "574f41af8d1bbe9f7635ee79636de7697c5e9f47",
+    "head_sha": "51131fa",
+    "branch": "fix/sys003-stop-time-semantics-20261202",
+    "red": {
+      "failed": 5,
+      "passed": 13,
+      "evidence": "FINAL-MAIN-574f41a-time-red.txt"
+    },
+    "green": {
+      "targeted_passed": 18,
+      "targeted_evidence": "T03-time-targeted-after.txt",
+      "full_passed": 544,
+      "full_evidence": "FINAL-MAIN-574f41a-time-green-full.txt",
+      "repo_gate": "ok",
+      "static": "clean"
+    },
+    "ci": {
+      "status": "success",
+      "push_run": 46840269495,
+      "pull_request_run": 46840474029,
+      "jobs_total": 6,
+      "jobs_passed": 6,
+      "ros_jobs": [
+        "m5-mock",
+        "m5-vendor"
+      ]
+    },
+    "ops_scan": {
+      "status": "complete",
+      "findings": 36,
+      "baseline_findings": 36,
+      "new_findings": 0,
+      "scan_id": "sha256:14790da78fb6b0fdbaec2e58e"
+    },
+    "candidate_base": "574f41af8d1bbe9f7635ee79636de7697c5e9f47",
+    "latest_main_checked": "cfa2f60f47ed79d9d8e0aea7a3dfeb084763529b",
+    "relevant_diff": "safety.py only adds optional reset-confirm-phrase default; no hold timing/stop writes/piper_executor change",
+    "qa_head": "51131fa1fc93f4b8fb4e577b9e923b2aaf0a1d7f",
+    "pr_description_updated": true
+  },
+  "conclusions": {
+    "sys003_software_remediation": "Complete within approved timing and reporting scope",
+    "sys003_offline_verification": "Passed",
+    "sys004_stop_safety_policy_validation": "Open / Isolated; not fixed",
+    "lrn001_lrn002_offline_remediation": "Passed within declared threat model",
+    "wave_b1_authorized_offline_scope": "Complete",
+    "remaining_deployment_blockers": [
+      "DB-01",
+      "DB-02",
+      "DB-03",
+      "DB-04"
+    ],
+    "deployment_ready": "No",
+    "wave_b1_complete": true,
+    "sys004_fixed": false
+  },
+  "sys004_policy_notes": {
+    "invalid_feedback_quick_stop": "unchanged; registered as open policy question",
+    "pr_124": "normal-motion clamp only; not stop hold; not SYS-004 validation; not rolled back",
+    "policy_record": "STOP-SAFETY-POLICY-VALIDATION.md/.json"
+  },
+  "debt_lifecycle": {
+    "TD-0003": {
+      "status": "Confirmed",
+      "revalidation_status": "Currently Confirmed",
+      "resolved": false,
+      "note": "remediation_verification evidence added; not Resolved"
+    },
+    "TD-0004": {
+      "status": "Confirmed",
+      "revalidation_status": "Currently Confirmed",
+      "resolved": false,
+      "note": "SYS-004 isolated/open; DB-04"
+    },
+    "TD-0008": {
+      "status": "Confirmed",
+      "revalidation_status": "Currently Confirmed",
+      "resolved": false,
+      "note": "merged/verified; not Resolved"
+    },
+    "TD-0009": {
+      "status": "Confirmed",
+      "revalidation_status": "Currently Confirmed",
+      "resolved": false,
+      "note": "merged/verified; not Resolved"
+    }
+  },
+  "scope_discipline": {
+    "auto_merge": false,
+    "auto_merge_enabled": false,
+    "merge_queue": false,
+    "auto_debt_close": false,
+    "hardware_access": false,
+    "deployment": false,
+    "motion_commands": false,
+    "worktree_cleanup": false,
+    "scheduled_workflows": false,
+    "wave_b2_b3_c_d": false,
+    "engineering_ops_m2": false
+  },
+  "evidence": {
+    "report": "WAVE-B1-FINAL-ACCEPTANCE.md",
+    "files": {
+      "WAVE-B1-FINAL-ACCEPTANCE.md": "sha256:2818ec7fc38e7f873b5cc82f063a3fe3bb060c4a42be3388d06039416e9b38d1",
+      "FINAL-MAIN-3fdd8f8-full.txt": "sha256:5ebe8b88dc48165998aac7828f31b4fdbf07b9a4607f6dd476a11e15af37f1dd",
+      "FINAL-MAIN-3fdd8f8-targeted.txt": "sha256:4b38cdea893f3c47044ea73d75ddf5eeb7866a69adda707ab89aed4b2962b1e9",
+      "FINAL-MAIN-3fdd8f8-time-five.txt": "sha256:18c37cb3902ccebc135c5f4ab8fa36ba79acf463de5e2a1b6625a3646c935589",
+      "FINAL-MAIN-3fdd8f8-repo-gate.txt": "sha256:99a148c44e30e9979ab1f6dc83ceadc12e0fcfb1531dd9afb5d686bc636d8a4a",
+      "FINAL-MAIN-3fdd8f8-static.txt": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "STOP-SAFETY-POLICY-VALIDATION.md": "sha256:d2e1d862fe35efafc9cf7315c67414abb6076cc31d3dda8d1777a55031d547f7",
+      "STOP-SAFETY-POLICY-VALIDATION.json": "sha256:f61cd2e6c9ba5d6fa1a8c891b2ea27f157b7a3b627ba0e679ee6faa95e61cfb1",
+      "QA-BOUND-MERGE-AUTHORIZATION.md": "sha256:2abc5bc1d9d2c2c510dced08f5e5e91b2520f4d500e55b676535ac4b20cca913",
+      "RESET-CONFIRM-PHRASE-POLICY-REVIEW.md": "sha256:4042c944308013c31b17970368b6b3c47fe461b513617cbb03c26c941fb5da37",
+      "RESIDUAL-RISK-TOCTOU-DATASET.md": "sha256:61cbf545eba59715ae1ae39f9d24d30295131c4116e037a764e83064f925c436"
+    }
+  },
+  "reset_confirm_phrase_policy": {
+    "status": "open independent safety-policy review",
+    "review_record": "RESET-CONFIRM-PHRASE-POLICY-REVIEW.md",
+    "changed_this_round": false
+  },
+  "verification": {
+    "full_tests": {
+      "passed": 560,
+      "failed": 0,
+      "evidence": "FINAL-MAIN-3fdd8f8-full.txt"
+    },
+    "targeted": {
+      "passed": 92,
+      "failed": 0,
+      "evidence": "FINAL-MAIN-3fdd8f8-targeted.txt"
+    },
+    "time_semantics": {
+      "passed": 5,
+      "failed": 0,
+      "evidence": "FINAL-MAIN-3fdd8f8-time-five.txt"
+    },
+    "repo_gate": "ok",
+    "repo_gate_evidence": "FINAL-MAIN-3fdd8f8-repo-gate.txt",
+    "static": "clean",
+    "static_evidence": "FINAL-MAIN-3fdd8f8-static.txt",
+    "ci": {
+      "status": "success",
+      "runs": [
+        46844633331,
+        46844198167,
+        46844198118
+      ],
+      "jobs_per_run": 6,
+      "ros_jobs": [
+        "m5-mock",
+        "m5-vendor"
+      ]
+    },
+    "ops_scan": {
+      "status": "complete",
+      "findings": 36,
+      "scan_id": "sha256:875a796838977fdcf8896d271",
+      "path": "~/.local/state/jcheng/engineering/wave-b1-final-3fdd8f8-audit/"
+    }
+  }
+}
