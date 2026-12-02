@@ -4,7 +4,7 @@ Appended `remediation_verification` records (no status or history rewrite):
 
 | Debt | Wave/Task | PR(s) | QA head | Merge commit(s) | Final main |
 |---|---|---|---|---|---|
-| TD-0001 | A/T01 | #97, #106, #111 | `9ca3219` | `102b3ce`, `ecf0386`, `9ba176c`, `c077ea0` | `45fbb64` |
+| TD-0001 | A/T01 | #97, #101, #106, #111 | `9ca3219` | `102b3ce`, `ecf0386`, `9ba176c`, `c077ea0` | `45fbb64` |
 | TD-0002 | A/T02 | #100, #102, #108 | `8b8fca3` | `dcd923a`, `1effed0`, `45fbb64` | `45fbb64` |
 | TD-0006 | B3/T05 | #37 | `f4a82fa` | `bbf8a23` | `bbf8a23` |
 | TD-0007 | B3/T05 | #37 | `f4a82fa` | `bbf8a23` | `bbf8a23` |
