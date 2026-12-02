@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 from ..config import EngineeringConfig
-from ..docmeta import declared_version
+from ..docmeta import declared_version, version_matches
 from ..util import sha256_text
 from .base import AnalyzerResult, BaseAnalyzer
 
@@ -113,7 +113,7 @@ class DocsAnalyzer(BaseAnalyzer):
             readme_version = declared_version(
                 readme.read_text(encoding="utf-8", errors="replace")
             )
-            if readme_version and not version.startswith(readme_version):
+            if readme_version and not version_matches(readme_version, version):
                 findings.append(
                     self.finding(
                         repo_id=repo_id,
