@@ -1,0 +1,85 @@
+{
+  "repos": [
+    {
+      "name": "jcheng-interfaces",
+      "initial": {
+        "VERSION": "0.1.0\n",
+        "pyproject.toml": "[project]\nname = \"jcheng-contracts\"\nversion = \"0.1.0\"\n",
+        "interface_manifest.json": "{\n  \"schema_version\": 1,\n  \"package\": \"jcheng_interfaces\",\n  \"version\": \"0.1.0\",\n  \"contract_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n}\n",
+        "CHANGELOG.md": "# Changelog\n\n## [Unreleased]\n\n## [0.1.0] — 2026-01-01\n\n### Added\n\n- initial contract\n",
+        "ACCEPTANCE.md": "> Status: **pass** as of 2026-01-01.\n"
+      },
+      "commits": [
+        {
+          "message": "feat(contract): add SkillIntent",
+          "files": {
+            "VERSION": "0.2.0\n",
+            "pyproject.toml": "[project]\nname = \"jcheng-contracts\"\nversion = \"0.2.0\"\n",
+            "interface_manifest.json": "{\n  \"schema_version\": 1,\n  \"package\": \"jcheng_interfaces\",\n  \"version\": \"0.2.0\",\n  \"contract_hash\": \"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n}\n",
+            "CHANGELOG.md": "# Changelog\n\n## [Unreleased]\n\n## [0.2.0] — 2026-01-02\n\n### Added\n\n- SkillIntent\n"
+          }
+        },
+        {
+          "message": "docs: describe the contract",
+          "files": {
+            "README.md": "# interfaces\n"
+          }
+        }
+      ],
+      "tags": {
+        "v0.1.0": 0,
+        "v0.2.0": 1
+      }
+    },
+    {
+      "name": "jcheng-mobile",
+      "initial": {
+        "VERSION": "0.1.0\n",
+        "capability.yaml": "schema_version: 1\nname: jcheng-mobile\nversion: 0.1.0\ncontract:\n  interfaces: \">=0.2,<0.3\"\n  contract_hash: \"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n  system_api: \">=0.1,<0.2\"\nhardware_access:\n  kind: none\nsupported_devices: [pi5]\nsupported_scenarios: [navigation]\nknown_limitations:\n  - lab only\n",
+        "CHANGELOG.md": "# Changelog\n\n## [Unreleased]\n\n### Fixed\n\n- localize odometry\n\n## [0.1.0] — 2026-01-01\n",
+        "ACCEPTANCE.md": "> Status: **pass** as of 2026-01-02.\n"
+      },
+      "commits": [
+        {
+          "message": "fix(mobile): localize odometry",
+          "files": {
+            "odom.py": "def fixed():\n    return True\n"
+          }
+        }
+      ],
+      "tags": {
+        "v0.1.0": 0
+      }
+    },
+    {
+      "name": "jcheng-perception",
+      "initial": {
+        "VERSION": "0.1.0\n",
+        "capability.yaml": "schema_version: 1\nname: jcheng-perception\nversion: 0.1.0\ncontract:\n  interfaces: \">=0.1,<0.3\"\n  contract_hash: \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n  system_api: \">=0.1,<0.2\"\nhardware_access:\n  kind: camera_readonly\n",
+        "CHANGELOG.md": "# Changelog\n\n## [Unreleased]\n",
+        "ACCEPTANCE.md": "> Status: **unverified** as of 2026-01-02.\n"
+      },
+      "commits": [
+        {
+          "message": "feat(perception): add depth fusion",
+          "files": {
+            "fusion.py": "def fuse():\n    return []\n"
+          }
+        }
+      ],
+      "tags": {}
+    },
+    {
+      "name": "jcheng-system",
+      "initial": {
+        "VERSION": "0.1.0\n",
+        "configs/contract.yaml": "schema_version: 1\ninterfaces:\n  version: \"0.2.0\"\n  tag: \"v0.2.0\"\n  commit: \"{{interfaces_sha}}\"\n  contract:\n    contract_hash: \"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n",
+        "locks/ecosystem.lock.yaml": "schema_version: 1\nrelease: \"2026.12.0\"\nchannel: dev\nrepos:\n  jcheng-interfaces:\n    version: \"0.2.0\"\n    tag: \"v0.2.0\"\n    commit: \"{{interfaces_sha}}\"\n    contract_hash: \"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\nmodules:\n  jcheng-mobile:\n    version: \"0.1.0\"\n    commit: \"{{mobile_sha}}\"\n    interfaces: \">=0.2,<0.3\"\n  jcheng-perception:\n    version: \"0.1.0\"\n    commit: \"{{perception_sha}}\"\n    interfaces: \">=0.1,<0.3\"\n",
+        "CHANGELOG.md": "# Changelog\n\n## [Unreleased]\n\n### Added\n\n- gateway\n- lock\n",
+        "ACCEPTANCE.md": "> Status: **partial** as of 2026-01-02.\n"
+      },
+      "commits": [],
+      "tags": {}
+    }
+  ]
+}
