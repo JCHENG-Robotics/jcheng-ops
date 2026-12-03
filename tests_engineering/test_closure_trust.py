@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from engineering.closure import verify_closure
 
@@ -153,3 +154,110 @@ def test_local_index_edit_cannot_be_formal_baseline(tmp_path) -> None:
     )
     # A formal caller supplies only the commit; the local path is not used.
     assert load_trusted_index(commit="deadbeef") == {}
+
+
+def _git_repo(tmp_path: Path, *, schema=1, symlink=False):
+    import subprocess
+
+    repo = tmp_path / "gitrepo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.email", "qa@example.invalid"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.name", "qa"], cwd=repo, check=True)
+    root = repo / "engineering" / "technical_debt"
+    evidence_dir = root / "closure_evidence"
+    evidence_dir.mkdir(parents=True)
+    (evidence_dir / "evidence.txt").write_text("proof\n", encoding="utf-8")
+    if symlink:
+        (evidence_dir / "link.txt").symlink_to("evidence.txt")
+    digest = "sha256:" + hashlib.sha256((evidence_dir / "evidence.txt").read_bytes()).hexdigest()
+    entry = {
+        "repo": "repo-a",
+        "target_commit": "abc123",
+        "scope": "scope",
+        "kind": "reproduction",
+        "evidence_path": "link.txt" if symlink else "evidence.txt",
+        "evidence_sha256": digest,
+        "approval": {"reviewer": "qa", "review_id": "r1", "decision": "approved"},
+    }
+    (root / "closure_evidence.yaml").write_text(
+        yaml.safe_dump({"schema_version": schema, "entries": {"fp-1": entry}}),
+        encoding="utf-8",
+    )
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-qm", "evidence"], cwd=repo, check=True)
+    sha = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True, text=True
+    ).stdout.strip()
+    return repo, sha
+
+
+def _git_verify(repo, sha, *, fingerprint="fp-1"):
+    return verify_closure(
+        {"reference": True},
+        fingerprint=fingerprint,
+        repo="repo-a",
+        target_commit="abc123",
+        trusted_commit=sha,
+        repo_root=repo,
+    )[0]
+
+
+def test_git_baseline_valid_blob_verifies(tmp_path) -> None:
+    repo, sha = _git_repo(tmp_path)
+    assert _git_verify(repo, sha)
+
+
+def test_workspace_index_edit_does_not_change_frozen_baseline(tmp_path) -> None:
+    repo, sha = _git_repo(tmp_path)
+    index = repo / "engineering/technical_debt/closure_evidence.yaml"
+    index.write_text("schema_version: 1\nentries: {}\n", encoding="utf-8")
+    assert _git_verify(repo, sha)
+
+
+def test_git_symlink_object_is_rejected(tmp_path) -> None:
+    repo, sha = _git_repo(tmp_path, symlink=True)
+    assert not _git_verify(repo, sha)
+
+
+def test_git_schema_version_must_be_supported(tmp_path) -> None:
+    repo, sha = _git_repo(tmp_path, schema=2)
+    assert not _git_verify(repo, sha)
+
+
+def test_git_evidence_hash_tamper_is_rejected(tmp_path) -> None:
+    repo, sha = _git_repo(tmp_path)
+    root = repo / "engineering/technical_debt"
+    entry_text = (root / "closure_evidence.yaml").read_text(encoding="utf-8")
+    (root / "closure_evidence.yaml").write_text(
+        entry_text.replace("sha256:", "sha256:0", 1), encoding="utf-8"
+    )
+    import subprocess
+
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-qm", "tamper"], cwd=repo, check=True)
+    new_sha = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True, text=True
+    ).stdout.strip()
+    assert not _git_verify(repo, new_sha)
+
+
+def test_owner_trust_config_requires_full_approved_sha(tmp_path, monkeypatch) -> None:
+    from engineering.trust import is_approved_baseline
+
+    config = tmp_path / "trust.yaml"
+    sha = "a" * 40
+    config.write_text(
+        f"schema_version: 1\napproved_baselines:\n- {sha}\n", encoding="utf-8"
+    )
+    assert is_approved_baseline(sha, config)
+    assert not is_approved_baseline(sha[:7], config)
+    assert not is_approved_baseline("b" * 40, config)
+    monkeypatch.setenv("JCHENG_OPS_TRUST_CONFIG", str(config))
+    assert is_approved_baseline(sha)
+
+
+def test_missing_owner_trust_config_is_unapproved(tmp_path) -> None:
+    from engineering.trust import is_approved_baseline
+
+    assert not is_approved_baseline("a" * 40, tmp_path / "missing.yaml")

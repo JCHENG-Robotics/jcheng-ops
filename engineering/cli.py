@@ -26,6 +26,7 @@ from .analyzers.architecture import ArchitectureAnalyzer
 from .analyzers.contracts import ContractsAnalyzer
 from .audit import create_manifest, prepare_targets, read_scan, run_audit, write_manifest
 from .closure import load_trusted_index
+from .trust import is_approved_baseline
 from .compare import compare_snapshots
 from .config import EngineeringConfig, load_config
 from .debt import (
@@ -367,10 +368,14 @@ def cmd_compare(args: argparse.Namespace) -> int:
         closures=closures,
         trusted_index=(
             load_trusted_index(commit=args.trust_baseline)
-            if closures and args.trust_baseline
+            if closures and is_approved_baseline(args.trust_baseline)
             else None
         ),
-        trusted_commit=args.trust_baseline if closures else None,
+        trusted_commit=(
+            args.trust_baseline
+            if closures and is_approved_baseline(args.trust_baseline)
+            else None
+        ),
     )
     out_dir = _out_dir(_config(args), args.out, "compare")
     write_json(out_dir / "compare.json", result)

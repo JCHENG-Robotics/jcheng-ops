@@ -24,16 +24,31 @@ EVIDENCE_ROOT = OPS_ROOT / "engineering" / "technical_debt" / "closure_evidence"
 KINDS = {"reproduction", "independent_review", "regression_test"}
 
 
-def _git_show(repo_root: Path, commit: str, relative: str) -> bytes | None:
+def _git_object(repo_root: Path, commit: str, relative: str) -> bytes | None:
+    """Read a regular blob from a Git tree; reject symlink/submodule/tree."""
     try:
-        completed = subprocess.run(
-            ["git", "-C", str(repo_root), "show", f"{commit}:{relative}"],
+        listed = subprocess.run(
+            ["git", "-C", str(repo_root), "ls-tree", "-z", commit, "--", relative],
+            capture_output=True,
+            check=False,
+        )
+        shown = subprocess.run(
+            ["git", "-C", str(repo_root), "cat-file", "-p", f"{commit}:{relative}"],
             capture_output=True,
             check=False,
         )
     except OSError:
         return None
-    return completed.stdout if completed.returncode == 0 else None
+    if listed.returncode != 0 or shown.returncode != 0 or not listed.stdout:
+        return None
+    # "<mode> <type> <object>\t<path>\0"
+    try:
+        meta = listed.stdout.split(b"\t", 1)[0].decode("ascii").split()
+    except (IndexError, UnicodeDecodeError):
+        return None
+    if len(meta) != 3 or meta[0] not in {"100644", "100755"} or meta[1] != "blob":
+        return None
+    return shown.stdout
 
 
 def load_trusted_index(
@@ -48,7 +63,7 @@ def load_trusted_index(
     A local working-tree edit cannot become the formal trust source.
     """
     if commit:
-        raw = _git_show(
+        raw = _git_object(
             repo_root, commit, "engineering/technical_debt/closure_evidence.yaml"
         )
     else:
@@ -64,7 +79,9 @@ def load_trusted_index(
         data = yaml.safe_load(raw.decode("utf-8")) or {}
     except (UnicodeDecodeError, yaml.YAMLError):
         return {}
-    entries = data.get("entries") if isinstance(data, dict) else None
+    if not isinstance(data, dict) or data.get("schema_version") != 1:
+        return {}
+    entries = data.get("entries")
     return entries if isinstance(entries, dict) else {}
 
 
@@ -164,7 +181,7 @@ def verify_closure(
     if trusted_commit:
         if Path(evidence_rel).is_absolute() or ".." in Path(evidence_rel).parts:
             return False, "trusted evidence path is unsafe"
-        evidence = _git_show(
+        evidence = _git_object(
             repo_root,
             trusted_commit,
             f"engineering/technical_debt/closure_evidence/{evidence_rel}",
