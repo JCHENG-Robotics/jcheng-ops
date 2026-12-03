@@ -9,8 +9,9 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 上的 ArmPi Debug Studio。平台已于 2026-11-28 **冻结**（ADR-0007）；这些探针保留为
 参考部署，不再安装到新主机。
 
-> 状态：**Runtime Ops 已部署（遗留参考）；Engineering Ops M1.2 已实现（103 项离线
-> 测试），治理试点 01 已完成，等待独立复审** — v0.1.0 + Engineering Ops M1（未发布，2026-12-02）。机器人侧的四层防护（15 s
+> 状态：**Runtime Ops 已部署（遗留参考）；Engineering Ops M1.2 已实现（150 项离线
+> 测试），并加入只读的 Release Governance Phase F，治理试点 01 已完成，等待独立
+> 复审** — v0.1.0 + Engineering Ops M1（未发布，2026-12-03）。机器人侧的四层防护（15 s
 > 硬件看门狗、30 s 健康巡检、重启策略、OOM 保护）已安装并逐项验证；笔记本侧
 > Studio 看护已安装并跑通“重启/拒绝重启”两条分支。只读网关的相机 stale 重启与
 > `/dev/rrc` 等待于 2026-11-27 加入，仅有离线/静态测试，尚未在机器人上观察到。
@@ -27,13 +28,13 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 > 11 项历史债务（8 项 `Currently Confirmed`、3 项 `Needs Revalidation`），
 > 分诊 174 个 linked worktree 且未删除任何一项，并在 main 上**离线验收**
 > Wave A/B1/B2/B3；没有债务被关闭，真实网关时限与物理停止仍未验证，部署就绪
-> 为**否**。**集成治理 IG-01** 为只读原型（2026-12-03）：全组织 PR 清单、诊断、
-> 隔离式冲突验证、依赖图、规划器、dry-run 整改交接与绑定 head 的验证。它在
-> Jazzy/VMR 变更集中发现了 Git 自动合并不会报出的生态锁回退，并把 2026-12-03
-> 事件固化为离线回归夹具。不修改任何目标仓库；dispatch 仅 dry-run，M2 准入仍
-> 未批准。详见 `docs/engineering-ops/integration-governance/`。
-> Post-pilot transition 01/02 与 T17 版本核心规则（103 项工程测试）
-> 已在 main 上；M2 尚未开始。
+> 为**否**。Post-pilot transition 01–06、Release Governance Phase F（只读 release
+> 命令、版本源策略与 Owner 批准的关闭信任）以及 T17 版本核心规则已在 main 上。
+> **集成治理 IG-01** 为只读原型（2026-12-03）：全组织 PR 清单、诊断、隔离式冲突
+> 验证、依赖图、规划器、dry-run 整改交接与绑定 head 的验证。它在 Jazzy/VMR 变更
+> 集中发现了 Git 自动合并不会报出的生态锁回退，并把 2026-12-03 事件固化为离线
+> 回归夹具。不修改任何目标仓库；dispatch 仅 dry-run，M2 准入仍未批准。详见
+> `docs/engineering-ops/integration-governance/`。M2 尚未开始。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 本仓库**不发送任何运动命令**，不拥有相机/串口/总线设备，也不替代急停。

@@ -12,8 +12,9 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 installed on new hosts.
 
 > Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1.2
-> implemented with 207 offline tests (103 at M1.2), Governance Pilot 01 complete, pending
-> independent review** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-02). The four
+> implemented with 207 offline tests (103 at M1.2) plus Release Governance
+> Phase F (read-only), Governance Pilot 01 complete, pending independent
+> review** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-03). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
 > policies, OOM protection) are installed and verified item by item; the laptop
 > Studio watchdog is installed and both the restart and refuse-to-restart
@@ -36,15 +37,17 @@ installed on new hosts.
 > `Needs Revalidation`), triaged 174 linked worktrees without deleting any, and
 > accepted Waves A/B1/B2/B3 **offline on main**; no debt is resolved, real
 > gateway deadline and physical-stop verification remain not verified, and the
-> deployment readiness is **no**. Post-pilot transition 01/02 and the T17
-> version-core rule (103 engineering tests) are on main; M2 has not started.
+> deployment readiness is **no**. Post-pilot transition 01–06, Release
+> Governance Phase F (read-only release commands, version-source policy and
+> Owner-approved closure trust) and the T17 version-core rule are on main.
 > **Integration Governance IG-01** is a read-only prototype (2026-12-03):
 > organisation-wide PR inventory, diagnosis, isolated conflict proof, dependency
 > graph, planner, dry-run remediation handoff and head-bound verification. It
 > detected the silent ecosystem-lock regression in the Jazzy/VMR change set and
 > preserves the 2026-12-03 event as an offline regression fixture. It never
 > writes to a business repository; dispatch is dry-run only and M2 admission is
-> still pending. See `docs/engineering-ops/integration-governance/`.
+> still pending. See `docs/engineering-ops/integration-governance/`. M2 has not
+> started.
 > English canonical; the Chinese README is a translation.
 
 This repository **sends no motion command**, owns no camera/serial/bus device
@@ -203,7 +206,7 @@ and open items: [ACCEPTANCE.md](ACCEPTANCE.md).
 capability.yaml  admission manifest: layer ops, no hardware access, motion_authority: none
 robot/    robot side: health check (Python, stdlib only), service/timer, installer
 studio/   laptop side: Studio backend watchdog, systemd user unit, installer
-engineering/  host-side, read-only Engineering Ops (discovery, audit, debt, reports)
+engineering/  host-side, read-only Engineering Ops (discovery, audit, debt, release, reports)
 configs/  engineering.yaml (registry, target mode, analyzer settings)
 schemas/  repo-local Finding/Debt/Inventory/Scan/Health/Gate schemas
 docs/     incident record, architecture, runbook, verification, engineering-ops
@@ -246,6 +249,29 @@ The four audit baselines are `remote-default` (default), `cached-default`
 `partial`/`Unknown`, never as a pass. The M1.2 status and limitations are in
 [`docs/engineering-ops/M0-DECISIONS.md`](docs/engineering-ops/M0-DECISIONS.md)
 and [`docs/engineering-ops/METRICS.md`](docs/engineering-ops/METRICS.md).
+
+### Release Governance (Phase F, 2026-12-03)
+
+A read-only `engineering release` command group (`audit`, `debt`, `plan`,
+`compatibility`, `manifest`, `verify`, `status`) measures releases and plans
+SemVer bumps from committed Git objects only. It never creates a tag, Release,
+commit or push and never writes to a target repository; a candidate manifest
+and all reports go to an owned run directory under
+`~/.local/state/jcheng/engineering/`. See
+[`docs/engineering-ops/RELEASE-GOVERNANCE.md`](docs/engineering-ops/RELEASE-GOVERNANCE.md).
+
+- **Version-source policy.** A repository may add `release-policy.yaml` to
+  declare that a version source is intentionally distinct from `VERSION`. The
+  audit then records a `RELEASE-BASELINE-NOTE` instead of a version-drift
+  finding (current use: `jcheng-learning`).
+- **Closure trust.** Debt closure and trust are read from an Owner-approved
+  Git baseline (full commit SHAs in an external trust config), not from the
+  working tree; an unapproved commit or non-blob tree entry yields `Needs
+  Evidence`.
+- **Governance self-reference.** `release verify` treats a `.github` commit
+  mismatch as a warning (`VERIFY-GOVERNANCE-SELF-REFERENCE`), because the
+  governance repository cannot record the merge commit of the manifest that
+  records it; runtime repositories still fail on a mismatch.
 
 ## 9. License
 
