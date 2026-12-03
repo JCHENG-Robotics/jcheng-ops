@@ -1,0 +1,7 @@
+schema_version: 1
+# Registry-owned closure evidence index. Entries are added only after an
+# Owner-approved review; historical remediation_verification is not closure
+# approval. Evidence files live under closure_evidence/ in the same commit.
+# Formal compare must read this file and its evidence from an approved Ops
+# commit (JCHENG_OPS_TRUST_BASELINE), not from a mutable working tree.
+entries: {}
