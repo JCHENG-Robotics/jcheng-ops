@@ -1,0 +1,9 @@
+{
+  "schema_version": "post-pilot-transition-06.v1",
+  "generated_at": "2026-12-03T00:50:00Z",
+  "heads": {"ops_29": "d8c7aac", "studio_39": "cb3b2b8", "ops_30": "309dba1", "ops_31": "c8d77cf"},
+  "t12_a": {"tests": 290, "frontend": "OK", "gate": "OK", "ops_scan": 34, "baseline_scan": 34, "hardware_adapter_spy": true, "status": "QA-ready, not merged"},
+  "ops_01": {"tests": 125, "trust_config": "external Owner-controlled", "git_blob_checks": true, "status": "Operational Trust Pending", "runtime_isolation_proven": false, "cli_e2e": "not independently verified"},
+  "declarations": {"t12_a_complete_on_main": false, "ops_01_complete": false, "t12_b": "not started", "m2_2": "not started"},
+  "boundaries": ["no robot access", "no deployment", "no motion command", "no debt closure", "no worktree cleanup", "no schedule", "no auto-merge"]
+}

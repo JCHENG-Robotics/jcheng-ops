@@ -1,0 +1,8 @@
+{
+  "schema_version": "post-pilot-transition-05.v1",
+  "generated_at": "2026-12-03T00:35:00Z",
+  "ops_01": {"pr": 29, "head": "d8c7aac", "draft": true, "owner_trust_config": true, "git_blob_checks": true, "tests": 125, "gates": "OK"},
+  "t12_a": {"pr": 39, "head": "6b66466", "draft": true, "red": "3 failed on 4339a56", "green": 289, "frontend": "OK", "gate": "OK", "ops_scan": {"findings": 34, "baseline": 34, "scan_id": "sha256:6701ee6e023e640847214b23e"}, "legacy_http": "default 410; explicit legacy enable retained; T12-B not started"},
+  "transition_04_amendment": {"head": "309dba1", "corrected": ["permanently 410 wording", "trust-baseline is not approval"]},
+  "boundaries": ["no T12-B/T12-C", "no M2.2+", "no robot access", "no deployment", "no motion command", "no debt closure", "no worktree cleanup", "no schedule", "no auto-merge"]
+}
