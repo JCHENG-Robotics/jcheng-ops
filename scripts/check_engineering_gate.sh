@@ -42,6 +42,17 @@ engineering/analyzers/shell_bash.py
 engineering/analyzers/docs.py
 engineering/analyzers/architecture.py
 engineering/analyzers/contracts.py
+engineering/release/__init__.py
+engineering/release/gitrepo.py
+engineering/release/model.py
+engineering/release/audit.py
+engineering/release/debt.py
+engineering/release/plan.py
+engineering/release/compatibility.py
+engineering/release/manifest.py
+engineering/release/verify.py
+engineering/release/status.py
+docs/engineering-ops/RELEASE-GOVERNANCE.md
 configs/engineering.yaml
 configs/repro_trust.yaml
 schemas/finding.v1.schema.json
@@ -60,7 +71,7 @@ docs/engineering-ops/README.md
 EOF
 
 step "python syntax"
-python3 -m py_compile engineering/*.py engineering/analyzers/*.py
+python3 -m py_compile engineering/*.py engineering/analyzers/*.py engineering/release/*.py
 
 step "no runtime dependency"
 python3 - <<'PY'
