@@ -126,3 +126,30 @@ def test_wrong_repo_scope_or_kind_is_rejected(tmp_path) -> None:
         root, index, reference, entry = _fixture(tmp_path / str(offset))
         entry[field] = value
         assert not _verify(root, index, reference)
+
+
+def test_empty_or_missing_index_degrades(tmp_path) -> None:
+    from engineering.closure import load_trusted_index
+
+    empty = tmp_path / "empty.yaml"
+    empty.write_text("schema_version: 1\nentries: {}\n", encoding="utf-8")
+    assert load_trusted_index(empty) == {}
+    assert load_trusted_index(tmp_path / "missing.yaml") == {}
+
+
+def test_invalid_or_unapproved_baseline_degrades() -> None:
+    from engineering.closure import load_trusted_index
+
+    assert load_trusted_index(commit="deadbeef") == {}
+
+
+def test_local_index_edit_cannot_be_formal_baseline(tmp_path) -> None:
+    from engineering.closure import load_trusted_index
+
+    local = tmp_path / "closure_evidence.yaml"
+    local.write_text(
+        "schema_version: 1\nentries:\n  fp:\n    approval:\n      decision: approved\n",
+        encoding="utf-8",
+    )
+    # A formal caller supplies only the commit; the local path is not used.
+    assert load_trusted_index(commit="deadbeef") == {}

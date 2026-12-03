@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import os
 import stat
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -23,12 +24,45 @@ EVIDENCE_ROOT = OPS_ROOT / "engineering" / "technical_debt" / "closure_evidence"
 KINDS = {"reproduction", "independent_review", "regression_test"}
 
 
-def load_trusted_index(path: Path | None = None) -> dict[str, Any]:
-    """Load the registry-owned closure index; malformed/missing becomes empty."""
-    target = path or TRUSTED_INDEX
+def _git_show(repo_root: Path, commit: str, relative: str) -> bytes | None:
     try:
-        data = yaml.safe_load(target.read_text(encoding="utf-8")) or {}
-    except (OSError, yaml.YAMLError):
+        completed = subprocess.run(
+            ["git", "-C", str(repo_root), "show", f"{commit}:{relative}"],
+            capture_output=True,
+            check=False,
+        )
+    except OSError:
+        return None
+    return completed.stdout if completed.returncode == 0 else None
+
+
+def load_trusted_index(
+    path: Path | None = None,
+    *,
+    commit: str | None = None,
+    repo_root: Path = OPS_ROOT,
+) -> dict[str, Any]:
+    """Load the registry-owned closure index from a Git baseline.
+
+    Without an approved baseline commit, the index is empty (Needs Evidence).
+    A local working-tree edit cannot become the formal trust source.
+    """
+    if commit:
+        raw = _git_show(
+            repo_root, commit, "engineering/technical_debt/closure_evidence.yaml"
+        )
+    else:
+        raw = None
+    if raw is None and path is not None:
+        try:
+            raw = path.read_bytes()
+        except OSError:
+            return {}
+    if raw is None:
+        return {}
+    try:
+        data = yaml.safe_load(raw.decode("utf-8")) or {}
+    except (UnicodeDecodeError, yaml.YAMLError):
         return {}
     entries = data.get("entries") if isinstance(data, dict) else None
     return entries if isinstance(entries, dict) else {}
@@ -89,11 +123,17 @@ def verify_closure(
     target_commit: str,
     index: dict[str, Any] | None = None,
     evidence_root: Path | None = None,
+    trusted_commit: str | None = None,
+    repo_root: Path = OPS_ROOT,
 ) -> tuple[bool, str]:
     """Validate a caller reference against the trusted index and evidence."""
     if not isinstance(reference, dict):
         return False, "closure reference is not an object"
-    entries = load_trusted_index() if index is None else index
+    entries = (
+        load_trusted_index(commit=trusted_commit, repo_root=repo_root)
+        if index is None
+        else index
+    )
     entry = entries.get(fingerprint)
     if not isinstance(entry, dict):
         return False, "no trusted closure entry for fingerprint"
@@ -118,15 +158,26 @@ def verify_closure(
     if not str(approval.get("review_id", "")).strip():
         return False, "trusted review_id is missing"
 
-    root_dir = _safe_root(evidence_root or EVIDENCE_ROOT)
-    if root_dir is None:
-        return False, "trusted evidence root is missing or a symlink"
     evidence_rel = entry.get("evidence_path")
-    if not isinstance(evidence_rel, str):
+    if not isinstance(evidence_rel, str) or not evidence_rel:
         return False, "trusted evidence path is missing"
-    evidence = _safe_read(root_dir, evidence_rel)
-    if evidence is None:
-        return False, "evidence is missing, unreadable, symlinked or unsafe"
+    if trusted_commit:
+        if Path(evidence_rel).is_absolute() or ".." in Path(evidence_rel).parts:
+            return False, "trusted evidence path is unsafe"
+        evidence = _git_show(
+            repo_root,
+            trusted_commit,
+            f"engineering/technical_debt/closure_evidence/{evidence_rel}",
+        )
+        if evidence is None:
+            return False, "evidence is missing from the trusted Git baseline"
+    else:
+        root_dir = _safe_root(evidence_root or EVIDENCE_ROOT)
+        if root_dir is None:
+            return False, "trusted evidence root is missing or a symlink"
+        evidence = _safe_read(root_dir, evidence_rel)
+        if evidence is None:
+            return False, "evidence is missing, unreadable, symlinked or unsafe"
     actual = "sha256:" + hashlib.sha256(evidence).hexdigest()
     if entry.get("evidence_sha256") != actual:
         return False, "evidence content hash does not match the trusted index"

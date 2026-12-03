@@ -365,7 +365,12 @@ def cmd_compare(args: argparse.Namespace) -> int:
         left,
         right,
         closures=closures,
-        trusted_index=load_trusted_index() if closures else None,
+        trusted_index=(
+            load_trusted_index(commit=args.trust_baseline)
+            if closures and args.trust_baseline
+            else None
+        ),
+        trusted_commit=args.trust_baseline if closures else None,
     )
     out_dir = _out_dir(_config(args), args.out, "compare")
     write_json(out_dir / "compare.json", result)
@@ -527,6 +532,10 @@ def build_parser() -> argparse.ArgumentParser:
     compare_parser.add_argument("--from", dest="left", required=True)
     compare_parser.add_argument("--to", dest="right", required=True)
     compare_parser.add_argument("--closures", help="fingerprint -> closure evidence JSON")
+    compare_parser.add_argument(
+        "--trust-baseline",
+        help="Owner-approved Ops commit containing closure_evidence.yaml",
+    )
     compare_parser.set_defaults(func=cmd_compare)
 
     gate_parser = sub.add_parser("gate", help="evaluate new findings against a baseline")

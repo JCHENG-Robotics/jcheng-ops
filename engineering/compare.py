@@ -18,6 +18,7 @@ def compare_snapshots(
     right: HealthSnapshot,
     closures: dict[str, dict[str, Any]] | None = None,
     trusted_index: dict[str, Any] | None = None,
+    trusted_commit: str | None = None,
 ) -> dict[str, Any]:
     left_findings = {item["fingerprint"]: item for item in left.finding_index}
     right_findings = {item["fingerprint"]: item for item in right.finding_index}
@@ -43,6 +44,7 @@ def compare_snapshots(
             repo=repo,
             target_commit=target_commit,
             index=trusted_index,
+            trusted_commit=trusted_commit,
         )[0]:
             verified_fixed.append(item)
         else:
