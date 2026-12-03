@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/integration-health.v1.schema.json",
+  "type": "object",
+  "additionalProperties": true,
+  "title": "Integration health",
+  "required": [
+    "schema_version",
+    "run_id",
+    "created_at",
+    "metrics",
+    "unknowns",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "integration-health.v1"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "value",
+          "unit",
+          "status",
+          "method",
+          "limitations"
+        ]
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

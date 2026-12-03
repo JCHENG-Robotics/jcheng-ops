@@ -96,6 +96,21 @@ class BudgetConfig:
 
 
 @dataclass
+class IntegrationConfig:
+    """Read-only Integration Governance thresholds.
+
+    These are measurement thresholds, not merge authority.  Changing them
+    changes what is *reported* as stale or abandoned, never what may merge.
+    """
+
+    stale_pr_days: int = 14
+    abandoned_days: int = 30
+    stale_branch_days: int = 30
+    max_pages: int = 10
+    worktree_root: Path = Path("~/jcheng/.worktrees").expanduser()
+
+
+@dataclass
 class EngineeringConfig:
     schema_version: int
     workspace: WorkspaceConfig
@@ -109,6 +124,7 @@ class EngineeringConfig:
     debt_registry: Path = OPS_ROOT / "engineering" / "technical_debt" / "registry.yaml"
     registry_write_root: Path = OPS_ROOT / "engineering" / "technical_debt"
     repro_trust: Path = OPS_ROOT / "configs" / "repro_trust.yaml"
+    integration: IntegrationConfig = field(default_factory=IntegrationConfig)
 
     def registry_entry(self, repo: str) -> RegistryEntry:
         return self.registry.get(
@@ -283,6 +299,15 @@ def load_config(
         ops_root,
     )
 
+    integration_data = data.get("integration") or {}
+    integration = IntegrationConfig(
+        stale_pr_days=int(integration_data.get("stale_pr_days", 14)),
+        abandoned_days=int(integration_data.get("abandoned_days", 30)),
+        stale_branch_days=int(integration_data.get("stale_branch_days", 30)),
+        max_pages=int(integration_data.get("max_pages", 10)),
+        worktree_root=_path(integration_data.get("worktree_root", "~/jcheng/.worktrees"), ops_root),
+    )
+
     return EngineeringConfig(
         schema_version=schema_version,
         workspace=workspace,
@@ -296,4 +321,5 @@ def load_config(
         debt_registry=debt_registry,
         registry_write_root=registry_write_root,
         repro_trust=repro_trust,
+        integration=integration,
     )

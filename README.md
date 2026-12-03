@@ -12,7 +12,7 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 installed on new hosts.
 
 > Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1.2
-> implemented with 103 offline tests, Governance Pilot 01 complete, pending
+> implemented with 207 offline tests (103 at M1.2), Governance Pilot 01 complete, pending
 > independent review** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-02). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
 > policies, OOM protection) are installed and verified item by item; the laptop
@@ -38,6 +38,13 @@ installed on new hosts.
 > gateway deadline and physical-stop verification remain not verified, and the
 > deployment readiness is **no**. Post-pilot transition 01/02 and the T17
 > version-core rule (103 engineering tests) are on main; M2 has not started.
+> **Integration Governance IG-01** is a read-only prototype (2026-12-03):
+> organisation-wide PR inventory, diagnosis, isolated conflict proof, dependency
+> graph, planner, dry-run remediation handoff and head-bound verification. It
+> detected the silent ecosystem-lock regression in the Jazzy/VMR change set and
+> preserves the 2026-12-03 event as an offline regression fixture. It never
+> writes to a business repository; dispatch is dry-run only and M2 admission is
+> still pending. See `docs/engineering-ops/integration-governance/`.
 > English canonical; the Chinese README is a translation.
 
 This repository **sends no motion command**, owns no camera/serial/bus device

@@ -1,15 +1,17 @@
 # jcheng-ops roadmap
 
-> Status: **v0.1.0 + Engineering Ops M1.2 (unreleased)** as of 2026-12-02.
+> Status: **v0.1.0 + Engineering Ops M1.2 + IG-01 read-only prototype (unreleased)** as of 2026-12-03.
 > Runtime Ops guards are deployed and verified item by item; failure-path drills
 > remain. The camera-stale gateway restart and the `/dev/rrc` wait (2026-11-27)
 > are offline/static-tested only. The 2026-12-01 freeze guard keeps
 > `armpi-gateway-pose` stopped and never restarts it unattended; the live
 > disable still needs the operator. The ArmPi probe deployment is legacy since
 > the platform was frozen on 2026-11-28 (ADR-0007). Engineering Ops M1.2 is
-> implemented with 103 offline tests and Governance Pilot 01 is complete with
+> implemented with 207 offline tests (103 at M1.2) and Governance Pilot 01 is complete with
 > Waves A/B1/B2/B3 accepted offline on main; independent review and M2 approval
-> are still open. No M2 work has started.
+> are still open. No M2 work has started. Integration Governance IG-01 is a
+> read-only prototype with an offline regression fixture and live read-only
+> evidence; dispatch is dry-run only and M2 admission is still pending.
 
 ## Current state
 
@@ -56,6 +58,7 @@
 | EO-M1.1 | Correctness & safety hardening: bounded output, trusted repro isolation, strict JUnit, fingerprint v2, comparable gate, changed-only, baseline consistency, coverage, closure evidence, worktree states | Implemented (2026-12-02) | QA matrix; gate pass/unknown semantics; 8 currently confirmed / 3 needs revalidation | `docs/engineering-ops/M1.1-QA-REPORT.md`; `~/.local/state/jcheng/engineering/` |
 | EO-M1.2 | Final hardening: gate CLI index, scan-time evidence binding, conservative compare closures, inheritance checks, repro integrity, registry write authorization | Implemented (2026-12-02); **pending independent review** | RQA matrix; 103 tests; real CLI gate pass/new/escalation; no business-repo registry writes | `docs/engineering-ops/M1.2-QA-REPORT.md` |
 | EO-Pilot-01 | Five-repository governance baseline, debt/finding triage, Waves A/B1/B2/B3, retrospective and M2 readiness | Complete, offline only (2026-12-02) | 107 findings triaged; 11 debts reviewed (8/3); 16 remediation PRs; no debt resolved; no deployment | `docs/engineering-ops/pilot01/`; `WAVE-B3-FINAL-ACCEPTANCE.md`; `GOVERNANCE-PILOT-01-RETROSPECTIVE.md` |
+| EO-IG-01 | Read-only Integration Intelligence: PR inventory, diagnosis, isolated conflict proof, dependency graph, planner, dry-run handoff, head-bound verification, health metrics | Read-only prototype implemented (2026-12-03); M2 admission pending | Independent QA pass; deterministic replay of the 2026-12-03 event; no target write; `dispatch --execute` refused | `engineering/integration/`; `tests_engineering/test_integration.py`; `docs/engineering-ops/integration-governance/` |
 | EO-M2 | Architecture, dependency and contract governance | Not started | A new approval after M1 QA | — |
 | EO-M3 | Debt lifecycle and trends | Not started | — | — |
 | EO-M4 | Incremental audit and quality gates | Not started | Separate approval for any schedule | — |
@@ -63,7 +66,7 @@
 
 ## Next
 
-1. **Independent review of Engineering Ops M1.2 and Pilot 01.** Review the RQA
+1. **Independent review of Engineering Ops M1.2, Pilot 01 and IG-01.** Review the RQA
    matrix, rerun `bash scripts/check_engineering_gate.sh`, inspect the trusted
    repro evidence and the 8/3 revalidation result. M2 does not start before that
    review; Pilot 01 closed no debt and does not authorize deployment.

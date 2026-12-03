@@ -13,6 +13,14 @@
 | `schemas/health-snapshot.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Health reports, compare, gate | repo-local | Another repository consumes health snapshots |
 | `schemas/audit-manifest.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Audit manifests | repo-local | Another repository consumes a frozen manifest |
 | `schemas/gate-result.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Gate results | repo-local | A CI workflow consumes the result outside this repository |
+| `schemas/integration-run.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Integration Governance runs | repo-local | Another repository consumes integration runs |
+| `schemas/integration-finding.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Integration findings (projects onto `finding.v1`) | repo-local | A consumer imports integration findings as canonical findings |
+| `schemas/integration-inventory.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | PR inventory records | repo-local | Another repository consumes the PR inventory |
+| `schemas/integration-dependency.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | PR dependency edges | repo-local | A merge queue consumes declared edges |
+| `schemas/integration-plan.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Integration plans | repo-local | A merge queue consumes the plan |
+| `schemas/remediation-task.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Dry-run remediation handoffs | repo-local | An executor consumes the handoff (IG-02) |
+| `schemas/verification-evidence.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Head-bound verification evidence | repo-local | A release gate consumes verification evidence |
+| `schemas/integration-health.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Integration health reports | repo-local | Another repository consumes integration metrics |
 
 Rules:
 

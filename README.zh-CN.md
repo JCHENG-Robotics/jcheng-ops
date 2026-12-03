@@ -27,7 +27,12 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 > 11 项历史债务（8 项 `Currently Confirmed`、3 项 `Needs Revalidation`），
 > 分诊 174 个 linked worktree 且未删除任何一项，并在 main 上**离线验收**
 > Wave A/B1/B2/B3；没有债务被关闭，真实网关时限与物理停止仍未验证，部署就绪
-> 为**否**。Post-pilot transition 01/02 与 T17 版本核心规则（103 项工程测试）
+> 为**否**。**集成治理 IG-01** 为只读原型（2026-12-03）：全组织 PR 清单、诊断、
+> 隔离式冲突验证、依赖图、规划器、dry-run 整改交接与绑定 head 的验证。它在
+> Jazzy/VMR 变更集中发现了 Git 自动合并不会报出的生态锁回退，并把 2026-12-03
+> 事件固化为离线回归夹具。不修改任何目标仓库；dispatch 仅 dry-run，M2 准入仍
+> 未批准。详见 `docs/engineering-ops/integration-governance/`。
+> Post-pilot transition 01/02 与 T17 版本核心规则（103 项工程测试）
 > 已在 main 上；M2 尚未开始。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 

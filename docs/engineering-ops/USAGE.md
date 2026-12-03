@@ -152,3 +152,15 @@ summaries must not contain source snippets, tokens or private absolute paths.
 | `remote-default` degraded | GitHub API/token unavailable | The manifest says `cached-default` + reason; refresh the cache or rerun with `--online`. |
 | `worktree changed during the scan` | A file changed while the analyzer ran | Re-run; the scan is marked `partial`. |
 | `LOCK CHECK FAILED` | The lock and the pinned contract disagree | Escalate to `jcheng-system`; Engineering Ops does not edit the lock. |
+
+
+## Integration Governance (IG-01)
+
+`python3 -m engineering integration <command>` provides read-only integration
+intelligence. Commands: `scan`, `diagnose`, `conflicts`, `dependencies`, `plan`,
+`dispatch --dry-run`, `verify --previous <run>`, `status`, `compare --left <run> --right <run>`. Use `--online` for a
+read-only GitHub observation or `--snapshot <run.json>` for a deterministic
+offline replay. Exit 3 means unknown/partial evidence or a refused write.
+`dispatch` without `--dry-run` is rejected: write dispatch is IG-02 and needs
+separate Owner authorization. See
+[`integration-governance/README.md`](integration-governance/README.md).

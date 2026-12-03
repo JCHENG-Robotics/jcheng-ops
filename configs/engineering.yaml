@@ -133,3 +133,12 @@ audit_dir: "~/JCHENG-AUDIT/2026-11-30"
 reports_dir: "~/.local/state/jcheng/engineering"
 debt_registry: "engineering/technical_debt/registry.yaml"
 registry_write_root: "engineering/technical_debt"
+
+# Read-only Integration Governance (IG-01). These are measurement thresholds,
+# never merge authority.
+integration:
+  stale_pr_days: 14
+  abandoned_days: 30
+  stale_branch_days: 30
+  max_pages: 10
+  worktree_root: "~/jcheng/.worktrees"

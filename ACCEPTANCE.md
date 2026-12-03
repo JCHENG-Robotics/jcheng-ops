@@ -129,14 +129,53 @@ candidates, scheduled workflows and any automatic remediation. The
 report is `partial`. No real-gateway deadline, physical-stop or deployment
 claim is made.
 
-## 6. Sign-off
+## 6. Integration Governance IG-01 (read-only prototype)
+
+> Scope: host-side, read-only. Implementation complete within the declared
+> read-only scope; independent QA pending; M1.2 independent review and M2
+> admission remain open. No business repository was modified, no branch or
+> worktree was created, no PR was merged and no schedule was enabled.
+
+| Gate | Command | Result | Evidence |
+|---|---|---|---|
+| Integration tests | `python3 -m pytest -q tests_engineering/test_integration.py` | pass (66 tests) | `tests_engineering/test_integration.py` |
+| Full engineering tests | `python3 -m pytest -q tests_engineering` | pass (207 tests) | local run 2026-12-03 |
+| Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | gate output |
+| Repository gate | `bash scripts/check_repo_gate.sh` | pass (9 runtime tests + docs links) | gate output |
+| Independent QA | `docs/engineering-ops/integration-governance/QA-REPORT.md` | 2 BLOCKING + 14 MAJOR found; all fixed; re-verification found no BLOCKING | `QA-REPORT.md`; regression tests |
+| Real-event replay | `tests_engineering/fixtures/integration/pilot01_jazzy_20261203.json` | deterministic; reproduces 3 `CHANGELOG.md` conflicts, `#82` missing CI, `#150/#151` lock regression, wave order | replay test |
+| Live read-only observation | `integration scan --online` (4 PRs) | complete for the observed set; `#36` already merged | `pilot01/SCAN.md`, `pilot01/SUMMARY.json` |
+| Conflict proof | isolated `git merge-tree` + `git merge-file` | conflict files and line regions; target worktree unchanged | `pilot01/DIAGNOSE.md`; conflict test |
+| Write refusal | `integration dispatch` without `--dry-run` / with execute | refused, exit 3 | unit test |
+| No hardware claim | verification evidence | `hardware: not evaluated`, `offline_only: true` | `verify.py` test |
+
+Verified claims:
+
+- Ops independently observes the open PRs, computes merge base/ahead/behind,
+  proves the real conflict file and identifies the missing required check.
+- The silent ecosystem-lock regression is detected even though the textual
+  merge is clean.
+- Dependency order, waves, cycle detection and critical path are deterministic.
+- Verification evidence is stale when the head changes.
+- PR merged, finding remediated, independently verified and debt closed are
+  reported separately.
+
+Not verified:
+
+- Write dispatch, automatic remediation, auto-merge or scheduling (not
+  implemented; prohibited without separate approval).
+- Hardware behaviour of the VMR bridge or any control/safety change.
+- End-to-end runner trust isolation (`Operational Trust Pending`).
+- Historical trends/recurrence; these metrics are `unknown`/`partial`.
+
+## 7. Sign-off
 
 | Role | Name | Date |
 |---|---|---|
 | Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1) |
 | Reviewer | pending | — |
 
-## 7. Machine-readable report
+## 8. Machine-readable report
 
 None. Per-run reports, when produced, must validate against
 `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.

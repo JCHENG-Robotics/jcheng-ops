@@ -8,6 +8,23 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **Integration Governance IG-01 (2026-12-03, read-only prototype)**: a
+  read-only `engineering integration` command group (`scan`, `diagnose`,
+  `conflicts`, `dependencies`, `plan`, `dispatch --dry-run`, `verify`,
+  `status`). It observes organisation-wide pull requests through the read-only
+  GitHub API or a replayable snapshot, diagnoses 19 integration problem types,
+  proves conflicts with an isolated three-way merge, detects the silent
+  ecosystem-lock regression that Git auto-merges, builds a candidate dependency
+  graph with topological order/waves/cycles/critical path, emits a dry-run
+  remediation handoff, binds verification evidence to an exact
+  `(base_sha, head_sha)` and reports integration health metrics with explicit
+  denominators and `unknown` semantics. It never writes to a business
+  repository, never fetches/checks out/merges, and never claims hardware
+  verification. The 2026-12-03 Jazzy/VMR event is preserved as an offline
+  regression fixture. Design, ADR and approval request:
+  `docs/engineering-ops/integration-governance/`. M1.2 independent review and
+  M2 admission remain open.
+
 - **Release Governance Phase F (2026-12-03)**: a read-only `engineering
   release` command group (`audit`, `debt`, `plan`, `compatibility`, `manifest`,
   `verify`, `status`). It reads committed Git objects only (`git ls-remote`

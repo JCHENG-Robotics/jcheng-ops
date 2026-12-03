@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/integration-dependency.v1.schema.json",
+  "type": "object",
+  "additionalProperties": true,
+  "title": "Integration dependency",
+  "required": [
+    "schema_version",
+    "from",
+    "to",
+    "kind",
+    "declared",
+    "confidence",
+    "evidence",
+    "reason"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "integration-dependency.v1"
+    },
+    "from": {
+      "type": "object",
+      "required": [
+        "repository",
+        "pr"
+      ]
+    },
+    "to": {
+      "type": "object",
+      "required": [
+        "repository",
+        "pr"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "stacked",
+        "shared-file",
+        "cross-repo-contract",
+        "lock-order",
+        "declared",
+        "supersede-candidate",
+        "serial"
+      ]
+    },
+    "declared": {
+      "type": "boolean"
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "reason": {
+      "type": "string"
+    }
+  }
+}

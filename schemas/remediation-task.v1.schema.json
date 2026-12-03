@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/remediation-task.v1.schema.json",
+  "type": "object",
+  "additionalProperties": true,
+  "title": "Remediation task",
+  "required": [
+    "schema_version",
+    "task_id",
+    "finding_ids",
+    "repository",
+    "pr_number",
+    "target_head_sha",
+    "base_sha",
+    "scope",
+    "acceptance_criteria",
+    "verification_commands",
+    "responsible_repo",
+    "suggested_worktree",
+    "status",
+    "dry_run",
+    "authorized",
+    "handoff"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "remediation-task.v1"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^RT-[0-9a-f]{12}$"
+    },
+    "finding_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "repository": {
+      "type": "string"
+    },
+    "pr_number": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "scope": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "dispatched",
+        "in-progress",
+        "blocked",
+        "done",
+        "unknown"
+      ]
+    },
+    "dry_run": {
+      "const": true
+    },
+    "authorized": {
+      "type": "boolean"
+    },
+    "handoff": {
+      "type": "object"
+    }
+  }
+}

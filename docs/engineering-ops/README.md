@@ -34,6 +34,7 @@ technical debt, compares baselines and reports ecosystem health.
 | [`pilot01/evidence/summary.json`](pilot01/evidence/summary.json) | Machine-readable pilot summary: baseline, findings, debt, worktrees, open PRs, limitations and raw-evidence hashes. |
 | [`evidence/20261202/M1-SUMMARY.json`](evidence/20261202/M1-SUMMARY.json) | Redacted machine-readable M1 evidence summary (no source snippets or private paths). |
 | [`RELEASE-GOVERNANCE.md`](RELEASE-GOVERNANCE.md) | Read-only release audit, debt, SemVer plan, compatibility matrix, candidate manifest, verification, channel status, version policy and offline fixtures. |
+| [`integration-governance/README.md`](integration-governance/README.md) | Read-only Integration Governance (IG-01): PR inventory, conflict proof, dependency graph, planner, dry-run handoff, head-bound verification and integration health. Prototype; M2 admission pending. |
 | [`USAGE.md`](USAGE.md) | CLI reference, audit baseline modes, exit codes and outputs. |
 | [`METRICS.md`](METRICS.md) | Metric definitions, coverage and Unknown semantics. |
 | [`BOUNDARIES.md`](BOUNDARIES.md) | Read-only and safety boundaries, including the no-write/no-network defaults. |
