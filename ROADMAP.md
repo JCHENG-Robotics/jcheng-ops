@@ -1,15 +1,17 @@
 # jcheng-ops roadmap
 
-> Status: **v0.1.0 + Engineering Ops M1.2 (unreleased)** as of 2026-12-02.
+> Status: **v0.1.0 + Engineering Ops M1.2 (unreleased)** as of 2026-12-03.
 > Runtime Ops guards are deployed and verified item by item; failure-path drills
 > remain. The camera-stale gateway restart and the `/dev/rrc` wait (2026-11-27)
 > are offline/static-tested only. The 2026-12-01 freeze guard keeps
 > `armpi-gateway-pose` stopped and never restarts it unattended; the live
 > disable still needs the operator. The ArmPi probe deployment is legacy since
 > the platform was frozen on 2026-11-28 (ADR-0007). Engineering Ops M1.2 is
-> implemented with 103 offline tests and Governance Pilot 01 is complete with
-> Waves A/B1/B2/B3 accepted offline on main; independent review and M2 approval
-> are still open. No M2 work has started.
+> implemented with 150 offline tests and Governance Pilot 01 is complete with
+> Waves A/B1/B2/B3 accepted offline on main. Post-pilot transition 01–06 and
+> Release Governance Phase F (read-only release commands, version-source policy
+> and Owner-approved closure trust) are on main; independent review and M2
+> approval are still open. No M2 work has started.
 
 ## Current state
 
@@ -27,9 +29,13 @@
 | Frozen pose-gateway guard | Complete, offline/static (2026-12-01) — `armpi-gateway-pose` is in `NO_RESTART_UNITS`, the drop-in writes `Restart=no`; live `systemctl disable --now` still required | `robot/armpi-ops-health`; `robot/install-pi-ops.sh`; `CHANGELOG.md` |
 | Operations admission manifest | Complete (2026-11-24) | `capability.yaml` |
 | Engineering Ops M0 assessment and decisions | Complete (2026-12-01) | `docs/engineering-ops/M0-ASSESSMENT.md`; `M0-DECISIONS.md` |
-| Engineering Ops M1.2 final hardening | Implemented (2026-12-02), 103 offline tests, pending independent review | `engineering/`; `tests_engineering/`; `scripts/check_engineering_gate.sh`; `docs/engineering-ops/M1.2-QA-REPORT.md` |
+| Engineering Ops M1.2 final hardening | Implemented (2026-12-02), 150 offline tests, pending independent review | `engineering/`; `tests_engineering/`; `scripts/check_engineering_gate.sh`; `docs/engineering-ops/M1.2-QA-REPORT.md` |
 | Governance Pilot 01 (baseline, triage, remediation waves) | Complete, offline accepted on main (2026-12-02) | `docs/engineering-ops/pilot01/`; Wave B3 final acceptance; retrospective |
 | Post-pilot transition 01/02 and T17 version-core rule | Complete (2026-12-02) | `docs/engineering-ops/pilot01/transition/`; `transition-02/`; `engineering/docmeta.py`; `tests_engineering/` |
+| Post-pilot transition 04/05/06 and OPS-01 runtime trust | Complete (2026-12-03) | `docs/engineering-ops/pilot01/transition-04/`, `transition-05/`, `transition-06/`; Owner-approved trust config; `tests_engineering/` |
+| Release Governance Phase F (read-only release commands) | Implemented (2026-12-03), pending independent review | `engineering/release/`; `docs/engineering-ops/RELEASE-GOVERNANCE.md`; `tests_engineering/test_release.py` |
+| Version-source policy (`release-policy.yaml`) | Complete (2026-12-03) | `engineering/release/audit.py`; `RELEASE-GOVERNANCE.md` §3 |
+| Closure trust from Owner-approved Git baseline | Complete (2026-12-03) | `engineering/trust.py`; `engineering/closure.py`; `tests_engineering/test_closure_trust.py` |
 | Worktree health report | Implemented (2026-12-02) | `python3 -m engineering discover`; 174 linked worktrees reported, 0 deleted |
 | Verified audit import | Implemented (2026-12-02) | 11 imported: 8 `Currently Confirmed`, 3 `Needs Revalidation` |
 | Watchdog real-trigger drill | Not started | — |
