@@ -41,7 +41,7 @@ Studio #39 (`d64ed73`, Draft, CI 3/3) adds a simulation-only admission:
 - MOCK mode + adapter `is_simulation` required.
 - independent of `legacy_motion_enabled`.
 - no HardwareAdapter/gateway/CAN/DDS; results marked `simulated`.
-- legacy HTTP 410 and legacy hardware implementation unchanged.
+- legacy HTTP defaults to 410 (explicit legacy enable retained); legacy hardware implementation unchanged; T12-B not started.
 - Red 3 failed on `4339a56`; green 289 backend, frontend build, gate, pyflakes.
 - Ops scan complete, 34 findings = Studio main baseline 34
   (`sha256:6701ee6e023e640847214b23e`).
@@ -51,3 +51,10 @@ Studio #39 (`d64ed73`, Draft, CI 3/3) adds a simulation-only admission:
 
 No robot access, deployment, motion command, debt closure, worktree cleanup,
 schedule, auto-merge, M2.2 or Wave C/D expansion.
+
+## 6. Transition 05 QA correction
+
+T12-A QA corrected wording: legacy HTTP is default-410, but the explicit
+legacy enable path remains and T12-B has not started. OPS-01 trust baseline
+selection is not itself proof of Owner approval; Ops #29 now requires an
+external Owner-controlled approved-baseline list and Git blob-type checks.

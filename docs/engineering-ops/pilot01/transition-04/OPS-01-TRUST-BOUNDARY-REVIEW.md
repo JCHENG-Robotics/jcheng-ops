@@ -2,8 +2,9 @@
 
 ## Trust source
 
-Formal trust is an Owner-approved Ops commit supplied via
-`--trust-baseline`. The index
+Formal trust requires an Owner-approved Ops commit listed in the external
+trust configuration; `--trust-baseline` alone selects but does not grant trust.
+This condition is not yet independently QA-accepted. The index
 `engineering/technical_debt/closure_evidence.yaml` and evidence under
 `engineering/technical_debt/closure_evidence/` are read from that Git commit,
 not from the mutable working tree. The index currently has `entries: {}`; no
