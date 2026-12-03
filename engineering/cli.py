@@ -40,6 +40,15 @@ from .gate import baseline_from_snapshot, evaluate as evaluate_gate
 from .health import build_snapshot
 from .models import DiscoveryResult, HealthSnapshot
 from .run_dir import claim_run_dir
+from .release import (
+    run_audit as run_release_audit,
+    run_compatibility as run_release_compatibility,
+    run_debt as run_release_debt,
+    run_manifest as run_release_manifest,
+    run_plan as run_release_plan,
+    run_status as run_release_status,
+    run_verify as run_release_verify,
+)
 from .repro import run_trusted_repro
 from .reporting import (
     render_audit_markdown,
@@ -47,9 +56,16 @@ from .reporting import (
     render_discovery_markdown,
     render_gate_markdown,
     render_health_markdown,
+    render_release_audit_markdown,
+    render_release_compatibility_markdown,
+    render_release_debt_markdown,
+    render_release_manifest_markdown,
+    render_release_plan_markdown,
+    render_release_status_markdown,
+    render_release_verify_markdown,
     write_markdown,
 )
-from .util import EngineeringError, sha256_file, write_json
+from .util import EngineeringError, now_iso, sha256_file, write_json
 
 
 def _workspace_root(config: EngineeringConfig) -> Path:
@@ -446,6 +462,163 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _release_stamp(args: argparse.Namespace) -> str | None:
+    return now_iso() if getattr(args, "stamp", False) else None
+
+
+def _read_payload(path: str | None, label: str) -> dict[str, Any] | None:
+    if not path:
+        return None
+    value = Path(path).expanduser()
+    if not value.is_file():
+        raise EngineeringError(f"{label} input not found: {value}", exit_code=2)
+    try:
+        data = json.loads(value.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise EngineeringError(f"{label} input is not valid JSON: {exc}", exit_code=2) from exc
+    if not isinstance(data, dict):
+        raise EngineeringError(f"{label} input must be a JSON object", exit_code=2)
+    return data
+
+
+def _emit_release(
+    args: argparse.Namespace,
+    config: EngineeringConfig,
+    command: str,
+    payload: dict[str, Any],
+    renderer: Any,
+    exit_code: int,
+) -> int:
+    out_dir = _out_dir(config, getattr(args, "out", None), f"release-{command}")
+    json_path = out_dir / f"release-{command}.json"
+    markdown_path = out_dir / f"release-{command}.md"
+    write_json(json_path, payload)
+    write_markdown(markdown_path, renderer(payload))
+    if getattr(args, "json", False):
+        print(json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        summary = payload.get("summary") or {}
+        print(f"release {command}: {json.dumps(summary, sort_keys=True, ensure_ascii=False)}")
+        print(f"report: {markdown_path}")
+    return exit_code
+
+
+def cmd_release_audit(args: argparse.Namespace) -> int:
+    config = _config(args)
+    report = run_release_audit(
+        config,
+        selected=args.repo,
+        online=args.online,
+        stamp=_release_stamp(args),
+    )
+    return _emit_release(
+        args, config, "audit", report.to_dict(), render_release_audit_markdown, report.exit_code
+    )
+
+
+def cmd_release_debt(args: argparse.Namespace) -> int:
+    config = _config(args)
+    audit_payload = _read_payload(args.audit, "audit")
+    report = run_release_debt(
+        config,
+        audit_payload=audit_payload,
+        selected=args.repo,
+        online=args.online,
+        stamp=_release_stamp(args),
+    )
+    return _emit_release(
+        args, config, "debt", report.to_dict(), render_release_debt_markdown, report.exit_code
+    )
+
+
+def cmd_release_plan(args: argparse.Namespace) -> int:
+    config = _config(args)
+    report = run_release_plan(
+        config,
+        audit_payload=_read_payload(args.audit, "audit"),
+        debt_payload=_read_payload(args.debt, "debt"),
+        compatibility_payload=_read_payload(args.compatibility, "compatibility"),
+        selected=args.repo,
+        online=args.online,
+        channel=args.channel,
+        stamp=_release_stamp(args),
+    )
+    return _emit_release(
+        args, config, "plan", report.to_dict(), render_release_plan_markdown, report.exit_code
+    )
+
+
+def cmd_release_compatibility(args: argparse.Namespace) -> int:
+    config = _config(args)
+    report = run_release_compatibility(
+        config,
+        selected=args.repo,
+        online=args.online,
+        stamp=_release_stamp(args),
+    )
+    return _emit_release(
+        args,
+        config,
+        "compatibility",
+        report.to_dict(),
+        render_release_compatibility_markdown,
+        report.exit_code,
+    )
+
+
+def cmd_release_manifest(args: argparse.Namespace) -> int:
+    config = _config(args)
+    stamp = _release_stamp(args)
+    release_date = args.release_date or (date.today().isoformat() if stamp else None)
+    report = run_release_manifest(
+        config,
+        audit_payload=_read_payload(args.audit, "audit"),
+        debt_payload=_read_payload(args.debt, "debt"),
+        plan_payload=_read_payload(args.plan, "plan"),
+        compatibility_payload=_read_payload(args.compatibility, "compatibility"),
+        selected=args.repo,
+        online=args.online,
+        ecosystem_version=args.ecosystem_version,
+        release_date=release_date,
+        channel=args.channel,
+        stamp=stamp,
+    )
+    return _emit_release(
+        args,
+        config,
+        "manifest",
+        report.to_dict(),
+        render_release_manifest_markdown,
+        report.exit_code,
+    )
+
+
+def cmd_release_verify(args: argparse.Namespace) -> int:
+    config = _config(args)
+    report = run_release_verify(
+        config,
+        Path(args.manifest).expanduser(),
+        online=args.online,
+        stamp=_release_stamp(args),
+    )
+    return _emit_release(
+        args, config, "verify", report.to_dict(), render_release_verify_markdown, report.exit_code
+    )
+
+
+def cmd_release_status(args: argparse.Namespace) -> int:
+    config = _config(args)
+    report = run_release_status(
+        config,
+        selected=args.repo,
+        online=args.online,
+        stamp=_release_stamp(args),
+    )
+    return _emit_release(
+        args, config, "status", report.to_dict(), render_release_status_markdown, report.exit_code
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="jcheng-ops engineering",
@@ -540,6 +713,83 @@ def build_parser() -> argparse.ArgumentParser:
     add_common(report_parser)
     report_parser.add_argument("--snapshot", required=True)
     report_parser.set_defaults(func=cmd_report)
+
+    release_parser = sub.add_parser(
+        "release", help="read-only ecosystem release governance"
+    )
+    release_sub = release_parser.add_subparsers(dest="release_command", required=True)
+
+    def add_release_common(target: argparse.ArgumentParser) -> None:
+        add_common(target)
+        target.add_argument("--repo", action="append", help="restrict to a repository (repeatable)")
+        target.add_argument("--online", action="store_true", help="refresh facts with git ls-remote")
+        target.add_argument("--json", action="store_true", help="print the JSON report to stdout")
+        target.add_argument("--stamp", action="store_true", help="write a generated_at timestamp")
+
+    release_audit = release_sub.add_parser("audit", help="per-repository release declarations")
+    add_release_common(release_audit)
+    release_audit.set_defaults(func=cmd_release_audit)
+
+    release_debt = release_sub.add_parser("debt", help="measure release debt since the latest tag")
+    add_release_common(release_debt)
+    release_debt.add_argument("--audit", help="release audit JSON (default: recompute)")
+    release_debt.set_defaults(func=cmd_release_debt)
+
+    release_plan = release_sub.add_parser("plan", help="recommend the next SemVer bump")
+    add_release_common(release_plan)
+    release_plan.add_argument("--audit", help="release audit JSON")
+    release_plan.add_argument("--debt", help="release debt JSON")
+    release_plan.add_argument("--compatibility", help="compatibility JSON")
+    release_plan.add_argument(
+        "--channel",
+        choices=(
+            "development",
+            "experimental",
+            "release-candidate",
+            "stable",
+            "dev",
+            "rc",
+        ),
+        default="stable",
+        help="formal channel (dev and rc are accepted aliases)",
+    )
+    release_plan.set_defaults(func=cmd_release_plan)
+
+    release_compat = release_sub.add_parser("compatibility", help="consumer contract matrix and lock drift")
+    add_release_common(release_compat)
+    release_compat.set_defaults(func=cmd_release_compatibility)
+
+    release_manifest = release_sub.add_parser("manifest", help="build a candidate release manifest")
+    add_release_common(release_manifest)
+    release_manifest.add_argument("--audit", help="release audit JSON")
+    release_manifest.add_argument("--debt", help="release debt JSON")
+    release_manifest.add_argument("--plan", help="release plan JSON")
+    release_manifest.add_argument("--compatibility", help="compatibility JSON")
+    release_manifest.add_argument("--ecosystem-version", help="ecosystem version (default: null)")
+    release_manifest.add_argument("--release-date", help="ISO date (default: null unless --stamp)")
+    release_manifest.add_argument(
+        "--channel",
+        choices=(
+            "development",
+            "experimental",
+            "release-candidate",
+            "stable",
+            "dev",
+            "rc",
+        ),
+        default="stable",
+        help="formal channel (dev and rc are accepted aliases)",
+    )
+    release_manifest.set_defaults(func=cmd_release_manifest)
+
+    release_verify = release_sub.add_parser("verify", help="verify a candidate manifest")
+    add_release_common(release_verify)
+    release_verify.add_argument("--manifest", required=True, help="candidate release manifest JSON")
+    release_verify.set_defaults(func=cmd_release_verify)
+
+    release_status = release_sub.add_parser("status", help="channel and repository release status")
+    add_release_common(release_status)
+    release_status.set_defaults(func=cmd_release_status)
 
     return parser
 

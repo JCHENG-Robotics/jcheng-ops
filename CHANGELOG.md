@@ -8,6 +8,23 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **Release Governance Phase F (2026-12-03)**: a read-only `engineering
+  release` command group (`audit`, `debt`, `plan`, `compatibility`, `manifest`,
+  `verify`, `status`). It reads committed Git objects only (`git ls-remote`
+  under `--online`, `git show <sha>:<path>`, `git rev-list`), auto-discovers
+  `jcheng-*` repositories without a hard-coded list, and reports default-branch
+  SHAs, latest tags, version consistency, release debt, SemVer recommendations,
+  consumer contract ranges against released interface tags, ecosystem-lock
+  drift, a candidate ecosystem manifest and channel status. Manifests use the
+  authoritative `jcheng.ecosystem-release.v1` schema name and the formal
+  `development`/`experimental`/`release-candidate`/`stable` channels (`dev` and
+  `rc` are input aliases); the `.github` governance checkout is discovered
+  alongside `jcheng-*`. Deterministic JSON
+  (sorted keys, no timestamps unless `--stamp`) plus Markdown reports; no tag,
+  Release, commit or push is created. Offline fixture tests under
+  `tests_engineering/fixtures/release/`; rules in
+  `docs/engineering-ops/RELEASE-GOVERNANCE.md`.
+
 - **Governance Pilot 01 (2026-12-02)**: the first real ecosystem governance
   pilot. It freezes a `remote-default` baseline for five repositories, triages
   107 findings and 11 historical debts (8 `Currently Confirmed`, 3 `Needs
