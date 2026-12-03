@@ -13,7 +13,7 @@ from typing import Any
 from ..config import EngineeringConfig
 from ..util import EngineeringError
 from .gitrepo import GitRepo, discover_repo_paths, open_repo
-from .model import VALIDATION_STATUSES, ManifestReport, finding
+from .model import VALIDATION_STATUSES, ManifestReport, finding, normalize_channel
 
 _ACCEPTANCE_STATUS = re.compile(r">\s*Status:\s*\*\*([^*]+)\*\*")
 _TEXT_TO_STATUS = {
@@ -122,6 +122,12 @@ def run_manifest(
     from .compatibility import run_compatibility
     from .plan import run_plan
 
+    requested_channel = channel
+    channel = normalize_channel(channel)
+    if channel is None:
+        raise EngineeringError(
+            f"unknown release channel: {requested_channel!r}", exit_code=2
+        )
     audit_payload = audit_payload or run_audit(
         config, selected=selected, online=online, stamp=stamp
     ).to_dict()

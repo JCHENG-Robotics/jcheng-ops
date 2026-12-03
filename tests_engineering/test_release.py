@@ -194,6 +194,24 @@ def test_plan_semver_and_channel(config) -> None:
         channel="rc",
     )
     assert _by_repo(rc)["jcheng-mobile"]["recommended_next_version"] == "0.1.1-rc.1"
+    assert _by_repo(rc)["jcheng-mobile"]["channel"] == "release-candidate"
+    dev = run_plan(
+        config,
+        audit_payload=audit.to_dict(),
+        debt_payload=debt.to_dict(),
+        channel="dev",
+    )
+    assert _by_repo(dev)["jcheng-mobile"]["recommended_next_version"] == "0.1.1-dev.1"
+    experimental = run_plan(
+        config,
+        audit_payload=audit.to_dict(),
+        debt_payload=debt.to_dict(),
+        channel="experimental",
+    )
+    assert (
+        _by_repo(experimental)["jcheng-mobile"]["recommended_next_version"]
+        == "0.1.1-experimental.1"
+    )
 
 
 def test_compatibility_matrix_and_lock(config) -> None:
@@ -265,7 +283,7 @@ def test_manifest_required_fields_and_null_policy(config, tmp_path: Path) -> Non
         "evidence_references",
     ):
         assert key in payload
-    assert payload["schema_version"] == "release-manifest.v1"
+    assert payload["schema_version"] == "jcheng.ecosystem-release.v1"
     assert payload["generated_from"]["jcheng-mobile"] == _git(
         tmp_path / "workspace" / "jcheng-mobile", "rev-parse", "HEAD"
     )
@@ -309,6 +327,12 @@ def test_verify_pass_and_failures(config, tmp_path: Path) -> None:
     assert passed.exit_code == 0, passed.findings
     assert passed.summary["result"] == "pass"
 
+    alias = json.loads(path.read_text(encoding="utf-8"))
+    alias["schema_version"] = "release-manifest.v1"
+    alias_path = tmp_path / "alias.json"
+    alias_path.write_text(json.dumps(alias), encoding="utf-8")
+    assert run_verify(config, alias_path).exit_code == 0
+
     tampered = json.loads(path.read_text(encoding="utf-8"))
     tampered["repositories"][0]["commit_sha"] = "0" * 40
     bad = tmp_path / "tampered.json"
@@ -337,7 +361,7 @@ def test_status_no_releases_then_channels(config, workspace: Path) -> None:
     payload = report.to_dict()
     assert payload["no_releases"] is True
     assert payload["summary"]["releases_present"] is False
-    assert payload["channels"]["dev"]["release_count"] == 0
+    assert payload["channels"]["development"]["release_count"] == 0
 
     releases = workspace / ".github" / "releases"
     releases.mkdir(parents=True)
@@ -359,7 +383,8 @@ def test_status_no_releases_then_channels(config, workspace: Path) -> None:
     assert payload["no_releases"] is False
     assert payload["summary"]["release_records"] == 1
     assert payload["summary"]["release_blockers"] == 1
-    assert payload["channels"]["dev"]["release_count"] == 1
+    assert payload["channels"]["development"]["release_count"] == 1
+    assert payload["releases"][0]["channel"] == "development"
     assert payload["release_markdown"][0]["title"] == "Dev release"
 
 
@@ -435,3 +460,32 @@ def test_lock_module_commit_drift_is_medium(config, workspace: Path) -> None:
     assert drifted[0]["check"] == "lock module jcheng-mobile.commit"
     findings = [item for item in report.findings if item["rule_id"] == "LOCK-DRIFT"]
     assert findings and findings[0]["severity"] == "Medium"
+
+
+def test_manifest_channel_alias_is_formal(config) -> None:
+    report = run_manifest(config, channel="rc")
+    payload = report.to_dict()
+    assert payload["channel"] == "release-candidate"
+    rc = run_manifest(config, channel="release-candidate").to_dict()
+    assert rc["channel"] == "release-candidate"
+
+
+def test_dot_github_repository_is_discovered(config, workspace: Path) -> None:
+    repo = workspace / ".github"
+    repo.mkdir()
+    _git(repo, "init", "-b", "main")
+    _git(repo, "config", "user.email", "release@example.test")
+    _git(repo, "config", "user.name", "Release Test")
+    (repo / "acceptance").mkdir()
+    (repo / "acceptance" / "README.md").write_text("# acceptance\n", encoding="utf-8")
+    (repo / "docs" / "baseline1").mkdir(parents=True)
+    (repo / "docs" / "baseline1" / "report.md").write_text("# report\n", encoding="utf-8")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-m", "docs: governance record")
+    _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+    _git(repo, "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main")
+
+    audit = run_audit(config)
+    assert ".github" in _by_repo(audit)
+    status = run_status(config)
+    assert ".github" in _by_repo(status)

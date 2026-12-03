@@ -14,7 +14,8 @@ AUDIT_SCHEMA = "release-audit.v1"
 DEBT_SCHEMA = "release-debt.v1"
 PLAN_SCHEMA = "release-plan.v1"
 COMPATIBILITY_SCHEMA = "release-compatibility.v1"
-MANIFEST_SCHEMA = "release-manifest.v1"
+MANIFEST_SCHEMA = "jcheng.ecosystem-release.v1"
+MANIFEST_SCHEMA_ALIASES = (MANIFEST_SCHEMA, "release-manifest.v1")
 VERIFY_SCHEMA = "release-verify.v1"
 STATUS_SCHEMA = "release-status.v1"
 
@@ -28,7 +29,15 @@ COMPATIBILITY_STATUSES = (
     "no-contract",
     "unknown",
 )
-CHANNELS = ("dev", "rc", "stable")
+CHANNELS = ("development", "experimental", "release-candidate", "stable")
+CHANNEL_ALIASES = {
+    "dev": "development",
+    "rc": "release-candidate",
+    "development": "development",
+    "experimental": "experimental",
+    "release-candidate": "release-candidate",
+    "stable": "stable",
+}
 VALIDATION_STATUSES = (
     "pass",
     "complete",
@@ -166,3 +175,10 @@ class ManifestReport:
         )
         data["findings"] = sort_findings(self.findings)
         return data
+
+
+def normalize_channel(value: str | None) -> str | None:
+    """Map short input aliases to the formal release-channel names."""
+    if value is None:
+        return None
+    return CHANNEL_ALIASES.get(str(value).strip().lower())

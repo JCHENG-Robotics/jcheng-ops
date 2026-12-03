@@ -370,7 +370,9 @@ def discover_repo_paths(
     requested = list(dict.fromkeys(selected or []))
     found: list[tuple[str, Path]] = []
     for entry in sorted(root.iterdir(), key=lambda path: path.name):
-        if not entry.is_dir() or not entry.name.startswith("jcheng-"):
+        if not entry.is_dir():
+            continue
+        if entry.name != ".github" and not entry.name.startswith("jcheng-"):
             continue
         if not (entry / ".git").exists():
             continue

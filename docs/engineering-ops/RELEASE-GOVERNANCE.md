@@ -47,7 +47,7 @@ Common options:
 | `--stamp` | Add `generated_at` (and, for `manifest`, default `release_date` to today). Without it the report contains no timestamp. |
 | `--online` | Refresh branches and tags with read-only `git ls-remote`. Off by default; offline mode is reproducible. |
 | `--audit`, `--debt`, `--plan`, `--compatibility` | Reuse a previous release JSON report instead of recomputing it. |
-| `--channel dev\|rc\|stable` | Affects only the advisory `recommended_next_version` suffix. |
+| `--channel <name>` | Formal channels are `development`, `experimental`, `release-candidate` and `stable`; `dev` and `rc` are accepted aliases. Affects only the advisory `recommended_next_version` suffix and the manifest channel. |
 | `--ecosystem-version`, `--release-date` | Manifest metadata. Both are `null` unless supplied (or `--stamp` supplies the date). |
 
 ## 2. Read-only boundary
@@ -60,7 +60,9 @@ Common options:
   `refs/remotes/origin/HEAD`, then `origin/main`/`origin/master`, then the
   configured `target.default_branch`. No repository list is hard-coded;
   discovery scans `jcheng-*` directories under `workspace.root` and applies the
-  configured `exclude_repos`.
+  configured `exclude_repos`. The workspace-root `.github` governance checkout
+  (L0) is included alongside the `jcheng-*` repositories, so manifests that
+  reference `.github` can be verified and `.github` appears in `status`.
 - No command commits, checks out, fetches, tags, pushes, edits `VERSION`,
   `CHANGELOG.md`, `capability.yaml`, `configs/contract.yaml` or the ecosystem
   lock, and no command creates a GitHub Release.
@@ -99,8 +101,11 @@ reported under `artifact_versions` but not mixed into `version_status`.
 6. Other release-relevant types (`refactor`, `perf`, `revert`, ...) → `patch`.
 
 The base version is the latest SemVer tag, else the declared repository
-version, else `0.0.0`. `recommended_next_version` is advisory. A `dev`/`rc`
-channel appends `-dev.1`/`-rc.1` for display only; nothing is written back.
+version, else `0.0.0`. `recommended_next_version` is advisory. A `development`,
+`experimental` or `release-candidate` channel appends `-dev.1`,
+`-experimental.1` or `-rc.1` for display only; nothing is written back. The
+short inputs `dev` and `rc` are normalised to `development` and
+`release-candidate` before they reach a report.
 
 ## 5. Release-debt rules
 
@@ -153,7 +158,11 @@ version and commit; commit drift there is a real `LOCK-DRIFT` finding
 
 A candidate manifest contains `schema_version`, `ecosystem_version`,
 `release_date`, `channel`, `generated_from`, `repositories[]`,
-`validation_summary`, `known_limitations` and `evidence_references`. Each
+`validation_summary`, `known_limitations` and `evidence_references`. The
+authoritative schema name is `jcheng.ecosystem-release.v1` (matching
+`.github/releases/schema/ecosystem-release.v1.schema.json`); the old
+`release-manifest.v1` name is accepted as a deprecated alias. Formal channel
+values are `development`, `experimental`, `release-candidate` and `stable`. Each
 repository record contains `repository`, `repository_version`, `git_tag`,
 `commit_sha`, `contract_version`, `contract_hash`, `dependency_constraints`,
 `validation_status`, `supported_devices`, `supported_scenarios`,

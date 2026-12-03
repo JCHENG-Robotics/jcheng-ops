@@ -19,6 +19,7 @@ from .gitrepo import discover_repo_paths, open_repo
 from .model import (
     CHANNELS,
     MANIFEST_SCHEMA,
+    MANIFEST_SCHEMA_ALIASES,
     REQUIRED_MANIFEST_FIELDS,
     REQUIRED_REPOSITORY_FIELDS,
     VALIDATION_STATUSES,
@@ -55,13 +56,17 @@ def _schema_findings(manifest: dict[str, Any]) -> list[dict[str, Any]]:
     for key in REQUIRED_MANIFEST_FIELDS:
         if key not in manifest:
             error("VERIFY-SCHEMA-MISSING", f"missing required field {key}")
-    if manifest.get("schema_version") != MANIFEST_SCHEMA:
+    if manifest.get("schema_version") not in MANIFEST_SCHEMA_ALIASES:
         error(
             "VERIFY-SCHEMA-VALUE",
-            f"schema_version must be {MANIFEST_SCHEMA!r}",
+            "schema_version must be "
+            f"{MANIFEST_SCHEMA!r} (deprecated alias {'release-manifest.v1'!r} is accepted)",
         )
     if manifest.get("channel") not in CHANNELS:
-        error("VERIFY-SCHEMA-VALUE", f"channel must be one of {', '.join(CHANNELS)}")
+        error(
+            "VERIFY-SCHEMA-VALUE",
+            "channel must be one of " + ", ".join(CHANNELS),
+        )
     for key in ("ecosystem_version", "release_date"):
         if not _is_optional_string(manifest.get(key)):
             error("VERIFY-SCHEMA-TYPE", f"{key} must be a string or null")

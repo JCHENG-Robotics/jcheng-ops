@@ -15,7 +15,11 @@ All notable changes to this project are documented here. Format based on
   `jcheng-*` repositories without a hard-coded list, and reports default-branch
   SHAs, latest tags, version consistency, release debt, SemVer recommendations,
   consumer contract ranges against released interface tags, ecosystem-lock
-  drift, a candidate ecosystem manifest and channel status. Deterministic JSON
+  drift, a candidate ecosystem manifest and channel status. Manifests use the
+  authoritative `jcheng.ecosystem-release.v1` schema name and the formal
+  `development`/`experimental`/`release-candidate`/`stable` channels (`dev` and
+  `rc` are input aliases); the `.github` governance checkout is discovered
+  alongside `jcheng-*`. Deterministic JSON
   (sorted keys, no timestamps unless `--stamp`) plus Markdown reports; no tag,
   Release, commit or push is created. Offline fixture tests under
   `tests_engineering/fixtures/release/`; rules in

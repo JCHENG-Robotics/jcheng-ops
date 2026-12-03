@@ -9,8 +9,9 @@ from __future__ import annotations
 from typing import Any
 
 from ..config import EngineeringConfig
+from ..util import EngineeringError
 from .gitrepo import bump_version, parse_semver
-from .model import PLAN_SCHEMA, ReleaseReport, finding
+from .model import PLAN_SCHEMA, ReleaseReport, finding, normalize_channel
 
 _NON_RELEASE_TYPES = {"docs", "chore", "test", "style", "ci", "build"}
 
@@ -72,10 +73,12 @@ def _display(core: str, bump: str, channel: str) -> str | None:
         return None
     if bump == "none":
         return core
-    if channel == "rc":
+    if channel == "release-candidate":
         return f"{core}-rc.1"
-    if channel == "dev":
+    if channel == "development":
         return f"{core}-dev.1"
+    if channel == "experimental":
+        return f"{core}-experimental.1"
     return core
 
 
@@ -93,6 +96,12 @@ def run_plan(
     from .audit import run_audit
     from .debt import run_debt
 
+    requested_channel = channel
+    channel = normalize_channel(channel)
+    if channel is None:
+        raise EngineeringError(
+            f"unknown release channel: {requested_channel!r}", exit_code=2
+        )
     audit_payload = audit_payload or run_audit(
         config, selected=selected, online=online, stamp=stamp
     ).to_dict()

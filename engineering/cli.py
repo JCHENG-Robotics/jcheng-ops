@@ -740,7 +740,19 @@ def build_parser() -> argparse.ArgumentParser:
     release_plan.add_argument("--audit", help="release audit JSON")
     release_plan.add_argument("--debt", help="release debt JSON")
     release_plan.add_argument("--compatibility", help="compatibility JSON")
-    release_plan.add_argument("--channel", choices=("dev", "rc", "stable"), default="stable")
+    release_plan.add_argument(
+        "--channel",
+        choices=(
+            "development",
+            "experimental",
+            "release-candidate",
+            "stable",
+            "dev",
+            "rc",
+        ),
+        default="stable",
+        help="formal channel (dev and rc are accepted aliases)",
+    )
     release_plan.set_defaults(func=cmd_release_plan)
 
     release_compat = release_sub.add_parser("compatibility", help="consumer contract matrix and lock drift")
@@ -755,7 +767,19 @@ def build_parser() -> argparse.ArgumentParser:
     release_manifest.add_argument("--compatibility", help="compatibility JSON")
     release_manifest.add_argument("--ecosystem-version", help="ecosystem version (default: null)")
     release_manifest.add_argument("--release-date", help="ISO date (default: null unless --stamp)")
-    release_manifest.add_argument("--channel", choices=("dev", "rc", "stable"), default="stable")
+    release_manifest.add_argument(
+        "--channel",
+        choices=(
+            "development",
+            "experimental",
+            "release-candidate",
+            "stable",
+            "dev",
+            "rc",
+        ),
+        default="stable",
+        help="formal channel (dev and rc are accepted aliases)",
+    )
     release_manifest.set_defaults(func=cmd_release_manifest)
 
     release_verify = release_sub.add_parser("verify", help="verify a candidate manifest")

@@ -13,7 +13,7 @@ from typing import Any
 
 from ..config import EngineeringConfig
 from ..util import EngineeringError
-from .model import CHANNELS, STATUS_SCHEMA, ReleaseReport, finding
+from .model import CHANNELS, STATUS_SCHEMA, ReleaseReport, finding, normalize_channel
 
 
 def _read_releases(root: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
@@ -46,13 +46,13 @@ def _read_releases(root: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any
                 )
             )
             continue
-        channel = data.get("channel")
+        channel = normalize_channel(data.get("channel"))
         blockers = data.get("blockers")
         releases.append(
             {
                 "file": path.name,
                 "format": "json",
-                "channel": channel if channel in CHANNELS else "unknown",
+                "channel": channel or "unknown",
                 "ecosystem_version": data.get("ecosystem_version"),
                 "release_date": data.get("release_date"),
                 "repository_count": len(data.get("repositories") or []),
