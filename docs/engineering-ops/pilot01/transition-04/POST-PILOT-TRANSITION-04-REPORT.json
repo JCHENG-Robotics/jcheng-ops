@@ -2,8 +2,48 @@
   "schema_version": "post-pilot-transition-04.v1",
   "generated_at": "2026-12-03T00:20:00Z",
   "ops_main": "ab02b1b541828ebb1fe385ea7f258f7d9b2b94e6",
-  "merged": {"ops_23": "e6847e4", "ops_26": "d566b23", "ops_27": "983bb48", "ops_28": "ab02b1b", "learning_24": "d720d29"},
-  "ops_01": {"pr": 29, "head": "abd6dfb", "draft": true, "checks": "success", "empty_index": true, "git_baseline": true, "tests": 118},
-  "t12_a": {"pr": 39, "head": "d64ed73", "draft": true, "checks": "3/3 success", "red": "3 failed on 4339a56", "green": 289, "frontend": "OK", "simulated_marker": true, "legacy_http": "410 retained", "t12_b": "not started"},
-  "boundaries": ["no robot access", "no deployment", "no motion command", "no debt closure", "no worktree cleanup", "no schedule", "no auto-merge", "no M2.2", "no Wave C/D expansion"]
+  "merged": {
+    "ops_23": "e6847e4",
+    "ops_26": "d566b23",
+    "ops_27": "983bb48",
+    "ops_28": "ab02b1b",
+    "learning_24": "d720d29"
+  },
+  "ops_01": {
+    "pr": 29,
+    "head": "abd6dfb",
+    "draft": true,
+    "checks": "success",
+    "empty_index": true,
+    "git_baseline": true,
+    "tests": 118
+  },
+  "t12_a": {
+    "pr": 39,
+    "head": "d64ed73",
+    "draft": true,
+    "checks": "3/3 success",
+    "red": "3 failed on 4339a56",
+    "green": 289,
+    "frontend": "OK",
+    "simulated_marker": true,
+    "legacy_http": "410 retained",
+    "t12_b": "not started",
+    "ops_scan": {
+      "findings": 34,
+      "baseline": 34,
+      "scan_id": "sha256:6701ee6e023e640847214b23e"
+    }
+  },
+  "boundaries": [
+    "no robot access",
+    "no deployment",
+    "no motion command",
+    "no debt closure",
+    "no worktree cleanup",
+    "no schedule",
+    "no auto-merge",
+    "no M2.2",
+    "no Wave C/D expansion"
+  ]
 }

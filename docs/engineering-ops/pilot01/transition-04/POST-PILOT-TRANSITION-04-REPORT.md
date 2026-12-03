@@ -43,6 +43,8 @@ Studio #39 (`d64ed73`, Draft, CI 3/3) adds a simulation-only admission:
 - no HardwareAdapter/gateway/CAN/DDS; results marked `simulated`.
 - legacy HTTP 410 and legacy hardware implementation unchanged.
 - Red 3 failed on `4339a56`; green 289 backend, frontend build, gate, pyflakes.
+- Ops scan complete, 34 findings = Studio main baseline 34
+  (`sha256:6701ee6e023e640847214b23e`).
 - B4 waiver retained; T12-B not started.
 
 ## 4. Boundaries
