@@ -114,7 +114,9 @@ def _normalize(value: Any) -> str | None:
     return text.removeprefix("v") or None
 
 
-def _version_sources(repo: GitRepo, sha: str) -> tuple[dict[str, Any], list[str], list[dict[str, Any]]]:
+def _version_sources(
+    repo: GitRepo, sha: str
+) -> tuple[dict[str, Any], list[str], list[dict[str, Any]], list[str]]:
     """Return (declarations, repository-scope versions, artifact-scope values)."""
     notes: list[str] = []
     declarations: dict[str, Any] = {
@@ -235,7 +237,12 @@ def _version_sources(repo: GitRepo, sha: str) -> tuple[dict[str, Any], list[str]
                 {"source": "configs/contract.yaml", "value": interfaces.get("version")}
             )
 
-    return declarations, [value for value in repository_versions if value], artifact_values
+    return (
+        declarations,
+        [value for value in repository_versions if value],
+        artifact_values,
+        notes,
+    )
 
 
 def _declared_contract(repo: GitRepo, sha: str) -> tuple[dict[str, Any] | None, list[str]]:
@@ -274,7 +281,9 @@ def _declared_contract(repo: GitRepo, sha: str) -> tuple[dict[str, Any] | None, 
 
 def audit_repo(repo: GitRepo) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     findings: list[dict[str, Any]] = []
-    declarations, repository_versions, artifact_values = _version_sources(repo, repo.default_sha)
+    declarations, repository_versions, artifact_values, source_notes = _version_sources(
+        repo, repo.default_sha
+    )
     contract, contract_notes = _declared_contract(repo, repo.default_sha)
     changelog = changelog_info(repo.show(repo.default_sha, "CHANGELOG.md"))
     latest = repo.latest_tag
@@ -298,7 +307,7 @@ def audit_repo(repo: GitRepo) -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 evidence={"sources": sorted(set(repository_versions))},
             )
         )
-    for note in sorted(set(repo.notes + contract_notes)):
+    for note in sorted(set(repo.notes + contract_notes + source_notes)):
         findings.append(
             finding(
                 "RELEASE-BASELINE-NOTE",
