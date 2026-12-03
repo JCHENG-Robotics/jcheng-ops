@@ -1,12 +1,13 @@
 # Acceptance report — jcheng-ops
 
-> Status: **inconclusive** as of 2026-12-02 for v0.1.0 + Engineering Ops M1.2
+> Status: **inconclusive** as of 2026-12-03 for v0.1.0 + Engineering Ops M1.2
 > (unreleased).
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the robot-side guards, the camera-stale restart for the read-only
 > gateway, the `/dev/rrc` start wait, the frozen pose-gateway guard, the laptop
 > Studio watchdog and its `/v1` wiring, the repository gate, and Engineering
-> Ops M1.2 plus Governance Pilot 01 (host-side, read-only).
+> Ops M1.2, Governance Pilot 01 and Release Governance Phase F (host-side,
+> read-only).
 > All installed-item gates pass; the failure-path drills have not run, so the
 > operational acceptance is not complete. The watchdog has never fired in a real
 > wedge and the reboot path has not been exercised. The camera-stale restart,
@@ -89,8 +90,8 @@
 
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
-| Engineering unit/integration tests | `python3 -m pytest -q tests_engineering` | pass (103 tests, 2026-12-02) | `tests_engineering/` |
-| Engineering repository gate | `bash scripts/check_engineering_gate.sh` | pass (2026-12-02) | `scripts/check_engineering_gate.sh` |
+| Engineering unit/integration tests | `python3 -m pytest -q tests_engineering` | pass (141 tests, 2026-12-03; 150 with the 9 Runtime Ops tests) | `tests_engineering/` |
+| Engineering repository gate | `bash scripts/check_engineering_gate.sh` | pass (2026-12-03) | `scripts/check_engineering_gate.sh` |
 | Runtime Ops regression gate | `bash scripts/check_repo_gate.sh` | pass (9 tests; links resolve, 2026-12-02) | `tests/test_ops_health.py` |
 | Four baseline modes | `pytest tests_engineering/test_audit_manifest.py` | pass | `remote-default` fallback is marked degraded; `locked-baseline` uses the lock commit; `worktree` records its source |
 | Frozen target extraction | `pytest tests_engineering/test_audit_manifest.py` | pass | a later commit is absent from the extracted target |
@@ -121,13 +122,19 @@
 | Waves A/B1/B2/B3 final acceptance | merged mains re-checked | accepted offline; real gateway deadline and physical stop **not verified**; deployment readiness **no** | `docs/engineering-ops/pilot01/retrospective/WAVE-B3-FINAL-ACCEPTANCE.md` |
 | Post-pilot transition 01/02 | archive/transition report checks | pass; T17 full version-core rule merged; T12 stopped and reverted | `docs/engineering-ops/pilot01/transition/`; `transition-02/` |
 | No debt closure | registry review | TD-0001/0002/0011 Confirmed/Currently Confirmed; TD-0006/0007/0010 Discovered/Needs Revalidation; none Resolved | `engineering/technical_debt/registry.yaml` |
+| Post-pilot transition 04/05/06 | archive/QA report checks | pass; OPS-01 trust read from an Owner-approved Git baseline; T12-A behavior verified; Draft PRs remain pending independent QA | `docs/engineering-ops/pilot01/transition-04/`, `transition-05/`, `transition-06/` |
+| Release Governance Phase F | `pytest tests_engineering/test_release.py` | pass — read-only `release audit/debt/plan/compatibility/manifest/verify/status`; no tag/Release/commit/push | `engineering/release/`; `tests_engineering/test_release.py` |
+| Version-source policy | `pytest tests_engineering/test_release.py` | pass — `release-policy.yaml` yields `RELEASE-BASELINE-NOTE`, not drift (current use: `jcheng-learning`) | `engineering/release/audit.py`; `RELEASE-GOVERNANCE.md` §3 |
+| Closure trust baseline | `pytest tests_engineering/test_closure_trust.py` | pass — Owner-approved commit only, regular-blob entries only, empty index otherwise | `engineering/trust.py`; `engineering/closure.py` |
 
 Not verified in M1.2/Pilot 01: full coverage measurement, CI history/flaky
 analysis, frozen architecture checking, contract impact analysis, cleanup
 candidates, scheduled workflows and any automatic remediation. The
 `jcheng-studio` TypeScript analyzer is `unavailable` on a frozen tree; the
 report is `partial`. No real-gateway deadline, physical-stop or deployment
-claim is made.
+claim is made. Release Governance is dry-run only: no manifest has been
+published, no tag or GitHub Release exists, and no independent review of the
+Phase F surface is recorded.
 
 ## 6. Sign-off
 

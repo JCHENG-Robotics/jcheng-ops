@@ -9,8 +9,9 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 上的 ArmPi Debug Studio。平台已于 2026-11-28 **冻结**（ADR-0007）；这些探针保留为
 参考部署，不再安装到新主机。
 
-> 状态：**Runtime Ops 已部署（遗留参考）；Engineering Ops M1.2 已实现（103 项离线
-> 测试），治理试点 01 已完成，等待独立复审** — v0.1.0 + Engineering Ops M1（未发布，2026-12-02）。机器人侧的四层防护（15 s
+> 状态：**Runtime Ops 已部署（遗留参考）；Engineering Ops M1.2 已实现（150 项离线
+> 测试），并加入只读的 Release Governance Phase F，治理试点 01 已完成，等待独立
+> 复审** — v0.1.0 + Engineering Ops M1（未发布，2026-12-03）。机器人侧的四层防护（15 s
 > 硬件看门狗、30 s 健康巡检、重启策略、OOM 保护）已安装并逐项验证；笔记本侧
 > Studio 看护已安装并跑通“重启/拒绝重启”两条分支。只读网关的相机 stale 重启与
 > `/dev/rrc` 等待于 2026-11-27 加入，仅有离线/静态测试，尚未在机器人上观察到。
@@ -27,8 +28,10 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 > 11 项历史债务（8 项 `Currently Confirmed`、3 项 `Needs Revalidation`），
 > 分诊 174 个 linked worktree 且未删除任何一项，并在 main 上**离线验收**
 > Wave A/B1/B2/B3；没有债务被关闭，真实网关时限与物理停止仍未验证，部署就绪
-> 为**否**。Post-pilot transition 01/02 与 T17 版本核心规则（103 项工程测试）
-> 已在 main 上；M2 尚未开始。
+> 为**否**。Post-pilot transition 01–06 与 T17 版本核心规则已在 main 上；
+> Release Governance Phase F（2026-12-03）新增只读的 `engineering release` 命令组，
+> 债务关闭信任从 Owner 批准的 Git 基线读取，仓库可用 `release-policy.yaml` 声明
+> 有意的版本源差异。M2 尚未开始。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 本仓库**不发送任何运动命令**，不拥有相机/串口/总线设备，也不替代急停。
