@@ -1,0 +1,15 @@
+{
+  "schema_version": "t12-final-acceptance.v1",
+  "generated_at": "2026-12-03T03:50:00Z",
+  "stages": {
+    "T12-A": {"qa_head": "cb3b2b8", "merge": "7f4fcbc49818670364e845bea63766366a6b72a1", "tests": 290, "ci": "6/6"},
+    "T12-B": {"qa_head": "0c2ed21", "merge": "e08a132287771e338600a3229cd83f8f007276a2", "tests": 279, "ci": "3/3"},
+    "T12-C": {"qa_head": "18e16c2", "merge": "5169fd649876dcbb59742b67219b45fb97737fd7", "ci": "3/3"}
+  },
+  "studio_latest_main": "89e32efb1c13b47238f6b83f3ac4e67b1cc44ee0",
+  "github_latest_main": "969505a",
+  "t12_b": {"backend": 279, "targeted": 26, "gate": "OK", "ops_findings": 29, "joint_positions_changed": true, "simulated": true},
+  "t12_c": {"waiver_present": false, "b4_absent": true, "open_findings": {"B7": 1, "B8": 2, "B10": 2}},
+  "status": {"T12-C": "COMPLETE", "T12": "COMPLETE — LEGACY MOTION RETIRED AND B4 WAIVER REMOVED", "deployment_ready": "NO", "physical_stop_verified": false},
+  "residual": ["external operator migration unknown", "no physical stop verification", "OPS-01 operational trust pending", "B8/B10 open"]
+}
