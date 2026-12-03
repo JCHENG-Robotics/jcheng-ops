@@ -185,17 +185,34 @@ def run_verify(
         commit_ok = commit_sha in known_commits
         checks["commit_known"] = commit_ok
         if not commit_ok:
-            findings.append(
-                finding(
-                    "VERIFY-COMMIT-MISMATCH",
-                    repository=name,
-                    severity="Error",
-                    message=(
-                        f"commit_sha {commit_sha} is neither the default branch "
-                        f"{repo.default_sha} nor a tag commit"
-                    ),
+            # The governance repository cannot record the commit that merges the
+            # manifest that records it. A mismatch there is expected and stays a
+            # warning; every runtime repository still fails.
+            if name == ".github":
+                findings.append(
+                    finding(
+                        "VERIFY-GOVERNANCE-SELF-REFERENCE",
+                        repository=name,
+                        severity="Warning",
+                        message=(
+                            f"governance manifest records {commit_sha}; the default "
+                            f"branch is {repo.default_sha} (self-reference is not "
+                            "resolvable inside the manifest commit)"
+                        ),
+                    )
                 )
-            )
+            else:
+                findings.append(
+                    finding(
+                        "VERIFY-COMMIT-MISMATCH",
+                        repository=name,
+                        severity="Error",
+                        message=(
+                            f"commit_sha {commit_sha} is neither the default branch "
+                            f"{repo.default_sha} nor a tag commit"
+                        ),
+                    )
+                )
         tag_ok = None
         if tag is None:
             findings.append(

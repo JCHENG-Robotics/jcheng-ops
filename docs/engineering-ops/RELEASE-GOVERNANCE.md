@@ -78,6 +78,11 @@ Common options:
 | 3 | Missing trusted baseline or network failure (`--online`), or `verify` found a hard mismatch. |
 | 4 | Internal error. |
 
+`release verify` treats a `.github` commit mismatch as a warning
+(`VERIFY-GOVERNANCE-SELF-REFERENCE`), because the governance repository cannot
+record the merge commit of the manifest that records it. Every runtime
+repository still fails on a commit mismatch.
+
 `release verify` returns 0 for pass, 3 for any `Error` finding (schema, commit,
 tag, contract hash or evidence mismatch) and 2 for an unreadable manifest.
 
