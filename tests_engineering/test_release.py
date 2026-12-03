@@ -156,6 +156,38 @@ def test_audit_declarations(config) -> None:
     assert system["declared_contract"] is None
 
 
+def test_release_policy_excludes_a_version_source(config, workspace: Path) -> None:
+    repo = workspace / "jcheng-mobile"
+    (repo / "pyproject.toml").write_text(
+        '[project]\nname = "jcheng-mobile"\nversion = "9.9.9"\n', encoding="utf-8"
+    )
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-m", "chore: add package metadata")
+    _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+
+    drift = [
+        item
+        for item in run_audit(config).to_dict()["findings"]
+        if item["rule_id"] == "RELEASE-VERSION-DRIFT" and item["repository"] == "jcheng-mobile"
+    ]
+    assert drift, "a mismatched pyproject must be reported by default"
+
+    (repo / "release-policy.yaml").write_text(
+        "schema_version: 1\nversion_sources:\n  exclude:\n    - pyproject.toml\n",
+        encoding="utf-8",
+    )
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-m", "chore: declare the package version policy")
+    _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+
+    after = run_audit(config).to_dict()["findings"]
+    assert not [
+        item
+        for item in after
+        if item["rule_id"] == "RELEASE-VERSION-DRIFT" and item["repository"] == "jcheng-mobile"
+    ]
+
+
 def test_debt_levels_and_empty_tree_baseline(config) -> None:
     audit = run_audit(config)
     report = run_debt(config, audit_payload=audit.to_dict())
