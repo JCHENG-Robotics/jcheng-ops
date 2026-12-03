@@ -128,6 +128,21 @@ def _version_sources(repo: GitRepo, sha: str) -> tuple[dict[str, Any], list[str]
     repository_versions: list[str] = []
     artifact_values: list[dict[str, Any]] = []
 
+    policy, policy_error = _read_yaml(repo, sha, "release-policy.yaml")
+    if policy_error:
+        notes.append(policy_error)
+    excluded_sources: set[str] = set()
+    if isinstance(policy, dict):
+        sources = policy.get("version_sources")
+        if isinstance(sources, dict):
+            exclude = sources.get("exclude")
+            if isinstance(exclude, list):
+                excluded_sources = {str(item) for item in exclude}
+            elif exclude is not None:
+                notes.append("release-policy.yaml version_sources.exclude must be a list")
+        elif sources is not None:
+            notes.append("release-policy.yaml version_sources must be a mapping")
+
     version_text = repo.show(sha, "VERSION")
     if version_text is not None:
         value = version_text.strip()
@@ -136,11 +151,20 @@ def _version_sources(repo: GitRepo, sha: str) -> tuple[dict[str, Any], list[str]
             repository_versions.append(_normalize(value))
 
     files = repo.tree_files(sha)
+    pyproject_excluded = "pyproject.toml" in excluded_sources
     for path in files:
         if path == "pyproject.toml" or path.endswith("/pyproject.toml"):
             value = parse_pyproject(repo.show(sha, path) or "")
-            declarations["pyproject"].append({"path": path, "value": value})
-    pyprojects = [item for item in declarations["pyproject"] if item["value"]]
+            declarations["pyproject"].append(
+                {"path": path, "value": value, "excluded": pyproject_excluded}
+            )
+    if pyproject_excluded:
+        notes.append(
+            "pyproject.toml is excluded from repository version consistency by release-policy.yaml"
+        )
+    pyprojects = []
+    if not pyproject_excluded:
+        pyprojects = [item for item in declarations["pyproject"] if item["value"]]
     if len(pyprojects) == 1:
         repository_versions.append(_normalize(pyprojects[0]["value"]))
     elif len(pyprojects) > 1:

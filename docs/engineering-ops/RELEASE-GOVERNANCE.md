@@ -69,6 +69,24 @@ Common options:
 - Candidate manifests and all reports are written only to an owned run
   directory under `~/.local/state/jcheng/engineering/`.
 
+## 3. Repository version policy
+
+A repository may declare that a version source is intentionally distinct from
+`VERSION` by adding `release-policy.yaml` at its root:
+
+```yaml
+schema_version: 1
+version_sources:
+  exclude:
+    - pyproject.toml
+```
+
+`release audit` then treats that source as an artifact/package declaration, not
+as a repository version, and records a `RELEASE-BASELINE-NOTE` instead of a
+`RELEASE-VERSION-DRIFT`. The file is read from the committed tree. Current use:
+`jcheng-learning`, whose installed package version deliberately trails the
+repository version.
+
 ## 3. Exit codes
 
 | Code | Meaning |
