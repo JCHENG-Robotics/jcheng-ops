@@ -205,8 +205,8 @@ review and merge to `main`. M2.2+ and write remediation remain unauthorized.
 
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
-| M3 tests | `python3 -m pytest -q tests_engineering/test_m3.py` | pass (10 tests: trends, cleanup, priority, schemas) | test file |
-| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (233 tests at this branch) | local run 2026-12-04 |
+| M3 tests | `python3 -m pytest -q tests_engineering/test_m3.py` | pass (11 tests: trends, cleanup, priority, schemas) | test file |
+| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (234 tests at this branch) | local run 2026-12-04 |
 | Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | gate output |
 | Repository gate | `bash scripts/check_repo_gate.sh` | pass | gate output |
 | Real trends | `python3 -m engineering trends --root ~/jcheng ...` | 10 snapshots, 4 unique, 1 comparable → `insufficient-history` | run directory |

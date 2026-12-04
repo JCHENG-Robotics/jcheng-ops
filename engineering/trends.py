@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import EngineeringConfig
+from .run_dir import assert_output_root, is_within
 from .models import HealthSnapshot
 from .util import EngineeringError, now_iso, sha256_text
 
@@ -104,7 +105,14 @@ def ingest(
     *,
     index: Path | None = None,
 ) -> dict[str, Any]:
-    target = (index or default_index(config)).expanduser()
+    target = (index or default_index(config)).expanduser().resolve()
+    allowed = config.reports_dir.expanduser().resolve()
+    if not is_within(target, allowed):
+        raise EngineeringError(
+            f"trend index {target} is outside the owned reports root {allowed}",
+            exit_code=2,
+        )
+    assert_output_root(target.parent, config.workspace.root)
     target.parent.mkdir(parents=True, exist_ok=True)
     lock_path = target.with_suffix(target.suffix + ".lock")
     added: list[str] = []
@@ -235,13 +243,14 @@ def build_trends(
     )
     findings_first = (first.get("findings") or {}).get("total")
     findings_last = (last.get("findings") or {}).get("total")
+    overall = "known" if all(metric["status"] == "known" for metric in metric_series) else "partial"
     series_id = "TR-" + sha256_text(
         "|".join(str(entry.get("snapshot_id")) for entry in series)
     ).removeprefix("sha256:")[:16]
     return {
         "schema_version": SCHEMA,
         "generated_at": None,
-        "status": "known",
+        "status": overall,
         "series_id": series_id,
         "cycles": len(series),
         "min_cycles": min_cycles,

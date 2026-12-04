@@ -21,6 +21,7 @@
     "status": {
       "enum": [
         "known",
+        "partial",
         "insufficient-history"
       ]
     },

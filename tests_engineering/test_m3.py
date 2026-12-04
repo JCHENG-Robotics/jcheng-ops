@@ -276,3 +276,12 @@ def test_cleanup_does_not_self_protect_on_its_own_name(repo_factory, config, tmp
     candidate = next(item for item in report["candidates"] if "plugin.py" in item["paths"])
     assert candidate["dynamic_reference_protected"] is False
     assert candidate["status"] == "proposed"
+
+
+def test_trend_index_must_stay_in_the_owned_reports_root(tmp_path, config):
+    config.reports_dir = tmp_path / "reports"
+    snapshot = _write(tmp_path, _snapshot("s1", "2026-01-01T00:00:00Z"), "s1.json")
+    with pytest.raises(EngineeringError) as exc:
+        ingest(config, [snapshot], index=tmp_path / "outside" / "index.jsonl")
+    assert exc.value.exit_code == 2
+    assert "outside the owned reports root" in str(exc.value)
