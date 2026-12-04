@@ -1,8 +1,8 @@
 # M2 — architecture, dependency and contract governance
 
-> Status: **AUTHORIZED by the Owner (2026-12-04); increment merged on `main`
-> (`2f8e1a9`); all four exit criteria now MET; final acceptance record pending
-> merge of this update. M2.2+ is not authorized.**
+> Status: **M2 COMPLETE on `main` (`6000b75`, 2026-12-04).** Increment merged
+> (`2f8e1a9`); `.github#59` merged (`063506b`); all four exit criteria MET;
+> `main` re-check: 223 tests, both gates pass. M2.2+ is not authorized.
 > Authorization and binding non-goals: [M2-AUTHORIZATION](M2-AUTHORIZATION.md).
 
 ## 1. Delivered in this increment
@@ -62,9 +62,9 @@ false-positive rate **4.35%** (1/23). Details in §4.
 | 4 | No automatic pin/lock/contract modification | **MET** | no write path; both commands read-only |
 
 The M1.2 gate is closed (fix merged as `f8cf572`; `main` re-check passes).
-**M2 exit criteria: all four MET.** This update records the final acceptance;
-M2 is declared complete only after this PR merges and `main` is re-checked.
-M2.2+ and any write remediation remain unauthorized.
+**M2 exit criteria: all four MET.** M2 is complete on `main` (`6000b75`);
+`main` re-check: 223 tests, both gates pass. M2.2+ and any write remediation
+remain unauthorized.
 
 ## 4. Architecture triage
 

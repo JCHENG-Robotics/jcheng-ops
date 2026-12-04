@@ -1,7 +1,7 @@
 # M2 authorization — architecture, dependency and contract governance
 
-> Status: **AUTHORIZED by the Owner on 2026-12-04; implementation in progress
-> on a branch. M2 is not declared complete and is not on `main`.**
+> Status: **AUTHORIZED and COMPLETE on `main` (`6000b75`, 2026-12-04).**
+> All four exit criteria are met; M2.2+ is not authorized.
 
 ## 1. Authorization
 
