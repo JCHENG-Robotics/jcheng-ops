@@ -185,7 +185,7 @@ Not verified:
 |---|---|---|---|
 | Dependency tests | `python3 -m pytest -q tests_engineering/test_dependencies.py` | pass (6 tests: DAG, cycle positive, tests excluded, vendor, local precedence, determinism) | test file |
 | Contract-matrix tests | `python3 -m pytest -q tests_engineering/test_contract_matrix.py` | pass (3 tests: classification, compatibility failure, stable id) | test file |
-| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (220 tests at this branch) | local run 2026-12-04 |
+| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (223 tests at this branch) | local run 2026-12-04 |
 | Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | gate output |
 | Repository gate | `bash scripts/check_repo_gate.sh` | pass | gate output |
 | Real dependency graph | `python3 -m engineering dependencies --root ~/jcheng` | 16 repos, 26 edges, 0 cycles, 2 vendor edges, 75 external, 0 parse unknowns | local run directory |
