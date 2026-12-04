@@ -54,6 +54,7 @@ def entry_from_snapshot(snapshot: HealthSnapshot, source: str) -> dict[str, Any]
         "policy_hash": baseline.get("policy_hash"),
         "rules_version": baseline.get("rules_version"),
         "fingerprint_version": baseline.get("fingerprint_version"),
+        "repos": sorted((baseline.get("repos") or {}).keys()),
         "metrics": {
             metric.id: {"value": metric.value, "status": metric.status}
             for metric in snapshot.metrics
@@ -80,6 +81,7 @@ def comparability_key(entry: dict[str, Any]) -> tuple[Any, ...]:
         entry.get("policy_hash"),
         entry.get("rules_version"),
         entry.get("fingerprint_version"),
+        tuple(entry.get("repos") or []),
     )
 
 
@@ -161,7 +163,9 @@ _KEY_FIELDS = ("mode", "target_ref", "config_hash", "policy_hash", "rules_versio
 
 
 def _complete_key(entry: dict[str, Any]) -> bool:
-    return all(entry.get(field) not in (None, "") for field in _KEY_FIELDS)
+    return all(entry.get(field) not in (None, "") for field in _KEY_FIELDS) and bool(
+        entry.get("repos")
+    )
 
 
 def _select_group(entries: list[dict[str, Any]]) -> tuple[tuple[Any, ...] | None, list[dict[str, Any]], int]:

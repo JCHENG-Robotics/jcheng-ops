@@ -49,9 +49,11 @@ Priority:
 | 3 | Frozen/research never enter cleanup | **MET** | `jcheng-manipulation`, `jcheng-research` excluded; test asserts |
 | 4 | Debt closure requires target-commit scan or regression evidence | **READY (basis)** | existing trusted closure; M3 keeps the rule |
 
-M3 remains **in progress** until three comparable cycles exist, the branch is
-independently reviewed, and it is merged to `main`. Criterion 1 cannot be
-manufactured: repeated scans of one baseline are not three audit cycles.
+Criterion 1 cycles are collected manually with
+[M3-CYCLE-RUNBOOK](M3-CYCLE-RUNBOOK.md) (no schedule). M3 remains **in progress**
+until three comparable cycles exist and a final acceptance update is merged.
+Criterion 1 cannot be manufactured: repeated scans of one baseline are one
+cycle, not three.
 
 ## 4. Limits
 
