@@ -131,7 +131,13 @@ def parse_junit(path: Path) -> dict[str, str]:
         name = case.attrib.get("name", "")
         classname = case.attrib.get("classname", "")
         if name:
-            result[f"{classname}::{name}" if classname else name] = _junit_status(case)
+            key = f"{classname}::{name}" if classname else name
+            if key in result:
+                # A duplicate full id makes the result ambiguous; never let a
+                # later "passed" overwrite an earlier skipped/failed case.
+                result[key] = "ambiguous"
+            else:
+                result[key] = _junit_status(case)
     return result
 
 
@@ -192,10 +198,17 @@ def _classify_suite(
     for name in expected:
         if name not in by_name:
             return "missing", f"expected test was not collected: {name}", tests
-    for bad in ("error", "failed", "timeout", "skipped", "xfail"):
+    for bad in ("error", "failed", "timeout", "skipped", "xfail", "ambiguous", "unknown"):
         bad_tests = [name for name in expected if by_name[name] == bad]
         if bad_tests:
             return bad, f"{bad} expected tests: {', '.join(bad_tests)}", tests
+    unexpected = [name for name in expected if by_name[name] != "passed"]
+    if unexpected:
+        return (
+            "unknown",
+            f"unrecognised test status for: {', '.join(unexpected[:5])}",
+            tests,
+        )
     return "passed", "all pre-registered tests passed", tests
 
 

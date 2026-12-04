@@ -417,6 +417,8 @@ def _inheritance_error(
         return "the previous scan target is unavailable, degraded or stale"
     if previous_scan.status != "complete":
         return "the previous scan was not complete"
+    if previous_scan.changed_only:
+        return "the previous scan was itself changed-only"
     if previous_scan.config_hash != context["config_hash"]:
         return "the previous scan configuration hash differs"
     if previous_scan.policy_hash != context["policy_hash"]:

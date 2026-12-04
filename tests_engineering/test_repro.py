@@ -228,3 +228,25 @@ scripts:
         out_dir=tmp_path / "out",
     )
     assert results["SYS-001"]["status"] == "untrusted"
+
+
+def test_duplicate_full_test_ids_are_ambiguous_never_passed(tmp_path: Path) -> None:
+    path = tmp_path / "dup.xml"
+    path.write_text(
+        """<?xml version="1.0" encoding="utf-8"?>
+<testsuites><testsuite name="pytest">
+  <testcase classname="suite" name="test_dup"><skipped type="pytest.skip" /></testcase>
+  <testcase classname="suite" name="test_dup" />
+</testsuite></testsuites>
+""",
+        encoding="utf-8",
+    )
+    statuses = parse_junit(path)
+    assert statuses["suite::test_dup"] == "ambiguous"
+    status, reason, _ = _classify_suite(
+        expected=["test_dup"],
+        actual={"test_dup": "ambiguous"},
+        timed_out=False,
+    )
+    assert status != "passed"
+    assert "ambiguous" in reason
