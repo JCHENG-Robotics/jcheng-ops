@@ -34,6 +34,7 @@ technical debt, compares baselines and reports ecosystem health.
 | [`pilot01/evidence/summary.json`](pilot01/evidence/summary.json) | Machine-readable pilot summary: baseline, findings, debt, worktrees, open PRs, limitations and raw-evidence hashes. |
 | [`evidence/20261202/M1-SUMMARY.json`](evidence/20261202/M1-SUMMARY.json) | Redacted machine-readable M1 evidence summary (no source snippets or private paths). |
 | [`RELEASE-GOVERNANCE.md`](RELEASE-GOVERNANCE.md) | Read-only release audit, debt, SemVer plan, compatibility matrix, candidate manifest, verification, channel status, version policy and offline fixtures. |
+| [`M1.2-INDEPENDENT-REVIEW.md`](M1.2-INDEPENDENT-REVIEW.md) | Independent review of M1.2 at `31a46ad`: RQA-01…06 pass, but the read-only boundary failed (configurable `reports_dir` could write into a business repo); remediation, evidence corrections and the M2 admission verdict. |
 | [`integration-governance/README.md`](integration-governance/README.md) | Read-only Integration Governance (IG-01): PR inventory, conflict proof, dependency graph, planner, dry-run handoff, head-bound verification and integration health. Prototype; M2 admission pending. |
 | [`M2-AUTHORIZATION.md`](M2-AUTHORIZATION.md) | Owner authorization for M2: named owner, scope, non-goals, exit criteria and the M1.2 gate dependency. |
 | [`M2-ARCHITECTURE-TRIAGE.md`](M2-ARCHITECTURE-TRIAGE.md) | Full-census independent triage of 27 architecture findings, FP rate, frozen/legacy treatment and the three blockers that keep M2 criterion 1 open. |

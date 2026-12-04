@@ -138,12 +138,14 @@ def test_changed_only_rejects_incompatible_previous_scan(repo_factory, tmp_path:
     first = run_audit(config, manifest, first_out)
     assert first.findings
 
-    for mutation in ("config", "commit", "status"):
+    for mutation in ("config", "commit", "status", "changed_only"):
         previous = type(first).from_dict(first.to_dict())
         if mutation == "config":
             previous.config_hash = "sha256:different"
         elif mutation == "commit":
             previous.repos[0].commit = "deadbeef"
+        elif mutation == "changed_only":
+            previous.changed_only = True
         else:
             previous.status = "partial"
         out = claim_run_dir(tmp_path / f"out-{mutation}", config.reports_dir, command="audit")
