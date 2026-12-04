@@ -121,6 +121,18 @@ engineering_ops:
       - merging, force-pushing, rebasing or bypassing CI
       - scheduled or event-driven execution without approval
 
+  m2_governance:
+    status: authorized-in-progress-not-merged
+    authorization: "Owner, 2026-12-04; docs/engineering-ops/M2-AUTHORIZATION.md"
+    commands:
+      - "python3 -m engineering dependencies --root ~/jcheng"
+      - "python3 -m engineering contract-matrix --root ~/jcheng"
+    write_surface: none
+    forbidden:
+      - editing a manifest, pin, lock, contract or tag
+      - auto-remediation or auto-merge
+      - vulnerability or license-compliance claims without a reviewed scanner
+
 verification:
   unit_tests: 9
   repo_gate: passed (scripts/check_repo_gate.sh, required check ops-gate)

@@ -7,13 +7,15 @@
 > `armpi-gateway-pose` stopped and never restarts it unattended; the live
 > disable still needs the operator. The ArmPi probe deployment is legacy since
 > the platform was frozen on 2026-11-28 (ADR-0007). Engineering Ops M1.2 is
-> implemented with 207 offline tests (103 at M1.2) and Governance Pilot 01 is
+> implemented with 220 offline tests (103 at M1.2) and Governance Pilot 01 is
 > complete with Waves A/B1/B2/B3 accepted offline on main. Post-pilot transition
 > 01–06, Release Governance Phase F (read-only release commands, version-source
 > policy and Owner-approved closure trust) and IG-01 (read-only integration
 > governance with an offline regression fixture and live read-only evidence;
-> dry-run dispatch only) are on the branch pending review. Independent review and
-> M2 approval are still open. No M2 work has started.
+> dry-run dispatch only) are on main. The M1.2 independent review was performed;
+> its one BLOCKING output-boundary defect is fixed in PR #39 pending merge. M2 is
+> authorized by the Owner (2026-12-04) and in progress on a branch; it is not
+> merged or complete.
 
 ## Current state
 
@@ -65,7 +67,7 @@
 | EO-M1.2 | Final hardening: gate CLI index, scan-time evidence binding, conservative compare closures, inheritance checks, repro integrity, registry write authorization | Implemented (2026-12-02); **pending independent review** | RQA matrix; 103 tests; real CLI gate pass/new/escalation; no business-repo registry writes | `docs/engineering-ops/M1.2-QA-REPORT.md` |
 | EO-Pilot-01 | Five-repository governance baseline, debt/finding triage, Waves A/B1/B2/B3, retrospective and M2 readiness | Complete, offline only (2026-12-02) | 107 findings triaged; 11 debts reviewed (8/3); 16 remediation PRs; no debt resolved; no deployment | `docs/engineering-ops/pilot01/`; `WAVE-B3-FINAL-ACCEPTANCE.md`; `GOVERNANCE-PILOT-01-RETROSPECTIVE.md` |
 | EO-IG-01 | Read-only Integration Intelligence: PR inventory, diagnosis, isolated conflict proof, dependency graph, planner, dry-run handoff, head-bound verification, health metrics | Read-only prototype implemented (2026-12-03); M2 admission pending | Independent QA pass; deterministic replay of the 2026-12-03 event; no target write; `dispatch --execute` refused | `engineering/integration/`; `tests_engineering/test_integration.py`; `docs/engineering-ops/integration-governance/` |
-| EO-M2 | Architecture, dependency and contract governance | Not started | A new approval after M1 QA | — |
+| EO-M2 | Architecture, dependency and contract governance: dependency graph/SCC, contract matrix, architecture triage | **Authorized 2026-12-04; implementation in progress on a branch (not on main)** — graph/matrix met; architecture criterion 1 blocked on `.github` rule-ID drift and repo@commit binding | Owner authorization; criterion 1 closed; independent review; merge | `docs/engineering-ops/M2-AUTHORIZATION.md`; `M2-REPORT.md`; `engineering/dependencies.py`; `engineering/contract_matrix.py` |
 | EO-M3 | Debt lifecycle and trends | Not started | — | — |
 | EO-M4 | Incremental audit and quality gates | Not started | Separate approval for any schedule | — |
 | EO-M5 | Approved remediation loop | Not started | Board authorization | — |

@@ -12,7 +12,7 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 installed on new hosts.
 
 > Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1.2
-> implemented with 207 offline tests (103 at M1.2) plus Release Governance
+> implemented with 220 offline tests (103 at M1.2) plus Release Governance
 > Phase F (read-only), Governance Pilot 01 complete, pending independent
 > review** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-03). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
@@ -45,9 +45,13 @@ installed on new hosts.
 > graph, planner, dry-run remediation handoff and head-bound verification. It
 > detected the silent ecosystem-lock regression in the Jazzy/VMR change set and
 > preserves the 2026-12-03 event as an offline regression fixture. It never
-> writes to a business repository; dispatch is dry-run only and M2 admission is
-> still pending. See `docs/engineering-ops/integration-governance/`. M2 has not
-> started.
+> writes to a business repository; dispatch is dry-run only. IG-01 is merged on
+> main. The M1.2 independent review was performed; its output-boundary fix is in
+> PR #39 pending merge. M2 is authorized by the Owner (2026-12-04) and in
+> progress on a branch: the read-only dependency graph/cycle detection and
+> contract matrix are implemented and offline-verified; the architecture
+> criterion is blocked on `.github` rule-ID drift and missing `repo@commit`
+> binding. M2 is not merged or complete. See `docs/engineering-ops/M2-REPORT.md`.
 > English canonical; the Chinese README is a translation.
 
 This repository **sends no motion command**, owns no camera/serial/bus device

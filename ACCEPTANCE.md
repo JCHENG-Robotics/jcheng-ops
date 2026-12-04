@@ -175,14 +175,36 @@ Not verified:
 - End-to-end runner trust isolation (`Operational Trust Pending`).
 - Historical trends/recurrence; these metrics are `unknown`/`partial`.
 
-## 7. Sign-off
+## 7. M2 architecture, dependency and contract governance (in progress)
+
+> Status: **authorized by the Owner (2026-12-04), implementation in progress on
+> a branch; not merged on main and not accepted.** Read-only; no target
+> repository, contract or lock was modified.
+
+| Gate | Command | Result | Evidence |
+|---|---|---|---|
+| Dependency tests | `python3 -m pytest -q tests_engineering/test_dependencies.py` | pass (6 tests: DAG, cycle positive, tests excluded, vendor, local precedence, determinism) | test file |
+| Contract-matrix tests | `python3 -m pytest -q tests_engineering/test_contract_matrix.py` | pass (3 tests: classification, compatibility failure, stable id) | test file |
+| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (220 tests at this branch) | local run 2026-12-04 |
+| Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | gate output |
+| Repository gate | `bash scripts/check_repo_gate.sh` | pass | gate output |
+| Real dependency graph | `python3 -m engineering dependencies --root ~/jcheng` | 16 repos, 26 edges, 0 cycles, 2 vendor edges, 75 external, 0 parse unknowns | local run directory |
+| Real contract matrix | `python3 -m engineering contract-matrix --root ~/jcheng` | 16 repos, 10 deviations (5 confirmed + 5 baseline_stale), 3 not_applicable, 5 out of lock, 5 dirty worktrees, impact unchanged since v0.8.0 | local run directory |
+| Architecture triage | independent full census of 27 report-only findings | 21 confirmed / 2 false_positive / 4 needs_review; FP rate 8.70%; criterion 1 **blocked** on `.github` rule-ID drift and missing `repo@commit` binding | `M2-ARCHITECTURE-TRIAGE.md` |
+
+M2 exit criteria: dependency graph/cycles **met**, contract matrix **met**,
+no automatic modification **met**; architecture triage is complete but
+**criterion 1 is NOT met** (three blockers in `.github`). The M2 gate is **not closed**: the branch needs independent
+review and merge to `main`. M2.2+ and write remediation remain unauthorized.
+
+## 8. Sign-off
 
 | Role | Name | Date |
 |---|---|---|
 | Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1) |
 | Reviewer | pending | — |
 
-## 8. Machine-readable report
+## 9. Machine-readable report
 
 None. Per-run reports, when produced, must validate against
 `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.

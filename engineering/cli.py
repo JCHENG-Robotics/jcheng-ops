@@ -36,6 +36,8 @@ from .debt import (
     set_status,
     summary as debt_summary,
 )
+from .dependencies import build_graph as build_dependency_graph, render_markdown as render_dependencies_markdown
+from .contract_matrix import build_matrix as build_contract_matrix, render_markdown as render_contract_matrix
 from .discovery import discover
 from .gate import baseline_from_snapshot, evaluate as evaluate_gate
 from .health import build_snapshot
@@ -203,6 +205,45 @@ def cmd_architecture(args: argparse.Namespace) -> int:
     print(f"architecture status={result.status} findings={len(result.findings)}")
     print("scope: workspace worktree; the checker is report-only and is not a runtime proof")
     return 0 if result.status == "complete" else 3
+
+
+def cmd_dependencies(args: argparse.Namespace) -> int:
+    config = _config(args)
+    graph = build_dependency_graph(config)
+    if getattr(args, "stamp", False):
+        graph["generated_at"] = now_iso()
+    out_dir = _out_dir(config, args.out, "dependencies")
+    write_json(out_dir / "dependencies.json", graph)
+    write_markdown(out_dir / "dependencies.md", render_dependencies_markdown(graph))
+    if getattr(args, "json", False):
+        print(json.dumps(graph, indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        print(
+            f"dependencies: repos={len(graph['repositories'])} edges={len(graph['edges'])} "
+            f"cycles={len(graph['cycles'])} external={len(graph['external'])}"
+        )
+        print(f"report: {out_dir / 'dependencies.md'}")
+    return 3 if graph["unknowns"] else 0
+
+
+def cmd_contract_matrix(args: argparse.Namespace) -> int:
+    config = _config(args)
+    matrix = build_contract_matrix(config, online=bool(getattr(args, "online", False)))
+    if getattr(args, "stamp", False):
+        matrix["generated_at"] = now_iso()
+    out_dir = _out_dir(config, args.out, "contract-matrix")
+    write_json(out_dir / "contract-matrix.json", matrix)
+    write_markdown(out_dir / "contract-matrix.md", render_contract_matrix(matrix))
+    if getattr(args, "json", False):
+        print(json.dumps(matrix, indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        s = matrix["summary"]
+        print(
+            f"contract-matrix: repos={s['repositories']} deviations={s['deviations']} "
+            f"confirmed={s['confirmed']} baseline_stale={s['baseline_stale']} out_of_lock={s['out_of_lock']}"
+        )
+        print(f"report: {out_dir / 'contract-matrix.md'}")
+    return 3 if (matrix.get("lock_error") or matrix.get("compatibility_error")) else 0
 
 
 def cmd_contracts(args: argparse.Namespace) -> int:
@@ -845,6 +886,23 @@ def build_parser() -> argparse.ArgumentParser:
     architecture_parser = sub.add_parser("architecture", help="run the organization boundary checker")
     add_common(architecture_parser)
     architecture_parser.set_defaults(func=cmd_architecture)
+
+    dependencies_parser = sub.add_parser(
+        "dependencies", help="build the cross-repository dependency graph and detect cycles"
+    )
+    add_common(dependencies_parser)
+    dependencies_parser.add_argument("--json", action="store_true", help="print JSON to stdout")
+    dependencies_parser.add_argument("--stamp", action="store_true", help="record generated_at")
+    dependencies_parser.set_defaults(func=cmd_dependencies)
+
+    matrix_parser = sub.add_parser(
+        "contract-matrix", help="matrix of manifests, lock coverage and contract deviations"
+    )
+    add_common(matrix_parser)
+    matrix_parser.add_argument("--online", action="store_true", help="refresh release tags read-only")
+    matrix_parser.add_argument("--json", action="store_true")
+    matrix_parser.add_argument("--stamp", action="store_true")
+    matrix_parser.set_defaults(func=cmd_contract_matrix)
 
     contracts_parser = sub.add_parser("contracts", help="check manifests and the ecosystem lock")
     add_common(contracts_parser)

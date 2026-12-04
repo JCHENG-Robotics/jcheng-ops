@@ -8,6 +8,17 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **M2 dependency and contract governance (2026-12-04, authorized, in progress)**:
+  `engineering dependencies` builds the cross-repository graph from ROS
+  `package.xml`, runtime Python imports and declared `capability.yaml` ranges,
+  labels vendored packages separately, performs SCC cycle detection and
+  inventories external packages with license/vulnerability `unknown`.
+  `engineering contract-matrix` covers every manifest and the ecosystem lock,
+  classifies deviations `confirmed`/`baseline_stale`, lists out-of-lock
+  repositories and reports IDL/schema change impact. Both are read-only.
+  Real run: 16 repos, 26 edges, 0 cycles; 5 confirmed contract deviations,
+  0 baseline_stale. M2 remains authorized-but-in-progress and is not on `main`.
+
 - **Integration Governance IG-01 (2026-12-03, read-only prototype)**: a
   read-only `engineering integration` command group (`scan`, `diagnose`,
   `conflicts`, `dependencies`, `plan`, `dispatch --dry-run`, `verify`,
