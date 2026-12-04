@@ -15,6 +15,9 @@
 | `schemas/gate-result.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Gate results | repo-local | A CI workflow consumes the result outside this repository |
 | `schemas/dependency-graph.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M2 dependency graph | repo-local | Another repository consumes the dependency graph |
 | `schemas/contract-matrix.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M2 contract matrix | repo-local | Another repository consumes the contract matrix |
+| `schemas/trend-series.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M3 trend series | repo-local | Another repository consumes trend reports |
+| `schemas/cleanup-report.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M3 dry-run cleanup candidates | repo-local | A cleanup executor consumes candidates (separate approval) |
+| `schemas/priority-report.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M3 debt priority report | repo-local | Another repository consumes priority scores |
 | `schemas/integration-run.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Integration Governance runs | repo-local | Another repository consumes integration runs |
 | `schemas/integration-finding.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Integration findings (projects onto `finding.v1`) | repo-local | A consumer imports integration findings as canonical findings |
 | `schemas/integration-inventory.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | PR inventory records | repo-local | Another repository consumes the PR inventory |

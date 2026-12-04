@@ -38,6 +38,9 @@ from .debt import (
 )
 from .dependencies import build_graph as build_dependency_graph, render_markdown as render_dependencies_markdown
 from .contract_matrix import build_matrix as build_contract_matrix, render_markdown as render_contract_matrix
+from .cleanup import build_cleanup, render_markdown as render_cleanup_markdown
+from .priority import build_priority, render_markdown as render_priority_markdown
+from .trends import build_trends, ingest as ingest_trends, render_markdown as render_trends_markdown
 from .discovery import discover
 from .gate import baseline_from_snapshot, evaluate as evaluate_gate
 from .health import build_snapshot
@@ -205,6 +208,70 @@ def cmd_architecture(args: argparse.Namespace) -> int:
     print(f"architecture status={result.status} findings={len(result.findings)}")
     print("scope: workspace worktree; the checker is report-only and is not a runtime proof")
     return 0 if result.status == "complete" else 3
+
+
+def cmd_trends(args: argparse.Namespace) -> int:
+    config = _config(args)
+    index = Path(args.index).expanduser() if getattr(args, "index", None) else None
+    if args.snapshot:
+        ingest_result = ingest_trends(config, [Path(item).expanduser() for item in args.snapshot], index=index)
+    else:
+        ingest_result = None
+    report = build_trends(config, index=index, min_cycles=args.min_cycles)
+    out_dir = _out_dir(config, args.out, "trends")
+    write_json(out_dir / "trends.json", report)
+    write_markdown(out_dir / "trends.md", render_trends_markdown(report))
+    if getattr(args, "json", False):
+        print(json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        if ingest_result:
+            print(
+                f"trends ingest: added={len(ingest_result['added'])} "
+                f"duplicates={len(ingest_result['skipped_duplicates'])} invalid={len(ingest_result['invalid'])}"
+            )
+        print(
+            f"trends: status={report['status']} cycles={report['cycles']}/{report['min_cycles']}"
+        )
+        print(f"report: {out_dir / 'trends.md'}")
+    return 0 if report["status"] == "known" else 3
+
+
+def cmd_cleanup(args: argparse.Namespace) -> int:
+    config = _config(args)
+    if getattr(args, "execute", False):
+        from .cleanup import assert_cleanup_authorized
+
+        assert_cleanup_authorized(dry_run=False)
+    report = build_cleanup(config, dry_run=True)
+    out_dir = _out_dir(config, args.out, "cleanup")
+    write_json(out_dir / "cleanup.json", report)
+    write_markdown(out_dir / "cleanup.md", render_cleanup_markdown(report))
+    if getattr(args, "json", False):
+        print(json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        s = report["summary"]
+        print(
+            f"cleanup: candidates={s['candidates']} proposed={s['proposed']} "
+            f"protected={s['protected']} dry_run=true"
+        )
+        print(f"report: {out_dir / 'cleanup.md'}")
+    return 0
+
+
+def cmd_priority(args: argparse.Namespace) -> int:
+    config = _config(args)
+    registry = Path(args.registry).expanduser() if getattr(args, "registry", None) else None
+    report = build_priority(config, registry_path=registry)
+    out_dir = _out_dir(config, args.out, "priority")
+    write_json(out_dir / "priority.json", report)
+    write_markdown(out_dir / "priority.md", render_priority_markdown(report))
+    if getattr(args, "json", False):
+        print(json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        s = report["summary"]
+        print(f"priority: items={s['items']} known={s['known_scores']} unknown={s['unknown_scores']}")
+        print(f"report: {out_dir / 'priority.md'}")
+    return 0
 
 
 def cmd_dependencies(args: argparse.Namespace) -> int:
@@ -886,6 +953,27 @@ def build_parser() -> argparse.ArgumentParser:
     architecture_parser = sub.add_parser("architecture", help="run the organization boundary checker")
     add_common(architecture_parser)
     architecture_parser.set_defaults(func=cmd_architecture)
+
+    trends_parser = sub.add_parser("trends", help="append snapshot IDs and report comparable trends")
+    add_common(trends_parser)
+    trends_parser.add_argument("--snapshot", action="append", default=[], help="health-snapshot JSON to index")
+    trends_parser.add_argument("--index", help="trend index path (default: reports/trends/index.jsonl)")
+    trends_parser.add_argument("--min-cycles", type=int, default=3)
+    trends_parser.add_argument("--json", action="store_true")
+    trends_parser.set_defaults(func=cmd_trends)
+
+    cleanup_parser = sub.add_parser("cleanup", help="report cleanup candidates (dry-run only)")
+    add_common(cleanup_parser)
+    cleanup_parser.add_argument("--dry-run", action="store_true", help="the only supported mode")
+    cleanup_parser.add_argument("--execute", action="store_true", help="refused in M3")
+    cleanup_parser.add_argument("--json", action="store_true")
+    cleanup_parser.set_defaults(func=cmd_cleanup)
+
+    priority_parser = sub.add_parser("priority", help="report-only debt priority ranking")
+    add_common(priority_parser)
+    priority_parser.add_argument("--registry", help="debt registry path")
+    priority_parser.add_argument("--json", action="store_true")
+    priority_parser.set_defaults(func=cmd_priority)
 
     dependencies_parser = sub.add_parser(
         "dependencies", help="build the cross-repository dependency graph and detect cycles"

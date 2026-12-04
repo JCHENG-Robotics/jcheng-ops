@@ -96,6 +96,20 @@ class BudgetConfig:
 
 
 @dataclass
+class PriorityConfig:
+    """Public weights for the report-only M3 priority model."""
+
+    severity: dict[str, float] = field(
+        default_factory=lambda: {"Critical": 5.0, "High": 4.0, "Medium": 3.0, "Low": 2.0, "Info": 1.0}
+    )
+    confidence: dict[str, float] = field(
+        default_factory=lambda: {"high": 1.0, "medium": 0.7, "low": 0.4}
+    )
+    default_impact: float = 1.0
+    effort_floor_days: float = 0.5
+
+
+@dataclass
 class IntegrationConfig:
     """Read-only Integration Governance thresholds.
 
@@ -125,6 +139,7 @@ class EngineeringConfig:
     registry_write_root: Path = OPS_ROOT / "engineering" / "technical_debt"
     repro_trust: Path = OPS_ROOT / "configs" / "repro_trust.yaml"
     integration: IntegrationConfig = field(default_factory=IntegrationConfig)
+    priority: PriorityConfig = field(default_factory=PriorityConfig)
 
     def registry_entry(self, repo: str) -> RegistryEntry:
         return self.registry.get(
@@ -303,6 +318,20 @@ def load_config(
     )
 
     integration_data = data.get("integration") or {}
+    priority_data = data.get("priority") or {}
+    priority = PriorityConfig(
+        severity={
+            str(key): float(value)
+            for key, value in (priority_data.get("severity") or PriorityConfig().severity).items()
+        },
+        confidence={
+            str(key): float(value)
+            for key, value in (priority_data.get("confidence") or PriorityConfig().confidence).items()
+        },
+        default_impact=float(priority_data.get("default_impact", 1.0)),
+        effort_floor_days=float(priority_data.get("effort_floor_days", 0.5)),
+    )
+
     integration = IntegrationConfig(
         stale_pr_days=int(integration_data.get("stale_pr_days", 14)),
         abandoned_days=int(integration_data.get("abandoned_days", 30)),
@@ -325,4 +354,5 @@ def load_config(
         registry_write_root=registry_write_root,
         repro_trust=repro_trust,
         integration=integration,
+        priority=priority,
     )
