@@ -13,6 +13,8 @@
 | `schemas/health-snapshot.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Health reports, compare, gate | repo-local | Another repository consumes health snapshots |
 | `schemas/audit-manifest.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Audit manifests | repo-local | Another repository consumes a frozen manifest |
 | `schemas/gate-result.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Gate results | repo-local | A CI workflow consumes the result outside this repository |
+| `schemas/dependency-graph.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M2 dependency graph | repo-local | Another repository consumes the dependency graph |
+| `schemas/contract-matrix.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M2 contract matrix | repo-local | Another repository consumes the contract matrix |
 | `schemas/integration-run.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Integration Governance runs | repo-local | Another repository consumes integration runs |
 | `schemas/integration-finding.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Integration findings (projects onto `finding.v1`) | repo-local | A consumer imports integration findings as canonical findings |
 | `schemas/integration-inventory.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | PR inventory records | repo-local | Another repository consumes the PR inventory |

@@ -154,6 +154,20 @@ summaries must not contain source snippets, tokens or private absolute paths.
 | `LOCK CHECK FAILED` | The lock and the pinned contract disagree | Escalate to `jcheng-system`; Engineering Ops does not edit the lock. |
 
 
+## M2 dependency and contract governance
+
+```bash
+python3 -m engineering dependencies --root ~/jcheng
+python3 -m engineering contract-matrix --root ~/jcheng
+```
+
+`dependencies` builds the cross-repository graph from ROS `package.xml`,
+Python imports and declared `capability.yaml` ranges, detects SCC cycles and
+inventories external packages (license/vulnerability `unknown`).
+`contract-matrix` covers every manifest and the ecosystem lock and classifies
+each deviation `confirmed` or `baseline_stale`. Both are read-only and write
+only to the owned run directory.
+
 ## Integration Governance (IG-01)
 
 `python3 -m engineering integration <command>` provides read-only integration

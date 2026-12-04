@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/contract-matrix.v1.schema.json",
+  "type": "object",
+  "additionalProperties": true,
+  "title": "Contract matrix",
+  "required": [
+    "schema_version",
+    "matrix_id",
+    "evidence_source",
+    "repositories",
+    "deviations",
+    "out_of_lock",
+    "impact",
+    "summary",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "contract-matrix.v1"
+    },
+    "matrix_id": {
+      "type": "string",
+      "pattern": "^CM-[0-9a-f]{16}$"
+    },
+    "evidence_source": {
+      "type": "string"
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "repository",
+          "manifest_status",
+          "compatibility_status",
+          "in_lock",
+          "classification"
+        ]
+      }
+    },
+    "deviations": {
+      "type": "array"
+    },
+    "out_of_lock": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "impact": {
+      "type": "object"
+    },
+    "summary": {
+      "type": "object"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

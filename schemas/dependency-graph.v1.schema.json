@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/dependency-graph.v1.schema.json",
+  "type": "object",
+  "additionalProperties": true,
+  "title": "Ecosystem dependency graph",
+  "required": [
+    "schema_version",
+    "repositories",
+    "edges",
+    "external",
+    "cycles",
+    "sccs",
+    "unknowns",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "dependency-graph.v1"
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "repository",
+          "layer",
+          "packages",
+          "edge_count"
+        ]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "kind",
+          "declared",
+          "evidence"
+        ]
+      }
+    },
+    "external": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "declared_by",
+          "license_status",
+          "vulnerability_status"
+        ]
+      }
+    },
+    "cycles": {
+      "type": "array"
+    },
+    "sccs": {
+      "type": "array"
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
