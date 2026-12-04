@@ -42,7 +42,7 @@ Contract matrix:
   matches an older released tag while the range still accepts it) and 5
   `baseline_stale` (3 legacy manifest dialects, `jcheng-system` missing a
   manifest, and `jcheng-studio` dirty). 3 repositories are `not_applicable`
-  (`.github`, frozen `jcheng-manipulation`, `jcheng-research`). 5 of 16
+  (`.github`, frozen `jcheng-manipulation`, `jcheng-research`). 6 of 16
   worktrees are dirty overall; a dirty contract-bearing tree is never `ok`.
 - Contract-change impact since `v0.8.0`: unchanged; 8 consumers enumerated.
 - `lock_error` and `compatibility_error` are null.
