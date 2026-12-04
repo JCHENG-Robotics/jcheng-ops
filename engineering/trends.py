@@ -335,7 +335,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         + (f" · series `{report['series_id']}`" if report.get("series_id") else ""),
         "",
     ]
-    if report["status"] != "known":
+    if report["status"] not in ("known", "partial"):
         lines.extend(["## Unknown", ""])
         lines.extend([f"- {item}" for item in report["unknowns"]])
     else:
@@ -354,6 +354,9 @@ def render_markdown(report: dict[str, Any]) -> str:
                 f"| {metric['id']} | {metric['values']} | {metric['trend']} | {metric['status']} |"
             )
         debt = report["debt"]
+        if report.get("unknowns"):
+            lines.extend(["", "## Unknown", ""])
+            lines.extend([f"- {item}" for item in report["unknowns"]])
         lines.extend(
             [
                 "",

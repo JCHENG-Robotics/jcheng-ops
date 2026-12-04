@@ -358,3 +358,22 @@ def test_priority_model_id_tracks_all_weights(tmp_path, config):
     config.priority.effort_floor_days = 1.5
     second = build_priority(config, registry_path=registry)["model_id"]
     assert first != second
+
+
+def test_trend_markdown_renders_partial_metrics(tmp_path, config):
+    from engineering.trends import render_markdown
+
+    index = tmp_path / "trends" / "index.jsonl"
+    paths = []
+    for number, (created, status) in enumerate(
+        (("2026-01-01", "known"), ("2026-01-02", "partial"), ("2026-01-03", "known")), 1
+    ):
+        data = _snapshot(f"p{number}", f"{created}T00:00:00Z", value=number)
+        data["metrics"][0]["status"] = status
+        paths.append(_write(tmp_path, data, f"p{number}.json"))
+    ingest(config, paths, index=index)
+    report = build_trends(config, index=index)
+    assert report["status"] == "partial"
+    markdown = render_markdown(report)
+    assert "## Metrics" in markdown
+    assert "## Unknown" in markdown
