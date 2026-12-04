@@ -59,10 +59,10 @@ triage and sampled false-positive rate are recorded in §4.
 | 3 | Contract matrix covers every manifest/lock; each deviation `confirmed` or `baseline_stale` | **MET** | 16/16 repositories; 10 deviations = 5 confirmed + 5 baseline_stale; 3 not_applicable with reason; out-of-lock listed |
 | 4 | No automatic pin/lock/contract modification | **MET** | no write path; both commands read-only |
 
+The M1.2 gate is closed (fix merged as `f8cf572`; `main` re-check passes).
 M2 is **not complete**: criterion 1 is blocked on `.github` rule-catalog
-alignment and tree-bound evidence, the branch still needs independent review,
-and nothing is merged to `main`. M2.2+ and any write remediation remain
-unauthorized.
+alignment and tree-bound evidence, the branch still needs review, and nothing
+is merged to `main`. M2.2+ and any write remediation remain unauthorized.
 
 ## 4. Architecture triage
 

@@ -13,9 +13,10 @@
 > policy and Owner-approved closure trust) and IG-01 (read-only integration
 > governance with an offline regression fixture and live read-only evidence;
 > dry-run dispatch only) are on main. The M1.2 independent review was performed;
-> its one BLOCKING output-boundary defect is fixed in PR #39 pending merge. M2 is
-> authorized by the Owner (2026-12-04) and in progress on a branch; it is not
-> merged or complete.
+> its BLOCKING output-boundary defect was fixed in PR #39 and merged as
+> `f8cf572`; `main` re-check passes (210 tests, both gates). The M1.2 gate is
+> closed. M2 is authorized by the Owner (2026-12-04) and in progress on a
+> branch; it is not merged or complete.
 
 ## Current state
 
