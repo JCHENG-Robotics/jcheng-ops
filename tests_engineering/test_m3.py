@@ -35,6 +35,8 @@ def _snapshot(
             "policy_hash": policy,
             "rules_version": "m1.2",
             "fingerprint_version": "v2",
+            "tool_versions": {},
+            "analyzer_coverage": {},
             "scan_status": status,
             "changed_only": changed_only,
         },
@@ -285,3 +287,74 @@ def test_trend_index_must_stay_in_the_owned_reports_root(tmp_path, config):
         ingest(config, [snapshot], index=tmp_path / "outside" / "index.jsonl")
     assert exc.value.exit_code == 2
     assert "outside the owned reports root" in str(exc.value)
+
+
+def test_trends_reject_missing_comparability_fields(tmp_path, config):
+    index = tmp_path / "trends" / "index.jsonl"
+    payloads = []
+    for number, created in enumerate(("2026-01-01", "2026-01-02", "2026-01-03"), 1):
+        data = _snapshot(f"m{number}", f"{created}T00:00:00Z", value=number)
+        for field in ("config_hash", "policy_hash", "rules_version", "fingerprint_version"):
+            data["baseline"].pop(field)
+        payloads.append(data)
+    paths = [
+        _write(tmp_path, payload, f"m{i}.json") for i, payload in enumerate(payloads, 1)
+    ]
+    ingest(config, paths, index=index)
+    report = build_trends(config, index=index)
+    assert report["status"] == "insufficient-history"
+    assert any("comparability" in item for item in report["unknowns"])
+
+
+def test_trends_dedupe_existing_index_ids(tmp_path, config):
+    index = tmp_path / "trends" / "index.jsonl"
+    index.parent.mkdir(parents=True)
+    entry = {
+        "snapshot_id": "x",
+        "created_at": "2026-01-01T00:00:00Z",
+        "scan_status": "complete",
+        "changed_only": False,
+        "mode": "m",
+        "target_ref": "origin/main",
+        "config_hash": "c",
+        "policy_hash": "p",
+        "rules_version": "r",
+        "fingerprint_version": "v2",
+        "metrics": {},
+        "debt": {},
+        "findings": {},
+    }
+    index.write_text("\n".join(json.dumps(entry) for _ in range(3)) + "\n", encoding="utf-8")
+    report = build_trends(config, index=index)
+    assert report["status"] == "insufficient-history"
+    assert report["cycles"] == 1
+
+
+def test_trends_min_cycles_below_three_is_rejected(tmp_path, config):
+    with pytest.raises(EngineeringError) as exc:
+        build_trends(config, index=tmp_path / "missing.jsonl", min_cycles=2)
+    assert exc.value.exit_code == 2
+
+
+def test_cleanup_protects_any_duplicate_path_with_a_dynamic_reference(repo_factory, config, tmp_path):
+    repo_factory(
+        "jcheng-applications",
+        files={
+            "dupA.py": "x = 1\n",
+            "dupB.py": "x = 1\n",
+            "launch/go.launch.py": "TARGET = 'dupB.py'\n",
+        },
+    )
+    config.workspace.root = tmp_path
+    report = build_cleanup(config)
+    candidate = next(item for item in report["candidates"] if item["kind"] == "duplicate-source")
+    assert candidate["dynamic_reference_protected"] is True
+    assert {impact["path"] for impact in candidate["impact"]} == {"dupA.py", "dupB.py"}
+
+
+def test_priority_model_id_tracks_all_weights(tmp_path, config):
+    registry = _registry(tmp_path)
+    first = build_priority(config, registry_path=registry)["model_id"]
+    config.priority.effort_floor_days = 1.5
+    second = build_priority(config, registry_path=registry)["model_id"]
+    assert first != second

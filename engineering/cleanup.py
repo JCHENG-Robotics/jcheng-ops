@@ -135,15 +135,14 @@ def _repo_candidates(config: EngineeringConfig, repo: str) -> tuple[list[dict[st
         if len(paths) < 2:
             continue
         rels = [str(path.relative_to(root)) for path in paths]
-        impact = []
-        for path in paths[:1]:
-            impact.append(
-                {
-                    "path": str(path.relative_to(root)),
-                    "references": _references(root, path.stem, path),
-                    "dynamic_references": _dynamic_references(root, path),
-                }
-            )
+        impact = [
+            {
+                "path": str(path.relative_to(root)),
+                "references": _references(root, path.stem, path),
+                "dynamic_references": _dynamic_references(root, path),
+            }
+            for path in paths
+        ]
         candidates.append(
             _candidate(
                 repo,

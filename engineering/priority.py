@@ -98,6 +98,7 @@ def build_priority(config: EngineeringConfig, *, registry_path: Path | None = No
             "|".join(f"{key}:{value}" for key, value in sorted(weights.severity.items()))
             + "|"
             + "|".join(f"{key}:{value}" for key, value in sorted(weights.confidence.items()))
+            + f"|impact:{weights.default_impact}|floor:{weights.effort_floor_days}"
         ).removeprefix("sha256:")[:16],
         "formula": "severity * confidence * impact / max(effort_days, effort_floor_days)",
         "weights": {

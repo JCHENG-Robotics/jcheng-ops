@@ -17,7 +17,7 @@
 ## 2. Scope (all three streams in parallel)
 
 - **M3.0 — trends**: append-only index of existing health snapshots;
-  comparability discipline (policy/config/rules/fingerprint/coverage); a
+  comparability discipline (mode/target/config/policy/rules/fingerprint; coverage is not yet a key component); a
   `trends` report that requires at least 3 comparable cycles and otherwise
   reports `unknown`.
 - **M3.1 — cleanup candidates (dry-run)**: conservative candidate classes

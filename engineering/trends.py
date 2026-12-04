@@ -86,8 +86,12 @@ def comparability_key(entry: dict[str, Any]) -> tuple[Any, ...]:
 def _load_index(path: Path) -> list[dict[str, Any]]:
     if not path.is_file():
         return []
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise EngineeringError(f"cannot read trend index {path}: {exc}", exit_code=3) from exc
     entries: list[dict[str, Any]] = []
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for number, line in enumerate(text.splitlines(), 1):
         if not line.strip():
             continue
         try:
@@ -96,7 +100,11 @@ def _load_index(path: Path) -> list[dict[str, Any]]:
             raise EngineeringError(f"corrupt trend index line {number}: {exc}", exit_code=3) from exc
         if isinstance(data, dict):
             entries.append(data)
-    return entries
+    unique: dict[str, dict[str, Any]] = {}
+    for entry in entries:
+        key = str(entry.get("snapshot_id"))
+        unique[key] = entry  # last write wins deterministically
+    return [unique[key] for key in sorted(unique)]
 
 
 def ingest(
@@ -149,19 +157,33 @@ def ingest(
     }
 
 
-def _select_group(entries: list[dict[str, Any]]) -> tuple[tuple[Any, ...] | None, list[dict[str, Any]]]:
+_KEY_FIELDS = ("mode", "target_ref", "config_hash", "policy_hash", "rules_version", "fingerprint_version")
+
+
+def _complete_key(entry: dict[str, Any]) -> bool:
+    return all(entry.get(field) not in (None, "") for field in _KEY_FIELDS)
+
+
+def _select_group(entries: list[dict[str, Any]]) -> tuple[tuple[Any, ...] | None, list[dict[str, Any]], int]:
+    skipped_key = sum(
+        1
+        for entry in entries
+        if entry.get("scan_status") == "complete" and not entry.get("changed_only") and not _complete_key(entry)
+    )
     usable = [
         entry
         for entry in entries
-        if entry.get("scan_status") == "complete" and not entry.get("changed_only")
+        if entry.get("scan_status") == "complete"
+        and not entry.get("changed_only")
+        and _complete_key(entry)
     ]
     groups: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
     for entry in usable:
         groups.setdefault(comparability_key(entry), []).append(entry)
     if not groups:
-        return None, []
+        return None, [], skipped_key
     key = max(groups, key=lambda item: (len(groups[item]), max(str(entry.get("created_at")) for entry in groups[item])))
-    return key, sorted(groups[key], key=lambda entry: str(entry.get("created_at")))
+    return key, sorted(groups[key], key=lambda entry: str(entry.get("created_at"))), skipped_key
 
 
 def _trend(values: list[Any]) -> str:
@@ -181,9 +203,14 @@ def build_trends(
     index: Path | None = None,
     min_cycles: int = MIN_CYCLES,
 ) -> dict[str, Any]:
+    if min_cycles < MIN_CYCLES:
+        raise EngineeringError(
+            f"min_cycles must be at least {MIN_CYCLES}; fewer cycles cannot establish a trend",
+            exit_code=2,
+        )
     target = (index or default_index(config)).expanduser()
     entries = _load_index(target)
-    key, series = _select_group(entries)
+    key, series, skipped_key = _select_group(entries)
     if len(series) < min_cycles:
         return {
             "schema_version": SCHEMA,
@@ -197,9 +224,16 @@ def build_trends(
             "metrics": [],
             "debt": {},
             "findings": {},
-            "unknowns": [
-                f"only {len(series)} comparable snapshot(s); {min_cycles} are required for a trend",
-            ],
+            "unknowns": sorted(
+                {
+                    f"only {len(series)} comparable snapshot(s); {min_cycles} are required for a trend",
+                    *(
+                        [f"{skipped_key} snapshot(s) lack a complete comparability key"]
+                        if skipped_key
+                        else []
+                    ),
+                }
+            ),
             "limitations": [
                 "The index records existing snapshots; it does not create new scans.",
                 "Comparability requires identical mode, target ref, policy, config, rules and fingerprint version.",
@@ -244,6 +278,11 @@ def build_trends(
     findings_first = (first.get("findings") or {}).get("total")
     findings_last = (last.get("findings") or {}).get("total")
     overall = "known" if all(metric["status"] == "known" for metric in metric_series) else "partial"
+    metric_unknowns = [
+        f"metric {metric['id']} is {metric['status']} in at least one cycle"
+        for metric in metric_series
+        if metric["status"] != "known"
+    ]
     series_id = "TR-" + sha256_text(
         "|".join(str(entry.get("snapshot_id")) for entry in series)
     ).removeprefix("sha256:")[:16]
@@ -278,7 +317,7 @@ def build_trends(
                 else None
             ),
         },
-        "unknowns": [],
+        "unknowns": sorted(set(metric_unknowns + ([f"{skipped_key} snapshot(s) lack a complete comparability key"] if skipped_key else []))),
         "limitations": [
             "The index records existing snapshots; it does not create new scans.",
             "Comparability requires identical mode, target ref, policy, config, rules and fingerprint version.",

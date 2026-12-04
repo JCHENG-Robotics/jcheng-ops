@@ -21,7 +21,8 @@ Trends:
 - Indexed 10 existing health snapshots; 4 unique snapshot IDs (6 duplicates),
   0 invalid.
 - Comparable groups: only **1** cycle with the same mode/target/config/policy/
-  rules/fingerprint.
+  rules/fingerprint; one further snapshot lacks a complete comparability key
+  and is excluded.
 - Report status **`insufficient-history`**; every trend `unknown`. This is the
   correct result: the tool does not invent a trend from one cycle.
 
