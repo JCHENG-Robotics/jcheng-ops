@@ -243,3 +243,36 @@ def test_m3_schemas_validate(repo_factory, config, tmp_path):
     for name, payload in checks.items():
         schema = json.loads((schema_dir / name).read_text(encoding="utf-8"))
         jsonschema.Draft202012Validator(schema).validate(payload)
+
+
+def test_priority_unknown_when_registry_fields_are_missing(tmp_path, config):
+    path = tmp_path / "registry-missing.yaml"
+    path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "next_id": 2,
+                "items": [
+                    {"debt_id": "TD-0009", "debt_key": "x", "title": "no effort", "repo": "r"},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    report = build_priority(config, registry_path=path)
+    item = report["items"][0]
+    assert item["score"] is None
+    assert item["score_status"] == "unknown"
+    assert any("effort" in value for value in item["unknowns"])
+
+
+def test_cleanup_does_not_self_protect_on_its_own_name(repo_factory, config, tmp_path):
+    repo_factory(
+        "jcheng-applications",
+        files={"plugin.py": "NAME = 'plugin.py'\nDEPRECATED = True\n"},
+    )
+    config.workspace.root = tmp_path
+    report = build_cleanup(config)
+    candidate = next(item for item in report["candidates"] if "plugin.py" in item["paths"])
+    assert candidate["dynamic_reference_protected"] is False
+    assert candidate["status"] == "proposed"

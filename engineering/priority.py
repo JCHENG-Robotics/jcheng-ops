@@ -26,22 +26,33 @@ def _impact(item: Any) -> tuple[float | None, str]:
 def build_priority(config: EngineeringConfig, *, registry_path: Path | None = None) -> dict[str, Any]:
     registry = load_registry(registry_path or config.debt_registry)
     weights = config.priority
+    raw_by_id = {
+        str(item.get("debt_id")): item
+        for item in registry.get("items", [])
+        if isinstance(item, dict)
+    }
     rows: list[dict[str, Any]] = []
     for item in debt_items(registry):
+        raw = raw_by_id.get(item.debt_id) or {}
         severity_weight = weights.severity.get(item.severity)
         confidence_weight = weights.confidence.get(item.confidence)
         impact, impact_note = _impact(item)
         impact_weight = impact if impact is not None else weights.default_impact
         effort = item.effort_days
         unknown: list[str] = []
-        if severity_weight is None:
+        if "severity" not in raw:
+            unknown.append("severity missing from the registry item")
+        elif severity_weight is None:
             unknown.append(f"severity {item.severity!r} has no weight")
-        if confidence_weight is None:
+        if "confidence" not in raw:
+            unknown.append("confidence missing from the registry item")
+        elif confidence_weight is None:
             unknown.append(f"confidence {item.confidence!r} has no weight")
-        if effort is None:
-            unknown.append("effort_days missing")
-        elif effort < 0:
-            unknown.append("effort_days is negative")
+        raw_effort = raw.get("effort") if isinstance(raw.get("effort"), dict) else {}
+        if "estimate_days" not in raw_effort:
+            unknown.append("effort.estimate_days missing from the registry item")
+        elif effort is None or effort < 0:
+            unknown.append("effort_days is invalid")
         score = None
         if not unknown:
             denominator = max(float(effort), weights.effort_floor_days)

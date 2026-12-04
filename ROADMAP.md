@@ -7,7 +7,7 @@
 > `armpi-gateway-pose` stopped and never restarts it unattended; the live
 > disable still needs the operator. The ArmPi probe deployment is legacy since
 > the platform was frozen on 2026-11-28 (ADR-0007). Engineering Ops M1.2 is
-> implemented with 231 offline tests (103 at M1.2) and Governance Pilot 01 is
+> implemented with 233 offline tests (103 at M1.2) and Governance Pilot 01 is
 > complete with Waves A/B1/B2/B3 accepted offline on main. Post-pilot transition
 > 01–06, Release Governance Phase F (read-only release commands, version-source
 > policy and Owner-approved closure trust) and IG-01 (read-only integration

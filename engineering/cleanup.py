@@ -75,6 +75,8 @@ def _dynamic_references(repo_root: Path, candidate: Path) -> list[str]:
     names = {candidate.name, candidate.stem, str(candidate.relative_to(repo_root))}
     references: list[str] = []
     for path in _walk(repo_root, {".py", ".xml", ".yaml", ".yml", ".json"}):
+        if path == candidate:
+            continue
         rel = str(path.relative_to(repo_root))
         lowered = rel.lower()
         if not any(token in lowered for token in ("launch", "package.xml", "config", "param", "plugin")):
