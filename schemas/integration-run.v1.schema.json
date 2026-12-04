@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/integration-run.v1.schema.json",
+  "title": "Integration Governance run",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "run_id",
+    "created_at",
+    "command",
+    "mode",
+    "evidence_source",
+    "inventory",
+    "findings",
+    "dependencies",
+    "plan",
+    "tasks",
+    "evidence",
+    "health",
+    "unknowns",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {"const": "integration-run.v1"},
+    "run_id": {"type": "string", "pattern": "^IG-[0-9a-f]{16}$"},
+    "created_at": {"type": "string", "minLength": 1},
+    "command": {
+      "enum": ["scan", "diagnose", "conflicts", "dependencies", "plan", "dispatch", "verify", "status"]
+    },
+    "mode": {"enum": ["online", "snapshot"]},
+    "evidence_source": {"enum": ["github-api", "cached-git", "snapshot", "mixed", "unknown"]},
+    "target_baseline": {"type": ["string", "null"]},
+    "inventory": {"type": "array", "items": {"type": "object"}},
+    "findings": {"type": "array", "items": {"type": "object"}},
+    "dependencies": {"type": "array", "items": {"type": "object"}},
+    "plan": {"type": ["object", "null"]},
+    "tasks": {"type": "array", "items": {"type": "object"}},
+    "evidence": {"type": "array", "items": {"type": "object"}},
+    "health": {"type": ["object", "null"]},
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

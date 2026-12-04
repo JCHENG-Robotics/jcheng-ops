@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/verification-evidence.v1.schema.json",
+  "type": "object",
+  "additionalProperties": true,
+  "title": "Verification evidence",
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "task_id",
+    "repository",
+    "pr_number",
+    "head_sha",
+    "base_sha",
+    "observed_head_sha",
+    "observed_base_sha",
+    "conflict",
+    "checks",
+    "approval",
+    "gates",
+    "contract",
+    "boundary",
+    "lock",
+    "regression",
+    "safety",
+    "verdict",
+    "stale",
+    "observed_at",
+    "source",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "verification-evidence.v1"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^VE-[0-9a-f]{16}$"
+    },
+    "verdict": {
+      "enum": [
+        "verified",
+        "still-blocked",
+        "stale-evidence",
+        "unknown",
+        "not-applicable"
+      ]
+    },
+    "stale": {
+      "type": "boolean"
+    },
+    "conflict": {
+      "type": "object"
+    },
+    "checks": {
+      "type": "object"
+    },
+    "approval": {
+      "type": "object"
+    },
+    "gates": {
+      "type": "object"
+    },
+    "contract": {
+      "type": "object"
+    },
+    "boundary": {
+      "type": "object"
+    },
+    "lock": {
+      "type": "object"
+    },
+    "regression": {
+      "type": "object"
+    },
+    "safety": {
+      "type": "object"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

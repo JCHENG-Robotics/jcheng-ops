@@ -1,0 +1,399 @@
+{
+  "dispatch": {
+    "dry_run": true,
+    "tasks": [
+      {
+        "authorized": false,
+        "dry_run": true,
+        "pr": 151,
+        "repo": "jcheng-system",
+        "task_id": "RT-0cfc60f85c89"
+      },
+      {
+        "authorized": false,
+        "dry_run": true,
+        "pr": 150,
+        "repo": "jcheng-system",
+        "task_id": "RT-dad84f3500e9"
+      },
+      {
+        "authorized": false,
+        "dry_run": true,
+        "pr": 82,
+        "repo": "jcheng-perception",
+        "task_id": "RT-e67149a924cd"
+      }
+    ]
+  },
+  "evidence_source": "github-api",
+  "findings": [
+    {
+      "confidence": "high",
+      "id": "F-c86238fa29aa2401",
+      "pr": "jcheng-perception#82",
+      "severity": "High",
+      "type": "merge-conflict"
+    },
+    {
+      "confidence": "high",
+      "id": "F-88752564d2ffe0f4",
+      "pr": "jcheng-perception#82",
+      "severity": "High",
+      "type": "missing-ci"
+    },
+    {
+      "confidence": "high",
+      "id": "F-7731f4649cbb5533",
+      "pr": "jcheng-system#150",
+      "severity": "High",
+      "type": "ecosystem-lock-drift"
+    },
+    {
+      "confidence": "high",
+      "id": "F-e1adeea58ed9c0b1",
+      "pr": "jcheng-system#150",
+      "severity": "High",
+      "type": "merge-conflict"
+    },
+    {
+      "confidence": "low",
+      "id": "F-adf75205f96c699e",
+      "pr": "jcheng-system#150",
+      "severity": "Medium",
+      "type": "superseded-pr"
+    },
+    {
+      "confidence": "medium",
+      "id": "F-e6c24c3c21c83b8d",
+      "pr": "jcheng-system#151",
+      "severity": "Medium",
+      "type": "competing-pr"
+    },
+    {
+      "confidence": "high",
+      "id": "F-ab6083170544eee0",
+      "pr": "jcheng-system#151",
+      "severity": "High",
+      "type": "ecosystem-lock-drift"
+    },
+    {
+      "confidence": "high",
+      "id": "F-ebe9878f8c0701e0",
+      "pr": "jcheng-system#151",
+      "severity": "High",
+      "type": "merge-conflict"
+    }
+  ],
+  "health": [
+    {
+      "denominator": 3,
+      "id": "integration.approval_coverage",
+      "numerator": 3,
+      "status": "known",
+      "value": 1.0
+    },
+    {
+      "denominator": 3,
+      "id": "integration.ci_coverage",
+      "numerator": 2,
+      "status": "known",
+      "value": 0.6667
+    },
+    {
+      "denominator": 3,
+      "id": "integration.conflict_rate",
+      "numerator": 3,
+      "status": "known",
+      "value": 1.0
+    },
+    {
+      "denominator": 0,
+      "id": "integration.conflict_recurrence_rate",
+      "numerator": null,
+      "status": "unknown",
+      "value": null
+    },
+    {
+      "denominator": 3,
+      "id": "integration.dependency_blocked_count",
+      "numerator": 0,
+      "status": "known",
+      "value": 0
+    },
+    {
+      "denominator": 2,
+      "id": "integration.ecosystem_lock_drift",
+      "numerator": 2,
+      "status": "known",
+      "value": 2
+    },
+    {
+      "denominator": 3,
+      "id": "integration.integration_queue_depth",
+      "numerator": 3,
+      "status": "known",
+      "value": 3
+    },
+    {
+      "denominator": 8,
+      "id": "integration.mean_time_to_detect_hours",
+      "numerator": 8,
+      "status": "partial",
+      "value": 8.5
+    },
+    {
+      "denominator": 0,
+      "id": "integration.mean_time_to_resolve_hours",
+      "numerator": null,
+      "status": "unknown",
+      "value": null
+    },
+    {
+      "denominator": 3,
+      "id": "integration.median_pr_age_hours",
+      "numerator": 3,
+      "status": "known",
+      "value": 8.5
+    },
+    {
+      "denominator": 3,
+      "id": "integration.merge_blocked_count",
+      "numerator": 3,
+      "status": "known",
+      "value": 3
+    },
+    {
+      "denominator": 3,
+      "id": "integration.open_pr_count",
+      "numerator": 3,
+      "status": "known",
+      "value": 3
+    },
+    {
+      "denominator": 3,
+      "id": "integration.stale_branch_count",
+      "numerator": 0,
+      "status": "known",
+      "value": 0
+    }
+  ],
+  "inventory": [
+    {
+      "ahead": 1,
+      "base_sha": "0ba69597c6766a19572b13d0aa8d9392aa20aa82",
+      "behind": 33,
+      "ci_state": "missing",
+      "conflict": {
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "status": "conflict"
+      },
+      "head_sha": "6e5b3a2e0d834e43a3d5275dec74c867863f958d",
+      "lock_regressions": [],
+      "merge_base": "a27305432662f3f94cc3867b1775e081cc1e12c3",
+      "merge_state": "dirty",
+      "mergeable": "conflicting",
+      "pr": "jcheng-perception#82",
+      "required_checks": [
+        "m1-gate"
+      ],
+      "review_decision": "approved",
+      "state": "open"
+    },
+    {
+      "ahead": 3,
+      "base_sha": "7f0305a5f840cd0fdbdc9eafb355536a41c04a6a",
+      "behind": 15,
+      "ci_state": "passing",
+      "conflict": {
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "status": "conflict"
+      },
+      "head_sha": "af6c4ed6d3ec2064e757e0c7342160b2d72d2984",
+      "lock_regressions": [
+        {
+          "base_commit": "b3f1bcab2fb0de26f8cf7bc6595439d69bf48b57",
+          "base_version": "0.2.0",
+          "fact": "locked-module-version-regression",
+          "head_commit": "3d3821dc167a829ac42426699722efd142ff767b",
+          "head_version": "0.1.0",
+          "module": "jcheng-applications",
+          "source": "cached-git"
+        },
+        {
+          "base_commit": "89e32efb1c13b47238f6b83f3ac4e67b1cc44ee0",
+          "base_version": "0.11.0",
+          "fact": "locked-module-version-regression",
+          "head_commit": "b1a26d6ca1f6e762f53fe850d776ae5be9022356",
+          "head_version": "0.10.0",
+          "module": "jcheng-studio",
+          "source": "cached-git"
+        },
+        {
+          "base_commit": "b696eacd558ad30099eada8678c3af1b0b139c5a",
+          "base_version": "0.4.0",
+          "fact": "locked-module-version-regression",
+          "head_commit": "9c5aaa16bdc2f416fa49534eb89b9997aefb53df",
+          "head_version": "0.3.0",
+          "module": "jcheng-teleop",
+          "source": "cached-git"
+        },
+        {
+          "base": "2026-12-03T00:00:00Z",
+          "fact": "lock-created-at-regression",
+          "head": "2026-12-02T00:00:00Z",
+          "source": "cached-git"
+        }
+      ],
+      "merge_base": "d12bab6336ccb1217e14b7f98f79a1f73ed99c67",
+      "merge_state": "dirty",
+      "mergeable": "conflicting",
+      "pr": "jcheng-system#150",
+      "required_checks": [
+        "m1-gate",
+        "m3-mock",
+        "m4-readonly",
+        "m5-mock",
+        "m5-vendor",
+        "m6-replay"
+      ],
+      "review_decision": "approved",
+      "state": "open"
+    },
+    {
+      "ahead": 7,
+      "base_sha": "7f0305a5f840cd0fdbdc9eafb355536a41c04a6a",
+      "behind": 15,
+      "ci_state": "passing",
+      "conflict": {
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "status": "conflict"
+      },
+      "head_sha": "5160cc2377916f317ba359d5addc03c13950edb7",
+      "lock_regressions": [
+        {
+          "base_commit": "b3f1bcab2fb0de26f8cf7bc6595439d69bf48b57",
+          "base_version": "0.2.0",
+          "fact": "locked-module-version-regression",
+          "head_commit": "3d3821dc167a829ac42426699722efd142ff767b",
+          "head_version": "0.1.0",
+          "module": "jcheng-applications",
+          "source": "cached-git"
+        },
+        {
+          "base_commit": "89e32efb1c13b47238f6b83f3ac4e67b1cc44ee0",
+          "base_version": "0.11.0",
+          "fact": "locked-module-version-regression",
+          "head_commit": "b1a26d6ca1f6e762f53fe850d776ae5be9022356",
+          "head_version": "0.10.0",
+          "module": "jcheng-studio",
+          "source": "cached-git"
+        },
+        {
+          "base_commit": "b696eacd558ad30099eada8678c3af1b0b139c5a",
+          "base_version": "0.4.0",
+          "fact": "locked-module-version-regression",
+          "head_commit": "9c5aaa16bdc2f416fa49534eb89b9997aefb53df",
+          "head_version": "0.3.0",
+          "module": "jcheng-teleop",
+          "source": "cached-git"
+        },
+        {
+          "base": "2026-12-03T00:00:00Z",
+          "fact": "lock-created-at-regression",
+          "head": "2026-12-02T00:00:00Z",
+          "source": "cached-git"
+        }
+      ],
+      "merge_base": "d12bab6336ccb1217e14b7f98f79a1f73ed99c67",
+      "merge_state": "dirty",
+      "mergeable": "conflicting",
+      "pr": "jcheng-system#151",
+      "required_checks": [
+        "m1-gate",
+        "m3-mock",
+        "m4-readonly",
+        "m5-mock",
+        "m5-vendor",
+        "m6-replay"
+      ],
+      "review_decision": "approved",
+      "state": "open"
+    }
+  ],
+  "limitations": [
+    "Read-only observation; no branch, worktree, PR, issue, tag, commit or push was created.",
+    "No hardware, motion or deployment verification is claimed.",
+    "Mean-time metrics are first-observation estimates; recurrence is unknown without history."
+  ],
+  "no_changes": true,
+  "observed_at": "2026-12-03T22:45:00Z",
+  "plan": {
+    "blocked": [
+      {
+        "node": "jcheng-perception#82",
+        "reasons": [
+          "merge-conflict",
+          "missing-ci"
+        ],
+        "remediation_required": true
+      },
+      {
+        "node": "jcheng-system#150",
+        "reasons": [
+          "ecosystem-lock-drift",
+          "merge-conflict"
+        ],
+        "remediation_required": true
+      },
+      {
+        "node": "jcheng-system#151",
+        "reasons": [
+          "ecosystem-lock-drift",
+          "merge-conflict"
+        ],
+        "remediation_required": true
+      }
+    ],
+    "critical_path": [
+      "jcheng-system#150",
+      "jcheng-system#151"
+    ],
+    "cycles": [],
+    "order": [
+      "jcheng-perception#82",
+      "jcheng-system#150",
+      "jcheng-system#151"
+    ],
+    "rescan_required": true,
+    "waves": [
+      [
+        "jcheng-perception#82",
+        "jcheng-system#150"
+      ],
+      [
+        "jcheng-system#151"
+      ]
+    ]
+  },
+  "raw_evidence_sha256": {
+    "diagnose": "sha256:40ebbd589e23e44a4e80b1553786b5377a5709d9acf7d2bed39c5638621466c7",
+    "dispatch": "sha256:a889e9af6aa70a1ae55b6579c077e1b9084dc4f8089976db255dcf6aefd0cc7f",
+    "plan": "sha256:907f1939eac0d8016127ed1ba755266d5717acc8650e9472f7ee1b58cee1906c",
+    "scan": "sha256:b8f3ec7a1d851ccaa09d5e1e636319c9beb813b38fb63583eb81d85c7bebaf27",
+    "status": "sha256:70f0bae96c57e125bd5a1821381aa9d1a481aa86165d3db156068ff0dc2342ee"
+  },
+  "run_ids": {
+    "diagnose": "IG-9a26e096875de596",
+    "dispatch": "IG-fe3166c46f6e6d35",
+    "plan": "IG-1fe946a6ad9e5957",
+    "scan": "IG-6af11ce7c226a0b2",
+    "status": "IG-b77d3e19eb32dc8a"
+  },
+  "schema_version": "integration-pilot01.v1"
+}

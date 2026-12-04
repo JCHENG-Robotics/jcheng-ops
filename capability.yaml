@@ -102,6 +102,25 @@ engineering_ops:
   motion_authority: none
   network: offline-by-default; optional read-only GitHub API
 
+  integration_governance:
+    status: ig-01-readonly-prototype
+    stage_gate: "M1.2 independent review pending; M2 not started; IG-01 acceptance requested"
+    commands:
+      - "python3 -m engineering integration scan --online"
+      - "python3 -m engineering integration diagnose --online"
+      - "python3 -m engineering integration conflicts --online"
+      - "python3 -m engineering integration dependencies --online"
+      - "python3 -m engineering integration plan --online"
+      - "python3 -m engineering integration dispatch --online --dry-run"
+      - "python3 -m engineering integration verify --online --previous <run.json>"
+      - "python3 -m engineering integration status --online"
+    write_surface: none-in-ig-01
+    forbidden:
+      - writing to a business repository
+      - creating a branch, worktree, PR or issue
+      - merging, force-pushing, rebasing or bypassing CI
+      - scheduled or event-driven execution without approval
+
 verification:
   unit_tests: 9
   repo_gate: passed (scripts/check_repo_gate.sh, required check ops-gate)

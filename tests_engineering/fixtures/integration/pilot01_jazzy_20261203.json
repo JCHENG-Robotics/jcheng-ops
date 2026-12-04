@@ -1,0 +1,814 @@
+{
+  "created_at": "2026-12-03T22:45:00Z",
+  "description": "Replay fixture for the 2026-12-03 Jazzy migration / VMR bridge event. Captured read-only from GitHub and cached Git; no token or absolute path.",
+  "evidence_source": "github-api",
+  "expected": {
+    "conflict_files": {
+      "jcheng-perception#82": "CHANGELOG.md",
+      "jcheng-system#150": "CHANGELOG.md",
+      "jcheng-system#151": "CHANGELOG.md"
+    },
+    "lock_drift": [
+      "jcheng-system#150",
+      "jcheng-system#151"
+    ],
+    "missing_ci": [
+      "jcheng-perception#82"
+    ],
+    "note": "jcheng-interfaces#36 merged at 2026-12-03T14:26:32Z and is history, not an open blocker.",
+    "open_prs": [
+      "jcheng-perception#82",
+      "jcheng-system#150",
+      "jcheng-system#151"
+    ],
+    "wave1": [
+      "jcheng-perception#82",
+      "jcheng-system#150"
+    ],
+    "wave2": [
+      "jcheng-system#151"
+    ]
+  },
+  "inventory": [
+    {
+      "ahead": 1,
+      "approvals": 1,
+      "author": "JerichoCheng",
+      "base_branch": "main",
+      "base_sha": "0ba69597c6766a19572b13d0aa8d9392aa20aa82",
+      "behind": 33,
+      "branch_freshness": "fresh",
+      "changed_files": [
+        {
+          "additions": 2,
+          "changes": 35,
+          "deletions": 33,
+          "filename": ".github/workflows/ci.yml",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 1,
+          "changes": 2,
+          "deletions": 1,
+          "filename": "ACCEPTANCE.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 4,
+          "changes": 4,
+          "deletions": 0,
+          "filename": "CHANGELOG.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 7,
+          "changes": 13,
+          "deletions": 6,
+          "filename": "README.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 6,
+          "changes": 12,
+          "deletions": 6,
+          "filename": "README.zh-CN.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 3,
+          "changes": 6,
+          "deletions": 3,
+          "filename": "ROADMAP.md",
+          "previous_filename": null,
+          "status": "modified"
+        }
+      ],
+      "changes_requested": 0,
+      "checks": [],
+      "ci_state": "missing",
+      "commits": [
+        {
+          "date": "2026-12-02T09:48:17Z",
+          "message": "chore(ci): retire the Humble Pi edge build",
+          "sha": "6e5b3a2e0d834e43a3d5275dec74c867863f958d"
+        }
+      ],
+      "conflict": {
+        "auto_merged_files": [
+          ".github/workflows/ci.yml",
+          "ACCEPTANCE.md",
+          "README.md",
+          "README.zh-CN.md",
+          "ROADMAP.md"
+        ],
+        "conflicted_files": [
+          {
+            "binary": false,
+            "conflict_regions": [
+              {
+                "end": 260,
+                "start": 11
+              }
+            ],
+            "file": "CHANGELOG.md"
+          }
+        ],
+        "merge_base": "a27305432662f3f94cc3867b1775e081cc1e12c3",
+        "reason": null,
+        "source": "cached-git",
+        "status": "conflict"
+      },
+      "contract_facts": {
+        "evaluated": false,
+        "fact": null,
+        "reason": null
+      },
+      "created_at": "2026-12-03T14:16:48Z",
+      "dependencies": [],
+      "draft": false,
+      "evidence_source": "github-api",
+      "head_branch": "chore/jazzy-ci-20261202",
+      "head_sha": "6e5b3a2e0d834e43a3d5275dec74c867863f958d",
+      "key": "jcheng-perception#82",
+      "last_commit_at": "2026-12-02T09:48:17Z",
+      "latest_review_at": "2026-12-03T14:17:47Z",
+      "lock_facts": {
+        "evaluated": false,
+        "reason": null,
+        "regressions": []
+      },
+      "merge_base": "a27305432662f3f94cc3867b1775e081cc1e12c3",
+      "merge_state": "dirty",
+      "mergeable": "conflicting",
+      "mergeable_state_raw": "dirty",
+      "number": 82,
+      "observed_at": "2026-12-03T22:45:00Z",
+      "related_prs": [],
+      "repository": "jcheng-perception",
+      "required_approvals": 1,
+      "required_checks": [
+        "m1-gate"
+      ],
+      "review_decision": "approved",
+      "schema_version": "integration-inventory.v1",
+      "state": "open",
+      "target_baseline": "main@0ba69597c6766a19572b13d0aa8d9392aa20aa82",
+      "title": "chore(ci): retire the Humble Pi edge build",
+      "unknowns": [],
+      "updated_at": "2026-12-03T14:17:47Z",
+      "url": "https://github.com/JCHENG-Robotics/jcheng-perception/pull/82"
+    },
+    {
+      "ahead": 3,
+      "approvals": 1,
+      "author": "JerichoCheng",
+      "base_branch": "main",
+      "base_sha": "7f0305a5f840cd0fdbdc9eafb355536a41c04a6a",
+      "behind": 15,
+      "branch_freshness": "fresh",
+      "changed_files": [
+        {
+          "additions": 47,
+          "changes": 94,
+          "deletions": 47,
+          "filename": ".github/workflows/ci.yml",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 12,
+          "changes": 12,
+          "deletions": 0,
+          "filename": "CHANGELOG.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 4,
+          "changes": 7,
+          "deletions": 3,
+          "filename": "README.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 4,
+          "changes": 7,
+          "deletions": 3,
+          "filename": "README.zh-CN.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 12,
+          "changes": 17,
+          "deletions": 5,
+          "filename": "locks/ecosystem.lock.yaml",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 12,
+          "changes": 24,
+          "deletions": 12,
+          "filename": "scripts/ros2_ci.sh",
+          "previous_filename": "scripts/humble_ci.sh",
+          "status": "renamed"
+        }
+      ],
+      "changes_requested": 0,
+      "checks": [
+        {
+          "app": "github-actions",
+          "conclusion": "success",
+          "name": "m1-gate",
+          "sha": "af6c4ed6d3ec2064e757e0c7342160b2d72d2984",
+          "status": "completed"
+        },
+        {
+          "app": "github-actions",
+          "conclusion": "success",
+          "name": "m3-mock",
+          "sha": "af6c4ed6d3ec2064e757e0c7342160b2d72d2984",
+          "status": "completed"
+        },
+        {
+          "app": "github-actions",
+          "conclusion": "success",
+          "name": "m4-readonly",
+          "sha": "af6c4ed6d3ec2064e757e0c7342160b2d72d2984",
+          "status": "completed"
+        },
+        {
+          "app": "github-actions",
+          "conclusion": "success",
+          "name": "m5-mock",
+          "sha": "af6c4ed6d3ec2064e757e0c7342160b2d72d2984",
+          "status": "completed"
+        },
+        {
+          "app": "github-actions",
+          "conclusion": "success",
+          "name": "m5-vendor",
+          "sha": "af6c4ed6d3ec2064e757e0c7342160b2d72d2984",
+          "status": "completed"
+        },
+        {
+          "app": "github-actions",
+          "conclusion": "success",
+          "name": "m6-replay",
+          "sha": "af6c4ed6d3ec2064e757e0c7342160b2d72d2984",
+          "status": "completed"
+        }
+      ],
+      "ci_state": "passing",
+      "commits": [
+        {
+          "date": "2026-12-02T09:46:19Z",
+          "message": "chore(ecosystem): move the baseline to Jazzy and admit jcheng-mobile",
+          "sha": "aa7743c00a05d283127d221f57e57db22f4f1bd3"
+        },
+        {
+          "date": "2026-12-03T13:58:26Z",
+          "message": "fix(ci): allow pip installs in the PEP 668 Jazzy image",
+          "sha": "8e15bed9a6b254f8d2d0db74fd832d1a0e80bfce"
+        },
+        {
+          "date": "2026-12-03T14:00:37Z",
+          "message": "fix(ci): install pip test deps without uninstalling Debian packages",
+          "sha": "af6c4ed6d3ec2064e757e0c7342160b2d72d2984"
+        }
+      ],
+      "conflict": {
+        "auto_merged_files": [
+          ".github/workflows/ci.yml",
+          "README.md",
+          "README.zh-CN.md",
+          "locks/ecosystem.lock.yaml",
+          "scripts/ros2_ci.sh"
+        ],
+        "conflicted_files": [
+          {
+            "binary": false,
+            "conflict_regions": [
+              {
+                "end": 99,
+                "start": 9
+              }
+            ],
+            "file": "CHANGELOG.md"
+          }
+        ],
+        "merge_base": "d12bab6336ccb1217e14b7f98f79a1f73ed99c67",
+        "reason": null,
+        "source": "cached-git",
+        "status": "conflict"
+      },
+      "contract_facts": {
+        "evaluated": false,
+        "fact": null,
+        "reason": "capability.yaml unavailable at head"
+      },
+      "created_at": "2026-12-03T14:14:18Z",
+      "dependencies": [],
+      "draft": false,
+      "evidence_source": "github-api",
+      "head_branch": "chore/jazzy-mobile-admission-20261202",
+      "head_sha": "af6c4ed6d3ec2064e757e0c7342160b2d72d2984",
+      "key": "jcheng-system#150",
+      "last_commit_at": "2026-12-03T14:00:37Z",
+      "latest_review_at": "2026-12-03T14:22:09Z",
+      "lock_facts": {
+        "evaluated": true,
+        "reason": null,
+        "regressions": [
+          {
+            "base_commit": "b3f1bcab2fb0de26f8cf7bc6595439d69bf48b57",
+            "base_version": "0.2.0",
+            "fact": "locked-module-version-regression",
+            "head_commit": "3d3821dc167a829ac42426699722efd142ff767b",
+            "head_version": "0.1.0",
+            "module": "jcheng-applications",
+            "source": "cached-git"
+          },
+          {
+            "base_commit": "89e32efb1c13b47238f6b83f3ac4e67b1cc44ee0",
+            "base_version": "0.11.0",
+            "fact": "locked-module-version-regression",
+            "head_commit": "b1a26d6ca1f6e762f53fe850d776ae5be9022356",
+            "head_version": "0.10.0",
+            "module": "jcheng-studio",
+            "source": "cached-git"
+          },
+          {
+            "base_commit": "b696eacd558ad30099eada8678c3af1b0b139c5a",
+            "base_version": "0.4.0",
+            "fact": "locked-module-version-regression",
+            "head_commit": "9c5aaa16bdc2f416fa49534eb89b9997aefb53df",
+            "head_version": "0.3.0",
+            "module": "jcheng-teleop",
+            "source": "cached-git"
+          },
+          {
+            "base": "2026-12-03T00:00:00Z",
+            "fact": "lock-created-at-regression",
+            "head": "2026-12-02T00:00:00Z",
+            "source": "cached-git"
+          }
+        ]
+      },
+      "merge_base": "d12bab6336ccb1217e14b7f98f79a1f73ed99c67",
+      "merge_state": "dirty",
+      "mergeable": "conflicting",
+      "mergeable_state_raw": "dirty",
+      "number": 150,
+      "observed_at": "2026-12-03T22:45:00Z",
+      "related_prs": [],
+      "repository": "jcheng-system",
+      "required_approvals": 1,
+      "required_checks": [
+        "m1-gate",
+        "m3-mock",
+        "m4-readonly",
+        "m5-mock",
+        "m5-vendor",
+        "m6-replay"
+      ],
+      "review_decision": "approved",
+      "schema_version": "integration-inventory.v1",
+      "state": "open",
+      "target_baseline": "main@7f0305a5f840cd0fdbdc9eafb355536a41c04a6a",
+      "title": "Chore/jazzy mobile admission 20261202",
+      "unknowns": [],
+      "updated_at": "2026-12-03T14:22:09Z",
+      "url": "https://github.com/JCHENG-Robotics/jcheng-system/pull/150"
+    },
+    {
+      "ahead": 7,
+      "approvals": 1,
+      "author": "JerichoCheng",
+      "base_branch": "main",
+      "base_sha": "7f0305a5f840cd0fdbdc9eafb355536a41c04a6a",
+      "behind": 15,
+      "branch_freshness": "fresh",
+      "changed_files": [
+        {
+          "additions": 47,
+          "changes": 94,
+          "deletions": 47,
+          "filename": ".github/workflows/ci.yml",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 41,
+          "changes": 41,
+          "deletions": 0,
+          "filename": "CHANGELOG.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 5,
+          "changes": 8,
+          "deletions": 3,
+          "filename": "README.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 4,
+          "changes": 7,
+          "deletions": 3,
+          "filename": "README.zh-CN.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 101,
+          "changes": 101,
+          "deletions": 0,
+          "filename": "docs/VMR-BRIDGE.md",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 12,
+          "changes": 17,
+          "deletions": 5,
+          "filename": "locks/ecosystem.lock.yaml",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 70,
+          "changes": 70,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_base/jcheng_base/base_bridge.py",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 56,
+          "changes": 69,
+          "deletions": 13,
+          "filename": "ros2_ws/src/jcheng_base/jcheng_base/node.py",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 1,
+          "changes": 1,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_base/package.xml",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 69,
+          "changes": 69,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_system_core/jcheng_system_core/hardware_authority.py",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 71,
+          "changes": 71,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_vmr_bridge/CMakeLists.txt",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 63,
+          "changes": 63,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_vmr_bridge/README.md",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 49,
+          "changes": 49,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_vmr_bridge/include/jcheng_vmr_bridge/twist_guard.hpp",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 35,
+          "changes": 35,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_vmr_bridge/launch/vmr_base.launch.py",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 32,
+          "changes": 32,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_vmr_bridge/launch/vmr_telemetry.launch.py",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 24,
+          "changes": 24,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_vmr_bridge/package.xml",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 56,
+          "changes": 56,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_vmr_bridge/src/twist_guard.cpp",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 248,
+          "changes": 248,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_vmr_bridge/src/vmr_base_executor.cpp",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 486,
+          "changes": 486,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_vmr_bridge/src/vmr_telemetry_node.cpp",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 75,
+          "changes": 75,
+          "deletions": 0,
+          "filename": "ros2_ws/src/jcheng_vmr_bridge/test/test_twist_guard.cpp",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 12,
+          "changes": 24,
+          "deletions": 12,
+          "filename": "scripts/ros2_ci.sh",
+          "previous_filename": "scripts/humble_ci.sh",
+          "status": "renamed"
+        },
+        {
+          "additions": 106,
+          "changes": 106,
+          "deletions": 0,
+          "filename": "tests/test_hardware_authority.py",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 1,
+          "changes": 1,
+          "deletions": 0,
+          "filename": "tests_ros/conftest.py",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 172,
+          "changes": 172,
+          "deletions": 0,
+          "filename": "tests_ros/test_base_accept_path.py",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 71,
+          "changes": 71,
+          "deletions": 0,
+          "filename": "tests_ros/test_base_bridge.py",
+          "previous_filename": null,
+          "status": "added"
+        }
+      ],
+      "changes_requested": 0,
+      "checks": [
+        {
+          "app": "github-actions",
+          "conclusion": "success",
+          "name": "m1-gate",
+          "sha": "5160cc2377916f317ba359d5addc03c13950edb7",
+          "status": "completed"
+        },
+        {
+          "app": "github-actions",
+          "conclusion": "success",
+          "name": "m3-mock",
+          "sha": "5160cc2377916f317ba359d5addc03c13950edb7",
+          "status": "completed"
+        },
+        {
+          "app": "github-actions",
+          "conclusion": "success",
+          "name": "m4-readonly",
+          "sha": "5160cc2377916f317ba359d5addc03c13950edb7",
+          "status": "completed"
+        },
+        {
+          "app": "github-actions",
+          "conclusion": "success",
+          "name": "m5-mock",
+          "sha": "5160cc2377916f317ba359d5addc03c13950edb7",
+          "status": "completed"
+        },
+        {
+          "app": "github-actions",
+          "conclusion": "success",
+          "name": "m5-vendor",
+          "sha": "5160cc2377916f317ba359d5addc03c13950edb7",
+          "status": "completed"
+        },
+        {
+          "app": "github-actions",
+          "conclusion": "success",
+          "name": "m6-replay",
+          "sha": "5160cc2377916f317ba359d5addc03c13950edb7",
+          "status": "completed"
+        }
+      ],
+      "ci_state": "passing",
+      "commits": [
+        {
+          "date": "2026-12-02T09:46:19Z",
+          "message": "chore(ecosystem): move the baseline to Jazzy and admit jcheng-mobile",
+          "sha": "aa7743c00a05d283127d221f57e57db22f4f1bd3"
+        },
+        {
+          "date": "2026-12-03T10:41:00Z",
+          "message": "feat(vmr): add the gated VMR base bridge",
+          "sha": "758ed4ba817c6c930c4d4a24b33aa6f6f7878130"
+        },
+        {
+          "date": "2026-12-03T10:44:27Z",
+          "message": "fix(base): declare geometry_msgs for the twist bridge",
+          "sha": "2d3936d07c5de1ec5b5868c3ceb520be152d0c55"
+        },
+        {
+          "date": "2026-12-03T10:47:30Z",
+          "message": "fix(base): split accepted/rejected logging and add accept-path probe",
+          "sha": "6a31b3c9e71c4b93633de37e3d6f88a4f85dc7d0"
+        },
+        {
+          "date": "2026-12-03T11:20:19Z",
+          "message": "feat(vmr): add a publish_tf switch to telemetry",
+          "sha": "1a2173ddce84628a276b94b460710a2eb7b7073c"
+        },
+        {
+          "date": "2026-12-03T13:58:26Z",
+          "message": "fix(ci): allow pip installs in the PEP 668 Jazzy image",
+          "sha": "44e1d94fb7abe4a692add7ee8a145cb1d4dd412e"
+        },
+        {
+          "date": "2026-12-03T14:00:37Z",
+          "message": "fix(ci): install pip test deps without uninstalling Debian packages",
+          "sha": "5160cc2377916f317ba359d5addc03c13950edb7"
+        }
+      ],
+      "conflict": {
+        "auto_merged_files": [
+          ".github/workflows/ci.yml",
+          "README.md",
+          "README.zh-CN.md",
+          "docs/VMR-BRIDGE.md",
+          "locks/ecosystem.lock.yaml",
+          "ros2_ws/src/jcheng_base/jcheng_base/base_bridge.py",
+          "ros2_ws/src/jcheng_base/jcheng_base/node.py",
+          "ros2_ws/src/jcheng_base/package.xml",
+          "ros2_ws/src/jcheng_system_core/jcheng_system_core/hardware_authority.py",
+          "ros2_ws/src/jcheng_vmr_bridge/CMakeLists.txt",
+          "ros2_ws/src/jcheng_vmr_bridge/README.md",
+          "ros2_ws/src/jcheng_vmr_bridge/include/jcheng_vmr_bridge/twist_guard.hpp",
+          "ros2_ws/src/jcheng_vmr_bridge/launch/vmr_base.launch.py",
+          "ros2_ws/src/jcheng_vmr_bridge/launch/vmr_telemetry.launch.py",
+          "ros2_ws/src/jcheng_vmr_bridge/package.xml",
+          "ros2_ws/src/jcheng_vmr_bridge/src/twist_guard.cpp",
+          "ros2_ws/src/jcheng_vmr_bridge/src/vmr_base_executor.cpp",
+          "ros2_ws/src/jcheng_vmr_bridge/src/vmr_telemetry_node.cpp",
+          "ros2_ws/src/jcheng_vmr_bridge/test/test_twist_guard.cpp",
+          "scripts/ros2_ci.sh",
+          "tests/test_hardware_authority.py",
+          "tests_ros/conftest.py",
+          "tests_ros/test_base_accept_path.py",
+          "tests_ros/test_base_bridge.py"
+        ],
+        "conflicted_files": [
+          {
+            "binary": false,
+            "conflict_regions": [
+              {
+                "end": 107,
+                "start": 9
+              },
+              {
+                "end": 151,
+                "start": 110
+              }
+            ],
+            "file": "CHANGELOG.md"
+          }
+        ],
+        "merge_base": "d12bab6336ccb1217e14b7f98f79a1f73ed99c67",
+        "reason": null,
+        "source": "cached-git",
+        "status": "conflict"
+      },
+      "contract_facts": {
+        "evaluated": false,
+        "fact": null,
+        "reason": "capability.yaml unavailable at head"
+      },
+      "created_at": "2026-12-03T14:14:47Z",
+      "dependencies": [],
+      "draft": false,
+      "evidence_source": "github-api",
+      "head_branch": "feat/vmr-bridge-20261203",
+      "head_sha": "5160cc2377916f317ba359d5addc03c13950edb7",
+      "key": "jcheng-system#151",
+      "last_commit_at": "2026-12-03T14:00:37Z",
+      "latest_review_at": "2026-12-03T14:18:10Z",
+      "lock_facts": {
+        "evaluated": true,
+        "reason": null,
+        "regressions": [
+          {
+            "base_commit": "b3f1bcab2fb0de26f8cf7bc6595439d69bf48b57",
+            "base_version": "0.2.0",
+            "fact": "locked-module-version-regression",
+            "head_commit": "3d3821dc167a829ac42426699722efd142ff767b",
+            "head_version": "0.1.0",
+            "module": "jcheng-applications",
+            "source": "cached-git"
+          },
+          {
+            "base_commit": "89e32efb1c13b47238f6b83f3ac4e67b1cc44ee0",
+            "base_version": "0.11.0",
+            "fact": "locked-module-version-regression",
+            "head_commit": "b1a26d6ca1f6e762f53fe850d776ae5be9022356",
+            "head_version": "0.10.0",
+            "module": "jcheng-studio",
+            "source": "cached-git"
+          },
+          {
+            "base_commit": "b696eacd558ad30099eada8678c3af1b0b139c5a",
+            "base_version": "0.4.0",
+            "fact": "locked-module-version-regression",
+            "head_commit": "9c5aaa16bdc2f416fa49534eb89b9997aefb53df",
+            "head_version": "0.3.0",
+            "module": "jcheng-teleop",
+            "source": "cached-git"
+          },
+          {
+            "base": "2026-12-03T00:00:00Z",
+            "fact": "lock-created-at-regression",
+            "head": "2026-12-02T00:00:00Z",
+            "source": "cached-git"
+          }
+        ]
+      },
+      "merge_base": "d12bab6336ccb1217e14b7f98f79a1f73ed99c67",
+      "merge_state": "dirty",
+      "mergeable": "conflicting",
+      "mergeable_state_raw": "dirty",
+      "number": 151,
+      "observed_at": "2026-12-03T22:45:00Z",
+      "related_prs": [],
+      "repository": "jcheng-system",
+      "required_approvals": 1,
+      "required_checks": [
+        "m1-gate",
+        "m3-mock",
+        "m4-readonly",
+        "m5-mock",
+        "m5-vendor",
+        "m6-replay"
+      ],
+      "review_decision": "approved",
+      "schema_version": "integration-inventory.v1",
+      "state": "open",
+      "target_baseline": "main@7f0305a5f840cd0fdbdc9eafb355536a41c04a6a",
+      "title": "Feat/vmr bridge 20261203",
+      "unknowns": [],
+      "updated_at": "2026-12-03T14:18:11Z",
+      "url": "https://github.com/JCHENG-Robotics/jcheng-system/pull/151"
+    }
+  ],
+  "schema_version": "integration-snapshot.v1",
+  "timestamp_note": "Observation time is fixed so the fixture is deterministic."
+}

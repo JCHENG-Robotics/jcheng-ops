@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/integration-inventory.v1.schema.json",
+  "type": "object",
+  "additionalProperties": true,
+  "title": "Integration inventory record",
+  "required": [
+    "schema_version",
+    "repository",
+    "number",
+    "key",
+    "title",
+    "state",
+    "mergeable",
+    "merge_state",
+    "ci_state",
+    "review_decision",
+    "evidence_source",
+    "observed_at",
+    "unknowns"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "integration-inventory.v1"
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "type": "string"
+    },
+    "mergeable": {
+      "enum": [
+        "mergeable",
+        "conflicting",
+        "unknown"
+      ]
+    },
+    "merge_state": {
+      "enum": [
+        "clean",
+        "dirty",
+        "blocked",
+        "behind",
+        "unstable",
+        "draft",
+        "unknown"
+      ]
+    },
+    "ci_state": {
+      "enum": [
+        "passing",
+        "failing",
+        "pending",
+        "missing",
+        "unknown"
+      ]
+    },
+    "review_decision": {
+      "enum": [
+        "approved",
+        "changes_requested",
+        "review_required",
+        "unknown"
+      ]
+    },
+    "evidence_source": {
+      "enum": [
+        "github-api",
+        "cached-git",
+        "snapshot",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

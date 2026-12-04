@@ -28,10 +28,13 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 > 11 项历史债务（8 项 `Currently Confirmed`、3 项 `Needs Revalidation`），
 > 分诊 174 个 linked worktree 且未删除任何一项，并在 main 上**离线验收**
 > Wave A/B1/B2/B3；没有债务被关闭，真实网关时限与物理停止仍未验证，部署就绪
-> 为**否**。Post-pilot transition 01–06 与 T17 版本核心规则已在 main 上；
-> Release Governance Phase F（2026-12-03）新增只读的 `engineering release` 命令组，
-> 债务关闭信任从 Owner 批准的 Git 基线读取，仓库可用 `release-policy.yaml` 声明
-> 有意的版本源差异。M2 尚未开始。
+> 为**否**。Post-pilot transition 01–06、Release Governance Phase F（只读 release
+> 命令、版本源策略与 Owner 批准的关闭信任）以及 T17 版本核心规则已在 main 上。
+> **集成治理 IG-01** 为只读原型（2026-12-03）：全组织 PR 清单、诊断、隔离式冲突
+> 验证、依赖图、规划器、dry-run 整改交接与绑定 head 的验证。它在 Jazzy/VMR 变更
+> 集中发现了 Git 自动合并不会报出的生态锁回退，并把 2026-12-03 事件固化为离线
+> 回归夹具。不修改任何目标仓库；dispatch 仅 dry-run，M2 准入仍未批准。详见
+> `docs/engineering-ops/integration-governance/`。M2 尚未开始。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 本仓库**不发送任何运动命令**，不拥有相机/串口/总线设备，也不替代急停。

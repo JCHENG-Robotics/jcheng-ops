@@ -12,9 +12,9 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 installed on new hosts.
 
 > Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1.2
-> implemented with 150 offline tests plus Release Governance Phase F
-> (read-only), Governance Pilot 01 complete, pending independent review** —
-> v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-03). The four
+> implemented with 207 offline tests (103 at M1.2) plus Release Governance
+> Phase F (read-only), Governance Pilot 01 complete, pending independent
+> review** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-03). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
 > policies, OOM protection) are installed and verified item by item; the laptop
 > Studio watchdog is installed and both the restart and refuse-to-restart
@@ -37,11 +37,16 @@ installed on new hosts.
 > `Needs Revalidation`), triaged 174 linked worktrees without deleting any, and
 > accepted Waves A/B1/B2/B3 **offline on main**; no debt is resolved, real
 > gateway deadline and physical-stop verification remain not verified, and the
-> deployment readiness is **no**. Post-pilot transition 01–06 and the T17
-> version-core rule are on main, and Release Governance Phase F (2026-12-03)
-> adds a read-only `engineering release` command group. Closure trust is read
-> from an Owner-approved Git baseline, and a repository may declare an
-> intentional version-source divergence (`release-policy.yaml`). M2 has not
+> deployment readiness is **no**. Post-pilot transition 01–06, Release
+> Governance Phase F (read-only release commands, version-source policy and
+> Owner-approved closure trust) and the T17 version-core rule are on main.
+> **Integration Governance IG-01** is a read-only prototype (2026-12-03):
+> organisation-wide PR inventory, diagnosis, isolated conflict proof, dependency
+> graph, planner, dry-run remediation handoff and head-bound verification. It
+> detected the silent ecosystem-lock regression in the Jazzy/VMR change set and
+> preserves the 2026-12-03 event as an offline regression fixture. It never
+> writes to a business repository; dispatch is dry-run only and M2 admission is
+> still pending. See `docs/engineering-ops/integration-governance/`. M2 has not
 > started.
 > English canonical; the Chinese README is a translation.
 

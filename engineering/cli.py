@@ -51,6 +51,10 @@ from .release import (
     run_verify as run_release_verify,
 )
 from .repro import run_trusted_repro
+from . import integration as integration_ops
+from .integration import store as integration_store
+from .integration.dispatch import assert_dispatch_authorized
+from .integration.reporting import render_compare
 from .reporting import (
     render_audit_markdown,
     render_compare_markdown,
@@ -472,6 +476,186 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _integration_observation(args: argparse.Namespace, config: EngineeringConfig):
+    snapshot = None
+    if getattr(args, "snapshot", None):
+        snapshot = integration_ops.load_snapshot(Path(args.snapshot).expanduser())
+    return integration_ops.observe(
+        config,
+        online=bool(getattr(args, "online", False)),
+        snapshot=snapshot,
+        repos=list(getattr(args, "repo", []) or []) or None,
+        pr_refs=list(getattr(args, "pr", []) or []) or None,
+        observed_at=getattr(args, "observed_at", None),
+    )
+
+
+def _integration_analysis(config: EngineeringConfig, observation, command: str):
+    run_id = integration_ops.run_id_for(observation, command)
+    return run_id, integration_ops.analyze(config, observation, run_id, observation.observed_at)
+
+
+def _emit_integration(
+    args: argparse.Namespace,
+    config: EngineeringConfig,
+    command: str,
+    run,
+    *,
+    exit_code: int = 0,
+) -> int:
+    out_dir = _out_dir(config, getattr(args, "out", None), f"integration-{command}")
+    paths = integration_store.write_run(out_dir, command, run)
+    if getattr(args, "json", False):
+        print(json.dumps(run.to_dict(), indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        print(
+            f"integration {command}: run={run.run_id} inventory={len(run.inventory)} "
+            f"findings={len(run.findings)} plan_nodes={len(run.plan.nodes) if run.plan else 0}"
+        )
+        print(f"report: {paths['markdown']}")
+    return exit_code
+
+
+def _scan_exit(observation) -> int:
+    failures = [
+        item
+        for item in observation.unknowns
+        if "open-pulls:" in item or item.endswith("-truncated")
+    ]
+    return 3 if failures else 0
+
+
+def cmd_integration_scan(args: argparse.Namespace) -> int:
+    config = _config(args)
+    observation = _integration_observation(args, config)
+    run = integration_ops.build_run(config, observation, command="scan")
+    return _emit_integration(args, config, "scan", run, exit_code=_scan_exit(observation))
+
+
+def cmd_integration_diagnose(args: argparse.Namespace) -> int:
+    config = _config(args)
+    observation = _integration_observation(args, config)
+    _, analysis = _integration_analysis(config, observation, "diagnose")
+    run = integration_ops.build_run(config, observation, command="diagnose", analysis=analysis)
+    return _emit_integration(args, config, "diagnose", run, exit_code=_scan_exit(observation))
+
+
+def cmd_integration_conflicts(args: argparse.Namespace) -> int:
+    config = _config(args)
+    observation = _integration_observation(args, config)
+    _, analysis = _integration_analysis(config, observation, "conflicts")
+    run = integration_ops.build_run(config, observation, command="conflicts", analysis=analysis)
+    unverified = [
+        record
+        for record in observation.records
+        if record.state == "open" and (record.conflict or {}).get("status") == "unknown"
+    ]
+    return _emit_integration(
+        args, config, "conflicts", run, exit_code=3 if unverified else 0
+    )
+
+
+def cmd_integration_dependencies(args: argparse.Namespace) -> int:
+    config = _config(args)
+    observation = _integration_observation(args, config)
+    dependencies = integration_ops.build_dependencies(
+        config, observation.records, allow_local_git=observation.mode != "snapshot"
+    )
+    analysis = integration_ops.Analysis(dependencies=dependencies, findings=[], plan=None, health=None)
+    run = integration_ops.build_run(config, observation, command="dependencies", analysis=analysis)
+    return _emit_integration(args, config, "dependencies", run)
+
+
+def cmd_integration_plan(args: argparse.Namespace) -> int:
+    config = _config(args)
+    observation = _integration_observation(args, config)
+    _, analysis = _integration_analysis(config, observation, "plan")
+    run = integration_ops.build_run(config, observation, command="plan", analysis=analysis)
+    return _emit_integration(args, config, "plan", run)
+
+
+def cmd_integration_dispatch(args: argparse.Namespace) -> int:
+    config = _config(args)
+    if getattr(args, "execute", False) and getattr(args, "dry_run", False):
+        raise EngineeringError("--dry-run and --execute are mutually exclusive", exit_code=2)
+    dry_run = not bool(getattr(args, "execute", False))
+    assert_dispatch_authorized(dry_run=dry_run)
+    observation = _integration_observation(args, config)
+    run_id, analysis = _integration_analysis(config, observation, "dispatch")
+    tasks = integration_ops.dispatch_tasks(config, analysis.findings, run_id)
+    run = integration_ops.build_run(
+        config, observation, command="dispatch", analysis=analysis, tasks=tasks
+    )
+    return _emit_integration(args, config, "dispatch", run)
+
+
+def cmd_integration_verify(args: argparse.Namespace) -> int:
+    config = _config(args)
+    previous = integration_ops.load_snapshot(Path(args.previous).expanduser())
+    observation = _integration_observation(args, config)
+    run_id, analysis = _integration_analysis(config, observation, "verify")
+    tasks, evidence = integration_ops.verify_run(
+        config,
+        previous,
+        observation,
+        created_at=observation.observed_at,
+        current_findings=analysis.findings,
+    )
+    run = integration_ops.build_run(
+        config,
+        observation,
+        command="verify",
+        analysis=analysis,
+        tasks=tasks,
+        evidence=evidence,
+    )
+    close_states = integration_ops.close_states(run)
+    out_dir = _out_dir(config, getattr(args, "out", None), "integration-verify")
+    paths = integration_store.write_run(out_dir, "verify", run)
+    integration_store.write_close_report(out_dir, run, close_states)
+    if getattr(args, "json", False):
+        print(json.dumps(run.to_dict(), indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        print(f"integration verify: run={run_id} evidence={len(evidence)}")
+        print(f"report: {paths['markdown']}")
+    if not evidence:
+        print("integration verify: no evidence produced; nothing was verified", file=sys.stderr)
+        return 3
+    verdicts = {item.verdict for item in evidence}
+    if "stale-evidence" in verdicts or "unknown" in verdicts or "still-blocked" in verdicts:
+        return 3
+    return 0
+
+
+def cmd_integration_status(args: argparse.Namespace) -> int:
+    config = _config(args)
+    observation = _integration_observation(args, config)
+    run_id, analysis = _integration_analysis(config, observation, "status")
+    tasks = integration_ops.dispatch_tasks(config, analysis.findings, run_id)
+    run = integration_ops.build_run(
+        config, observation, command="status", analysis=analysis, tasks=tasks
+    )
+    return _emit_integration(args, config, "status", run, exit_code=_scan_exit(observation))
+
+
+def cmd_integration_compare(args: argparse.Namespace) -> int:
+    config = _config(args)
+    left = _read_payload(args.left, "left integration run")
+    right = _read_payload(args.right, "right integration run")
+    if left is None or right is None:  # pragma: no cover - argparse requires both
+        raise EngineeringError("both --left and --right are required", exit_code=2)
+    payload = integration_ops.compare_runs(left, right)
+    out_dir = _out_dir(config, getattr(args, "out", None), "integration-compare")
+    write_json(out_dir / "integration-compare.json", payload)
+    write_markdown(out_dir / "integration-compare.md", render_compare(payload))
+    if getattr(args, "json", False):
+        print(json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        print(f"integration compare: {json.dumps(payload['finding_status_counts'], sort_keys=True)}")
+        print(f"report: {out_dir / 'integration-compare.md'}")
+    return 0
+
+
 def _release_stamp(args: argparse.Namespace) -> str | None:
     return now_iso() if getattr(args, "stamp", False) else None
 
@@ -804,6 +988,79 @@ def build_parser() -> argparse.ArgumentParser:
     release_status = release_sub.add_parser("status", help="channel and repository release status")
     add_release_common(release_status)
     release_status.set_defaults(func=cmd_release_status)
+
+    integration_parser = sub.add_parser(
+        "integration", help="read-only integration governance (IG-01)"
+    )
+    integration_sub = integration_parser.add_subparsers(dest="integration_command", required=True)
+
+    def add_integration_common(target: argparse.ArgumentParser) -> None:
+        add_common(target)
+        target.add_argument("--online", action="store_true", help="read-only GitHub API observation")
+        target.add_argument("--snapshot", help="replay a saved integration run/snapshot JSON")
+        target.add_argument("--repo", action="append", default=[], help="restrict to a repository")
+        target.add_argument("--pr", action="append", default=[], help="include <repository>#<number>")
+        target.add_argument(
+            "--observed-at",
+            help="override the observation timestamp (ISO 8601; determinism/tests)",
+        )
+        target.add_argument("--json", action="store_true", help="print the JSON report")
+
+    integration_scan = integration_sub.add_parser("scan", help="build the PR inventory")
+    add_integration_common(integration_scan)
+    integration_scan.set_defaults(func=cmd_integration_scan)
+
+    integration_diagnose = integration_sub.add_parser("diagnose", help="classify integration problems")
+    add_integration_common(integration_diagnose)
+    integration_diagnose.set_defaults(func=cmd_integration_diagnose)
+
+    integration_conflicts = integration_sub.add_parser("conflicts", help="isolated three-way conflict analysis")
+    add_integration_common(integration_conflicts)
+    integration_conflicts.set_defaults(func=cmd_integration_conflicts)
+
+    integration_dependencies = integration_sub.add_parser("dependencies", help="PR dependency graph")
+    add_integration_common(integration_dependencies)
+    integration_dependencies.set_defaults(func=cmd_integration_dependencies)
+
+    integration_plan = integration_sub.add_parser("plan", help="integration order, waves and critical path")
+    add_integration_common(integration_plan)
+    integration_plan.set_defaults(func=cmd_integration_plan)
+
+    integration_dispatch = integration_sub.add_parser(
+        "dispatch", help="generate remediation handoff tasks (dry-run only)"
+    )
+    add_integration_common(integration_dispatch)
+    integration_dispatch.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="generate the dry-run handoff (the default)",
+    )
+    integration_dispatch.add_argument(
+        "--execute",
+        action="store_true",
+        help="refused in IG-01; write dispatch requires IG-02 authorization",
+    )
+    integration_dispatch.set_defaults(func=cmd_integration_dispatch)
+
+    integration_verify = integration_sub.add_parser("verify", help="re-check remediation evidence")
+    add_integration_common(integration_verify)
+    integration_verify.add_argument(
+        "--previous", required=True, help="previous integration run JSON with tasks"
+    )
+    integration_verify.set_defaults(func=cmd_integration_verify)
+
+    integration_status = integration_sub.add_parser("status", help="integration health summary")
+    add_integration_common(integration_status)
+    integration_status.set_defaults(func=cmd_integration_status)
+
+    integration_compare = integration_sub.add_parser(
+        "compare", help="compare two integration runs (never calls a disappearance a fix)"
+    )
+    add_common(integration_compare)
+    integration_compare.add_argument("--left", required=True, help="earlier integration run JSON")
+    integration_compare.add_argument("--right", required=True, help="later integration run JSON")
+    integration_compare.add_argument("--json", action="store_true")
+    integration_compare.set_defaults(func=cmd_integration_compare)
 
     return parser
 
