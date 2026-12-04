@@ -49,10 +49,10 @@ installed on new hosts.
 > main. The M1.2 independent review was performed; its output-boundary fix is in
 > PR #39 pending merge. M2 is **complete on main** (2026-12-04, `6000b75`): all four exit criteria are
 > MET after `.github#59` made architecture findings commit-bound with an
-> explicit rule catalog and coverage gaps. **M3 is authorized (2026-12-04), its
-> implementation is merged, and all four exit criteria are MET after three
-> manual observation cycles; the final closure record is PR #45. M2.2+ and
-> write remediation are not authorized. See
+> explicit rule catalog and coverage gaps. **M3 is **complete on main** (2026-12-04, `0feb537`): all four exit criteria MET
+> after three manual observation cycles. M4 is not authorized; its readiness
+> assessment requests Owner + CI budget approval. M2.2+ and write remediation
+> remain unauthorized. See
 > `docs/engineering-ops/M2-REPORT.md`.
 > English canonical; the Chinese README is a translation.
 

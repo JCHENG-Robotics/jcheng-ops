@@ -199,9 +199,9 @@ unauthorized.
 
 ## 8. M3 debt lifecycle, trends, cleanup and priority (in progress)
 
-> Status: **authorized by the Owner (2026-12-04); implementation merged; all
-> four exit criteria MET; final closure record pending merge of PR #45.**
-> Read-only/dry-run; no repository or file was modified or deleted.
+> Status: **M3 COMPLETE on `main` (`0feb537`, 2026-12-04).** All four exit
+> criteria MET; `main` re-check: 242 tests, both gates pass. Read-only/dry-run;
+> no repository or file was modified or deleted.
 
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
@@ -216,7 +216,7 @@ unauthorized.
 M3 exit criteria: **all four MET** — three manual observation cycles
 (`partial` series, flat/unknown explicit), cleanup impact/dynamic checks,
 frozen/research exclusion, and enforced closure evidence (kind + target
-commit). Final closure is PR #45 pending merge.
+commit). M3 is complete on `main` (`0feb537`, 242 tests, both gates).
 
 ## 9. Sign-off
 
