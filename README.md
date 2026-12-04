@@ -12,7 +12,7 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 installed on new hosts.
 
 > Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1.2
-> implemented with 240 offline tests (103 at M1.2) plus Release Governance
+> implemented with 242 offline tests (103 at M1.2) plus Release Governance
 > Phase F (read-only), Governance Pilot 01 complete, pending independent
 > review** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-03). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
@@ -49,11 +49,10 @@ installed on new hosts.
 > main. The M1.2 independent review was performed; its output-boundary fix is in
 > PR #39 pending merge. M2 is **complete on main** (2026-12-04, `6000b75`): all four exit criteria are
 > MET after `.github#59` made architecture findings commit-bound with an
-> explicit rule catalog and coverage gaps. **M3 is authorized (2026-12-04) and
-> in progress on a branch**: the trend index/command, dry-run cleanup candidates
-> and report-only priority model are implemented; M3 is not complete because
-> only one comparable cycle exists. M2.2+ and write remediation are not
-> authorized. See
+> explicit rule catalog and coverage gaps. **M3 is authorized (2026-12-04), its
+> implementation is merged, and all four exit criteria are MET after three
+> manual observation cycles; the final closure record is PR #45. M2.2+ and
+> write remediation are not authorized. See
 > `docs/engineering-ops/M2-REPORT.md`.
 > English canonical; the Chinese README is a translation.
 

@@ -379,3 +379,19 @@ def test_trend_markdown_renders_partial_metrics(tmp_path, config):
     markdown = render_markdown(report)
     assert "## Metrics" in markdown
     assert "## Unknown" in markdown
+
+
+def test_same_content_observed_twice_is_two_cycles(tmp_path, config):
+    index = tmp_path / "trends" / "index.jsonl"
+    first = _write(tmp_path, _snapshot("same", "2026-01-01T00:00:00Z", value=5), "a.json")
+    second = _write(tmp_path, _snapshot("same", "2026-01-02T00:00:00Z", value=5), "b.json")
+    result = ingest(config, [first, second], index=index)
+    assert len(result["added"]) == 2
+    # Default remains 3; with three observations the series is known and flat.
+    third = _write(tmp_path, _snapshot("same", "2026-01-03T00:00:00Z", value=5), "c.json")
+    ingest(config, [third], index=index)
+    report = build_trends(config, index=index)
+    assert report["status"] == "known"
+    assert report["cycles"] == 3
+    assert len(set(report["cycle_ids"])) == 3
+    assert report["metrics"][0]["trend"] == "flat"

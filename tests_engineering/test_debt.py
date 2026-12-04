@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from engineering.debt import (
     _display_path,
     collect_audit_stats,
@@ -179,7 +181,11 @@ def test_resolved_requires_closed_evidence(repo_factory, config, tmp_path: Path)
         "TD-0001",
         "Resolved",
         path=config.debt_registry,
-        closed_evidence={"kind": "test", "sha256": "sha256:" + "a" * 64},
+        closed_evidence={
+            "kind": "regression_test",
+            "sha256": "sha256:" + "a" * 64,
+            "target_commit": "a" * 40,
+        },
         allowed_root=config.registry_write_root,
     )
     assert item.status == "Resolved"
@@ -297,3 +303,27 @@ def test_concurrent_status_updates_do_not_lose_data(repo_factory, config, tmp_pa
     registry = load_registry(config.debt_registry)
     statuses = {item["debt_id"]: item["status"] for item in registry["items"]}
     assert statuses == {"TD-0001": "Confirmed", "TD-0002": "Confirmed"}
+
+
+def test_resolved_requires_kind_and_target_commit(config):
+    from engineering.debt import set_status
+    from engineering.util import EngineeringError
+
+    registry = __import__("engineering.debt", fromlist=["empty_registry"]).empty_registry()
+    registry["items"] = [
+        {"debt_id": "TD-0001", "debt_key": "a", "title": "t", "status": "Verification"}
+    ]
+    for evidence in (
+        {"kind": "test", "target_commit": "a" * 40},
+        {"kind": "regression_test"},
+        {"kind": "regression_test", "target_commit": "not-a-sha"},
+    ):
+        with pytest.raises(EngineeringError):
+            set_status(
+                registry,
+                "TD-0001",
+                "Resolved",
+                path=config.debt_registry,
+                closed_evidence=evidence,
+                allowed_root=config.registry_write_root,
+            )

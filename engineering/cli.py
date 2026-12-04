@@ -434,6 +434,8 @@ def cmd_debt_set_status(args: argparse.Namespace) -> int:
         closed_evidence = {
             "path": evidence_path.name,
             "sha256": sha256_file(evidence_path),
+            "kind": args.kind,
+            "target_commit": args.target_commit,
         }
     item = set_status(
         registry,
