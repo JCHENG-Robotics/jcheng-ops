@@ -121,6 +121,30 @@ def _display_path(path: Path) -> str:
     return text
 
 
+CLOSURE_KINDS = ("reproduction", "target_commit_scan", "regression_test", "independent_review")
+
+
+def _validate_closed_evidence(evidence: dict[str, Any] | None) -> None:
+    if not evidence:
+        raise EngineeringError(
+            "Resolved requires closed evidence (new source evidence, a valid "
+            "reproduction, or an independent review)",
+            exit_code=2,
+        )
+    kind = evidence.get("kind")
+    if kind not in CLOSURE_KINDS:
+        raise EngineeringError(
+            f"Resolved closed evidence kind must be one of {', '.join(CLOSURE_KINDS)}",
+            exit_code=2,
+        )
+    target = str(evidence.get("target_commit") or "")
+    if not __import__("re").fullmatch(r"[0-9a-f]{7,40}", target):
+        raise EngineeringError(
+            "Resolved closed evidence requires a target_commit (7-40 hex)",
+            exit_code=2,
+        )
+
+
 def set_status(
     registry: dict[str, Any],
     debt_id: str,
@@ -134,12 +158,8 @@ def set_status(
     if new_status not in DEBT_STATUSES:
         raise EngineeringError(f"unknown debt status {new_status!r}", exit_code=2)
     assert_registry_write_path(path, allowed_root)
-    if new_status == "Resolved" and not closed_evidence:
-        raise EngineeringError(
-            "Resolved requires closed evidence (new source evidence, a valid "
-            "reproduction, or an independent review)",
-            exit_code=2,
-        )
+    if new_status == "Resolved":
+        _validate_closed_evidence(closed_evidence)
     with registry_lock(path):
         current_registry = load_registry(path)
         for index, item in enumerate(current_registry.get("items", [])):

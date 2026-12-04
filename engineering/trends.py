@@ -40,9 +40,19 @@ def _read_snapshot(path: Path) -> HealthSnapshot:
         raise EngineeringError(f"invalid health snapshot {path}: {exc}", exit_code=2) from exc
 
 
+def cycle_id_for(snapshot_id: str, created_at: str) -> str:
+    """A cycle is an observation, not a content snapshot.
+
+    Identical content observed at a different time is a distinct cycle with a
+    flat trend; identical index lines (same content and time) are duplicates.
+    """
+    return "CY-" + sha256_text(f"{snapshot_id}|{created_at}").removeprefix("sha256:")[:16]
+
+
 def entry_from_snapshot(snapshot: HealthSnapshot, source: str) -> dict[str, Any]:
     baseline = snapshot.baseline or {}
     return {
+        "cycle_id": cycle_id_for(snapshot.snapshot_id, snapshot.created_at),
         "schema_version": INDEX_SCHEMA,
         "snapshot_id": snapshot.snapshot_id,
         "created_at": snapshot.created_at,
@@ -104,8 +114,12 @@ def _load_index(path: Path) -> list[dict[str, Any]]:
             entries.append(data)
     unique: dict[str, dict[str, Any]] = {}
     for entry in entries:
-        key = str(entry.get("snapshot_id"))
-        unique[key] = entry  # last write wins deterministically
+        cycle_id = str(
+            entry.get("cycle_id")
+            or cycle_id_for(str(entry.get("snapshot_id")), str(entry.get("created_at")))
+        )
+        entry["cycle_id"] = cycle_id
+        unique[cycle_id] = entry  # last write wins deterministically
     return [unique[key] for key in sorted(unique)]
 
 
@@ -130,7 +144,7 @@ def ingest(
     invalid: list[str] = []
     with lock_path.open("w", encoding="utf-8") as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
-        existing = {entry.get("snapshot_id") for entry in _load_index(target)}
+        existing = {entry.get("cycle_id") for entry in _load_index(target)}
         lines: list[str] = []
         for path in paths:
             try:
@@ -138,11 +152,11 @@ def ingest(
             except EngineeringError:
                 invalid.append(str(path))
                 continue
-            if snapshot.snapshot_id in existing:
-                skipped.append(snapshot.snapshot_id)
-                continue
             entry = entry_from_snapshot(snapshot, Path(path).name)
-            existing.add(snapshot.snapshot_id)
+            if entry["cycle_id"] in existing:
+                skipped.append(str(entry["cycle_id"]))
+                continue
+            existing.add(entry["cycle_id"])
             lines.append(json.dumps(entry, sort_keys=True, ensure_ascii=False))
             added.append(snapshot.snapshot_id)
         if lines:
@@ -225,6 +239,7 @@ def build_trends(
             "min_cycles": min_cycles,
             "comparability_key": list(key) if key else None,
             "snapshot_ids": [entry.get("snapshot_id") for entry in series],
+            "cycle_ids": [entry.get("cycle_id") for entry in series],
             "metrics": [],
             "debt": {},
             "findings": {},
@@ -288,7 +303,7 @@ def build_trends(
         if metric["status"] != "known"
     ]
     series_id = "TR-" + sha256_text(
-        "|".join(str(entry.get("snapshot_id")) for entry in series)
+        "|".join(str(entry.get("cycle_id")) for entry in series)
     ).removeprefix("sha256:")[:16]
     return {
         "schema_version": SCHEMA,
@@ -299,6 +314,7 @@ def build_trends(
         "min_cycles": min_cycles,
         "comparability_key": list(key) if key else None,
         "snapshot_ids": [entry.get("snapshot_id") for entry in series],
+        "cycle_ids": [entry.get("cycle_id") for entry in series],
         "period": {
             "first": first.get("created_at"),
             "last": last.get("created_at"),
