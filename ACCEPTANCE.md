@@ -190,7 +190,7 @@ Not verified:
 | Repository gate | `bash scripts/check_repo_gate.sh` | pass | gate output |
 | Real dependency graph | `python3 -m engineering dependencies --root ~/jcheng` | 16 repos, 26 edges, 0 cycles, 2 vendor edges, 75 external, 0 parse unknowns | local run directory |
 | Real contract matrix | `python3 -m engineering contract-matrix --root ~/jcheng` | 16 repos, 10 deviations (5 confirmed + 5 baseline_stale), 3 not_applicable, 5 out of lock, 6 dirty worktrees, impact unchanged since v0.8.0 | local run directory |
-| Architecture triage | independent full census of 27 report-only findings | 21 confirmed / 2 false_positive / 4 needs_review; FP rate 8.70%; criterion 1 **blocked** on `.github` rule-ID drift and missing `repo@commit` binding | `M2-ARCHITECTURE-TRIAGE.md` |
+| Architecture triage | independent full census of 27 report-only findings | 21 confirmed / 2 false_positive / 4 needs_review; FP rate 8.70%; criterion 1 **blocked** pending `.github#59` (commit binding + rule-catalog mapping) and a re-run | `M2-ARCHITECTURE-TRIAGE.md` |
 
 M2 exit criteria: dependency graph/cycles **met**, contract matrix **met**,
 no automatic modification **met**; architecture triage is complete but

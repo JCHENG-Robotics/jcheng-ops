@@ -82,6 +82,14 @@ The triage also found three BLOCKING issues that keep criterion 1 open:
 The fix belongs in `.github` (rule catalog + commit binding), a separate
 governance change. This branch does not fork or edit the rule authority.
 
+Remediation is prepared in [`.github#59`](https://github.com/JCHENG-Robotics/.github/pull/59):
+every finding is bound to `repo_commit`, the report emits a `rule_catalog`
+mapping, coverage gaps are explicit, and frozen B11 is skipped (27 → 26
+findings, 1 false positive removed). Criterion 1 becomes met only after #59 is
+merged and the triage is re-run against the merged checker on a frozen baseline;
+until then it remains **NOT MET**.
+
+
 ## 5. Limits
 
 - Cross-repository HTTP calls that are not declared in `capability.yaml` are

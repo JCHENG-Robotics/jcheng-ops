@@ -86,9 +86,10 @@ The triage is complete for the emitted set, but three BLOCKING issues remain:
    never compares values. The 8.70% rate is valid for the 27 emitted findings
    only, never as "12 repos are compliant".
 
-Consequence: **M2 exit criterion 1 remains open.** Remediation belongs in
-`.github` (rule catalog + commit binding) and is a separate governance change;
-this branch does not fork or edit the rule authority.
+Consequence: **M2 exit criterion 1 remains open.** Remediation is prepared in
+`.github#59` (commit binding, rule-catalog mapping, explicit coverage gaps,
+frozen B11 skip); criterion 1 becomes met only after that PR merges and the
+triage is re-run against the merged checker on a frozen baseline.
 
 ## 5. Non-blocking observations
 
