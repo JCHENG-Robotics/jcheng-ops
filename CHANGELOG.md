@@ -8,6 +8,12 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **M2 complete on main (2026-12-04, `6000b75`)**: all four M2 exit criteria
+  are met; `main` re-check 223 tests and both gates pass. `.github#59`
+  (`063506b`) binds architecture findings to `repo_commit` and records rule
+  catalog/coverage gaps; triage 22 confirmed / 1 false positive / 4 needs
+  review (FP 4.35%). M2.2+ remains unauthorized.
+
 - **M2 final acceptance (2026-12-04)**: `.github#59` (merged `063506b`) binds
   every boundary finding to `repo_commit`, emits a rule catalog mapping and
   explicit coverage gaps, and skips frozen-repository Git-audit false

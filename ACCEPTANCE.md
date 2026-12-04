@@ -177,9 +177,9 @@ Not verified:
 
 ## 7. M2 architecture, dependency and contract governance (in progress)
 
-> Status: **authorized by the Owner (2026-12-04), implementation in progress on
-> a branch; not merged on main and not accepted.** Read-only; no target
-> repository, contract or lock was modified.
+> Status: **M2 COMPLETE on `main` (`6000b75`, 2026-12-04).** All four exit
+> criteria are met; `main` re-check: 223 tests, both gates pass. Read-only; no
+> target repository, contract or lock was modified.
 
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
@@ -193,8 +193,8 @@ Not verified:
 | Architecture triage | independent full census of 27 report-only findings | 21 confirmed / 2 false_positive / 4 needs_review; FP rate 8.70%; criterion 1 **blocked** on `.github` rule-ID drift and missing `repo@commit` binding | `M2-ARCHITECTURE-TRIAGE.md` |
 
 M2 exit criteria: **all four MET** (dependency graph/cycles, contract matrix,
-no automatic modification, architecture triage). Final acceptance is recorded
-by this update; M2 is declared complete only after merge and a `main` re-check: the branch needs independent
+no automatic modification, architecture triage). M2 is complete on `main`
+(`6000b75`, 223 tests, both gates): the branch needs independent
 review and merge to `main`. M2.2+ and write remediation remain unauthorized.
 
 ## 8. Sign-off

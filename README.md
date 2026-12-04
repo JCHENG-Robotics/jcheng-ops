@@ -47,10 +47,10 @@ installed on new hosts.
 > preserves the 2026-12-03 event as an offline regression fixture. It never
 > writes to a business repository; dispatch is dry-run only. IG-01 is merged on
 > main. The M1.2 independent review was performed; its output-boundary fix is in
-> PR #39 pending merge. M2 is authorized by the Owner (2026-12-04); its increment is merged and
-> all four exit criteria are now MET after `.github#59` made architecture
-> findings commit-bound with an explicit rule catalog and coverage gaps. The
-> final acceptance record is pending merge; M2.2+ is not authorized. See
+> PR #39 pending merge. M2 is **complete on main** (2026-12-04, `6000b75`): all four exit criteria are
+> MET after `.github#59` made architecture findings commit-bound with an
+> explicit rule catalog and coverage gaps. `main` re-check: 223 tests, both
+> gates pass. M2.2+ is not authorized. See
 > `docs/engineering-ops/M2-REPORT.md`.
 > English canonical; the Chinese README is a translation.
 
