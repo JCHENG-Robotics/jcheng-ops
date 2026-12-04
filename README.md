@@ -47,11 +47,11 @@ installed on new hosts.
 > preserves the 2026-12-03 event as an offline regression fixture. It never
 > writes to a business repository; dispatch is dry-run only. IG-01 is merged on
 > main. The M1.2 independent review was performed; its output-boundary fix is in
-> PR #39 pending merge. M2 is authorized by the Owner (2026-12-04) and in
-> progress on a branch: the read-only dependency graph/cycle detection and
-> contract matrix are implemented and offline-verified; the architecture
-> criterion is blocked on `.github` rule-ID drift and missing `repo@commit`
-> binding. M2 is not merged or complete. See `docs/engineering-ops/M2-REPORT.md`.
+> PR #39 pending merge. M2 is authorized by the Owner (2026-12-04); its increment is merged and
+> all four exit criteria are now MET after `.github#59` made architecture
+> findings commit-bound with an explicit rule catalog and coverage gaps. The
+> final acceptance record is pending merge; M2.2+ is not authorized. See
+> `docs/engineering-ops/M2-REPORT.md`.
 > English canonical; the Chinese README is a translation.
 
 This repository **sends no motion command**, owns no camera/serial/bus device

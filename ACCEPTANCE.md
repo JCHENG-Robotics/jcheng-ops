@@ -192,9 +192,9 @@ Not verified:
 | Real contract matrix | `python3 -m engineering contract-matrix --root ~/jcheng` | 16 repos, 10 deviations (5 confirmed + 5 baseline_stale), 3 not_applicable, 5 out of lock, 6 dirty worktrees, impact unchanged since v0.8.0 | local run directory |
 | Architecture triage | independent full census of 27 report-only findings | 21 confirmed / 2 false_positive / 4 needs_review; FP rate 8.70%; criterion 1 **blocked** on `.github` rule-ID drift and missing `repo@commit` binding | `M2-ARCHITECTURE-TRIAGE.md` |
 
-M2 exit criteria: dependency graph/cycles **met**, contract matrix **met**,
-no automatic modification **met**; architecture triage is complete but
-**criterion 1 is NOT met** (three blockers in `.github`). The M2 gate is **not closed**: the branch needs independent
+M2 exit criteria: **all four MET** (dependency graph/cycles, contract matrix,
+no automatic modification, architecture triage). Final acceptance is recorded
+by this update; M2 is declared complete only after merge and a `main` re-check: the branch needs independent
 review and merge to `main`. M2.2+ and write remediation remain unauthorized.
 
 ## 8. Sign-off

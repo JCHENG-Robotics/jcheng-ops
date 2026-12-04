@@ -8,6 +8,13 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **M2 final acceptance (2026-12-04)**: `.github#59` (merged `063506b`) binds
+  every boundary finding to `repo_commit`, emits a rule catalog mapping and
+  explicit coverage gaps, and skips frozen-repository Git-audit false
+  positives. The re-run triage is 27/27 commit-bound: 22 confirmed,
+  1 false positive, 4 needs review, FP rate 4.35%. All four M2 exit criteria
+  are met; the final acceptance record is pending merge and a `main` re-check.
+
 - **M2 dependency and contract governance (2026-12-04, authorized, in progress)**:
   `engineering dependencies` builds the cross-repository graph from ROS
   `package.xml`, runtime Python imports and declared `capability.yaml` ranges,

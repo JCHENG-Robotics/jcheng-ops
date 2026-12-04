@@ -1,7 +1,8 @@
 # M2 — architecture, dependency and contract governance
 
-> Status: **AUTHORIZED by the Owner (2026-12-04); IMPLEMENTATION IN PROGRESS on
-> a branch. Not merged on `main`; M2 is not declared complete.**
+> Status: **AUTHORIZED by the Owner (2026-12-04); increment merged on `main`
+> (`2f8e1a9`); all four exit criteria now MET; final acceptance record pending
+> merge of this update. M2.2+ is not authorized.**
 > Authorization and binding non-goals: [M2-AUTHORIZATION](M2-AUTHORIZATION.md).
 
 ## 1. Delivered in this increment
@@ -47,22 +48,23 @@ Contract matrix:
 - Contract-change impact since `v0.8.0`: unchanged; 8 consumers enumerated.
 - `lock_error` and `compatibility_error` are null.
 
-Architecture checker: 27 report-only findings (B3/B5/B6/B7/B8/B10/B11). The
-triage and sampled false-positive rate are recorded in §4.
+Architecture checker after `.github#59` (`063506b`): 27 findings, **27/27
+commit-bound**; triage **22 confirmed / 1 false_positive / 4 needs_review**,
+false-positive rate **4.35%** (1/23). Details in §4.
 
 ## 3. M2 exit criteria
 
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
-| 1 | 16 repos' architecture results triaged; false-positive rate quantified | **NOT MET — blocked** | triage complete (27/27); 3 blockers: rule-ID drift, no `repo@commit` binding, "no finding" ≠ compliance |
+| 1 | 16 repos' architecture results triaged; false-positive rate quantified | **MET** | 27/27 commit-bound; catalog mapping + coverage gaps explicit; FP 4.35%; 16/16 checkout HEADs recorded |
 | 2 | Dependency graph generated; cycle detection has known positive and negative tests | **MET** | `test_cycle_detection_positive`, `test_graph_from_ros_imports_and_contracts`, `test_tests_are_excluded_from_runtime_imports`; real 0-cycle run |
 | 3 | Contract matrix covers every manifest/lock; each deviation `confirmed` or `baseline_stale` | **MET** | 16/16 repositories; 10 deviations = 5 confirmed + 5 baseline_stale; 3 not_applicable with reason; out-of-lock listed |
 | 4 | No automatic pin/lock/contract modification | **MET** | no write path; both commands read-only |
 
 The M1.2 gate is closed (fix merged as `f8cf572`; `main` re-check passes).
-M2 is **not complete**: criterion 1 is blocked on `.github` rule-catalog
-alignment and tree-bound evidence, the branch still needs review, and nothing
-is merged to `main`. M2.2+ and any write remediation remain unauthorized.
+**M2 exit criteria: all four MET.** This update records the final acceptance;
+M2 is declared complete only after this PR merges and `main` is re-checked.
+M2.2+ and any write remediation remain unauthorized.
 
 ## 4. Architecture triage
 
@@ -70,17 +72,21 @@ Full census of 27 checker findings: **21 confirmed / 2 false_positive / 4
 needs_review**, false-positive rate **8.70%** (2 / 23; the 4 undecided are
 excluded). Details: [M2-ARCHITECTURE-TRIAGE](M2-ARCHITECTURE-TRIAGE.md).
 
-The triage also found three BLOCKING issues that keep criterion 1 open:
+The earlier three blockers were resolved by `.github#59` (merged
+`063506b`): the report emits a `rule_catalog` and explicit `coverage_gaps`, every
+finding carries `repo_commit`, and design docs record the mapping. The final
+triage is **22 confirmed / 1 false_positive / 4 needs_review**, FP **4.35%**;
+16/16 observed HEADs are recorded in
+[M2-ARCHITECTURE-TRIAGE](M2-ARCHITECTURE-TRIAGE.md) §6.
 
-1. `.github` rule IDs B9/B10/B11 do not match the governing catalog
-   (5 findings carry mis-numbered IDs).
-2. Findings are not bound to `repo@commit`; 12 repos were on feature branches
-   and 3 were dirty, so the evidence is not reproducible.
-3. "No finding" is not compliance for B5/B6/B7/B8; the rate applies only to
-   the emitted findings.
+Remaining caveats, explicitly not hidden:
 
-The fix belongs in `.github` (rule catalog + commit binding), a separate
-governance change. This branch does not fork or edit the rule authority.
+- design B9 (evaluation claims), B11 (non-generative asset provenance) and B12
+  (docs/vocabulary) remain unimplemented/partial and are listed in
+  `coverage_gaps`;
+- several canonical worktrees are dirty or on feature branches; findings are
+  bound to their HEADs, but a clean-baseline re-run is required before any
+  remediation or merge decision.
 
 ## 5. Limits
 
