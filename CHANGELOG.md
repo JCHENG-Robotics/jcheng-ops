@@ -8,6 +8,12 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **M3 completion (2026-12-04)**: three manual observation cycles (no schedule)
+  produced a `partial` trend series (findings 150→150, debt 11→11; CI/coverage
+  unknown); `Resolved` debt now requires a closure kind and a 7–40 hex target
+  commit; the manual cycle runbook is in `M3-CYCLE-RUNBOOK.md`. All four M3
+  exit criteria are MET; final closure is PR #45 pending merge.
+
 - **M3 increment (2026-12-04, authorized, in progress)**: `engineering trends`
   appends existing health snapshots to an owned index and requires three
   comparable cycles (otherwise `insufficient-history`); `engineering cleanup

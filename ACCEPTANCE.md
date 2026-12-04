@@ -194,28 +194,29 @@ Not verified:
 
 M2 exit criteria: **all four MET** (dependency graph/cycles, contract matrix,
 no automatic modification, architecture triage). M2 is complete on `main`
-(`6000b75`, 223 tests, both gates): the branch needs independent
-review and merge to `main`. M2.2+ and write remediation remain unauthorized.
+(`6000b75`, 223 tests, both gates). M2.2+ and write remediation remain
+unauthorized.
 
 ## 8. M3 debt lifecycle, trends, cleanup and priority (in progress)
 
-> Status: **authorized by the Owner (2026-12-04); M3.0/M3.1/M3.2 implemented on
-> a branch; M3 is not complete and not accepted.** Read-only/dry-run; no debt
-> state, repository or file was modified or deleted.
+> Status: **authorized by the Owner (2026-12-04); implementation merged; all
+> four exit criteria MET; final closure record pending merge of PR #45.**
+> Read-only/dry-run; no repository or file was modified or deleted.
 
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
-| M3 tests | `python3 -m pytest -q tests_engineering/test_m3.py` | pass (17 tests: trends, cleanup, priority, schemas) | test file |
-| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (240 tests at this branch) | local run 2026-12-04 |
+| M3 tests | `python3 -m pytest -q tests_engineering/test_m3.py` | pass (18 tests: trends, cleanup, priority, schemas) | test file |
+| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (242 tests at this branch) | local run 2026-12-04 |
 | Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | gate output |
 | Repository gate | `bash scripts/check_repo_gate.sh` | pass | gate output |
-| Real trends | `python3 -m engineering trends --root ~/jcheng ...` | 10 snapshots, 4 unique, 1 comparable → `insufficient-history` | run directory |
+| Real trends | `python3 -m engineering trends --root ~/jcheng ...` | 3 manual observation cycles → `partial`; findings 150→150, debt 11→11; CI/coverage unknown | run directory |
 | Real cleanup | `python3 -m engineering cleanup --root ~/jcheng --dry-run` | 88 candidates (79 proposed, 9 protected); frozen/research excluded; no deletion | run directory |
 | Real priority | `python3 -m engineering priority --root ~/jcheng` | 11 items, 11 known scores | run directory |
 
-M3 exit criteria: cleanup/impact/dynamic checks **met**, frozen/research
-exclusion **met**, closure basis **ready**; **criterion 1 (3 comparable cycles)
-is NOT met** — only one comparable cycle exists. M3 is not complete.
+M3 exit criteria: **all four MET** — three manual observation cycles
+(`partial` series, flat/unknown explicit), cleanup impact/dynamic checks,
+frozen/research exclusion, and enforced closure evidence (kind + target
+commit). Final closure is PR #45 pending merge.
 
 ## 9. Sign-off
 

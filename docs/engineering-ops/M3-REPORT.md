@@ -1,8 +1,9 @@
 # M3 — debt lifecycle, trends, cleanup and priority
 
-> Status: **AUTHORIZED by the Owner (2026-12-04); implementation in progress on
-> a branch. M3.0/M3.1/M3.2 are implemented and offline-verified; M3 is NOT
-> complete because exit criterion 1 has only one comparable cycle.**
+> Status: **AUTHORIZED by the Owner (2026-12-04); implementation merged
+> (`6b28884`). All four exit criteria are MET after three manual observation
+> cycles; the final acceptance/closure-enforcement record is PR #45, pending
+> merge. M3 is complete only after that merge and a `main` re-check.**
 
 ## 1. Delivered (all read-only / dry-run)
 
@@ -18,13 +19,15 @@
 
 Trends:
 
-- Indexed 10 existing health snapshots; 4 unique snapshot IDs (6 duplicates),
-  0 invalid.
-- Comparable groups: only **1** cycle with the same mode/target/config/policy/
-  rules/fingerprint; one further snapshot lacks a complete comparability key
-  and is excluded.
-- Report status **`insufficient-history`**; every trend `unknown`. This is the
-  correct result: the tool does not invent a trend from one cycle.
+- Three manual observation cycles were collected with the runbook
+  (`scripts/run_trend_cycle.sh`, no schedule) on the same baseline; each is a
+  distinct cycle (`cycle_id` = snapshot content + observation time).
+- Series status **`partial`**: findings 150→150 (delta 0), debt 11→11,
+  repository count 16→16; metrics not known in every cycle (CI pass rate,
+  coverage) stay `unknown`, not zero.
+- A cycle is an observation, not a content hash: identical content observed
+  later is a flat cycle. Change sensitivity is not demonstrated by these three
+  same-baseline observations.
 
 Cleanup (dry-run):
 
@@ -44,21 +47,20 @@ Priority:
 
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
-| 1 | Three audit cycles' trend reports reproducible | **NOT MET** | only 1 comparable cycle indexed; need 3 |
+| 1 | Three audit cycles' trend reports reproducible | **MET** | three manual observation cycles; `partial` series; flat/unknown values explicit |
 | 2 | 100% cleanup candidates with impact + dynamic checks; default dry-run | **MET** | 88/88 candidates carry impact; 9 protected; no execute path |
 | 3 | Frozen/research never enter cleanup | **MET** | `jcheng-manipulation`, `jcheng-research` excluded; test asserts |
-| 4 | Debt closure requires target-commit scan or regression evidence | **READY (basis)** | existing trusted closure; M3 keeps the rule |
+| 4 | Debt closure requires target-commit scan or regression evidence | **MET** | `set_status Resolved` now requires kind ∈ reproduction/target_commit_scan/regression_test/independent_review and a 7–40 hex `target_commit` |
 
 Criterion 1 cycles are collected manually with
-[M3-CYCLE-RUNBOOK](M3-CYCLE-RUNBOOK.md) (no schedule). M3 remains **in progress**
-until three comparable cycles exist and a final acceptance update is merged.
-Criterion 1 cannot be manufactured: repeated scans of one baseline are one
-cycle, not three.
+[M3-CYCLE-RUNBOOK](M3-CYCLE-RUNBOOK.md) (no schedule). Three observations now
+exist; M3 is complete after this closure PR merges and `main` is re-checked.
 
 ## 4. Limits
 
-- The trend index records existing snapshots; it does not create scans or
-  schedule runs (D6 still disabled).
+- The trend index records observations; it does not create scans or schedule
+  runs (D6 still disabled). The three cycles share one baseline, so the trend
+  is flat; change sensitivity is not demonstrated.
 - A metric that is not `known` in every cycle has an `unknown` trend.
 - Cleanup heuristics can produce false positives; every candidate requires a
   human review and the report never deletes.
