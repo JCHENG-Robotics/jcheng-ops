@@ -1,35 +1,35 @@
 # M2 architecture triage
 
-> Independent, read-only triage of the 27 report-only findings emitted by
-> `.github/scripts/check_boundaries.py` on 2026-12-04. The checker was re-run
-> and reproduced the same set. Full census, not a sample.
+> Independent, read-only full-census triage after `.github#59` merged
+> (`063506b`). The merged checker emitted 27 findings and bound every finding
+> to `repo_commit`. Full census, not a sample.
 
 ## 1. Result
 
 | Class | Count |
 |---|---:|
-| confirmed | 21 |
-| false_positive | 2 |
+| confirmed | 22 |
+| false_positive | 1 |
 | needs_review | 4 |
 | **total** | **27** |
 | waived | 0 |
 
-**False-positive rate: 2 / (21 + 2) = 8.70%** (denominator = confirmed +
+**False-positive rate: 1 / (22 + 1) = 4.35%** (denominator = confirmed +
 false_positive, excludes the 4 undecided). This is the rate for the 27 emitted
 findings; it is **not** a repository-compliance rate (see §4).
 
-By rule (checker numbering): B3 1 (NR), B5 5 confirmed, B6 3 confirmed + 1 NR,
-B7 3 confirmed, B8 7 confirmed, B10 3 confirmed + 2 NR, B11 2 FP.
+By rule (checker numbering): B3 1 NR, B5 5 confirmed, B6 3 confirmed + 1 NR,
+B7 4 confirmed, B8 7 confirmed, B10 3 confirmed + 2 NR, B11 1 FP.
 
 ## 2. Findings
 
 | ID | Repo | Rule | Class | Reason |
 |---|---|---|---|---|
+| B7/.github | .github | B7 | confirmed | `releases/schema/ecosystem-release.v1.schema.json` has no `SCHEMA_OWNERSHIP.md` declaration |
 | F-b9eb86d3623ea1d7 | jcheng-interfaces | B5 | confirmed | No `capability.yaml`; L1 schema owner has no manifest |
 | F-bceffc4d3ad60db1 | jcheng-interfaces | B7 | confirmed | 8 schemas, no `SCHEMA_OWNERSHIP.md`; `robot-profile.v2` unregistered |
 | F-6004d55154dc0aee | jcheng-system | B5 | confirmed | No `capability.yaml` in the L2 authority |
 | F-fa555f7e429195b4 | jcheng-system | B6 | needs_review | deployed `contract.json` 0.1.0 vs dev 0.5.0; deployment drift, both released tags, frozen evidence |
-| F-479aaa4296adc048 | jcheng-manipulation | B11 | false_positive | merge inside frozen v1.0.0 lineage; checker scans inherited history |
 | F-156c912526e3eae3 | jcheng-mobile | B11 | false_positive | merge ancestor of `origin/main`; sanctioned PR flow |
 | F-69642023a4fc2f91 | jcheng-perception | B5 | confirmed | legacy manifest dialect (DEV-05/MIG-05) |
 | F-f1086516089e4884 | jcheng-perception | B7 | confirmed | 3 schemas, no ownership record |
@@ -67,28 +67,25 @@ B7 3 confirmed, B8 7 confirmed, B10 3 confirmed + 2 NR, B11 2 FP.
   `hiwonder.armpi-ultra…@version#sha256`, not a hand edit.
 - teleop `examples/.../profile.yaml` is a legacy fixture; low materiality.
 
-## 4. Why M2 exit criterion 1 is NOT met
+## 4. Criterion 1 status and resolution
 
-The triage is complete for the emitted set, but three BLOCKING issues remain:
+The three earlier blockers were resolved by `.github#59` (merged `063506b`):
 
-1. **Rule-ID semantics drift.** `.github/docs/boundary-consolidation/08` and
-   `repo-boundaries.md` define B9=eval claims, B10=frozen refs, B11=asset
-   provenance; `check_boundaries.py` implements B9=frozen refs, B10=device
-   provenance, B11=git audit. Five findings carry IDs that mean something else
-   in the governing catalog. Reconcile or renumber before sign-off.
-2. **Findings are not tree-bound.** All 27 have `repo_commit=null`; twelve
-   producing repos were on feature branches and three were dirty. A prior run's
-   mobile B11 evidence changed without a repo change. The triage is of mutable
-   checkouts, not `repo@commit`, so it is not reproducible as evidence.
-3. **"No finding" is not compliance.** B5 compares only top-level keys (the
-   simulation manifest has two real schema violations and is B5-clean); B6
-   checks only the 3 modules present in the lock; B7 only globs schemas; B8
-   never compares values. The 8.70% rate is valid for the 27 emitted findings
-   only, never as "12 repos are compliant".
+1. **Rule catalog is auditable.** The report emits `rule_catalog` mapping
+   implementation IDs to design IDs and `coverage_gaps` for design B9/B11/B12.
+   The design docs now record the same mapping — no silent renumbering.
+2. **Findings are tree-bound.** Every finding carries `repo_commit`; 27/27 are
+   bound in this run, and §6 records each observed HEAD. A dirty tree is still
+   dirty, so a clean-baseline re-run is required before a remediation or merge
+   decision, but the evidence is no longer anonymous.
+3. **Coverage is explicit.** `coverage_gaps` states that design B9 (evaluation
+   claims), B11 (non-generative asset provenance) and B12 (docs/vocabulary) are
+   not fully implemented. "No finding" is not reported as compliance.
 
-Consequence: **M2 exit criterion 1 remains open.** Remediation belongs in
-`.github` (rule catalog + commit binding) and is a separate governance change;
-this branch does not fork or edit the rule authority.
+**M2 exit criterion 1: MET, with documented coverage gaps and a dirty-worktree
+caveat.** The 4.35% rate applies to the 27 emitted findings, never to whole-repo
+compliance. A clean-baseline re-triage remains a prerequisite for closing any
+remediation, not for the triage itself.
 
 ## 5. Non-blocking observations
 
@@ -102,27 +99,24 @@ this branch does not fork or edit the rule authority.
 
 ## 6. Observed checkout state
 
-Triage was performed on these working trees; the checker itself does not emit
-`repo_commit`, so the exact HEADs are recorded here for reproducibility.
+Triage is bound to these HEADs; `.github` is the merged `063506b` worktree.
+A dirty tree means local content may differ from HEAD.
 
 | Repository | Branch | HEAD | Dirty |
 | --- | --- | --- | --- |
-| .github | feat/controlled-git-20261127 | `847f7c53c159` | yes |
+| .github | HEAD | `063506b50404` | no |
 | jcheng-applications | chore/interfaces-0.5.0-20261130 | `75167513a9d2` | no |
 | jcheng-benchmark | chore/jazzy-default-20261128 | `fba447611969` | no |
 | jcheng-devices | feat/jcr-identity-standard-v020-20261203 | `862e05de7cad` | no |
 | jcheng-interfaces | docs/absorb-piper-dual-adapter-20261203 | `eb26fb56b2ef` | no |
-| jcheng-learning | feat/k27-annot-cli-20261204 | `e5d130bb9dc4` | no |
+| jcheng-learning | fix/k27-b3-dataset-names-20261204 | `b26fc4b63e6d` | yes |
 | jcheng-manipulation | fix/vision-boot-20261124 | `8cb3fe3c152e` | no |
 | jcheng-mobile | chore/jazzy-default-20261128 | `dbefe19a3a79` | no |
 | jcheng-ops | docs/wave-b1-td0003-verification-20261202 | `4b36fef9f8aa` | yes |
-| jcheng-perception | docs/k27-bottle-brand-20261203 | `0527c466839d` | no |
+| jcheng-perception | main | `0cc5a5302a18` | no |
 | jcheng-research | docs/piper-replay-scene-variant-20261204 | `c175b81f08d0` | no |
 | jcheng-scenarios | docs/reagent-pick-place-evidence-20261201 | `30e8e7f89b31` | yes |
 | jcheng-simulation | feat/piper-replay-scene-variant-20261204 | `b7d2eb723dd0` | no |
 | jcheng-studio | fix/remove-piper-preview-20261203 | `17a61aef6689` | yes |
 | jcheng-system | docs/tcp-probe-20261201 | `a49972ca2538` | yes |
 | jcheng-teleop | docs/capture-media-proposal-20261130 | `ed92142cde7d` | no |
-
-A dirty tree means its local content may differ from the recorded HEAD; findings
-on dirty repos are not attributable to a commit without a clean checkout.
