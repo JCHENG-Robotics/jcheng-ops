@@ -154,6 +154,19 @@ summaries must not contain source snippets, tokens or private absolute paths.
 | `LOCK CHECK FAILED` | The lock and the pinned contract disagree | Escalate to `jcheng-system`; Engineering Ops does not edit the lock. |
 
 
+## M3 debt lifecycle, trends, cleanup and priority
+
+```bash
+python3 -m engineering trends --snapshot <health.json> --snapshot <health.json> --snapshot <health.json>
+python3 -m engineering cleanup --dry-run
+python3 -m engineering priority
+```
+
+`trends` appends snapshot IDs to an owned index and requires at least three
+comparable cycles; fewer is `insufficient-history`/`unknown`. `cleanup` is
+dry-run only (`--execute` is refused) and reports impact plus dynamic-reference
+protection. `priority` is report-only with public weights.
+
 ## M2 dependency and contract governance
 
 ```bash

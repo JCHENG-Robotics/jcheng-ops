@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/cleanup-report.v1.schema.json",
+  "type": "object",
+  "additionalProperties": true,
+  "title": "Cleanup candidates (dry-run)",
+  "required": [
+    "schema_version",
+    "dry_run",
+    "repositories_scanned",
+    "excluded_repositories",
+    "candidates",
+    "summary",
+    "unknowns",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "cleanup-report.v1"
+    },
+    "dry_run": {
+      "const": true
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "repository",
+          "kind",
+          "paths",
+          "confidence",
+          "reason",
+          "impact",
+          "dynamic_reference_protected",
+          "status",
+          "recommendation"
+        ]
+      }
+    },
+    "summary": {
+      "type": "object"
+    },
+    "excluded_repositories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

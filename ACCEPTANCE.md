@@ -197,14 +197,34 @@ no automatic modification, architecture triage). M2 is complete on `main`
 (`6000b75`, 223 tests, both gates): the branch needs independent
 review and merge to `main`. M2.2+ and write remediation remain unauthorized.
 
-## 8. Sign-off
+## 8. M3 debt lifecycle, trends, cleanup and priority (in progress)
+
+> Status: **authorized by the Owner (2026-12-04); M3.0/M3.1/M3.2 implemented on
+> a branch; M3 is not complete and not accepted.** Read-only/dry-run; no debt
+> state, repository or file was modified or deleted.
+
+| Gate | Command | Result | Evidence |
+|---|---|---|---|
+| M3 tests | `python3 -m pytest -q tests_engineering/test_m3.py` | pass (17 tests: trends, cleanup, priority, schemas) | test file |
+| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (240 tests at this branch) | local run 2026-12-04 |
+| Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | gate output |
+| Repository gate | `bash scripts/check_repo_gate.sh` | pass | gate output |
+| Real trends | `python3 -m engineering trends --root ~/jcheng ...` | 10 snapshots, 4 unique, 1 comparable → `insufficient-history` | run directory |
+| Real cleanup | `python3 -m engineering cleanup --root ~/jcheng --dry-run` | 88 candidates (79 proposed, 9 protected); frozen/research excluded; no deletion | run directory |
+| Real priority | `python3 -m engineering priority --root ~/jcheng` | 11 items, 11 known scores | run directory |
+
+M3 exit criteria: cleanup/impact/dynamic checks **met**, frozen/research
+exclusion **met**, closure basis **ready**; **criterion 1 (3 comparable cycles)
+is NOT met** — only one comparable cycle exists. M3 is not complete.
+
+## 9. Sign-off
 
 | Role | Name | Date |
 |---|---|---|
 | Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1) |
 | Reviewer | pending | — |
 
-## 9. Machine-readable report
+## 10. Machine-readable report
 
 None. Per-run reports, when produced, must validate against
 `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.

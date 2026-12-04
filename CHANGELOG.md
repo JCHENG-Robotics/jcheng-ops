@@ -8,6 +8,16 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **M3 increment (2026-12-04, authorized, in progress)**: `engineering trends`
+  appends existing health snapshots to an owned index and requires three
+  comparable cycles (otherwise `insufficient-history`); `engineering cleanup
+  --dry-run` reports duplicate/deprecated/debug/broken-link candidates with
+  impact and dynamic-reference checks, excluding frozen/research repos and
+  never deleting; `engineering priority` is a report-only weighted ranking.
+  Real run: 10 snapshots/4 unique/1 comparable (criterion 1 NOT MET), 88
+  cleanup candidates (79 proposed/9 protected), 11 priority items. M3 is not
+  complete and not merged.
+
 - **M3 readiness assessment (2026-12-04, read-only)**: documented reusable debt/compare/closure capabilities, seven gaps, exit-criteria status (only closure basis ready), a minimum viable read-only/dry-run M3 and the authorization request. M3 is not authorized or started. See `docs/engineering-ops/M3-READINESS.md`.
 
 - **M2 complete on main (2026-12-04, `6000b75`)**: all four M2 exit criteria

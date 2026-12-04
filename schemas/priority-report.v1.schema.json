@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/priority-report.v1.schema.json",
+  "type": "object",
+  "additionalProperties": true,
+  "title": "Debt priority report",
+  "required": [
+    "schema_version",
+    "formula",
+    "weights",
+    "items",
+    "summary",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "priority-report.v1"
+    },
+    "formula": {
+      "type": "string"
+    },
+    "weights": {
+      "type": "object"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "debt_id",
+          "rank",
+          "score",
+          "score_status",
+          "components",
+          "unknowns"
+        ]
+      }
+    },
+    "summary": {
+      "type": "object"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/trend-series.v1.schema.json",
+  "type": "object",
+  "additionalProperties": true,
+  "title": "Engineering trend series",
+  "required": [
+    "schema_version",
+    "status",
+    "cycles",
+    "min_cycles",
+    "snapshot_ids",
+    "metrics",
+    "unknowns",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "trend-series.v1"
+    },
+    "status": {
+      "enum": [
+        "known",
+        "partial",
+        "insufficient-history"
+      ]
+    },
+    "cycles": {
+      "type": "integer"
+    },
+    "min_cycles": {
+      "type": "integer"
+    },
+    "series_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "snapshot_ids": {
+      "type": "array"
+    },
+    "metrics": {
+      "type": "array"
+    },
+    "debt": {
+      "type": "object"
+    },
+    "findings": {
+      "type": "object"
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
