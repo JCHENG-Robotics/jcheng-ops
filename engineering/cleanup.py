@@ -233,10 +233,18 @@ def assert_cleanup_authorized(*, dry_run: bool) -> None:
 
 def build_cleanup(config: EngineeringConfig, *, dry_run: bool = True) -> dict[str, Any]:
     assert_cleanup_authorized(dry_run=dry_run)
+    names = set(config.registry)
+    root = config.workspace.root
+    if root.is_dir():
+        for entry in sorted(root.iterdir()):
+            if entry.name in config.workspace.exclude_repos or entry.name == ".worktrees":
+                continue
+            if entry.name == ".github" or (entry / ".git").exists():
+                names.add(entry.name)
     repos = sorted(
         name
-        for name in config.registry
-        if (config.workspace.root / name).is_dir()
+        for name in names
+        if name not in config.workspace.exclude_repos and (root / name).is_dir()
     )
     candidates: list[dict[str, Any]] = []
     excluded: list[str] = []
