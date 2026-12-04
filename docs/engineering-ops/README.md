@@ -39,6 +39,7 @@ technical debt, compares baselines and reports ecosystem health.
 | [`M2-AUTHORIZATION.md`](M2-AUTHORIZATION.md) | Owner authorization for M2: named owner, scope, non-goals, exit criteria and the M1.2 gate dependency. |
 | [`M2-ARCHITECTURE-TRIAGE.md`](M2-ARCHITECTURE-TRIAGE.md) | Full-census independent triage of 27 architecture findings, FP rate, frozen/legacy treatment and the three blockers that keep M2 criterion 1 open. |
 | [`M2-REPORT.md`](M2-REPORT.md) | M2 increment: repository dependency graph, cycle detection, contract matrix, real read-only results and exit-criteria status. |
+| [`M3-CYCLE-RUNBOOK.md`](M3-CYCLE-RUNBOOK.md) | Manual, unscheduled procedure to collect the three comparable M3 audit cycles required by exit criterion 1. |
 | [`M3-READINESS.md`](M3-READINESS.md) | Read-only M3 readiness assessment: reusable debt/compare/closure capabilities, seven gaps, exit-criteria status, minimum viable M3 and the authorization request. M3 is not started. |
 | [`USAGE.md`](USAGE.md) | CLI reference, audit baseline modes, exit codes and outputs. |
 | [`METRICS.md`](METRICS.md) | Metric definitions, coverage and Unknown semantics. |

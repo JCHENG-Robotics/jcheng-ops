@@ -39,6 +39,7 @@ def _snapshot(
             "analyzer_coverage": {},
             "scan_status": status,
             "changed_only": changed_only,
+            "repos": {"repo-a": "a" * 40},
         },
         "metrics": [
             {
@@ -320,6 +321,7 @@ def test_trends_dedupe_existing_index_ids(tmp_path, config):
         "policy_hash": "p",
         "rules_version": "r",
         "fingerprint_version": "v2",
+        "repos": ["repo-a"],
         "metrics": {},
         "debt": {},
         "findings": {},
