@@ -8,6 +8,8 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **M3 readiness assessment (2026-12-04, read-only)**: documented reusable debt/compare/closure capabilities, seven gaps, exit-criteria status (only closure basis ready), a minimum viable read-only/dry-run M3 and the authorization request. M3 is not authorized or started. See `docs/engineering-ops/M3-READINESS.md`.
+
 - **M2 complete on main (2026-12-04, `6000b75`)**: all four M2 exit criteria
   are met; `main` re-check 223 tests and both gates pass. `.github#59`
   (`063506b`) binds architecture findings to `repo_commit` and records rule
