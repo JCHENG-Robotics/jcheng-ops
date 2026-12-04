@@ -11,11 +11,51 @@ import secrets
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .util import EngineeringError, now_iso, write_json
+from .util import EngineeringError, now_iso, run_command, write_json
 
 OWNER = "jcheng-ops-engineering"
 MARKER = ".engineering-run.json"
 SCHEMA_VERSION = 1
+
+
+def _nearest_existing(path: Path) -> Path:
+    candidate = path
+    while not candidate.exists() and candidate.parent != candidate:
+        candidate = candidate.parent
+    return candidate
+
+
+def _git_top_level(path: Path) -> Path | None:
+    """Return the worktree root if ``path`` is inside any Git repository."""
+    result = run_command(
+        ["git", "-C", str(_nearest_existing(path)), "rev-parse", "--show-toplevel"],
+        timeout=10,
+    )
+    value = result.stdout.strip() if result.returncode == 0 else ""
+    return Path(value).resolve() if value else None
+
+
+def assert_output_root(output_root: Path, workspace_root: Path) -> None:
+    """Reject an output root inside the workspace or any Git repository.
+
+    ``reports_dir`` is configurable, so the read-only boundary must be enforced
+    here rather than trusted from the default value.  Writing reports into a
+    scanned business repository would violate ``BOUNDARIES.md``.
+    """
+    resolved = output_root.expanduser().resolve()
+    workspace = workspace_root.expanduser().resolve()
+    if resolved == workspace:
+        raise EngineeringError(
+            f"reports_dir {resolved} must not be the workspace root",
+            exit_code=2,
+        )
+    top = _git_top_level(resolved)
+    if top is not None:
+        raise EngineeringError(
+            f"reports_dir {resolved} is inside a Git repository ({top}); "
+            "Ops output must stay outside every business repository",
+            exit_code=2,
+        )
 
 
 def is_within(path: Path, root: Path) -> bool:
@@ -35,6 +75,7 @@ def claim_run_dir(base: Path, allowed_root: Path, *, command: str) -> Path:
     """
     allowed = allowed_root.expanduser().resolve()
     requested = base.expanduser().resolve()
+    _assert_not_inside_git_repo(requested)
     if not is_within(requested, allowed):
         raise EngineeringError(
             f"output path {requested} is outside the authorized Ops reports root {allowed}",
@@ -67,6 +108,16 @@ def claim_run_dir(base: Path, allowed_root: Path, *, command: str) -> Path:
         },
     )
     return candidate
+
+
+def _assert_not_inside_git_repo(path: Path) -> None:
+    top = _git_top_level(path)
+    if top is not None:
+        raise EngineeringError(
+            f"output path {path} is inside a Git repository ({top}); "
+            "Ops output must stay outside every business repository",
+            exit_code=2,
+        )
 
 
 def _unique_name(command: str) -> str:

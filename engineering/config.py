@@ -286,6 +286,9 @@ def load_config(
         data.get("reports_dir", str(DEFAULT_REPORTS_DIR)),
         ops_root,
     )
+    from .run_dir import assert_output_root
+
+    assert_output_root(reports_dir, workspace.root)
     debt_registry = _path(
         data.get("debt_registry", "engineering/technical_debt/registry.yaml"),
         ops_root,
