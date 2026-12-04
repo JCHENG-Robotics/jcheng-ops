@@ -1,5 +1,10 @@
 # Engineering Ops M2 Readiness Assessment
 
+> Historical assessment (2026-12-02, before the OPS-01 closure-trust work).
+> Closure trust now has a trusted-index implementation, but M2.1 remains
+> `Operational Trust Pending` per transition-06, and the full M2 start gate is
+> still not satisfied. This file is not a current admission decision.
+
 ## What M1 already supports
 
 - Read-only discovery, audit manifests, fingerprinting and same-scope scans.

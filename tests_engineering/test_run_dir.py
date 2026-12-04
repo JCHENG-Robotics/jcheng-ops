@@ -84,3 +84,53 @@ def test_wrong_owner_marker_is_rejected(tmp_path: Path) -> None:
     (run / MARKER).write_text(json.dumps({"owner": "someone-else"}), encoding="utf-8")
     with pytest.raises(EngineeringError):
         assert_owned_run_dir(run, reports)
+
+
+def _git_repo(path: Path) -> None:
+    import subprocess
+
+    path.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "-C", str(path), "init", "-b", "main"], check=True, capture_output=True)
+    subprocess.run(
+        ["git", "-C", str(path), "config", "user.email", "x@example.test"],
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "-C", str(path), "config", "user.name", "x"],
+        check=True,
+        capture_output=True,
+    )
+    (path / "README.md").write_text("x\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(path), "add", "."], check=True, capture_output=True)
+    subprocess.run(
+        ["git", "-C", str(path), "commit", "-m", "init"], check=True, capture_output=True
+    )
+
+
+def test_reports_dir_inside_a_business_repo_is_rejected(tmp_path: Path) -> None:
+    from engineering.config import load_config
+
+    business = tmp_path / "business"
+    _git_repo(business)
+    config_path = tmp_path / "cfg.yaml"
+    config_path.write_text(
+        "schema_version: 1\n"
+        "workspace:\n  root: %s\n"
+        "reports_dir: %s\n" % (tmp_path, business / "reports"),
+        encoding="utf-8",
+    )
+    with pytest.raises(EngineeringError) as exc:
+        load_config(config_path, root=tmp_path)
+    assert exc.value.exit_code == 2
+    assert "inside a Git repository" in str(exc.value)
+
+
+def test_claim_run_dir_inside_a_business_repo_is_rejected(tmp_path: Path) -> None:
+    business = tmp_path / "business"
+    _git_repo(business)
+    reports = business / "reports"
+    reports.mkdir()
+    with pytest.raises(EngineeringError) as exc:
+        claim_run_dir(reports / "audit", reports, command="audit")
+    assert "inside a Git repository" in str(exc.value)

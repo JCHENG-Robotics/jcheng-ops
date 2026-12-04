@@ -167,8 +167,8 @@ Imported: **11** independently verified findings (2 Critical, 7 High,
 
 | State | Count | Items |
 |---|---:|---|
-| `Currently Confirmed` | 9 | SYS-001…005, LRN-001/002, TLP-001/002 — reproduction tests pass on the frozen remote-default targets |
-| `Needs Revalidation` | 2 | STD-001, STD-002 — studio has no reproduction runner in M1 |
+| `Currently Confirmed` | 8 | SYS-001…005, LRN-001/002, TLP-002 — reproduction tests pass on the frozen remote-default targets |
+| `Needs Revalidation` | 3 | STD-001, STD-002 — studio has no reproduction runner in M1; TLP-001 — the reproduction test fails under the Python 3.10 image fixture |
 | `Fixed` | 0 | — |
 | `Historical Confirmed` | 0 | — |
 
@@ -185,7 +185,7 @@ Only the 11 verified items are registered as debt.
 `engineering/technical_debt/registry.yaml`:
 
 - 11 items; 2 Critical, 7 High, 2 Medium.
-- Lifecycle: 9 `Confirmed`, 2 `Discovered`.
+- Lifecycle: 8 `Confirmed`, 3 `Discovered`.
 - Revalidation: 8 `Currently Confirmed`, 3 `Needs Revalidation`.
 - Priority: 2 `P0`, 7 `P1`, 2 `P2`.
 - No item is `Resolved`; no automatic closure was performed.
