@@ -64,6 +64,10 @@ registry:
     layer: L3
     lifecycle: experimental
     roles: [device-library]
+  jcheng-skills:
+    layer: L3
+    lifecycle: experimental
+    roles: [skill-library]
   jcheng-simulation:
     layer: SIM
     lifecycle: experimental
