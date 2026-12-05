@@ -1,5 +1,5 @@
 schema_version: 1
-updated_at: '2026-12-05T03:50:59+00:00'
+updated_at: '2026-12-05T04:05:02+00:00'
 next_id: 12
 audit_stats:
   source: ~/JCHENG-AUDIT/2026-11-30
@@ -755,7 +755,7 @@ items:
   title: 硬件执行器幂等缓存存在并发 TOCTOU 竞态（重复物理执行）且全执行器缓存无界增长
   source:
     repo: jcheng-system
-  status: Confirmed
+  status: Resolved
   severity: High
   confidence: high
   priority: P1
@@ -769,7 +769,7 @@ items:
   risk: Unknown until the owning repository reviews the fix.
   owner: jcheng-system
   first_seen: '2026-12-02'
-  last_confirmed: '2026-12-02'
+  last_confirmed: '2026-12-05T04:05:02+00:00'
   fingerprints:
   - 3ced928f9a35011e143670b22be099bf
   locations:
@@ -889,6 +889,18 @@ items:
       mutability; streaming hold failure recovery; hold timeout not physical stop; UNKNOWN recovery needs
       hardware safety verification
     final_acceptance: ~/.local/state/jcheng/engineering/pilot01-waveB2/final/WAVE-B2-FINAL-ACCEPTANCE.md
+  - kind: status_note
+    note: 'M5 batch-2 revalidation on jcheng-system fcc380d: 76 idempotency/executor tests pass'
+    at: '2026-12-05T04:05:01+00:00'
+  - kind: status_note
+    note: 'M5 batch-2 revalidation on jcheng-system fcc380d: 76 idempotency/executor tests pass'
+    at: '2026-12-05T04:05:02+00:00'
+  - kind: status_note
+    note: 'M5 batch-2 revalidation on jcheng-system fcc380d: 76 idempotency/executor tests pass'
+    at: '2026-12-05T04:05:02+00:00'
+  - kind: status_note
+    note: SYS-005 executor-local fix (#135); targeted suite passes on current main; no hardware claim
+    at: '2026-12-05T04:05:02+00:00'
   prerequisites: []
   links: {}
   audit_source:
@@ -907,7 +919,11 @@ items:
   - name: test_sys005_idempotency_cache_unbounded_growth_across_executors
     script: test_phase3_sys_lrn_tlp.py
     status: PASSED
-  closed_evidence: null
+  closed_evidence:
+    path: TD-0005-VERIFICATION.txt
+    sha256: sha256:f3b05198c6958653e066e98a35ff7ab0dff46aa4236a041a18e2b0d65d4e571f
+    kind: regression_test
+    target_commit: fcc380dbb5761e019836c09a297c44fa05224d16
   waiver: null
 - schema_version: debt.v1
   debt_id: TD-0006
@@ -1121,7 +1137,7 @@ items:
   title: NativeDatasetReader 与 Episode.image_path 缺少路径边界校验导致目录穿越读取任意外部文件
   source:
     repo: jcheng-learning
-  status: Confirmed
+  status: Resolved
   severity: High
   confidence: high
   priority: P1
@@ -1135,7 +1151,7 @@ items:
   risk: Unknown until the owning repository reviews the fix.
   owner: jcheng-learning
   first_seen: '2026-12-02'
-  last_confirmed: '2026-12-02'
+  last_confirmed: '2026-12-05T04:05:01+00:00'
   fingerprints:
   - 54a31e5137cdefe5e61b8f18780d6a0a
   locations:
@@ -1245,6 +1261,18 @@ items:
       qualification: not a defense against all concurrent filesystem attacks
     hardware_validation: not required
     note: Original Confirmed / Currently Confirmed history retained; debt not Resolved.
+  - kind: status_note
+    note: 'M5 batch-2 revalidation on jcheng-learning 9fbd75f: 11 path-safety tests pass'
+    at: '2026-12-05T04:05:00+00:00'
+  - kind: status_note
+    note: 'M5 batch-2 revalidation on jcheng-learning 9fbd75f: 11 path-safety tests pass'
+    at: '2026-12-05T04:05:00+00:00'
+  - kind: status_note
+    note: 'M5 batch-2 revalidation on jcheng-learning 9fbd75f: 11 path-safety tests pass'
+    at: '2026-12-05T04:05:00+00:00'
+  - kind: status_note
+    note: 'LRN-001 fixed by #21; path-boundary tests pass on current main'
+    at: '2026-12-05T04:05:01+00:00'
   prerequisites: []
   links: {}
   audit_source:
@@ -1260,7 +1288,11 @@ items:
   - name: test_lrn001_episode_image_path_relative_and_absolute_traversal
     script: test_phase3_sys_lrn_tlp.py
     status: PASSED
-  closed_evidence: null
+  closed_evidence:
+    path: TD-0008-VERIFICATION.txt
+    sha256: sha256:5343084e754e03f6b13b0d8ffb0d07c3baad094f8170aaf6f8f2f7b3bd3ec56e
+    kind: regression_test
+    target_commit: 9fbd75f10ba01fe768f333fcbeeb264a6e32bc7f
   waiver: null
 - schema_version: debt.v1
   debt_id: TD-0009

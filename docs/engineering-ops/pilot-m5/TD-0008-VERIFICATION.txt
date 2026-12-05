@@ -1,0 +1,9 @@
+TD-0008 / LRN-001 revalidation
+repository: JCHENG-Robotics/jcheng-learning
+target_commit: 9fbd75f10ba01fe768f333fcbeeb264a6e32bc7f
+date_utc: 2026-12-05T04:04:42Z
+worktree: detached from origin/main (read-only verification)
+
+== targeted regression: tests/test_dataset_path_safety.py ==
+...........                                                              [100%]
+11 passed in 0.44s
