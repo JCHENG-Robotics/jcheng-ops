@@ -13,7 +13,8 @@ All notable changes to this project are documented here. Format based on
   baseline with a policy (block severities, advisory/enforce, budget). A budget
   overrun degrades to `unknown`/exit 3; advisory mode never blocks. M4.0/M4.1
   code, policy, schema and tests are ready; CI wiring, measured duration and
-  required-check enforcement remain pending/Board. No schedule is created.
+  required-check enforcement remain pending/Board. The advisory CI job has
+  since run on PR #48 in 18s (budget 540s). No schedule is created.
 
 - **M3 completion (2026-12-04)**: three manual observation cycles (no schedule)
   produced a `partial` trend series (findings 150→150, debt 11→11; CI/coverage

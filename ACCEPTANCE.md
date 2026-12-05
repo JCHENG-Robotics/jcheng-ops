@@ -233,11 +233,11 @@ commit). Final closure is PR #45 pending merge.
 | Repository gate | `bash scripts/check_repo_gate.sh` | pass | gate output |
 | Real enforce | `python3 -m engineering ci-gate ... --enforce` | pass, exit 0, new 0 | run directory |
 | Real budget degrade | `... --advisory --elapsed-seconds 600` | degraded, result unknown, gate exit 3, process exit 0 | run directory |
+| Advisory CI job | `quality-gate-advisory` on PR #48 | success in **18s** (budget 540s); artifact uploaded; not a required check | GitHub Actions run |
 
-M4 exit criteria: seeded new Critical/High and partial→unknown **met offline**;
-budget degradation **implemented** but no CI job/measurement; no schedule
-**met**. M4 is **not complete** until an advisory CI job measures duration and
-the Board decides on required-check enforcement.
+M4 exit criteria: seeded new Critical/High and partial→unknown **met**;
+budget/CI job **met** (advisory 18s); no schedule **met**. M4 is **not
+complete** until the Board decides on M4.1 required-check enforcement.
 
 ## 10. Sign-off
 

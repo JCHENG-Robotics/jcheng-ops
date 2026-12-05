@@ -1,8 +1,8 @@
 # M4 — CI quality gates
 
-> Status: **AUTHORIZED by the Owner (2026-12-05); M4.0 advisory and M4.1
-> code/policy are implemented on a branch. CI wiring, measured budget and
-> required-check enforcement are NOT enabled; M4 is NOT complete.**
+> Status: **AUTHORIZED by the Owner (2026-12-05); M4.0 advisory is wired and
+> has run in CI. M4.1 required-check enforcement and branch protection remain
+> a Board action; M4 is NOT complete.**
 
 ## 1. Delivered
 
@@ -25,6 +25,10 @@ returns the gate exit code.
 - Advisory with `--elapsed-seconds 600` (budget 540): `degraded=true`,
   result `unknown`, gate exit 3, process exit 0, reason
   `gate budget exceeded: 600.0s > 540.0s`.
+- Advisory CI job on PR #48 (`quality-gate-advisory`): **success in 18s**
+  (2026-12-05T03:06:21Z → 03:06:39Z), far below the 540s budget; the result
+  artifact is uploaded. It is not a required check. Local baseline/current
+  audit: 26/28 findings, new findings Medium/Low only, gate pass.
 
 ## 3. Exit criteria
 
@@ -32,12 +36,11 @@ returns the gate exit code.
 |---|---|---|---|
 | 1 | Seeded new Critical/High blocked; legacy not | **MET (offline)** | `test_ci_gate.py` new High → fail; existing findings → pass |
 | 2 | partial → unknown (exit 3) | **MET** | partial scan test and gate semantics |
-| 3 | PR gate within budget; timeout degrades | **PARTIAL** | degrade implemented and tested; no CI job/measurement yet |
+| 3 | PR gate within budget; timeout degrades | **MET (advisory)** | CI job ran 18s/540s; degrade tested; enforcement still Board |
 | 4 | No scheduled workflow without approval | **MET** | no schedule created; D6 unchanged |
 
-M4 is **not complete**: criterion 3 needs an advisory CI job with measured
-duration, and M4.1 required-check enforcement is a Board action. M4.2 schedules
-remain not authorized.
+M4 is **not complete**: M4.1 required-check enforcement and branch protection
+remain a Board action. M4.2 schedules remain not authorized.
 
 ## 4. Limits
 
