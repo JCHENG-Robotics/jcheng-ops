@@ -213,7 +213,10 @@ def cmd_architecture(args: argparse.Namespace) -> int:
 
 def cmd_ci_gate(args: argparse.Namespace) -> int:
     config = _config(args)
-    scan = read_scan(Path(args.scan).expanduser())
+    try:
+        scan = read_scan(Path(args.scan).expanduser())
+    except (OSError, ValueError) as exc:
+        raise EngineeringError(f"cannot read scan: {exc}", exit_code=2) from exc
     baseline_path = Path(args.baseline).expanduser()
     if not baseline_path.is_file():
         raise EngineeringError(f"baseline not found: {baseline_path}", exit_code=2)
@@ -227,8 +230,6 @@ def cmd_ci_gate(args: argparse.Namespace) -> int:
     if getattr(args, "advisory", False):
         advisory = True
     if getattr(args, "enforce", False):
-        if advisory:
-            raise EngineeringError("--advisory and --enforce are mutually exclusive", exit_code=2)
         advisory = False
     report = evaluate_pr_gate(
         scan,

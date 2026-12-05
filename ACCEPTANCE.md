@@ -227,8 +227,8 @@ commit). Final closure is PR #45 pending merge.
 
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
-| CI-gate tests | `python3 -m pytest -q tests_engineering/test_ci_gate.py` | pass (9 tests: seeded new High, existing pass, partial, budget, policy, schema, invalid inputs) | test file |
-| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (251 tests at this branch) | local run 2026-12-05 |
+| CI-gate tests | `python3 -m pytest -q tests_engineering/test_ci_gate.py` | pass (12 tests: seeded new High, existing pass, partial, budget, escalation/waived, policy, schema, invalid inputs) | test file |
+| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (254 tests at this branch) | local run 2026-12-05 |
 | Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | gate output |
 | Repository gate | `bash scripts/check_repo_gate.sh` | pass | gate output |
 | Real enforce | `python3 -m engineering ci-gate ... --enforce` | pass, exit 0, new 0 | run directory |

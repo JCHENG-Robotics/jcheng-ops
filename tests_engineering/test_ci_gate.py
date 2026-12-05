@@ -173,3 +173,53 @@ def test_missing_baseline_block_is_a_usage_error(repo_factory, tmp_path: Path) -
     payload.pop("baseline")
     health.write_text(json.dumps(payload), encoding="utf-8")
     assert _ci(tmp_path, config, scan, health, "ci", "--enforce") == 2
+
+
+def test_escalation_blocks_but_waived_escalation_does_not(repo_factory, tmp_path: Path) -> None:
+    _repo(repo_factory, tmp_path)
+    config = _config_file(tmp_path)
+    scan = _scan(tmp_path, config, "scan")
+    health = _health(tmp_path, config, scan, "health")
+    baseline = json.loads(health.read_text())
+    for item in baseline["finding_index"]:
+        item["severity"] = "Low"
+    health.write_text(json.dumps(baseline), encoding="utf-8")
+    payload = json.loads(scan.read_text())
+    assert payload["findings"]
+    payload["findings"][0]["severity"] = "High"
+    scan.write_text(json.dumps(payload), encoding="utf-8")
+    assert _ci(tmp_path, config, scan, health, "ci-esc", "--enforce") == 1
+    payload["findings"][0]["status"] = "waived"
+    scan.write_text(json.dumps(payload), encoding="utf-8")
+    assert _ci(tmp_path, config, scan, health, "ci-waived", "--enforce") == 0
+
+
+def test_exact_budget_passes_and_advisory_overrun_does_not_block(repo_factory, tmp_path: Path) -> None:
+    _repo(repo_factory, tmp_path)
+    config = _config_file(tmp_path)
+    scan = _scan(tmp_path, config, "scan")
+    health = _health(tmp_path, config, scan, "health")
+    assert _ci(tmp_path, config, scan, health, "ci-exact", "--enforce", "--elapsed-seconds", "540") == 0
+    assert _ci(tmp_path, config, scan, health, "ci-over", "--advisory", "--elapsed-seconds", "600") == 0
+    report = json.loads((tmp_path / "reports" / "ci-over" / "ci-gate.json").read_text())
+    assert report["degraded"] is True
+    assert report["result"]["result"] == "unknown"
+
+
+def test_malformed_scan_and_wrong_policy_shapes_are_usage_errors(repo_factory, tmp_path: Path) -> None:
+    _repo(repo_factory, tmp_path)
+    config = _config_file(tmp_path)
+    scan = _scan(tmp_path, config, "scan")
+    health = _health(tmp_path, config, scan, "health")
+    bad_scan = tmp_path / "bad-scan.json"
+    bad_scan.write_text("{not json", encoding="utf-8")
+    assert _ci(tmp_path, config, bad_scan, health, "ci-badscan") == 2
+    for name, text in (
+        ("scalar", "gate: oops\n"),
+        ("advisory", "gate:\n  advisory: 'false'\n"),
+        ("budget", "gate:\n  budget_seconds: true\n"),
+        ("unknown", "gate:\n  required_checks: [m1-gate]\n"),
+    ):
+        policy = tmp_path / f"policy-{name}.yaml"
+        policy.write_text(text, encoding="utf-8")
+        assert _ci(tmp_path, config, scan, health, f"ci-{name}", "--policy", str(policy)) == 2

@@ -7,6 +7,7 @@ exit code. Exceeding the budget degrades to ``unknown`` (exit 3), never a pass.
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from typing import Any
 
@@ -39,7 +40,15 @@ def load_policy(path: Path | None) -> dict[str, Any]:
         raise EngineeringError(f"cannot parse quality-gate policy {path}: {exc}", exit_code=2) from exc
     if not isinstance(data, dict):
         raise EngineeringError(f"quality-gate policy {path} is not a mapping", exit_code=2)
-    gate = data.get("gate") if isinstance(data.get("gate"), dict) else data
+    gate = data.get("gate", data)
+    if not isinstance(gate, dict):
+        raise EngineeringError("quality-gate policy `gate` must be a mapping", exit_code=2)
+    unknown = set(gate) - {"block_severities", "advisory", "budget_seconds"}
+    if unknown:
+        raise EngineeringError(
+            "unsupported quality-gate policy keys: " + ", ".join(sorted(unknown)),
+            exit_code=2,
+        )
     if "block_severities" in gate:
         values = gate.get("block_severities")
         if not isinstance(values, list) or not values:
@@ -49,11 +58,15 @@ def load_policy(path: Path | None) -> dict[str, Any]:
                 raise EngineeringError(f"unknown severity in policy: {value!r}", exit_code=2)
         policy["block_severities"] = [str(value) for value in values]
     if "advisory" in gate:
-        policy["advisory"] = bool(gate["advisory"])
+        if not isinstance(gate["advisory"], bool):
+            raise EngineeringError("advisory must be a boolean", exit_code=2)
+        policy["advisory"] = gate["advisory"]
     if "budget_seconds" in gate:
         budget = gate["budget_seconds"]
-        if not isinstance(budget, (int, float)) or budget <= 0:
+        if isinstance(budget, bool) or not isinstance(budget, (int, float)):
             raise EngineeringError("budget_seconds must be a positive number", exit_code=2)
+        if not math.isfinite(float(budget)) or budget <= 0:
+            raise EngineeringError("budget_seconds must be a positive finite number", exit_code=2)
         policy["budget_seconds"] = float(budget)
     return policy
 
@@ -82,8 +95,10 @@ def evaluate_pr_gate(
     elapsed_seconds: float | None = None,
     expired_waivers: list[str] | None = None,
 ) -> dict[str, Any]:
-    if elapsed_seconds is not None and elapsed_seconds < 0:
-        raise EngineeringError("elapsed_seconds must not be negative", exit_code=2)
+    if elapsed_seconds is not None and (
+        elapsed_seconds < 0 or not math.isfinite(float(elapsed_seconds))
+    ):
+        raise EngineeringError("elapsed_seconds must be a finite non-negative number", exit_code=2)
     try:
         baseline = baseline_from_snapshot(baseline_snapshot)
     except ValueError as exc:
