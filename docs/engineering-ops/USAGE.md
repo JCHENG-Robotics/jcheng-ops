@@ -154,6 +154,18 @@ summaries must not contain source snippets, tokens or private absolute paths.
 | `LOCK CHECK FAILED` | The lock and the pinned contract disagree | Escalate to `jcheng-system`; Engineering Ops does not edit the lock. |
 
 
+## M4 CI quality gate
+
+```bash
+python3 -m engineering ci-gate --scan scan.json --baseline health.json --advisory
+python3 -m engineering ci-gate --scan scan.json --baseline health.json --enforce
+```
+
+`--advisory` records a failure without blocking; `--enforce` returns the gate
+exit code. `--elapsed-seconds` lets a CI job pass its measured duration; a
+budget overrun degrades to `unknown`/exit 3. Required-check and branch-protection
+changes are a Board action, not part of this command.
+
 ## M3 debt lifecycle, trends, cleanup and priority
 
 ```bash

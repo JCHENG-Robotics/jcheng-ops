@@ -8,11 +8,14 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
-- **M3 complete on main (2026-12-04, `0feb537`)**: all four exit criteria MET
-  (3 observation cycles, dry-run cleanup, frozen/research exclusion, enforced
-  closure evidence); main re-check 242 tests and both gates. **M4 readiness
-  assessment** (`M4-READINESS.md`) requests Owner + CI budget approval;
-  M4 is not authorized or started.
+- **M4 CI quality gate (2026-12-05, authorized, in progress)**:
+  `engineering ci-gate` evaluates an existing scan against an approved health
+  baseline with a policy (block severities, advisory/enforce, budget). A budget
+  overrun degrades to `unknown`/exit 3; advisory mode never blocks. M4.0/M4.1
+  code, policy, schema and tests are ready; CI wiring, measured duration and
+  required-check enforcement remain pending/Board. The advisory CI job has
+  since run on PR #48 in 18s (budget 540s); an enforce job is prepared but not
+  a required check. M4.1 enablement is a Board action. No schedule is created.
 
 - **M3 completion (2026-12-04)**: three manual observation cycles (no schedule)
   produced a `partial` trend series (findings 150→150, debt 11→11; CI/coverage

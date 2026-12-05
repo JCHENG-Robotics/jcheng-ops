@@ -168,7 +168,8 @@ def evaluate(
         before = base_index[key].get("severity", "Info")
         after = current[key].severity
         if _SEVERITY_RANK.get(after, 99) < _SEVERITY_RANK.get(before, 99):
-            if after in block_severities:
+            waived = current[key].status in {"waived", "false_positive", "accepted_risk"}
+            if after in block_severities and not waived and current[key].baseline_state != "stale":
                 escalated.append(
                     {
                         "fingerprint": key,

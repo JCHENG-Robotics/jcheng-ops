@@ -7,7 +7,7 @@
 > `armpi-gateway-pose` stopped and never restarts it unattended; the live
 > disable still needs the operator. The ArmPi probe deployment is legacy since
 > the platform was frozen on 2026-11-28 (ADR-0007). Engineering Ops M1.2 is
-> implemented with 242 offline tests (103 at M1.2) and Governance Pilot 01 is
+> implemented with 254 offline tests (103 at M1.2) and Governance Pilot 01 is
 > complete with Waves A/B1/B2/B3 accepted offline on main. Post-pilot transition
 > 01–06, Release Governance Phase F (read-only release commands, version-source
 > policy and Owner-approved closure trust) and IG-01 (read-only integration
@@ -70,7 +70,7 @@
 | EO-IG-01 | Read-only Integration Intelligence: PR inventory, diagnosis, isolated conflict proof, dependency graph, planner, dry-run handoff, head-bound verification, health metrics | Read-only prototype implemented (2026-12-03); M2 admission pending | Independent QA pass; deterministic replay of the 2026-12-03 event; no target write; `dispatch --execute` refused | `engineering/integration/`; `tests_engineering/test_integration.py`; `docs/engineering-ops/integration-governance/` |
 | EO-M2 | Architecture, dependency and contract governance: dependency graph/SCC, contract matrix, architecture triage | **Complete (2026-12-04)** — all four exit criteria MET; final acceptance merged (`6000b75`); main re-check 223 tests; M2.2+ not started | Owner authorization; all exit criteria; final acceptance merged and main re-checked | `docs/engineering-ops/M2-AUTHORIZATION.md`; `M2-REPORT.md`; `M2-ARCHITECTURE-TRIAGE.md`; `engineering/dependencies.py`; `engineering/contract_matrix.py` |
 | EO-M3 | Debt lifecycle and trends: trend store, dry-run cleanup candidates with impact/dynamic checks, priority model | **Readiness assessed (2026-12-04); NOT authorized and NOT started** | Owner authorization; three comparable cycles; dry-run only | `docs/engineering-ops/M3-READINESS.md` |
-| EO-M4 | Incremental audit and quality gates | **Readiness assessed (2026-12-04); NOT authorized and NOT started** | Owner + CI budget approval; advisory gate measured before blocking | `docs/engineering-ops/M4-READINESS.md` |
+| EO-M4 | Incremental audit and quality gates: advisory CI gate, policy, budget degradation | **Authorized 2026-12-05; M4.0 advisory live (18s); enforce job prepared but not required — M4.1 Board enablement pending** | Owner + CI budget; advisory measurement; Board for required check; no schedule | `docs/engineering-ops/M4-AUTHORIZATION.md`; `M4-REPORT.md`; `engineering/quality_gate.py` |
 | EO-M5 | Approved remediation loop | Not started | Board authorization | — |
 
 ## Next
