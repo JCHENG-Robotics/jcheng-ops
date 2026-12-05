@@ -13,8 +13,8 @@
 | Authorization | Owner statement "继续 我授权" (2026-12-05) |
 | Implementer | Engineering Ops agent, on a work branch and PR |
 | Starting point | `main` `0feb537` (M3 complete) |
-| Scope | M4.0 advisory CI gate; M4.1 policy/threshold/waiver code ready |
-| Not included | required-check/branch-protection change, merge-queue change, auto-merge, M4.2 schedule |
+| Scope | M4.0 advisory CI gate; M4.1 enforce job; M4.2 weekly report; M4.1 required-check enablement and M4.2 schedule explicitly authorized by the Owner on 2026-12-05 |
+| Not included | merge-queue change, auto-merge, auto-remediation, robot access |
 
 ## 2. Scope
 

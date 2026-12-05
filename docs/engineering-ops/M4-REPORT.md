@@ -1,8 +1,9 @@
 # M4 — CI quality gates
 
-> Status: **AUTHORIZED by the Owner (2026-12-05); M4.0 advisory is wired and
-> has run in CI; an enforce job is prepared but NOT required. M4.1 required-check
-> enforcement and branch protection remain a Board action; M4 is NOT complete.**
+> Status: **completion pending merge of this PR.** Advisory and enforce jobs
+> are wired, `quality gate (enforce)` is a required status check on `main`, and
+> the weekly report workflow is included here. M4 becomes complete on `main`
+> after this PR merges and is re-checked.**
 
 ## 1. Delivered
 
@@ -38,11 +39,12 @@ returns the gate exit code.
 |---|---|---|---|
 | 1 | Seeded new Critical/High blocked; legacy not | **MET (offline)** | `test_ci_gate.py` new High → fail; existing findings → pass |
 | 2 | partial → unknown (exit 3) | **MET** | partial scan test and gate semantics |
-| 3 | PR gate within budget; timeout degrades | **MET (advisory)** | CI job ran 18s/540s; degrade tested; enforcement still Board |
-| 4 | No scheduled workflow without approval | **MET** | no schedule created; D6 unchanged |
+| 3 | PR gate within budget; timeout degrades | **MET (advisory + enforce)** | CI 18–22s/540s; degrade tested; enforce required on `main` |
+| 4 | No scheduled workflow without approval | **MET** | schedule implemented only after the Owner's written M4.2 approval |
 
-M4 is **not complete**: M4.1 required-check enforcement and branch protection
-remain a Board action. M4.2 schedules remain not authorized.
+M4 completion actions recorded: required check `quality gate (enforce)` added
+2026-12-05; weekly report workflow `eng-weekly-report` (Monday 03:00 UTC) added.
+No merge-queue, auto-merge or write-remediation change is included.
 
 ## 4. Limits
 
