@@ -12,7 +12,7 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 installed on new hosts.
 
 > Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1.2
-> implemented with 254 offline tests (103 at M1.2) plus Release Governance
+> implemented with 255 offline tests (103 at M1.2) plus Release Governance
 > Phase F (read-only), Governance Pilot 01 complete, pending independent
 > review** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-03). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
@@ -51,9 +51,10 @@ installed on new hosts.
 > (`0feb537`): three manual observation cycles, dry-run cleanup and enforced
 > closure evidence; all four exit criteria MET. **M4 is authorized**: the
 > advisory CI gate and policy are implemented and the advisory job has run in
-> CI (18s/540s); M4.1 required-check enforcement is a Board decision. M2.2+,
-> M4.2 schedules and write remediation are not authorized. See
-> `docs/engineering-ops/M4-REPORT.md`.
+> CI (18s/540s); M4.1 required-check enforcement is a Board decision. M5 is **complete** as a one-debt pilot: TD-0009 was revalidated on
+> `jcheng-learning` `9fbd75f` and Resolved with target-commit evidence; no
+> auto-merge or batch remediation. M2.2+ further remediation is not authorized.
+> See `docs/engineering-ops/M5-REPORT.md`.
 > English canonical; the Chinese README is a translation.
 
 This repository **sends no motion command**, owns no camera/serial/bus device

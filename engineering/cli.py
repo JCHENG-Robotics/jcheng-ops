@@ -1081,6 +1081,13 @@ def build_parser() -> argparse.ArgumentParser:
     debt_status.add_argument("status", choices=("Discovered", "Confirmed", "Planned", "In Progress", "Verification", "Resolved", "Accepted Risk", "Deferred", "False Positive"))
     debt_status.add_argument("--note")
     debt_status.add_argument("--evidence", help="closed evidence file (required for Resolved)")
+    debt_status.add_argument(
+        "--kind",
+        choices=("reproduction", "target_commit_scan", "regression_test", "independent_review"),
+        default="regression_test",
+        help="closed evidence kind (required for Resolved)",
+    )
+    debt_status.add_argument("--target-commit", help="target commit for Resolved closure")
     debt_status.add_argument("--registry")
     debt_status.set_defaults(func=cmd_debt_set_status)
 

@@ -37,8 +37,9 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 > M1.2 gate 已关闭（`f8cf572`）。M2 已在 main 上**完成**（`6000b75`）。M3 已在
 > main 上**完成**（`0feb537`）：三个手动观测周期、dry-run 清理、强制关闭证据，
 > 四项退出标准均满足。**M4 已授权**：advisory CI gate 与策略已实现，advisory job
-> 已在 CI 运行（18 秒/540 秒）；M4.1 required-check 属 Board 决定。M2.2+、M4.2
-> 定时报告与写整改未授权。详见 `docs/engineering-ops/M4-REPORT.md`。
+> 已在 CI 运行（18 秒/540 秒）；M4.1 required-check 属 Board 决定。M5 作为单债务试点已**完成**：TD-0009 在 `jcheng-learning` `9fbd75f` 上复验
+> 并以目标 commit 证据关闭；未自动合并或批量整改。M2.2+ 进一步整改未授权。
+> 详见 `docs/engineering-ops/M5-REPORT.md`。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 本仓库**不发送任何运动命令**，不拥有相机/串口/总线设备，也不替代急停。
