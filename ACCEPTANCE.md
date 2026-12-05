@@ -234,10 +234,10 @@ commit). Final closure is PR #45 pending merge.
 | Real enforce | `python3 -m engineering ci-gate ... --enforce` | pass, exit 0, new 0 | run directory |
 | Real budget degrade | `... --advisory --elapsed-seconds 600` | degraded, result unknown, gate exit 3, process exit 0 | run directory |
 | Advisory CI job | `quality-gate-advisory` on PR #48 | success in **18s** (budget 540s); artifact uploaded; not a required check | GitHub Actions run |
+| Enforce job prepared | `quality gate (enforce)` | runs `--mode enforce`; **not** a required check; local pass 7s | workflow; `M4.1-ENFORCEMENT.md` |
 
 M4 exit criteria: seeded new Critical/High and partial→unknown **met**;
-budget/CI job **met** (advisory 18s); no schedule **met**. M4 is **not
-complete** until the Board decides on M4.1 required-check enforcement.
+budget/CI job **met** (advisory 18s); no schedule **met**. M4 is **not complete** until the Board enables `quality gate (enforce)` as a required check; see `M4.1-ENFORCEMENT.md`.
 
 ## 10. Sign-off
 
