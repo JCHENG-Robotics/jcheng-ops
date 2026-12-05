@@ -46,14 +46,14 @@ installed on new hosts.
 > detected the silent ecosystem-lock regression in the Jazzy/VMR change set and
 > preserves the 2026-12-03 event as an offline regression fixture. It never
 > writes to a business repository; dispatch is dry-run only. IG-01 is merged on
-> main. The M1.2 independent review was performed; its output-boundary fix is in
-> PR #39 pending merge. M2 is **complete on main** (2026-12-04, `6000b75`): all four exit criteria are
-> MET after `.github#59` made architecture findings commit-bound with an
-> explicit rule catalog and coverage gaps. **M3 is authorized (2026-12-04), its
-> implementation is merged, and all four exit criteria are MET after three
-> manual observation cycles; the final closure record is PR #45. M2.2+ and
-> write remediation are not authorized. See
-> `docs/engineering-ops/M2-REPORT.md`.
+> main. The M1.2 gate is closed (`f8cf572`). M2 is **complete on main**
+> (`6000b75`): all four exit criteria MET. M3 is **complete on main**
+> (`0feb537`): three manual observation cycles, dry-run cleanup and enforced
+> closure evidence; all four exit criteria MET. **M4 is authorized**: the
+> advisory CI gate and policy are implemented and the advisory job has run in
+> CI (18s/540s); M4.1 required-check enforcement is a Board decision. M2.2+,
+> M4.2 schedules and write remediation are not authorized. See
+> `docs/engineering-ops/M4-REPORT.md`.
 > English canonical; the Chinese README is a translation.
 
 This repository **sends no motion command**, owns no camera/serial/bus device
