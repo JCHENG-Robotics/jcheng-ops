@@ -40,6 +40,7 @@ from .dependencies import build_graph as build_dependency_graph, render_markdown
 from .contract_matrix import build_matrix as build_contract_matrix, render_markdown as render_contract_matrix
 from .cleanup import build_cleanup, render_markdown as render_cleanup_markdown
 from .priority import build_priority, render_markdown as render_priority_markdown
+from .quality_gate import evaluate_pr_gate, load_policy as load_quality_policy, render_markdown as render_ci_gate_markdown
 from .trends import build_trends, ingest as ingest_trends, render_markdown as render_trends_markdown
 from .discovery import discover
 from .gate import baseline_from_snapshot, evaluate as evaluate_gate
@@ -208,6 +209,49 @@ def cmd_architecture(args: argparse.Namespace) -> int:
     print(f"architecture status={result.status} findings={len(result.findings)}")
     print("scope: workspace worktree; the checker is report-only and is not a runtime proof")
     return 0 if result.status == "complete" else 3
+
+
+def cmd_ci_gate(args: argparse.Namespace) -> int:
+    config = _config(args)
+    try:
+        scan = read_scan(Path(args.scan).expanduser())
+    except (OSError, ValueError) as exc:
+        raise EngineeringError(f"cannot read scan: {exc}", exit_code=2) from exc
+    baseline_path = Path(args.baseline).expanduser()
+    if not baseline_path.is_file():
+        raise EngineeringError(f"baseline not found: {baseline_path}", exit_code=2)
+    try:
+        baseline_payload = json.loads(baseline_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        raise EngineeringError(f"baseline is not valid JSON: {exc}", exit_code=2) from exc
+    policy_path = Path(args.policy).expanduser() if args.policy else None
+    policy = load_quality_policy(policy_path)
+    advisory = None
+    if getattr(args, "advisory", False):
+        advisory = True
+    if getattr(args, "enforce", False):
+        advisory = False
+    report = evaluate_pr_gate(
+        scan,
+        baseline_payload,
+        policy,
+        advisory=advisory,
+        elapsed_seconds=args.elapsed_seconds,
+        expired_waivers=_expired_waivers(config.workspace.root),
+    )
+    out_dir = _out_dir(config, args.out, "ci-gate")
+    write_json(out_dir / "ci-gate.json", report)
+    write_markdown(out_dir / "ci-gate.md", render_ci_gate_markdown(report))
+    if getattr(args, "json", False):
+        print(json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        print(
+            f"ci-gate: mode={'advisory' if report['advisory'] else 'enforce'} "
+            f"result={report['result']['result']} exit={report['exit_code']}"
+            + (" degraded" if report["degraded"] else "")
+        )
+        print(f"report: {out_dir / 'ci-gate.md'}")
+    return report["exit_code"]
 
 
 def cmd_trends(args: argparse.Namespace) -> int:
@@ -955,6 +999,18 @@ def build_parser() -> argparse.ArgumentParser:
     architecture_parser = sub.add_parser("architecture", help="run the organization boundary checker")
     add_common(architecture_parser)
     architecture_parser.set_defaults(func=cmd_architecture)
+
+    ci_gate_parser = sub.add_parser("ci-gate", help="advisory/enforce quality gate over an existing scan")
+    add_common(ci_gate_parser)
+    ci_gate_parser.add_argument("--scan", required=True, help="scan.json")
+    ci_gate_parser.add_argument("--baseline", required=True, help="health snapshot baseline JSON")
+    ci_gate_parser.add_argument("--policy", help="quality-gate policy YAML")
+    mode = ci_gate_parser.add_mutually_exclusive_group()
+    mode.add_argument("--advisory", action="store_true", help="never block (default from policy)")
+    mode.add_argument("--enforce", action="store_true", help="return the gate exit code")
+    ci_gate_parser.add_argument("--elapsed-seconds", type=float, help="measured CI duration")
+    ci_gate_parser.add_argument("--json", action="store_true")
+    ci_gate_parser.set_defaults(func=cmd_ci_gate)
 
     trends_parser = sub.add_parser("trends", help="append snapshot IDs and report comparable trends")
     add_common(trends_parser)

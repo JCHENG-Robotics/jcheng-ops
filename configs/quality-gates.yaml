@@ -1,0 +1,7 @@
+schema_version: 1
+# M4.0/M4.1 policy. Advisory by default; required-check enforcement is a Board
+# action, not something this file can enable.
+gate:
+  block_severities: [Critical, High]
+  advisory: true
+  budget_seconds: 540

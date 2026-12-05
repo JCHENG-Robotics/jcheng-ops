@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/ci-gate-result.v1.schema.json",
+  "title": "CI quality gate result",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "advisory",
+    "degraded",
+    "budget_seconds",
+    "result",
+    "gate_exit_code",
+    "exit_code",
+    "policy",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ci-gate-result.v1"
+    },
+    "advisory": {
+      "type": "boolean"
+    },
+    "degraded": {
+      "type": "boolean"
+    },
+    "budget_seconds": {
+      "type": "number"
+    },
+    "elapsed_seconds": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "result": {
+      "type": "object"
+    },
+    "gate_exit_code": {
+      "enum": [
+        0,
+        1,
+        3
+      ]
+    },
+    "exit_code": {
+      "enum": [
+        0,
+        1,
+        3
+      ]
+    },
+    "policy": {
+      "type": "object"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
