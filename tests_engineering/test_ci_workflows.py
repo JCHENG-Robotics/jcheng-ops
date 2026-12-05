@@ -21,6 +21,16 @@ def test_required_check_workflows_also_run_on_merge_group():
     assert "merge_group" in _triggers("quality-gate-advisory.yml")
 
 
+def test_base_ref_falls_back_to_the_default_branch():
+    # `github.base_ref` is empty on merge_group; the gate must still resolve a
+    # baseline instead of fetching `origin/` and failing the required check.
+    text = (WORKFLOWS / "quality-gate-advisory.yml").read_text(encoding="utf-8")
+    assert text.count(
+        "github.base_ref || github.event.repository.default_branch"
+    ) == 2
+    assert '--baseline-ref "origin/$BASE_REF"' in text
+
+
 def test_enforce_job_name_matches_the_required_context():
     data = yaml.safe_load(
         (WORKFLOWS / "quality-gate-advisory.yml").read_text(encoding="utf-8")
