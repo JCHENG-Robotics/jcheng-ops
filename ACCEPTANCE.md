@@ -175,7 +175,7 @@ Not verified:
 - End-to-end runner trust isolation (`Operational Trust Pending`).
 - Historical trends/recurrence; these metrics are `unknown`/`partial`.
 
-## 7. M2 architecture, dependency and contract governance (in progress)
+## 7. M2 architecture, dependency and contract governance (complete)
 
 > Status: **M2 COMPLETE on `main` (`6000b75`, 2026-12-04).** All four exit
 > criteria are met; `main` re-check: 223 tests, both gates pass. Read-only; no
@@ -197,7 +197,7 @@ no automatic modification, architecture triage). M2 is complete on `main`
 (`6000b75`, 223 tests, both gates). M2.2+ and write remediation remain
 unauthorized.
 
-## 8. M3 debt lifecycle, trends, cleanup and priority (in progress)
+## 8. M3 debt lifecycle, trends, cleanup and priority (complete)
 
 > Status: **authorized by the Owner (2026-12-04); implementation merged; all
 > four exit criteria MET; final closure record pending merge of PR #45.**
@@ -218,14 +218,35 @@ M3 exit criteria: **all four MET** — three manual observation cycles
 frozen/research exclusion, and enforced closure evidence (kind + target
 commit). Final closure is PR #45 pending merge.
 
-## 9. Sign-off
+## 9. M4 CI quality gates (in progress)
+
+> Status: **authorized by the Owner (2026-12-05); M4.0 advisory and M4.1
+> code/policy implemented on a branch; CI wiring, measured budget and
+> required-check enforcement are NOT enabled.** Read-only/dry-run; no branch
+> protection, schedule or target repository was changed.
+
+| Gate | Command | Result | Evidence |
+|---|---|---|---|
+| CI-gate tests | `python3 -m pytest -q tests_engineering/test_ci_gate.py` | pass (7 tests: seeded new High, existing pass, partial, budget, policy, schema) | test file |
+| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (249 tests at this branch) | local run 2026-12-05 |
+| Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | gate output |
+| Repository gate | `bash scripts/check_repo_gate.sh` | pass | gate output |
+| Real enforce | `python3 -m engineering ci-gate ... --enforce` | pass, exit 0, new 0 | run directory |
+| Real budget degrade | `... --advisory --elapsed-seconds 600` | degraded, result unknown, gate exit 3, process exit 0 | run directory |
+
+M4 exit criteria: seeded new Critical/High and partial→unknown **met offline**;
+budget degradation **implemented** but no CI job/measurement; no schedule
+**met**. M4 is **not complete** until an advisory CI job measures duration and
+the Board decides on required-check enforcement.
+
+## 10. Sign-off
 
 | Role | Name | Date |
 |---|---|---|
 | Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1) |
 | Reviewer | pending | — |
 
-## 10. Machine-readable report
+## 11. Machine-readable report
 
 None. Per-run reports, when produced, must validate against
 `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.

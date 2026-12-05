@@ -15,6 +15,7 @@
 | `schemas/gate-result.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | Gate results | repo-local | A CI workflow consumes the result outside this repository |
 | `schemas/dependency-graph.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M2 dependency graph | repo-local | Another repository consumes the dependency graph |
 | `schemas/contract-matrix.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M2 contract matrix | repo-local | Another repository consumes the contract matrix |
+| `schemas/ci-gate-result.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M4 CI gate results | repo-local | A PR check consumes the result |
 | `schemas/trend-series.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M3 trend series | repo-local | Another repository consumes trend reports |
 | `schemas/cleanup-report.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M3 dry-run cleanup candidates | repo-local | A cleanup executor consumes candidates (separate approval) |
 | `schemas/priority-report.v1.schema.json` | 1 | `jcheng-ops` Engineering Ops | M3 debt priority report | repo-local | Another repository consumes priority scores |
