@@ -9,6 +9,7 @@ BASELINE_REF="origin/main"
 REPO_NAME=$(basename "$REPO_DIR")
 OUT_DIR=""
 BUDGET_SECONDS=540
+MODE="advisory"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -16,6 +17,7 @@ while [[ $# -gt 0 ]]; do
     --repo-name) REPO_NAME="$2"; shift 2 ;;
     --out-dir) OUT_DIR="$2"; shift 2 ;;
     --budget-seconds) BUDGET_SECONDS="$2"; shift 2 ;;
+    --mode) MODE="$2"; shift 2 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -67,19 +69,29 @@ python3 -m engineering health --root "$CURRENT_ROOT" --config "$CONFIG" \
 
 END=$(date +%s)
 ELAPSED=$((END - START))
-echo "== advisory gate (elapsed ${ELAPSED}s, budget ${BUDGET_SECONDS}s) =="
+if [[ "$MODE" != "advisory" && "$MODE" != "enforce" ]]; then
+  echo "--mode must be advisory or enforce" >&2
+  exit 2
+fi
+GATE_MODE=()
+if [[ "$MODE" == "advisory" ]]; then GATE_MODE=(--advisory); else GATE_MODE=(--enforce); fi
+echo "== ${MODE} gate (elapsed ${ELAPSED}s, budget ${BUDGET_SECONDS}s) =="
+set +e
 python3 -m engineering ci-gate --root "$CURRENT_ROOT" --config "$CONFIG" \
   --scan "$STATE/advisory/current-audit/scan.json" \
   --baseline "$STATE/advisory/baseline-health/health.json" \
-  --advisory --elapsed-seconds "$ELAPSED" \
+  "${GATE_MODE[@]}" --elapsed-seconds "$ELAPSED" \
   --out "$STATE/advisory/gate"
+GATE_RC=$?
+set -e
 
 REPORT="$STATE/advisory/gate/ci-gate.json"
 if [[ -n "$OUT_DIR" ]]; then
   mkdir -p "$OUT_DIR"
   cp "$REPORT" "$OUT_DIR/ci-gate.json"
   cp "$STATE/advisory/gate/ci-gate.md" "$OUT_DIR/ci-gate.md" 2>/dev/null || true
-  echo "advisory report: $OUT_DIR/ci-gate.json"
+  echo "${MODE} report: $OUT_DIR/ci-gate.json"
 else
-  echo "advisory report: $REPORT"
+  echo "${MODE} report: $REPORT"
 fi
+exit "$GATE_RC"

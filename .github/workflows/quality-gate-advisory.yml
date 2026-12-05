@@ -1,7 +1,8 @@
 name: quality-gate-advisory
 
-# Advisory only: this job is not a required check and never changes branch
-# protection or the merge queue. M4.1 enforcement is a Board action.
+# Two non-required jobs: advisory always records; enforce returns the gate exit
+# code so the Board can add "quality gate (enforce)" as a required check later.
+# Neither job changes branch protection or the merge queue by itself.
 on:
   pull_request:
 
@@ -37,4 +38,35 @@ jobs:
         with:
           name: quality-gate-advisory
           path: ${{ runner.temp }}/advisory-gate
+          if-no-files-found: warn
+
+  enforce-gate:
+    name: quality gate (enforce)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Ops dependencies
+        run: python -m pip install --upgrade pip PyYAML pytest flake8 jsonschema
+      - name: Fetch base branch
+        run: git fetch origin "${{ github.base_ref }}"
+      - name: Run enforce gate (not a required check)
+        run: |
+          bash scripts/run_advisory_gate.sh \
+            --baseline-ref "origin/${{ github.base_ref }}" \
+            --repo-name jcheng-ops \
+            --out-dir "$RUNNER_TEMP/quality-gate-enforce" \
+            --budget-seconds 540 \
+            --mode enforce
+      - name: Upload enforce result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-gate-enforce
+          path: ${{ runner.temp }}/quality-gate-enforce
           if-no-files-found: warn

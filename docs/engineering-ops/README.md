@@ -40,6 +40,7 @@ technical debt, compares baselines and reports ecosystem health.
 | [`M2-ARCHITECTURE-TRIAGE.md`](M2-ARCHITECTURE-TRIAGE.md) | Full-census independent triage of 27 architecture findings, FP rate, frozen/legacy treatment and the three blockers that keep M2 criterion 1 open. |
 | [`M2-REPORT.md`](M2-REPORT.md) | M2 increment: repository dependency graph, cycle detection, contract matrix, real read-only results and exit-criteria status. |
 | [`M3-CYCLE-RUNBOOK.md`](M3-CYCLE-RUNBOOK.md) | Manual, unscheduled procedure to collect the three comparable M3 audit cycles required by exit criterion 1. |
+| [`M4.1-ENFORCEMENT.md`](M4.1-ENFORCEMENT.md) | Board runbook to enable the enforce job as a required check, with budget evidence and rollback. Not enabled. |
 | [`M4-REPORT.md`](M4-REPORT.md) | M4 increment: advisory/enforce CI gate runner, policy, budget degradation, tests and exit-criteria status. CI wiring/enforcement pending. |
 | [`M3-READINESS.md`](M3-READINESS.md) | Read-only M3 readiness assessment: reusable debt/compare/closure capabilities, seven gaps, exit-criteria status, minimum viable M3 and the authorization request. M3 is not started. |
 | [`USAGE.md`](USAGE.md) | CLI reference, audit baseline modes, exit codes and outputs. |

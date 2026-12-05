@@ -1,8 +1,8 @@
 # M4 — CI quality gates
 
 > Status: **AUTHORIZED by the Owner (2026-12-05); M4.0 advisory is wired and
-> has run in CI. M4.1 required-check enforcement and branch protection remain
-> a Board action; M4 is NOT complete.**
+> has run in CI; an enforce job is prepared but NOT required. M4.1 required-check
+> enforcement and branch protection remain a Board action; M4 is NOT complete.**
 
 ## 1. Delivered
 
@@ -25,6 +25,8 @@ returns the gate exit code.
 - Advisory with `--elapsed-seconds 600` (budget 540): `degraded=true`,
   result `unknown`, gate exit 3, process exit 0, reason
   `gate budget exceeded: 600.0s > 540.0s`.
+- Enforce job (`quality gate (enforce)`) runs in the same workflow with
+  `--mode enforce`; it is **not** a required check. Local enforce: pass, 7s.
 - Advisory CI job on PR #48 (`quality-gate-advisory`): **success in 18s**
   (2026-12-05T03:06:21Z → 03:06:39Z), far below the 540s budget; the result
   artifact is uploaded. It is not a required check. Local baseline/current
