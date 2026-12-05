@@ -1,0 +1,10 @@
+TD-0005 / SYS-005 revalidation
+repository: JCHENG-Robotics/jcheng-system
+target_commit: fcc380dbb5761e019836c09a297c44fa05224d16
+date_utc: 2026-12-05T04:04:43Z
+worktree: detached from origin/main (read-only verification)
+scope: executor-local idempotency cache; no hardware access
+
+== targeted regression ==
+....                                                                     [100%]
+76 passed in 11.16s
