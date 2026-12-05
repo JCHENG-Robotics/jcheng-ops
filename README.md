@@ -12,9 +12,10 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 installed on new hosts.
 
 > Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1.2
-> implemented with 255 offline tests (103 at M1.2) plus Release Governance
-> Phase F (read-only), Governance Pilot 01 complete, pending independent
-> review** — v0.1.0 + Engineering Ops M1 (unreleased, 2026-12-03). The four
+> through M5 complete, with 267 offline tests (258 engineering + 9 runtime)
+> plus Release Governance Phase F (read-only) and Governance Pilot 01;
+> independent review of M1.2 was performed** — v0.1.0 + Engineering Ops
+> M1–M5 (unreleased, 2026-12-06). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
 > policies, OOM protection) are installed and verified item by item; the laptop
 > Studio watchdog is installed and both the restart and refuse-to-restart
@@ -30,31 +31,42 @@ installed on new hosts.
 > on installation day, so this is "correct by design", not "it has saved a
 > session".
 > **Engineering Ops M1.2** adds a host-side, read-only discovery, audit, debt and
-> reporting plane under `engineering/`. It is not installed on the robot, has
-> not completed independent review and does not remediate any repository.
-> Governance Pilot 01 (2026-12-02) froze a five-repository remote baseline,
-> triaged 107 findings and 11 historical debts (8 `Currently Confirmed`, 3
-> `Needs Revalidation`), triaged 174 linked worktrees without deleting any, and
-> accepted Waves A/B1/B2/B3 **offline on main**; no debt is resolved, real
-> gateway deadline and physical-stop verification remain not verified, and the
-> deployment readiness is **no**. Post-pilot transition 01–06, Release
-> Governance Phase F (read-only release commands, version-source policy and
-> Owner-approved closure trust) and the T17 version-core rule are on main.
-> **Integration Governance IG-01** is a read-only prototype (2026-12-03):
-> organisation-wide PR inventory, diagnosis, isolated conflict proof, dependency
-> graph, planner, dry-run remediation handoff and head-bound verification. It
-> detected the silent ecosystem-lock regression in the Jazzy/VMR change set and
-> preserves the 2026-12-03 event as an offline regression fixture. It never
-> writes to a business repository; dispatch is dry-run only. IG-01 is merged on
-> main. The M1.2 gate is closed (`f8cf572`). M2 is **complete on main**
-> (`6000b75`): all four exit criteria MET. M3 is **complete on main**
-> (`0feb537`): three manual observation cycles, dry-run cleanup and enforced
-> closure evidence; all four exit criteria MET. **M4 is authorized**: the
-> advisory CI gate and policy are implemented and the advisory job has run in
-> CI (18s/540s); M4.1 required-check enforcement is a Board decision. M5 is **complete** as a one-debt pilot: TD-0009 was revalidated on
-> `jcheng-learning` `9fbd75f` and Resolved with target-commit evidence; no
-> auto-merge or batch remediation. M2.2+ further remediation is not authorized.
-> See `docs/engineering-ops/M5-REPORT.md`.
+> reporting plane under `engineering/`. It is not installed on the robot and
+> does not remediate any repository. The independent M1.2 review was performed;
+> its BLOCKING output-boundary defect was fixed in PR #39 (`f8cf572`) and the
+> gate is closed. Governance Pilot 01 (2026-12-02) froze a five-repository
+> remote baseline, triaged 107 findings and 11 historical debts (8 `Currently
+> Confirmed`, 3 `Needs Revalidation`), triaged 174 linked worktrees without
+> deleting any, and accepted Waves A/B1/B2/B3 **offline on main**; no debt was
+> resolved by Pilot 01, real gateway deadline and physical-stop verification
+> remain not verified, and the deployment readiness is **no**. Post-pilot
+> transition 01–06, Release Governance Phase F (read-only release commands,
+> version-source policy and Owner-approved closure trust) and the T17
+> version-core rule are on main. **Integration Governance IG-01** is a
+> read-only prototype (2026-12-03): organisation-wide PR inventory, diagnosis,
+> isolated conflict proof, dependency graph, planner, dry-run remediation
+> handoff and head-bound verification. It detected the silent ecosystem-lock
+> regression in the Jazzy/VMR change set and preserves the 2026-12-03 event as
+> an offline regression fixture. It never writes to a business repository;
+> dispatch is dry-run only. IG-01 is merged on main (`be54343`).
+> **M2 is complete on main** (`6000b75`, 2026-12-04): dependency graph/SCC,
+> contract matrix, no automatic modification and commit-bound architecture
+> triage; all four exit criteria MET. **M3 is complete on main** (`0feb537`,
+> 2026-12-04): three manual observation cycles, dry-run cleanup and enforced
+> closure evidence; all four exit criteria MET. **M4 is complete on main**
+> (2026-12-05): the advisory and enforce quality gates run in CI (18–22 s
+> against a 540 s budget), `quality gate (enforce)` is a required status check,
+> and `eng-weekly-report` runs Mondays 03:00 UTC; no auto-merge or merge-queue
+> change. **M5 is complete** (2026-12-05): TD-0009, TD-0005 and TD-0008 were
+> revalidated on their target commits and Resolved with `regression_test`
+> closures; TD-0003 remains Confirmed; no auto-merge, batch PR/issue or
+> hardware validation. M2.2+ further remediation is not authorized.
+> **T12 final acceptance** was recorded on 2026-12-03: legacy motion retirement
+> (T12-A/B/C) and B4 waiver removal are offline-complete; physical stop remains
+> unverified and this is not Deployment Ready. **jcheng-skills** is registered in
+> the repository inventory as L3, experimental, role `skill-library` (no runtime
+> or debt change). Release governance, trends, cleanup and priority remain
+> read-only/dry-run; the only production enforcement is the CI quality gate.
 > English canonical; the Chinese README is a translation.
 
 This repository **sends no motion command**, owns no camera/serial/bus device
@@ -213,7 +225,7 @@ and open items: [ACCEPTANCE.md](ACCEPTANCE.md).
 capability.yaml  admission manifest: layer ops, no hardware access, motion_authority: none
 robot/    robot side: health check (Python, stdlib only), service/timer, installer
 studio/   laptop side: Studio backend watchdog, systemd user unit, installer
-engineering/  host-side, read-only Engineering Ops (discovery, audit, debt, release, reports)
+engineering/  host-side Engineering Ops (discovery, audit, debt, dependencies, trends, CI gate, release, reports)
 configs/  engineering.yaml (registry, target mode, analyzer settings)
 schemas/  repo-local Finding/Debt/Inventory/Scan/Health/Gate schemas
 docs/     incident record, architecture, runbook, verification, engineering-ops
@@ -233,7 +245,7 @@ scripts/  the CI-equivalent repository gates
   command output
 - [`ACCEPTANCE.md`](ACCEPTANCE.md) — results and open items
 
-## 8. Engineering Ops (M1.2)
+## 8. Engineering Ops (M1.2–M5)
 
 Engineering Ops is the second capability plane in this repository. Runtime Ops
 (`robot/`, `studio/`) is unchanged. Engineering Ops is host-side only: it
@@ -256,6 +268,34 @@ The four audit baselines are `remote-default` (default), `cached-default`
 `partial`/`Unknown`, never as a pass. The M1.2 status and limitations are in
 [`docs/engineering-ops/M0-DECISIONS.md`](docs/engineering-ops/M0-DECISIONS.md)
 and [`docs/engineering-ops/METRICS.md`](docs/engineering-ops/METRICS.md).
+
+- **M2 (dependency and contract governance, complete).** `engineering
+  dependencies` builds the cross-repository graph from ROS `package.xml`,
+  runtime Python imports and `capability.yaml` ranges (16 repos, 26 edges,
+  0 cycles on the real run), labels vendor edges and inventories external
+  packages. `engineering contract-matrix` classifies manifest/lock deviations
+  as `confirmed` or `baseline_stale`, reports out-of-lock repositories and
+  IDL/schema impact. The architecture triage is now commit-bound: 22 confirmed
+  / 1 false positive / 4 needs review (FP 4.35%) after `.github#59`.
+- **M3 (debt lifecycle, trends, cleanup and priority, complete).**
+  `engineering trends` appends comparable health snapshots and requires three
+  cycles; `engineering cleanup --dry-run` lists duplicate/deprecated/debug/
+  broken-link candidates with impact checks and excludes frozen/research
+  repositories; `engineering priority` is a report-only weighted ranking.
+  `Resolved` debt requires a closure kind and a 7–40 hex target commit.
+  Three manual cycles produced a `partial` series (findings 150→150, debt
+  11→11; CI/coverage `unknown`). No file was deleted.
+- **M4 (CI quality gates, complete).** `engineering ci-gate` evaluates an
+  existing scan against an approved baseline with a policy; a budget overrun
+  degrades to `unknown`/exit 3. `quality gate (enforce)` is a required check
+  alongside `ops-gate`; the advisory job uploads an artifact. The
+  `eng-weekly-report` workflow runs on Monday 03:00 UTC and writes read-only
+  artifacts. It does not run the scan, change the merge queue or auto-merge.
+- **M5 (remediation collaboration pilot, complete).** TD-0009, TD-0008
+  (`jcheng-learning` `9fbd75f`) and TD-0005 (`jcheng-system` `fcc380d`) were
+  revalidated and closed with target-commit `regression_test` evidence. No new
+  business-repo code, auto-merge, batch PR/issue or hardware validation. See
+  [`docs/engineering-ops/M5-REPORT.md`](docs/engineering-ops/M5-REPORT.md).
 
 ### Release Governance (Phase F, 2026-12-03)
 

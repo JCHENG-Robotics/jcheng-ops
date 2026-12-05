@@ -1,13 +1,13 @@
 # Acceptance report — jcheng-ops
 
-> Status: **inconclusive** as of 2026-12-03 for v0.1.0 + Engineering Ops M1.2
-> (unreleased).
+> Status: **runtime Ops inconclusive; Engineering Ops M1.2–M5 complete** as of
+> 2026-12-06 for v0.1.0 + Engineering Ops (unreleased).
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the robot-side guards, the camera-stale restart for the read-only
 > gateway, the `/dev/rrc` start wait, the frozen pose-gateway guard, the laptop
 > Studio watchdog and its `/v1` wiring, the repository gate, and Engineering
-> Ops M1.2, Governance Pilot 01 and Release Governance Phase F (host-side,
-> read-only).
+> Ops M1.2, M2, M3, M4, M5, Governance Pilot 01, T12 final acceptance and
+> Release Governance Phase F (host-side, read-only unless noted).
 > All installed-item gates pass; the failure-path drills have not run, so the
 > operational acceptance is not complete. The watchdog has never fired in a real
 > wedge and the reboot path has not been exercised. The camera-stale restart,
@@ -15,6 +15,10 @@
 > only; the live `systemctl disable --now armpi-gateway-pose.service` action is
 > still required. The ArmPi probe deployment is legacy since 2026-11-28
 > (ADR-0007).
+> Current offline suite on `origin/main`: **267 tests (258 engineering + 9
+> runtime)**, both repository gates pass (2026-12-06). M2–M5 are complete on
+> main under separate Owner authorizations; M2.2+ write remediation remains
+> unauthorized. The CI quality gate is the only production enforcement added.
 > No motion command is sent by this repository.
 
 ## 1. Gates
@@ -218,17 +222,19 @@ M3 exit criteria: **all four MET** — three manual observation cycles
 frozen/research exclusion, and enforced closure evidence (kind + target
 commit). M3 is complete on `main` (`0feb537`, 242 tests, both gates).
 
-## 9. M4 CI quality gates (in progress)
+## 9. M4 CI quality gates (complete)
 
-> Status: **authorized by the Owner (2026-12-05); M4.0 advisory and M4.1
-> code/policy implemented on a branch; CI wiring, measured budget and
-> required-check enforcement are NOT enabled.** Read-only/dry-run; no branch
-> protection, schedule or target repository was changed.
+> Status: **M4 COMPLETE (2026-12-05).** `quality gate (enforce)` is a required
+> status check on `main` (with `ops-gate`), the advisory job runs in CI, and
+> `eng-weekly-report` is scheduled for Monday 03:00 UTC. Budget observed
+> 18–22 s against 540 s; local enforce 7 s. No auto-merge, write remediation or
+> merge-queue configuration change. The gate evaluates an existing scan; it
+> does not run the scan or control wall-clock time.
 
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
 | CI-gate tests | `python3 -m pytest -q tests_engineering/test_ci_gate.py` | pass (12 tests: seeded new High, existing pass, partial, budget, escalation/waived, policy, schema, invalid inputs) | test file |
-| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (255 tests at this branch) | local run 2026-12-05 |
+| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (258 tests on main, 2026-12-06; 255 at M4 merge) | local run |
 | Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | gate output |
 | Repository gate | `bash scripts/check_repo_gate.sh` | pass | gate output |
 | Real enforce | `python3 -m engineering ci-gate ... --enforce` | pass, exit 0, new 0 | run directory |
@@ -238,37 +244,60 @@ commit). M3 is complete on `main` (`0feb537`, 242 tests, both gates).
 | Weekly report schedule | `eng-weekly-report` | Monday 03:00 UTC + manual dispatch; read-only artifact | workflow |
 
 M4 exit criteria: seeded new Critical/High and partial→unknown **met**;
-budget/CI job **met** (advisory 18s); schedule **authorized in writing** and
-implemented in this PR. M4 is **complete on `main` after this PR merges and is re-checked**:
-`quality gate (enforce)` is required, the weekly report is scheduled, and no
-merge-queue/auto-merge/write-remediation change is included.
+budget/CI job **met** (advisory 18 s, enforce 18–22 s, both under 540 s);
+schedule **authorized in writing and implemented**. M4 is **complete on
+`main`**: `quality gate (enforce)` is required, the weekly report is scheduled,
+and no merge-queue/auto-merge/write-remediation change is included. Not
+verified: coverage/flaky claims without CI history and behaviour outside the
+observed scan shapes.
 
 ## 10. M5 remediation collaboration pilot (complete)
 
-> Status: **complete (2026-12-05); TD-0009 Resolved with target-commit-bound
-> regression evidence.** No auto-merge, batch PR/issue, hardware or further
-> remediation was performed.
+> Status: **complete (2026-12-05); TD-0009, TD-0008 and TD-0005 Resolved with
+> target-commit-bound regression evidence; TD-0003 remains Confirmed.** No
+> auto-merge, batch PR/issue, hardware or further remediation was performed.
 
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
 | Targeted regression | `python3 -m pytest tests/test_dataset_path_safety.py -q` (learning `9fbd75f`) | 11 passed | `pilot-m5/TD-0009-VERIFICATION.txt` |
 | Learning repository gate | `bash scripts/check_repo_gate.sh` | 326 passed, 8 skipped | same |
-| Debt closure | registry transition Confirmed→…→Resolved | Resolved; kind `regression_test`, target commit `9fbd75f…` | `technical_debt/registry.yaml` |
-| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (255 tests at this branch) | local run 2026-12-05 |
+| Debt closure (TD-0009) | registry transition Confirmed→…→Resolved | Resolved; kind `regression_test`, target commit `9fbd75f…` | `technical_debt/registry.yaml`; `pilot-m5/TD-0009-CLOSURE.md` |
+| Batch-2 TD-0008 | `pytest tests/test_dataset_path_safety.py` (learning `9fbd75f`) | 11 passed; Resolved with target commit | `pilot-m5/TD-0008-VERIFICATION.txt` |
+| Batch-2 TD-0005 | `pytest` executor/idempotency suite (system `fcc380d`) | 76 passed; Resolved with target commit | `pilot-m5/TD-0005-VERIFICATION.txt` |
+| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (258 tests on main, 2026-12-06; 255 at M5 merge) | local run |
 | M5 exit criteria | 1/2/3 | all MET | `M5-REPORT.md` |
 
 Two Ops defects found while executing the pilot were fixed here: the
 `debt set-status` parser was missing `--kind/--target-commit`, and the registry
 write guard rejected Ops linked worktrees by directory name.
 
-## 11. Sign-off
+## 11. T12 final acceptance (offline)
+
+> Status: **offline complete (2026-12-03); not Deployment Ready and not a
+> physical-stop proof.** No M2.2/M2.3/M2.4, Wave C/D or debt closure was
+> authorized by T12.
+
+| Item | Result | Evidence |
+|---|---|---|
+| T12-A | Merged `7f4fcbc`; Studio backend 290 tests; CI 6/6 | `t12-final/T12-FINAL-ACCEPTANCE.md` |
+| T12-B | Merged `e08a132`; re-verified at `89e32ef` with 279 backend + 26 targeted tests; three legacy HTTP entries return 410; mock simulation retained | same |
+| T12-C | Merged `5169fd6`; B4 waiver absent; `waivers: []`; no legacy motion bypass found | same |
+| Residual risks | Physical stop and external legacy operator migration unverified; B7/B8/B10 findings remain open | same |
+
+## 12. Repository inventory
+
+`jcheng-skills` is registered in `configs/engineering.yaml` as L3,
+experimental, role `skill-library` (2026-12-05). This is an inventory entry
+only: no runtime, service or debt-registry change.
+
+## 13. Sign-off
 
 | Role | Name | Date |
 |---|---|---|
-| Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1) |
+| Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1); 2026-12-06 (M2–M5 docs) |
 | Reviewer | pending | — |
 
-## 12. Machine-readable report
+## 14. Machine-readable report
 
 None. Per-run reports, when produced, must validate against
 `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.
