@@ -228,7 +228,7 @@ commit). Final closure is PR #45 pending merge.
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
 | CI-gate tests | `python3 -m pytest -q tests_engineering/test_ci_gate.py` | pass (12 tests: seeded new High, existing pass, partial, budget, escalation/waived, policy, schema, invalid inputs) | test file |
-| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (254 tests at this branch) | local run 2026-12-05 |
+| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (255 tests at this branch) | local run 2026-12-05 |
 | Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | gate output |
 | Repository gate | `bash scripts/check_repo_gate.sh` | pass | gate output |
 | Real enforce | `python3 -m engineering ci-gate ... --enforce` | pass, exit 0, new 0 | run directory |
@@ -239,14 +239,32 @@ commit). Final closure is PR #45 pending merge.
 M4 exit criteria: seeded new Critical/High and partial→unknown **met**;
 budget/CI job **met** (advisory 18s); no schedule **met**. M4 is **not complete** until the Board enables `quality gate (enforce)` as a required check; see `M4.1-ENFORCEMENT.md`.
 
-## 10. Sign-off
+## 10. M5 remediation collaboration pilot (complete)
+
+> Status: **complete (2026-12-05); TD-0009 Resolved with target-commit-bound
+> regression evidence.** No auto-merge, batch PR/issue, hardware or further
+> remediation was performed.
+
+| Gate | Command | Result | Evidence |
+|---|---|---|---|
+| Targeted regression | `python3 -m pytest tests/test_dataset_path_safety.py -q` (learning `9fbd75f`) | 11 passed | `pilot-m5/TD-0009-VERIFICATION.txt` |
+| Learning repository gate | `bash scripts/check_repo_gate.sh` | 326 passed, 8 skipped | same |
+| Debt closure | registry transition Confirmed→…→Resolved | Resolved; kind `regression_test`, target commit `9fbd75f…` | `technical_debt/registry.yaml` |
+| Full engineering suite | `python3 -m pytest -q tests_engineering` | pass (255 tests at this branch) | local run 2026-12-05 |
+| M5 exit criteria | 1/2/3 | all MET | `M5-REPORT.md` |
+
+Two Ops defects found while executing the pilot were fixed here: the
+`debt set-status` parser was missing `--kind/--target-commit`, and the registry
+write guard rejected Ops linked worktrees by directory name.
+
+## 11. Sign-off
 
 | Role | Name | Date |
 |---|---|---|
 | Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1) |
 | Reviewer | pending | — |
 
-## 11. Machine-readable report
+## 12. Machine-readable report
 
 None. Per-run reports, when produced, must validate against
 `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.

@@ -1,0 +1,27 @@
+TD-0009 / LRN-002 revalidation
+repository: JCHENG-Robotics/jcheng-learning
+target_commit: 9fbd75f10ba01fe768f333fcbeeb264a6e32bc7f
+date_utc: 2026-12-05T03:50:03Z
+worktree: detached from origin/main (read-only verification)
+
+== targeted regression: tests/test_dataset_path_safety.py ==
+...........                                                              [100%]
+11 passed in 0.45s
+
+== repository gate ==
+== tests
+........................................................s............... [ 21%]
+........................................................................ [ 43%]
+......ss...........................................................ss... [ 64%]
+..............................................................ss........ [ 86%]
+.............................................                            [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_lerobot_loader_compat.py:10: could not import 'lerobot': No module named 'lerobot'
+SKIPPED [1] tests/test_experience_pipeline.py:92: could not import 'sklearn': No module named 'sklearn'
+SKIPPED [2] tests/test_legacy_k27_import.py:126: could not import 'av': No module named 'av'
+SKIPPED [1] tests/test_m2_formal.py:248: could not import 'lerobot': No module named 'lerobot'
+SKIPPED [1] tests/test_m2_formal.py:295: could not import 'lerobot': No module named 'lerobot'
+SKIPPED [1] tests/test_own_real_import.py:290: could not import 'av': No module named 'av'
+SKIPPED [1] tests/test_own_real_import.py:309: could not import 'av': No module named 'av'
+326 passed, 8 skipped in 11.35s
+Repository gate OK: document set, manifest, no LICENSE, no secrets, no weights, no recordings, links resolve

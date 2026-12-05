@@ -8,6 +8,13 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **M5 pilot complete (2026-12-05)**: TD-0009 / LRN-002 was revalidated on
+  `jcheng-learning` `9fbd75f` (11 path-boundary tests, repo gate 326 passed) and
+  moved Confirmed→Resolved with a `regression_test` closure bound to that
+  commit. No new business-repo code, auto-merge, batch PR/issue or hardware
+  validation. Fixed two Ops defects found during the pilot: missing
+  `--kind/--target-commit` CLI args and the linked-worktree registry guard.
+
 - **M4 CI quality gate (2026-12-05, authorized, in progress)**:
   `engineering ci-gate` evaluates an existing scan against an approved health
   baseline with a policy (block severities, advisory/enforce, budget). A budget

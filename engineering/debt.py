@@ -16,6 +16,7 @@ from .models import (
     DEBT_STATUSES,
     DebtItem,
 )
+from . import workspace
 from .util import EngineeringError, atomic_write_text, now_iso, sha256_text
 
 TRANSITIONS = {
@@ -95,12 +96,15 @@ def assert_registry_write_path(path: Path, allowed_root: Path) -> None:
             f"registry write path {resolved} is outside {root}", exit_code=2
         )
     current = resolved.parent
+    ops_top = workspace.top_level(root)
     while True:
-        if (current / ".git").exists() and current.name != "jcheng-ops":
-            raise EngineeringError(
-                f"registry write path {resolved} is inside another git repository",
-                exit_code=2,
-            )
+        if (current / ".git").exists():
+            top = workspace.top_level(current)
+            if top is None or ops_top is None or top.resolve() != ops_top.resolve():
+                raise EngineeringError(
+                    f"registry write path {resolved} is inside another git repository",
+                    exit_code=2,
+                )
         if current.parent == current:
             break
         current = current.parent
