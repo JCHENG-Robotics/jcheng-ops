@@ -8,6 +8,20 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **T12 final acceptance (2026-12-03)**: T12-A/B/C legacy-motion retirement
+  and B4 waiver removal are offline-complete; the Studio T12-B merge was
+  re-verified at `89e32ef` (279 backend tests, 26 targeted legacy/mock tests)
+  and `.github` main `5169fd6` has `waivers: []`. Physical stop and real-robot
+  behaviour remain unverified; this is not Deployment Ready. Record:
+  `docs/engineering-ops/t12-final/T12-FINAL-ACCEPTANCE.md`.
+- **M5 batch-2 closures (2026-12-05)**: TD-0008 (`jcheng-learning` `9fbd75f`,
+  11 path-boundary tests) and TD-0005 (`jcheng-system` `fcc380d`, 76
+  executor/idempotency tests) were revalidated and Resolved with
+  `regression_test` closures; TD-0003 remains Confirmed pending residual policy
+  review. No business code changed.
+- **Repository inventory includes `jcheng-skills` (2026-12-05)**: registered as
+  L3, experimental, role `skill-library` in `configs/engineering.yaml`. No
+  runtime, service or debt-registry change.
 - **M4 complete (2026-12-05)**: `quality gate (enforce)` is a required status
   check on `main` (with `ops-gate`; other protection unchanged); advisory and
   enforce jobs have run in CI (18–22s/540s). The `eng-weekly-report` schedule
@@ -33,7 +47,9 @@ All notable changes to this project are documented here. Format based on
   produced a `partial` trend series (findings 150→150, debt 11→11; CI/coverage
   unknown); `Resolved` debt now requires a closure kind and a 7–40 hex target
   commit; the manual cycle runbook is in `M3-CYCLE-RUNBOOK.md`. All four M3
-  exit criteria are MET; final closure is PR #45 pending merge.
+  exit criteria are MET; M3 is complete on `main` (`0feb537`, 2026-12-04;
+  242 tests at completion). No deletion, write remediation or schedule was
+  enabled.
 
 - **M3 increment (2026-12-04, authorized, in progress)**: `engineering trends`
   appends existing health snapshots to an owned index and requires three

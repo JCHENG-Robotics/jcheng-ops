@@ -9,9 +9,10 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 上的 ArmPi Debug Studio。平台已于 2026-11-28 **冻结**（ADR-0007）；这些探针保留为
 参考部署，不再安装到新主机。
 
-> 状态：**Runtime Ops 已部署（遗留参考）；Engineering Ops M1.2 已实现（150 项离线
-> 测试），并加入只读的 Release Governance Phase F，治理试点 01 已完成，等待独立
-> 复审** — v0.1.0 + Engineering Ops M1（未发布，2026-12-03）。机器人侧的四层防护（15 s
+> 状态：**Runtime Ops 已部署（遗留参考）；Engineering Ops M1.2–M5 已完成，267 项
+> 离线测试（258 项 engineering + 9 项 runtime），并加入只读的 Release
+> Governance Phase F 与治理试点 01；M1.2 独立复审已执行** — v0.1.0 +
+> Engineering Ops M1–M5（未发布，2026-12-06）。机器人侧的四层防护（15 s
 > 硬件看门狗、30 s 健康巡检、重启策略、OOM 保护）已安装并逐项验证；笔记本侧
 > Studio 看护已安装并跑通“重启/拒绝重启”两条分支。只读网关的相机 stale 重启与
 > `/dev/rrc` 等待于 2026-11-27 加入，仅有离线/静态测试，尚未在机器人上观察到。
@@ -23,7 +24,8 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 > **看门狗尚未在真实卡死中自动触发过**——装机当天没有复现事故，所以这里是
 > “按设计可用”，不是“已经救过一次场”。
 > **Engineering Ops M1.2** 在 `engineering/` 下新增主机侧、只读的发现、审计、技术债
-> 与报告能力；不安装到机器人，尚未完成独立复审，也不整改任何仓库。
+> 与报告能力；不安装到机器人，也不整改任何仓库。独立复审已执行，其 BLOCKING
+> 输出边界缺陷已在 PR #39（`f8cf572`）修复，门禁已关闭。
 > 治理试点 01（2026-12-02）冻结了五个仓库的远端基线，分诊 107 条 Finding 与
 > 11 项历史债务（8 项 `Currently Confirmed`、3 项 `Needs Revalidation`），
 > 分诊 174 个 linked worktree 且未删除任何一项，并在 main 上**离线验收**
@@ -34,12 +36,22 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 > 验证、依赖图、规划器、dry-run 整改交接与绑定 head 的验证。它在 Jazzy/VMR 变更
 > 集中发现了 Git 自动合并不会报出的生态锁回退，并把 2026-12-03 事件固化为离线
 > 回归夹具。不修改任何目标仓库；dispatch 仅 dry-run。IG-01 已合并到 main。
-> M1.2 gate 已关闭（`f8cf572`）。M2 已在 main 上**完成**（`6000b75`）。M3 已在
-> main 上**完成**（`0feb537`）：三个手动观测周期、dry-run 清理、强制关闭证据，
-> 四项退出标准均满足。**M4 已授权**：advisory CI gate 与策略已实现，advisory job
-> 已在 CI 运行（18 秒/540 秒）；M4.1 required-check 属 Board 决定。M5 作为单债务试点已**完成**：TD-0009 在 `jcheng-learning` `9fbd75f` 上复验
-> 并以目标 commit 证据关闭；未自动合并或批量整改。M2.2+ 进一步整改未授权。
-> 详见 `docs/engineering-ops/M5-REPORT.md`。
+> M1.2 gate 已关闭（`f8cf572`）。M2 已在 main 上**完成**（`6000b75`，
+> 2026-12-04）：依赖图/SCC、契约矩阵、无自动修改、绑定 commit 的架构分诊，
+> 四项退出标准均满足。M3 已在 main 上**完成**（`0feb537`，2026-12-04）：三个
+> 手动观测周期、dry-run 清理、强制关闭证据，四项退出标准均满足。**M4 已完成**
+> （2026-12-05）：advisory 与 enforce CI gate 已在 CI 运行（18–22 秒/540 秒），
+> `quality gate (enforce)` 为 required check，`eng-weekly-report` 每周一
+> 03:00 UTC 运行；未自动合并、未改 merge queue。M5 已**完成**（2026-12-05）：
+> TD-0009、TD-0005、TD-0008 均在目标 commit 上复验并以 `regression_test`
+> 证据关闭；TD-0003 仍为 Confirmed；未自动合并、未批量创建 PR/issue、未做
+> 硬件验证。M2.2+ 进一步整改未授权。详见
+> `docs/engineering-ops/M5-REPORT.md`。
+> **T12 最终验收**已于 2026-12-03 以离线方式记录：T12-A/B/C 遗留运动退役与
+> B4 豁免移除完成；物理停止仍未验证，不等于 Deployment Ready。
+> **jcheng-skills** 已登记为 L3、experimental、角色 `skill-library`（仅清单项，
+> 不改运行时或债务）。Release governance、trends、cleanup、priority 仍为
+> 只读/dry-run；唯一的生产强制项是 CI quality gate。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 本仓库**不发送任何运动命令**，不拥有相机/串口/总线设备，也不替代急停。
@@ -178,7 +190,7 @@ bash scripts/check_engineering_gate.sh
 capability.yaml  组织准入清单：layer ops、无硬件访问、motion_authority: none
 robot/    机器人侧：健康巡检（Python，仅标准库）、service/timer、安装器
 studio/   笔记本侧：Studio 后端看护、systemd user 单元、安装器
-engineering/  主机侧、只读的 Engineering Ops（发现、审计、技术债、报告）
+engineering/  主机侧 Engineering Ops（发现、审计、技术债、依赖、趋势、CI 门禁、release、报告）
 configs/  engineering.yaml（注册表、目标模式、分析器配置）
 schemas/  仓库内 Finding/Debt/Inventory/Scan/Health/Gate Schema
 docs/     事故记录、架构、运维手册、验证记录、engineering-ops
@@ -196,7 +208,7 @@ scripts/  仓库门禁（Runtime Ops 与 Engineering Ops 各一套）
 - [`evidence/20261124/`](evidence/20261124/README.md) — journal 摘录与命令输出
 - [`ACCEPTANCE.md`](ACCEPTANCE.md) — 验收结论与未验证项
 
-## 8. Engineering Ops（M1.2）
+## 8. Engineering Ops（M1.2–M5）
 
 Engineering Ops 是本仓库的第二条能力主线。Runtime Ops（`robot/`、`studio/`）
 不变。Engineering Ops 只在主机侧运行：发现生态资产、执行只读静态分析、标准化
@@ -216,6 +228,29 @@ python3 -m engineering health --scan ~/.local/state/jcheng/engineering/<scan>/sc
 不完整会报告 `partial`/`Unknown`，绝不当作通过。M1.2 状态与限制见
 [`docs/engineering-ops/M0-DECISIONS.md`](docs/engineering-ops/M0-DECISIONS.md) 与
 [`docs/engineering-ops/METRICS.md`](docs/engineering-ops/METRICS.md)。
+
+- **M2（依赖与契约治理，完成）。** `engineering dependencies` 从 ROS
+  `package.xml`、运行时 Python 导入与 `capability.yaml` 范围构建跨仓库图
+  （真实运行 16 仓库、26 边、0 环），标记 vendor 边并清点外部包；
+  `engineering contract-matrix` 将清单/锁偏差分类为 `confirmed` 或
+  `baseline_stale`，报告锁外仓库与 IDL/schema 影响。架构分诊已绑定 commit：
+  `.github#59` 后为 22 confirmed / 1 false positive / 4 needs review
+  （FP 4.35%）。
+- **M3（债务生命周期、趋势、清理与优先级，完成）。** `engineering trends`
+  追加可比的健康快照并要求三个周期；`cleanup --dry-run` 列出重复/废弃/调试/
+  坏链候选并做影响检查，排除 frozen/research 仓库；`priority` 为只读加权排序。
+  `Resolved` 债务必须带关闭类型与 7–40 位十六进制目标 commit。三个手动周期
+  产出 `partial` 序列（findings 150→150、debt 11→11；CI/覆盖率为
+  `unknown`）。未删除任何文件。
+- **M4（CI 质量门禁，完成）。** `engineering ci-gate` 用策略评估已有扫描；
+  超预算降级为 `unknown`/exit 3。`quality gate (enforce)` 与 `ops-gate` 同为
+  required check；advisory job 上传 artifact。`eng-weekly-report` 每周一
+  03:00 UTC 运行，只写只读 artifact；不执行扫描、不改 merge queue、不自动合并。
+- **M5（整改协作试点，完成）。** TD-0009、TD-0008（`jcheng-learning`
+  `9fbd75f`）与 TD-0005（`jcheng-system` `fcc380d`）已复验并以目标 commit
+  的 `regression_test` 证据关闭。未新增业务仓库代码、未自动合并、未批量
+  创建 PR/issue、未做硬件验证。见
+  [`docs/engineering-ops/M5-REPORT.md`](docs/engineering-ops/M5-REPORT.md)。
 
 ## 9. 许可
 
