@@ -1,0 +1,40 @@
+name: quality-gate-advisory
+
+# Advisory only: this job is not a required check and never changes branch
+# protection or the merge queue. M4.1 enforcement is a Board action.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  advisory-gate:
+    name: advisory quality gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Ops dependencies
+        run: python -m pip install --upgrade pip PyYAML pytest flake8 jsonschema
+      - name: Fetch base branch
+        run: git fetch origin "${{ github.base_ref }}"
+      - name: Run advisory gate
+        run: |
+          bash scripts/run_advisory_gate.sh \
+            --baseline-ref "origin/${{ github.base_ref }}" \
+            --repo-name jcheng-ops \
+            --out-dir "$RUNNER_TEMP/advisory-gate" \
+            --budget-seconds 540
+      - name: Upload advisory result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-gate-advisory
+          path: ${{ runner.temp }}/advisory-gate
+          if-no-files-found: warn

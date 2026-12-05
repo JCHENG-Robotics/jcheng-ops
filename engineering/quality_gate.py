@@ -11,7 +11,6 @@ import math
 from pathlib import Path
 from typing import Any
 
-from .config import EngineeringConfig
 from .gate import baseline_from_snapshot, evaluate as evaluate_gate
 from .models import SEVERITIES, GateResult
 from .util import EngineeringError
