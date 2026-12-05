@@ -1,10 +1,11 @@
 name: quality-gate-advisory
 
-# Two non-required jobs: advisory always records; enforce returns the gate exit
-# code so the Board can add "quality gate (enforce)" as a required check later.
-# Neither job changes branch protection or the merge queue by itself.
+# Advisory always records; enforce returns the gate exit code. Both must run on
+# `merge_group` as well as `pull_request`, otherwise the required enforce check
+# never reports for queued PRs and the merge queue stalls at AWAITING_CHECKS.
 on:
   pull_request:
+  merge_group:
 
 permissions:
   contents: read
