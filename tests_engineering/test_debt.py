@@ -327,3 +327,20 @@ def test_resolved_requires_kind_and_target_commit(config):
                 closed_evidence=evidence,
                 allowed_root=config.registry_write_root,
             )
+
+
+def test_registry_write_allows_an_ops_worktree(tmp_path: Path, config):
+    import subprocess
+
+    from engineering.debt import assert_registry_write_path
+
+    repo = tmp_path / "ops-worktree"
+    (repo / "engineering/technical_debt").mkdir(parents=True)
+    subprocess.run(["git", "-C", str(repo), "init", "-b", "main"], check=True, capture_output=True)
+    subprocess.run(["git", "-C", str(repo), "config", "user.email", "x@e"], check=True, capture_output=True)
+    subprocess.run(["git", "-C", str(repo), "config", "user.name", "x"], check=True, capture_output=True)
+    (repo / "README.md").write_text("x\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(repo), "add", "."], check=True, capture_output=True)
+    subprocess.run(["git", "-C", str(repo), "commit", "-m", "init"], check=True, capture_output=True)
+    registry = repo / "engineering/technical_debt/registry.yaml"
+    assert_registry_write_path(registry, repo / "engineering/technical_debt")
