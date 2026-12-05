@@ -154,3 +154,22 @@ def test_ci_gate_result_validates_against_schema(repo_factory, tmp_path: Path) -
         ).read_text()
     )
     jsonschema.Draft202012Validator(schema).validate(report)
+
+
+def test_negative_elapsed_is_rejected(repo_factory, tmp_path: Path) -> None:
+    _repo(repo_factory, tmp_path)
+    config = _config_file(tmp_path)
+    scan = _scan(tmp_path, config, "scan")
+    health = _health(tmp_path, config, scan, "health")
+    assert _ci(tmp_path, config, scan, health, "ci", "--enforce", "--elapsed-seconds", "-1") == 2
+
+
+def test_missing_baseline_block_is_a_usage_error(repo_factory, tmp_path: Path) -> None:
+    _repo(repo_factory, tmp_path)
+    config = _config_file(tmp_path)
+    scan = _scan(tmp_path, config, "scan")
+    health = _health(tmp_path, config, scan, "health")
+    payload = json.loads(health.read_text())
+    payload.pop("baseline")
+    health.write_text(json.dumps(payload), encoding="utf-8")
+    assert _ci(tmp_path, config, scan, health, "ci", "--enforce") == 2

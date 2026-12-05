@@ -23,7 +23,7 @@ DEFAULT_POLICY: dict[str, Any] = {
 }
 
 
-def load_policy(path: Path | None, *, config: EngineeringConfig | None = None) -> dict[str, Any]:
+def load_policy(path: Path | None) -> dict[str, Any]:
     policy = dict(DEFAULT_POLICY)
     if path is None:
         return policy
@@ -82,7 +82,12 @@ def evaluate_pr_gate(
     elapsed_seconds: float | None = None,
     expired_waivers: list[str] | None = None,
 ) -> dict[str, Any]:
-    baseline = baseline_from_snapshot(baseline_snapshot)
+    if elapsed_seconds is not None and elapsed_seconds < 0:
+        raise EngineeringError("elapsed_seconds must not be negative", exit_code=2)
+    try:
+        baseline = baseline_from_snapshot(baseline_snapshot)
+    except ValueError as exc:
+        raise EngineeringError(f"invalid baseline snapshot: {exc}", exit_code=2) from exc
     baseline_ref = str((baseline_snapshot.get("baseline") or {}).get("target_ref") or "baseline")
     budget = float(policy["budget_seconds"])
     degraded = False
