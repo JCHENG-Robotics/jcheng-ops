@@ -1,9 +1,8 @@
 # M3 — debt lifecycle, trends, cleanup and priority
 
-> Status: **AUTHORIZED by the Owner (2026-12-04); implementation merged
-> (`6b28884`). All four exit criteria are MET after three manual observation
-> cycles; the final acceptance/closure-enforcement record is PR #45, pending
-> merge. M3 is complete only after that merge and a `main` re-check.**
+> Status: **M3 COMPLETE on `main` (`0feb537`, 2026-12-04).** Implementation
+> merged (`6b28884`), runbook merged (`82ef2a3`); all four exit criteria are
+> MET; `main` re-check: 242 tests, both gates pass.**
 
 ## 1. Delivered (all read-only / dry-run)
 
@@ -53,8 +52,8 @@ Priority:
 | 4 | Debt closure requires target-commit scan or regression evidence | **MET** | `set_status Resolved` now requires kind ∈ reproduction/target_commit_scan/regression_test/independent_review and a 7–40 hex `target_commit` |
 
 Criterion 1 cycles are collected manually with
-[M3-CYCLE-RUNBOOK](M3-CYCLE-RUNBOOK.md) (no schedule). Three observations now
-exist; M3 is complete after this closure PR merges and `main` is re-checked.
+[M3-CYCLE-RUNBOOK](M3-CYCLE-RUNBOOK.md) (no schedule). Three observations
+exist; M3 is complete on `main` (`0feb537`, 242 tests, both gates).
 
 ## 4. Limits
 
