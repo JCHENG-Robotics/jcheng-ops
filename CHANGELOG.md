@@ -8,6 +8,11 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- **M4 complete (2026-12-05)**: `quality gate (enforce)` is a required status
+  check on `main` (with `ops-gate`; other protection unchanged); advisory and
+  enforce jobs have run in CI (18–22s/540s). The `eng-weekly-report` schedule
+  (Monday 03:00 UTC, read-only artifact) is enabled. No auto-merge, write
+  remediation or merge-queue configuration change.
 - **M5 pilot complete (2026-12-05)**: TD-0009 / LRN-002 was revalidated on
   `jcheng-learning` `9fbd75f` (11 path-boundary tests, repo gate 326 passed) and
   moved Confirmed→Resolved with a `regression_test` closure bound to that

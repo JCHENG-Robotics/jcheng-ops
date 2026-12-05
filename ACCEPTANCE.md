@@ -234,10 +234,14 @@ commit). Final closure is PR #45 pending merge.
 | Real enforce | `python3 -m engineering ci-gate ... --enforce` | pass, exit 0, new 0 | run directory |
 | Real budget degrade | `... --advisory --elapsed-seconds 600` | degraded, result unknown, gate exit 3, process exit 0 | run directory |
 | Advisory CI job | `quality-gate-advisory` on PR #48 | success in **18s** (budget 540s); artifact uploaded; not a required check | GitHub Actions run |
-| Enforce job prepared | `quality gate (enforce)` | runs `--mode enforce`; **not** a required check; local pass 7s | workflow; `M4.1-ENFORCEMENT.md` |
+| Enforce job enabled | `quality gate (enforce)` | **required check on `main`** (with `ops-gate`); other protection unchanged; CI green 18–22s | `M4.1-ENFORCEMENT.md` |
+| Weekly report schedule | `eng-weekly-report` | Monday 03:00 UTC + manual dispatch; read-only artifact | workflow |
 
 M4 exit criteria: seeded new Critical/High and partial→unknown **met**;
-budget/CI job **met** (advisory 18s); no schedule **met**. M4 is **not complete** until the Board enables `quality gate (enforce)` as a required check; see `M4.1-ENFORCEMENT.md`.
+budget/CI job **met** (advisory 18s); schedule **authorized in writing** and
+implemented in this PR. M4 is **complete on `main` after this PR merges and is re-checked**:
+`quality gate (enforce)` is required, the weekly report is scheduled, and no
+merge-queue/auto-merge/write-remediation change is included.
 
 ## 10. M5 remediation collaboration pilot (complete)
 
