@@ -142,6 +142,33 @@ All notable changes to this project are documented here. Format based on
   legacy path is still used by mock task/pose features (32 failing tests); no
   T12 production PR exists. Evidence:
   `docs/engineering-ops/pilot01/transition/`, `transition-02/`.
+- **Agent Activity Registry (2026-12-07)**: a host-side, file-based record of
+  agent work under `engineering/activity/` with the `jcheng-ops activity` CLI:
+  - separate Task / Run / Evidence objects and separate execution, delivery and
+    verification status axes; `completed`, `pushed` and `verified` are never
+    inferred from one another;
+  - one immutable JSON event per operation, exclusive atomic creation,
+    idempotent re-writes, hard conflicts on differing content, local quarantine
+    for corrupt records and an explicit "uncertain order" for cross-machine runs;
+  - local state under `~/.local/state/jcheng/agent-activity/` (events,
+    heartbeats, quarantine, redaction diagnostics) kept out of Git;
+  - bounded, read-only observation of configured repositories and linked
+    worktrees (`git` plus optional `ls-remote`/`gh pr list`), with
+    `unavailable`/`stale`/`unknown` instead of guessing;
+  - whitelist-only shared export into `activity/agents/` with credential,
+    private-key, absolute-path, environment-dump and signed-URL blocking, plus
+    a derived, regenerable `index.json`;
+  - Chinese daily report (Markdown + JSON) by Shanghai day window, deduplicated
+    by task, with a separate "synced history" bucket, fixture exclusion,
+    evidence gaps, coverage, staleness and traceability;
+  - `activity wrap` for Codex/Zcode/Antigravity commands: local heartbeat, real
+    exit code, signal forwarding, no stdout capture, no recorded argv;
+  - five agent-activity JSON Schemas, 36 new offline tests and
+    usage/integration docs in `docs/AGENT_ACTIVITY.md` and
+    `docs/agent-activity/`;
+  - this feature's own delivery is registered in `activity/agents/events/` and
+    reported in `reports/agents/`; the Codex and Antigravity adapters are
+    provided but their real sessions are not yet validated.
 - **Engineering Ops M1 (2026-12-02)**: a host-side, read-only evidence plane
   under `engineering/` with a unified `jcheng-ops engineering` CLI:
   - four explicit audit baselines (`remote-default`, `cached-default`,

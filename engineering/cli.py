@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
+from .activity import cli as activity_cli
 from .analyzers.architecture import ArchitectureAnalyzer
 from .analyzers.contracts import ContractsAnalyzer
 from .audit import create_manifest, prepare_targets, read_scan, run_audit, write_manifest
@@ -1272,6 +1273,11 @@ def build_parser() -> argparse.ArgumentParser:
     integration_compare.add_argument("--right", required=True, help="later integration run JSON")
     integration_compare.add_argument("--json", action="store_true")
     integration_compare.set_defaults(func=cmd_integration_compare)
+    activity_parser = sub.add_parser(
+        "activity", help="record, observe and report agent work"
+    )
+    activity_cli.add_parser(activity_parser)
+    activity_parser.set_defaults(func=activity_cli.dispatch)
 
     return parser
 

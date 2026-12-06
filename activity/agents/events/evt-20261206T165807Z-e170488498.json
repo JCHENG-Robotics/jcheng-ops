@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "本地任务可登记且多 Agent 并发不覆盖",
+        "未推送工作可脱敏共享，Git/PR 状态可核实或标记未知",
+        "日报可重建、不重复计数、敏感数据默认不进 Git"
+      ],
+      "created_at": "2026-12-06T16:58:07+00:00",
+      "objective": "让 Codex/Zcode/Antigravity/人工的任务、代码、实验、测试与交付状态可被统一追踪，且不把 Agent 自报完成当作验收",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261206T165807Z-98dacf",
+      "title": "统一 Agent 工作记录能力（Agent Activity Registry）"
+    }
+  },
+  "digest": "sha256:afed0680430cf0a6451b1472316a4c2105fbdb545651f1790765df6bcd9318d2",
+  "event_id": "evt-20261206T165807Z-e170488498",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T16:58:07+00:00",
+  "recorded_at": "2026-12-06T16:58:07+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261206T165807Z-98dacf"
+}
