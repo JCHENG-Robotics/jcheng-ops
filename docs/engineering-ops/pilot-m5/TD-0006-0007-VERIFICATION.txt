@@ -1,0 +1,9 @@
+TD-0006/TD-0007 revalidation
+repository: JCHENG-Robotics/jcheng-studio
+target_commit: 3adc9d5 (origin/main)
+date_utc: 2026-12-06T08:49:02Z
+worktree: detached from origin/main; offline, no live device access
+
+== device switch safety (fail-closed + serialization + websocket generation) ==
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 1 warning in 4.16s
