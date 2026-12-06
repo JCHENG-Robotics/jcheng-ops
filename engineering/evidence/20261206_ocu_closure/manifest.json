@@ -88,7 +88,7 @@
         "sha256": "sha256:20951e1c16e6f484b607c82150c989adcc13811fb2fefe175721b025bfd7649b"
       },
       "branch": "ocu/closure-governance-20261206",
-      "commit_sha": "af71a6d",
+      "commit_sha": "8a2aac4",
       "evidence_id": "EV-SD-001",
       "evidence_level": "L0",
       "integration_state": "LOCAL_DEVELOPMENT",

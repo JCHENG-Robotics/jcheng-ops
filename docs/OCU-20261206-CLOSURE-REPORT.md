@@ -60,11 +60,11 @@ RSH safety artifacts. No parallel benchmark or dataset framework was created.
 
 | Repository | Base SHA | Head SHA | Branch | CI (local) | Review | Merge |
 |---|---|---|---|---|---|---|
-| jcheng-simulation | `91f8d5b` | `2e5c523` | `ocu/closure-l2-20261206` | 112 passed, 2 skipped | pending | open |
-| jcheng-learning | `3344d3a` | `0361f86` | `ocu/closure-l3-20261206` | 396 passed, 10 skipped | pending | open |
-| jcheng-benchmark | `a7a7a2e` | `7c49ff9` | `ocu/closure-evidence-20261206` | 80 passed | pending | open |
-| jcheng-ops | `af71a6d` | `8a2aac4` | `ocu/closure-governance-20261206` | 273 passed | pending | open |
-| jcheng-research | `030399f` | see PR | `ocu/closure-evidence-20261206` | docs | pending | open |
+| jcheng-simulation | `91f8d5b` | `cb5953c` | `ocu/closure-l2-20261206` | 112 passed, 2 skipped | pending | open |
+| jcheng-learning | `3344d3a` | `60a1d65` | `ocu/closure-l3-20261206` | 396 passed, 10 skipped | pending | open |
+| jcheng-benchmark | `a7a7a2e` | `ca55e69` | `ocu/closure-evidence-20261206` | 80 passed | pending | open |
+| jcheng-ops | `af71a6d` | `770102c` | `ocu/closure-governance-20261206` | 273 passed | pending | open |
+| jcheng-research | `030399f` | `55f3a49` | `ocu/closure-evidence-20261206` | docs | pending | open |
 | jcheng-studio | `3adc9d5` | unchanged | — | BLOCKED (deps missing) | — | not started |
 | jcheng-system / applications / interfaces | — | RSH PR heads | — | RSH CI green | `REVIEW_REQUIRED` | blocked |
 
