@@ -1,9 +1,10 @@
 # M4 authorization — CI and quality gates
 
-> Status: **AUTHORIZED by the Owner on 2026-12-05 for M4.0 (advisory) and
-> M4.1 code/policy readiness. Implemented on a branch; CI wiring, measured
-> budget and required-check enforcement remain pending/Board; M4.2 schedules
-> are not authorized.**
+> Status: **M4.0/M4.1 implemented, with `quality gate (enforce)` enabled on
+> `main`; M4.2 weekly report separately authorized and merged.** This document
+> preserves the original 2026-12-05 authorization (advisory + enforce
+> readiness). The required check and the schedule were authorized afterward by
+> the Owner and are recorded in `M4.1-ENFORCEMENT.md` and `M4-REPORT.md`.**
 
 ## 1. Authorization
 
