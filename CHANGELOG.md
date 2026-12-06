@@ -6,6 +6,12 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- OCU Closure governance (2026-12-06): Safety Debt Register SD-001..SD-013 with
+  `scripts/check_safety_debt.py` (hardware-verified debt can never close),
+  `scripts/evidence_governance.py` (checksums, evidence-level/source-class,
+  no approval without a reviewer), program closure tracking and the closure
+  report. No GitHub write operations.
+
 ### Added
 
 - **T12 final acceptance (2026-12-03)**: T12-A/B/C legacy-motion retirement
