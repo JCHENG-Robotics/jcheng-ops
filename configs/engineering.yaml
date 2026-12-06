@@ -133,3 +133,35 @@ audit_dir: "~/JCHENG-AUDIT/2026-11-30"
 reports_dir: "~/.local/state/jcheng/engineering"
 debt_registry: "engineering/technical_debt/registry.yaml"
 registry_write_root: "engineering/technical_debt"
+
+# Agent Activity Registry (see docs/agent-activity/).
+# scan_repositories is the complete read scope. A repository not listed here is
+# recorded as "declared"/unknown and is never inspected on disk.
+agent_activity:
+  local_root: "~/.local/state/jcheng/agent-activity"
+  shared_root: "activity/agents"
+  workspace_alias: jcheng-workspace
+  machine_alias: operator-laptop
+  scan_repositories:
+    - jcheng-ops
+    - jcheng-system
+    - jcheng-interfaces
+    - jcheng-perception
+    - jcheng-mobile
+    - jcheng-learning
+    - jcheng-teleop
+    - jcheng-devices
+    - jcheng-scenarios
+    - jcheng-simulation
+    - jcheng-benchmark
+    - jcheng-studio
+    - jcheng-applications
+    - jcheng-research
+  github_owner: JCHENG-Robotics
+  github_token_file: "~/.config/jcheng/github-token"
+  default_branch: main
+  heartbeat_stale_seconds: 900
+  heartbeat_interval_seconds: 15
+  remote_stale_seconds: 3600
+  display_timezone: Asia/Shanghai
+  max_repositories_per_observe: 20

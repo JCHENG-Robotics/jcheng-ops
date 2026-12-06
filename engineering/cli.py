@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
+from .activity import cli as activity_cli
 from .analyzers.architecture import ArchitectureAnalyzer
 from .analyzers.contracts import ContractsAnalyzer
 from .audit import create_manifest, prepare_targets, read_scan, run_audit, write_manifest
@@ -534,6 +535,12 @@ def build_parser() -> argparse.ArgumentParser:
     add_common(report_parser)
     report_parser.add_argument("--snapshot", required=True)
     report_parser.set_defaults(func=cmd_report)
+
+    activity_parser = sub.add_parser(
+        "activity", help="record, observe and report agent work"
+    )
+    activity_cli.add_parser(activity_parser)
+    activity_parser.set_defaults(func=activity_cli.dispatch)
 
     return parser
 

@@ -37,6 +37,25 @@ DEFAULT_PILOTS = (
     "jcheng-system",
     "jcheng-interfaces",
 )
+DEFAULT_ACTIVITY_REPOSITORIES = (
+    "jcheng-ops",
+    "jcheng-system",
+    "jcheng-interfaces",
+    "jcheng-perception",
+    "jcheng-mobile",
+    "jcheng-learning",
+    "jcheng-teleop",
+    "jcheng-devices",
+    "jcheng-scenarios",
+    "jcheng-simulation",
+    "jcheng-benchmark",
+    "jcheng-studio",
+    "jcheng-applications",
+    "jcheng-research",
+)
+DEFAULT_ACTIVITY_STATE = Path(
+    os.environ.get("JCHENG_AGENT_ACTIVITY_STATE", "~/.local/state/jcheng/agent-activity")
+).expanduser()
 
 
 @dataclass
@@ -96,6 +115,30 @@ class BudgetConfig:
 
 
 @dataclass
+class AgentActivityConfig:
+    """Recording and verification policy for the Agent Activity Registry.
+
+    ``scan_repositories`` is the complete read scope. A repository not listed
+    here is recorded as ``declared``/unknown and is never read from disk.
+    """
+
+    local_root: Path = DEFAULT_ACTIVITY_STATE
+    shared_root: Path = OPS_ROOT / "activity" / "agents"
+    workspace_alias: str = "jcheng-workspace"
+    machine_alias: str = "operator-laptop"
+    scan_repositories: tuple[str, ...] = DEFAULT_ACTIVITY_REPOSITORIES
+    repository_paths: dict[str, str] = field(default_factory=dict)
+    github_owner: str = "JCHENG-Robotics"
+    github_token_file: Path = Path("~/.config/jcheng/github-token").expanduser()
+    default_branch: str = "main"
+    heartbeat_stale_seconds: int = 900
+    heartbeat_interval_seconds: int = 15
+    remote_stale_seconds: int = 3600
+    display_timezone: str = "Asia/Shanghai"
+    max_repositories_per_observe: int = 20
+
+
+@dataclass
 class EngineeringConfig:
     schema_version: int
     workspace: WorkspaceConfig
@@ -109,6 +152,7 @@ class EngineeringConfig:
     debt_registry: Path = OPS_ROOT / "engineering" / "technical_debt" / "registry.yaml"
     registry_write_root: Path = OPS_ROOT / "engineering" / "technical_debt"
     repro_trust: Path = OPS_ROOT / "configs" / "repro_trust.yaml"
+    activity: AgentActivityConfig = field(default_factory=AgentActivityConfig)
 
     def registry_entry(self, repo: str) -> RegistryEntry:
         return self.registry.get(
@@ -283,6 +327,39 @@ def load_config(
         ops_root,
     )
 
+    activity_data = data.get("agent_activity") or {}
+    activity = AgentActivityConfig(
+        local_root=_path(
+            activity_data.get("local_root", str(DEFAULT_ACTIVITY_STATE)),
+            ops_root,
+        ),
+        shared_root=_path(activity_data.get("shared_root", "activity/agents"), ops_root),
+        workspace_alias=str(activity_data.get("workspace_alias", "jcheng-workspace")),
+        machine_alias=str(activity_data.get("machine_alias", "operator-laptop")),
+        scan_repositories=_as_tuple(
+            activity_data.get("scan_repositories"), DEFAULT_ACTIVITY_REPOSITORIES
+        ),
+        repository_paths={
+            str(name): str(relative)
+            for name, relative in (activity_data.get("repository_paths") or {}).items()
+        },
+        github_owner=str(activity_data.get("github_owner", "JCHENG-Robotics")),
+        github_token_file=_path(
+            activity_data.get("github_token_file", "~/.config/jcheng/github-token"),
+            ops_root,
+        ),
+        default_branch=str(activity_data.get("default_branch", "main")),
+        heartbeat_stale_seconds=int(activity_data.get("heartbeat_stale_seconds", 900)),
+        heartbeat_interval_seconds=int(activity_data.get("heartbeat_interval_seconds", 15)),
+        remote_stale_seconds=int(activity_data.get("remote_stale_seconds", 3600)),
+        display_timezone=str(activity_data.get("display_timezone", "Asia/Shanghai")),
+        max_repositories_per_observe=int(
+            activity_data.get("max_repositories_per_observe", 20)
+        ),
+    )
+    if not activity.workspace_alias or not activity.machine_alias:
+        raise EngineeringError("agent_activity aliases must be non-empty", exit_code=2)
+
     return EngineeringConfig(
         schema_version=schema_version,
         workspace=workspace,
@@ -296,4 +373,5 @@ def load_config(
         debt_registry=debt_registry,
         registry_write_root=registry_write_root,
         repro_trust=repro_trust,
+        activity=activity,
     )

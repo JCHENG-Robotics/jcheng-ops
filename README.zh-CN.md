@@ -23,6 +23,10 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 > “按设计可用”，不是“已经救过一次场”。
 > **Engineering Ops M1.2** 在 `engineering/` 下新增主机侧、只读的发现、审计、技术债
 > 与报告能力；不安装到机器人，尚未完成独立 QA，也不整改任何仓库。
+> **Agent Activity Registry（2026-12-07）** 在 `engineering/activity/` 下新增基于
+> 文件的任务/Run/证据记录：本地追加式事件、`activity/agents/` 脱敏共享视图与中文
+> 日报。仅主机侧、无常驻进程；已用于本次交付自身的登记，Codex/Antigravity 真实会话
+> 尚未验证。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 本仓库**不发送任何运动命令**，不拥有相机/串口/总线设备，也不替代急停。
@@ -162,9 +166,12 @@ capability.yaml  组织准入清单：layer ops、无硬件访问、motion_autho
 robot/    机器人侧：健康巡检（Python，仅标准库）、service/timer、安装器
 studio/   笔记本侧：Studio 后端看护、systemd user 单元、安装器
 engineering/  主机侧、只读的 Engineering Ops（发现、审计、技术债、报告）
-configs/  engineering.yaml（注册表、目标模式、分析器配置）
-schemas/  仓库内 Finding/Debt/Inventory/Scan/Health/Gate Schema
-docs/     事故记录、架构、运维手册、验证记录、engineering-ops
+  activity/   Agent Activity Registry（记录、采集、脱敏、日报）
+activity/agents/  脱敏共享事件与可重建索引
+reports/agents/   自动生成的中文日报（Markdown + JSON）
+configs/  engineering.yaml（注册表、目标模式、分析器配置、活动采集范围）
+schemas/  仓库内 Finding/Debt/Inventory/Scan/Health/Gate 与 agent-activity Schema
+docs/     事故记录、架构、运维手册、验证记录、engineering-ops、agent-activity
 evidence/ 事故当时的 journal 摘录与验证输出（已脱敏）
 tests/    巡检决策逻辑的单元测试（不接触机器人）
 tests_engineering/  Engineering Ops 的离线测试（不写目标仓库）
@@ -200,7 +207,30 @@ python3 -m engineering health --scan ~/.local/state/jcheng/engineering/<scan>/sc
 [`docs/engineering-ops/M0-DECISIONS.md`](docs/engineering-ops/M0-DECISIONS.md) 与
 [`docs/engineering-ops/METRICS.md`](docs/engineering-ops/METRICS.md)。
 
-## 9. 许可
+## 9. Agent 工作记录（Agent Activity Registry）
+
+第三条主线，用纯文件记录每个 Agent 在做什么、成果在哪里、是否真正验证过，且不把
+Agent 自报完成当作验收。仅在主机侧运行：无守护进程、数据库、调度器，也不新建仓库。
+执行状态、交付状态、验证状态分开表达；心跳过期不是失败，远端查不到也不是“未推送”。
+
+```bash
+cd ~/jcheng/jcheng-ops
+python3 -m engineering activity task create --title "..." --objective "..." --acceptance "..."
+python3 -m engineering activity run start --task TASK-... --agent zcode --repository jcheng-ops --online
+python3 -m engineering activity status
+python3 -m engineering activity report --date 2026-12-07
+python3 -m engineering activity export     # 脱敏写入 activity/agents/，不自动提交
+python3 -m engineering activity publish --message "chore(activity): share records" --push
+```
+
+本地事件在 `~/.local/state/jcheng/agent-activity/`；脱敏共享视图与可重建索引在
+`activity/agents/`；日报在 `reports/agents/`。本次实现任务已用 Zcode 身份真实登记；
+Codex 与 Antigravity 的规则片段和 `wrap` 包装器已提供，但尚未完成真实会话验证。
+详见 [`docs/agent-activity/USAGE.zh-CN.md`](docs/agent-activity/USAGE.zh-CN.md)、
+[`docs/AGENT_ACTIVITY.md`](docs/AGENT_ACTIVITY.md) 与
+[`docs/agent-activity/INTEGRATION.md`](docs/agent-activity/INTEGRATION.md)。
+
+## 10. 许可
 
 **pending。** 本仓库与 JCHENG-Robotics 其他仓库一致，暂不附带 `LICENSE`；
 审查状态见 [`LICENSE-REVIEW.md`](LICENSE-REVIEW.md)。代码只依赖 Python 标准库、

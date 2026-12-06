@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/agent-activity.repository.v1.schema.json",
+  "title": "Agent Activity Registry repository observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "repository", "remote_verification_status", "delivery_status", "observed_at", "source"],
+  "properties": {
+    "schema_version": {"const": "agent-activity.repository.v1"},
+    "repository": {"type": "string", "minLength": 1},
+    "branch": {"type": ["string", "null"]},
+    "base_sha": {"type": ["string", "null"]},
+    "head_sha": {"type": ["string", "null"]},
+    "worktree_dirty": {"type": ["boolean", "null"]},
+    "local_changes_present": {"type": ["boolean", "null"]},
+    "remote_verification_status": {"enum": ["verified", "stale", "unavailable", "not_requested", "unknown"]},
+    "pr_url": {"type": ["string", "null"]},
+    "pr_number": {"type": ["integer", "null"]},
+    "delivery_status": {"enum": ["local_only", "committed_unpushed", "pushed", "pr_open", "pr_closed_unmerged", "merged", "unknown"]},
+    "ahead": {"type": ["integer", "null"]},
+    "behind": {"type": ["integer", "null"]},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "source": {"type": "string", "minLength": 1},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

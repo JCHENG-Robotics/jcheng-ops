@@ -42,6 +42,17 @@ engineering/analyzers/shell_bash.py
 engineering/analyzers/docs.py
 engineering/analyzers/architecture.py
 engineering/analyzers/contracts.py
+engineering/activity/__init__.py
+engineering/activity/clock.py
+engineering/activity/models.py
+engineering/activity/store.py
+engineering/activity/observe.py
+engineering/activity/redact.py
+engineering/activity/state.py
+engineering/activity/report.py
+engineering/activity/validate.py
+engineering/activity/wrapper.py
+engineering/activity/cli.py
 configs/engineering.yaml
 configs/repro_trust.yaml
 schemas/finding.v1.schema.json
@@ -51,12 +62,19 @@ schemas/scan.v1.schema.json
 schemas/health-snapshot.v1.schema.json
 schemas/audit-manifest.v1.schema.json
 schemas/gate-result.v1.schema.json
+schemas/agent-activity.event.v1.schema.json
+schemas/agent-activity.task.v1.schema.json
+schemas/agent-activity.run.v1.schema.json
+schemas/agent-activity.repository.v1.schema.json
+schemas/agent-activity.evidence.v1.schema.json
 SCHEMA_OWNERSHIP.md
 docs/engineering-ops/M0-ASSESSMENT.md
 docs/engineering-ops/M1.1-QA-REPORT.md
 docs/engineering-ops/M1.2-QA-REPORT.md
 docs/engineering-ops/M0-DECISIONS.md
 docs/engineering-ops/README.md
+docs/AGENT_ACTIVITY.md
+docs/agent-activity/USAGE.zh-CN.md
 EOF
 
 step "python syntax"

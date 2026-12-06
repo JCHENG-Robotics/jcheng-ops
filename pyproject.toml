@@ -25,4 +25,4 @@ test = [
 jcheng-ops = "engineering.cli:main"
 
 [tool.setuptools]
-packages = ["engineering", "engineering.analyzers"]
+packages = ["engineering", "engineering.activity", "engineering.analyzers"]

@@ -1,12 +1,12 @@
 # Acceptance report — jcheng-ops
 
-> Status: **inconclusive** as of 2026-12-02 for v0.1.0 + Engineering Ops M1.2
-> (unreleased).
+> Status: **inconclusive** as of 2026-12-07 for v0.1.0 + Engineering Ops M1.2
+> + Agent Activity Registry (unreleased).
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the robot-side guards, the camera-stale restart for the read-only
 > gateway, the `/dev/rrc` start wait, the frozen pose-gateway guard, the laptop
-> Studio watchdog and its `/v1` wiring, the repository gate, and Engineering
-> Ops M1 (host-side, read-only).
+> Studio watchdog and its `/v1` wiring, the repository gate, Engineering
+> Ops M1 (host-side, read-only), and the Agent Activity Registry.
 > All installed-item gates pass; the failure-path drills have not run, so the
 > operational acceptance is not complete. The watchdog has never fired in a real
 > wedge and the reboot path has not been exercised. The camera-stale restart,
@@ -120,14 +120,43 @@ frozen architecture checking, contract impact analysis, cleanup candidates,
 scheduled workflows and any automatic remediation. The `jcheng-studio`
 TypeScript analyzer is `unavailable` on a frozen tree; the report is `partial`.
 
-## 6. Sign-off
+## 6. Agent Activity Registry (2026-12-07)
+
+> The registry is implemented, exercised end to end on its own delivery, and
+> has not had an independent review. This section records what was run, not an
+> independent acceptance. It does not change any Runtime Ops claim.
+
+| Gate | Command | Result | Evidence |
+|---|---|---|---|
+| Offline tests (all Engineering Ops) | `python3 -m pytest -q tests_engineering` | pass (133 tests; 36 new activity tests) | `tests_engineering/test_activity_*.py` |
+| Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | `scripts/check_engineering_gate.sh` |
+| Repository gate | `bash scripts/check_repo_gate.sh` | pass | `tests/test_ops_health.py` |
+| Concurrent writers | `pytest tests_engineering/test_activity_core.py` | 24 threads, 24 events, no overwrite | event store |
+| Idempotency / conflict | same test file | identical write is a no-op; different body raises `EventConflict` and the original is unchanged | event store |
+| Corrupt isolation | core + CLI tests | corrupt local record quarantined, valid records still list | `quarantine/` |
+| Heartbeat semantics | `test_stale_heartbeat_is_not_a_failure` | stale heartbeat stays `running`, not `failed` | state fold |
+| Self-report is not acceptance | `test_self_reported_completion_is_not_verified`; CLI `run end` | `declared_complete` stays `declared_only`; `passed` without evidence exits 2 | `engineering/activity/state.py` |
+| Delivery matrix | `test_delivery_state_matrix`; `test_observe_distinguishes_local_only_committed_and_pushed` | local-only, committed-unpushed, pushed, PR open, PR closed-unmerged, merged distinguished; remote unavailable is `unknown` | `observe.py` |
+| Multi-repo / multi-run dedup | `test_multi_repo_multi_run_is_deduplicated_by_task` | one task, two runs, two repositories, delivery kept per repository | state fold |
+| Redaction | `test_sensitive_free_text_blocks_export`; CLI export | token, private key, signed URL, env dump, absolute path blocked; exit 3 | `redact.py` |
+| Shared whitelist | `test_clean_event_is_exported_without_whitelisted_leaks` | no heartbeat fields, whitelist-only body | `redact.py` |
+| Timezone and backfill | `test_shanghai_day_window_crosses_midnight`; CLI report test | Shanghai day window; backfilled work appears as synced history | `clock.py`; `report.py` |
+| Wrapper | `test_activity_wrapper.py` | exit code preserved, SIGTERM forwarded, unrelated process untouched, argv and stdout not recorded | `wrapper.py` |
+| Publish boundary | `test_publish_refuses_unrelated_staged_files` | unrelated staged file blocks; commit contains only `activity/agents/` | `cmd_publish` |
+| Real use | this task | Zcode run registered, local-only and pushed states observed, redacted export and daily report generated | `activity/agents/events/`; `reports/agents/daily-20261207.*` |
+
+Not verified: Codex real session; Antigravity real session; GitHub CI/PR state
+on a network where `gh` is unavailable; multi-machine merge with a real second
+host; a real hardware acceptance (this plane never touches hardware).
+
+## 7. Sign-off
 
 | Role | Name | Date |
 |---|---|---|
-| Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1) |
+| Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1); 2026-12-07 (Agent Activity Registry) |
 | Reviewer | pending | — |
 
-## 7. Machine-readable report
+## 8. Machine-readable report
 
 None. Per-run reports, when produced, must validate against
 `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.

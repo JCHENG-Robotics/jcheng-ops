@@ -1,6 +1,7 @@
 # jcheng-ops roadmap
 
-> Status: **v0.1.0 + Engineering Ops M1.2 (unreleased)** as of 2026-12-02.
+> Status: **v0.1.0 + Engineering Ops M1.2 + Agent Activity Registry (unreleased)**
+> as of 2026-12-07.
 > Runtime Ops guards are deployed and verified item by item; failure-path drills
 > remain. The camera-stale gateway restart and the `/dev/rrc` wait (2026-11-27)
 > are offline/static-tested only. The 2026-12-01 freeze guard keeps
@@ -29,6 +30,8 @@
 | Engineering Ops M1.2 final hardening | Implemented (2026-12-02), pending final review | `engineering/`; `tests_engineering/`; `scripts/check_engineering_gate.sh` |
 | Worktree health report | Implemented (2026-12-02) | `python3 -m engineering discover`; 173 linked worktrees reported, 0 deleted |
 | Verified audit import | Implemented (2026-12-02) | 11 imported: 8 `Currently Confirmed`, 3 `Needs Revalidation` |
+| Agent Activity Registry | Implemented and used for its own delivery (2026-12-07) | `engineering/activity/`; `activity/agents/`; `reports/agents/`; `tests_engineering/test_activity_*.py` |
+| Codex / Antigravity activity integration | Adapter and convention provided; real session not validated | `docs/agent-activity/INTEGRATION.md`; `activity wrap` |
 | Watchdog real-trigger drill | Not started | — |
 | Reboot with drop-ins | Not started | Vendor boot moves the arm |
 | Memory attribution for the 4 GB process | Not started | Identity unknown |
@@ -52,6 +55,7 @@
 | EO-M1 | Discovery, frozen Audit Manifest, basic analyzers, Finding/Debt model, audit import, health reports, CLI, tests | Implemented (2026-12-02); QA-01…10 hardening in EO-M1.1 | Five-pilot real baseline; repeated scans are stable; missing tools are `partial`/`Unknown`; no target writes; Runtime Ops unchanged | `engineering/`; `tests_engineering/`; `scripts/check_engineering_gate.sh` |
 | EO-M1.1 | Correctness & safety hardening: bounded output, trusted repro isolation, strict JUnit, fingerprint v2, comparable gate, changed-only, baseline consistency, coverage, closure evidence, worktree states | Implemented (2026-12-02) | QA matrix; gate pass/unknown semantics; 8 currently confirmed / 3 needs revalidation | `docs/engineering-ops/M1.1-QA-REPORT.md`; `~/.local/state/jcheng/engineering/` |
 | EO-M1.2 | Final hardening: gate CLI index, scan-time evidence binding, conservative compare closures, inheritance checks, repro integrity, registry write authorization | Implemented (2026-12-02); **pending final review** | RQA matrix; 97 tests; real CLI gate pass/new/escalation; no business-repo registry writes | `docs/engineering-ops/M1.2-QA-REPORT.md` |
+| EO-M1.3 | Agent Activity Registry: append-only events, bounded Git/remote observation, redacted shared export, daily report, wrapper and agent conventions | Implemented (2026-12-07) | Concurrent writers do not overwrite; unpushed work is shareable; self-report never becomes verified; 133 offline tests; own delivery registered | `engineering/activity/`; `docs/AGENT_ACTIVITY.md`; `reports/agents/` |
 | EO-M2 | Architecture, dependency and contract governance | Not started | A new approval after M1 QA | — |
 | EO-M3 | Debt lifecycle and trends | Not started | — | — |
 | EO-M4 | Incremental audit and quality gates | Not started | Separate approval for any schedule | — |
@@ -59,10 +63,11 @@
 
 ## Next
 
-1. **Final independent review of Engineering Ops M1.2.** Review the RQA matrix,
-   rerun `bash scripts/check_engineering_gate.sh`, inspect the trusted repro
-   evidence and the 8/3 revalidation result. M2 does not start before that
-   review.
+1. **Final independent review of Engineering Ops M1.2 and the Agent Activity
+   Registry.** Rerun `bash scripts/check_engineering_gate.sh`, inspect the
+   concurrent-writer, redaction and self-report tests, and review the first real
+   daily report in `reports/agents/`. Register one real Codex session and one
+   real Antigravity session before claiming either integration is validated.
 2. **Runtime M3 — controlled failure drill.** Create a synthetic user-space stall with
    an operator present and confirm the hardware watchdog reboots the board. The
    vendor boot sequence moves the arm; keep the workspace clear.
