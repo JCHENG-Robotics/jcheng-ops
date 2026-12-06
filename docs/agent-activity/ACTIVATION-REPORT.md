@@ -1,7 +1,7 @@
 # Agent Activity Registry — Activation & Closure report
 
 > Date: 2026-12-07 (Asia/Shanghai). Implementation PR: #61, merged as
-> `2cf9932`. This report is a record of real validation, not an independent
+> `2cf9932`. Activation PR: #62 (open at the time of writing; CI green). This report is a record of real validation, not an independent
 > review. It contains no robot, hardware, DDS or motion operation.
 
 ## 1. What changed in this pass

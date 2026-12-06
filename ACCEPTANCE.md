@@ -329,7 +329,7 @@ host; a real hardware acceptance (this plane never touches hardware).
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
 | PR #61 merged | `gh pr view 61` | MERGED at `2cf9932`; delivery recorded as `merged` | `activity/agents/events/` |
-| Offline tests | `python3 -m pytest -q tests_engineering` | pass (306 engineering tests, 42 activity-related) | `tests_engineering/test_activity_*.py` |
+| Offline tests | `python3 -m pytest -q tests_engineering` | pass (307 engineering tests, 43 activity-related) | `tests_engineering/test_activity_*.py` |
 | Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | `scripts/check_engineering_gate.sh` |
 | Repository gate | `bash scripts/check_repo_gate.sh` | pass (9 runtime tests, links resolve) | `tests/test_ops_health.py` |
 | Ecosystem scope | `activity observe --observe-scope --coverage-only --online` | 17 registered repositories observed as coverage, not task delivery; `jcheng-design` excluded as a duplicate checkout | report §8 |
