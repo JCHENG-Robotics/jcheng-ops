@@ -17,10 +17,10 @@
       "delivery_by_repository": {
         "jcheng-ops": {
           "branch": "feat/agent-activity-registry-20261207-v2",
-          "delivery_status": "pr_open",
-          "head_sha": "565bda0d91ab3d642803429a5d3ade8b506421ff",
+          "delivery_status": "merged",
+          "head_sha": "83a7711e786bf8ebc2852c7396724fd845c35ffe",
           "local_changes_present": false,
-          "observed_at": "2026-12-06T17:04:40+00:00",
+          "observed_at": "2026-12-06T17:24:20+00:00",
           "pr_number": 61,
           "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/61",
           "remote_freshness": "fresh",
@@ -28,9 +28,9 @@
           "repository": "jcheng-ops"
         }
       },
-      "delivery_status": "pr_open",
+      "delivery_status": "merged",
       "delivery_summary": {
-        "pr_open": 1
+        "merged": 1
       },
       "evidence": [
         {
@@ -71,8 +71,8 @@
         }
       ],
       "execution_status": "completed",
-      "last_observed_at": "2026-12-06T17:04:40+00:00",
-      "last_remote_verified_at": "2026-12-06T17:04:40+00:00",
+      "last_observed_at": "2026-12-06T17:24:20+00:00",
+      "last_remote_verified_at": "2026-12-06T17:24:20+00:00",
       "objective": "让 Codex/Zcode/Antigravity/人工的任务、代码、实验、测试与交付状态可被统一追踪，且不把 Agent 自报完成当作验收",
       "run_statuses": {
         "run-20261206T165813Z-fb40d317": "completed"
@@ -86,8 +86,8 @@
             "规范检出存在其他参与者未提交的 engineering/technical_debt/registry.yaml，本次改用独立 worktree 隔离"
           ],
           "execution_status": "completed",
-          "heartbeat_age_seconds": 390,
-          "heartbeat_state": "active",
+          "heartbeat_age_seconds": 2349,
+          "heartbeat_state": "stale",
           "next_action": "等待独立复审与 PR #60 合并；合并后把 delivery_status 更新为 merged",
           "order_confidence": "confident",
           "run_id": "run-20261206T165813Z-fb40d317",
@@ -106,68 +106,285 @@
       "verification_summary": {
         "passed": 3
       }
+    },
+    {
+      "accepted_evidence_ids": [],
+      "agents": [
+        "unknown"
+      ],
+      "blockers": [],
+      "created_at": "2026-12-06T16:23:58+00:00",
+      "delivery_by_repository": {
+        "jcheng-skills": {
+          "branch": "feat/sgc-multiversion-20261206",
+          "delivery_status": "merged",
+          "head_sha": "ca989ca0e5544dbcfb24a04a696f4dd99639cf4c",
+          "local_changes_present": null,
+          "observed_at": "2026-12-06T17:31:00+00:00",
+          "pr_number": 6,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-skills/pull/6",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-skills"
+        }
+      },
+      "delivery_status": "merged",
+      "delivery_summary": {
+        "merged": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173100Z-f8747e",
+          "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-skills/pull/6",
+          "evidence_type": "pull_request",
+          "limitations": "merge state verified; tests and hardware acceptance not verified",
+          "related_commit": "ca989ca0e5544dbcfb24a04a696f4dd99639cf4c",
+          "result": "unknown",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "gh pr view (state=MERGED)",
+          "verified_at": "2026-12-06T17:31:00+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:31:00+00:00",
+      "last_remote_verified_at": "2026-12-06T17:31:00+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-skills; merge is not verification and the agent identity is unchanged.",
+      "run_statuses": {
+        "run-20261206T173100Z-aed7023b": "completed"
+      },
+      "runs": [
+        {
+          "agent": "unknown",
+          "agent_identity_source": "unknown",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 4444,
+          "heartbeat_state": "stale",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T173100Z-aed7023b",
+          "summary": "backfilled merged PR #6 from GitHub; agent identity is not proven by the PR author field",
+          "verification": {
+            "method": null,
+            "note": "a merged PR is delivery, not test or acceptance evidence",
+            "status": "not_run",
+            "verified_at": null
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T173100Z-974cdd",
+      "title": "历史补录: jcheng-skills PR #6 — feat(skills): SGC closure producer contract and catalog export",
+      "verification_status": "not_run",
+      "verification_summary": {
+        "unknown": 1
+      }
+    },
+    {
+      "accepted_evidence_ids": [
+        "ev-20261206T173641Z-b97000",
+        "ev-20261206T173641Z-4e6994",
+        "ev-20261206T173641Z-f308f6"
+      ],
+      "agents": [
+        "zcode"
+      ],
+      "blockers": [
+        "Codex 无可执行文件，Antigravity 无已验证无界面模式",
+        "工作区 AGENTS.md 不在 Git 仓库内"
+      ],
+      "created_at": "2026-12-06T17:36:35+00:00",
+      "delivery_by_repository": {
+        "jcheng-ops": {
+          "branch": "feat/agent-activity-activation-20261207",
+          "delivery_status": "pr_open",
+          "head_sha": "8749612182493204d4080b3ae7082e6817b1f1e1",
+          "local_changes_present": true,
+          "observed_at": "2026-12-06T17:37:59+00:00",
+          "pr_number": 62,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/62",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-ops"
+        }
+      },
+      "delivery_status": "pr_open",
+      "delivery_summary": {
+        "pr_open": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173641Z-b97000",
+          "evidence_location": "tests_engineering/",
+          "evidence_type": "test",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "python3 -m pytest -q tests_engineering (306 passed)",
+          "verified_at": "2026-12-06T17:36:41+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173641Z-4e6994",
+          "evidence_location": "scripts/check_engineering_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_engineering_gate.sh",
+          "verified_at": "2026-12-06T17:36:41+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173641Z-f308f6",
+          "evidence_location": "scripts/check_repo_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_repo_gate.sh",
+          "verified_at": "2026-12-06T17:36:41+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:37:59+00:00",
+      "last_remote_verified_at": "2026-12-06T17:37:59+00:00",
+      "objective": "把已合并的记录能力投入日常使用：修正 merged 状态、全生态扫描、规则接入、三 Agent 核查、历史补录、并发验证与共享日报",
+      "run_statuses": {
+        "run-20261206T173639Z-a2109e14": "completed"
+      },
+      "runs": [
+        {
+          "agent": "zcode",
+          "agent_identity_source": "declared",
+          "blockers": [
+            "Codex 无可执行文件，Antigravity 无已验证无界面模式",
+            "工作区 AGENTS.md 不在 Git 仓库内"
+          ],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 78,
+          "heartbeat_state": "active",
+          "next_action": "等待 PR #62 复审与合并；合并后观察 merged 并再次 sync",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T173639Z-a2109e14",
+          "summary": "激活完成：17 仓库 coverage、work/coverage 分离、.github 与 PR head 修正、sync/backfill/三节点、规则接入、5 条历史补录、Zcode+human 并发验证；PR #62 已创建未合并；Codex/Antigravity 真实会话仍未验证",
+          "verification": {
+            "method": "离线测试与两个仓库门禁",
+            "note": "",
+            "status": "passed",
+            "verified_at": "2026-12-06T17:36:41+00:00"
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T173635Z-8d8b49",
+      "title": "Agent Activity Registry 激活与收尾",
+      "verification_status": "verified",
+      "verification_summary": {
+        "passed": 3
+      }
     }
   ],
   "by_agent": [
     {
-      "agent": "zcode",
+      "agent": "human",
       "runs": 1,
       "statuses": {
         "completed": 1
       },
       "task_ids": [
-        "TASK-20261206T165807Z-98dacf"
+        "TASK-20261206T172810Z-ac284b"
+      ]
+    },
+    {
+      "agent": "unknown",
+      "runs": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "task_ids": [
+        "TASK-20261206T173100Z-974cdd"
+      ]
+    },
+    {
+      "agent": "zcode",
+      "runs": 3,
+      "statuses": {
+        "completed": 3
+      },
+      "task_ids": [
+        "TASK-20261206T165807Z-98dacf",
+        "TASK-20261206T172810Z-ac284b",
+        "TASK-20261206T173635Z-8d8b49"
       ]
     }
   ],
   "conflicts": [],
   "counts": {
-    "events_occurred_in_window": 4,
+    "events_occurred_in_window": 16,
     "fixtures_excluded": 0,
-    "runs_with_progress": 1,
-    "tasks_synced_history": 0,
-    "tasks_with_progress": 1
+    "runs_with_progress": 5,
+    "tasks_synced_history": 4,
+    "tasks_with_progress": 4
   },
   "coverage": {
     "agents_without_records": [
       "codex",
-      "antigravity",
-      "human",
-      "unknown"
+      "antigravity"
     ],
-    "last_collected_at": "2026-12-06T17:04:40+00:00",
-    "last_remote_verified_at": "2026-12-06T17:04:40+00:00",
+    "last_collected_at": "2026-12-06T17:37:59+00:00",
+    "last_remote_verified_at": "2026-12-06T17:37:59+00:00",
     "note": "未登记或未扫描不等于没有工作；只表示当前登记/扫描范围内不可见。",
     "registered_agents": [
+      "human",
+      "unknown",
       "zcode"
     ],
     "remote_state_unknown_for": [],
     "repositories_not_scanned": [],
     "repositories_observed_in_window": [
-      "jcheng-ops"
+      ".github",
+      "jcheng-applications",
+      "jcheng-benchmark",
+      "jcheng-devices",
+      "jcheng-interfaces",
+      "jcheng-learning",
+      "jcheng-manipulation",
+      "jcheng-mobile",
+      "jcheng-ops",
+      "jcheng-perception",
+      "jcheng-research",
+      "jcheng-scenarios",
+      "jcheng-simulation",
+      "jcheng-skills",
+      "jcheng-studio",
+      "jcheng-system",
+      "jcheng-teleop"
     ],
     "scope_repositories": [
-      "jcheng-ops"
+      ".github",
+      "jcheng-applications",
+      "jcheng-benchmark",
+      "jcheng-devices",
+      "jcheng-interfaces",
+      "jcheng-learning",
+      "jcheng-manipulation",
+      "jcheng-mobile",
+      "jcheng-ops",
+      "jcheng-perception",
+      "jcheng-research",
+      "jcheng-scenarios",
+      "jcheng-simulation",
+      "jcheng-skills",
+      "jcheng-studio",
+      "jcheng-system",
+      "jcheng-teleop"
     ]
   },
-  "delivered_merged": [],
-  "filters": {
-    "agent": null,
-    "repository": null,
-    "status": null
-  },
-  "generated_at": "2026-12-06T17:04:43+00:00",
-  "local_unpushed": [],
-  "missing_acceptance_evidence": [],
-  "next_actions": [
-    {
-      "agent": "zcode",
-      "next_action": "等待独立复审与 PR #60 合并；合并后把 delivery_status 更新为 merged",
-      "run_id": "run-20261206T165813Z-fb40d317",
-      "task_id": "TASK-20261206T165807Z-98dacf"
-    }
-  ],
-  "pending_review": [
+  "delivered_merged": [
     {
       "accepted_evidence_ids": [
         "ev-20261206T165848Z-f47989",
@@ -185,10 +402,10 @@
       "delivery_by_repository": {
         "jcheng-ops": {
           "branch": "feat/agent-activity-registry-20261207-v2",
-          "delivery_status": "pr_open",
-          "head_sha": "565bda0d91ab3d642803429a5d3ade8b506421ff",
+          "delivery_status": "merged",
+          "head_sha": "83a7711e786bf8ebc2852c7396724fd845c35ffe",
           "local_changes_present": false,
-          "observed_at": "2026-12-06T17:04:40+00:00",
+          "observed_at": "2026-12-06T17:24:20+00:00",
           "pr_number": 61,
           "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/61",
           "remote_freshness": "fresh",
@@ -196,9 +413,9 @@
           "repository": "jcheng-ops"
         }
       },
-      "delivery_status": "pr_open",
+      "delivery_status": "merged",
       "delivery_summary": {
-        "pr_open": 1
+        "merged": 1
       },
       "evidence": [
         {
@@ -239,8 +456,8 @@
         }
       ],
       "execution_status": "completed",
-      "last_observed_at": "2026-12-06T17:04:40+00:00",
-      "last_remote_verified_at": "2026-12-06T17:04:40+00:00",
+      "last_observed_at": "2026-12-06T17:24:20+00:00",
+      "last_remote_verified_at": "2026-12-06T17:24:20+00:00",
       "objective": "让 Codex/Zcode/Antigravity/人工的任务、代码、实验、测试与交付状态可被统一追踪，且不把 Agent 自报完成当作验收",
       "run_statuses": {
         "run-20261206T165813Z-fb40d317": "completed"
@@ -254,8 +471,8 @@
             "规范检出存在其他参与者未提交的 engineering/technical_debt/registry.yaml，本次改用独立 worktree 隔离"
           ],
           "execution_status": "completed",
-          "heartbeat_age_seconds": 390,
-          "heartbeat_state": "active",
+          "heartbeat_age_seconds": 2349,
+          "heartbeat_state": "stale",
           "next_action": "等待独立复审与 PR #60 合并；合并后把 delivery_status 更新为 merged",
           "order_confidence": "confident",
           "run_id": "run-20261206T165813Z-fb40d317",
@@ -270,6 +487,374 @@
       ],
       "task_id": "TASK-20261206T165807Z-98dacf",
       "title": "统一 Agent 工作记录能力（Agent Activity Registry）",
+      "verification_status": "verified",
+      "verification_summary": {
+        "passed": 3
+      }
+    },
+    {
+      "accepted_evidence_ids": [],
+      "agents": [
+        "unknown"
+      ],
+      "blockers": [],
+      "created_at": "2026-12-06T16:23:58+00:00",
+      "delivery_by_repository": {
+        "jcheng-skills": {
+          "branch": "feat/sgc-multiversion-20261206",
+          "delivery_status": "merged",
+          "head_sha": "ca989ca0e5544dbcfb24a04a696f4dd99639cf4c",
+          "local_changes_present": null,
+          "observed_at": "2026-12-06T17:31:00+00:00",
+          "pr_number": 6,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-skills/pull/6",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-skills"
+        }
+      },
+      "delivery_status": "merged",
+      "delivery_summary": {
+        "merged": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173100Z-f8747e",
+          "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-skills/pull/6",
+          "evidence_type": "pull_request",
+          "limitations": "merge state verified; tests and hardware acceptance not verified",
+          "related_commit": "ca989ca0e5544dbcfb24a04a696f4dd99639cf4c",
+          "result": "unknown",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "gh pr view (state=MERGED)",
+          "verified_at": "2026-12-06T17:31:00+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:31:00+00:00",
+      "last_remote_verified_at": "2026-12-06T17:31:00+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-skills; merge is not verification and the agent identity is unchanged.",
+      "run_statuses": {
+        "run-20261206T173100Z-aed7023b": "completed"
+      },
+      "runs": [
+        {
+          "agent": "unknown",
+          "agent_identity_source": "unknown",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 4444,
+          "heartbeat_state": "stale",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T173100Z-aed7023b",
+          "summary": "backfilled merged PR #6 from GitHub; agent identity is not proven by the PR author field",
+          "verification": {
+            "method": null,
+            "note": "a merged PR is delivery, not test or acceptance evidence",
+            "status": "not_run",
+            "verified_at": null
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T173100Z-974cdd",
+      "title": "历史补录: jcheng-skills PR #6 — feat(skills): SGC closure producer contract and catalog export",
+      "verification_status": "not_run",
+      "verification_summary": {
+        "unknown": 1
+      }
+    }
+  ],
+  "filters": {
+    "agent": null,
+    "repository": null,
+    "status": null
+  },
+  "generated_at": "2026-12-06T17:38:02+00:00",
+  "local_unpushed": [],
+  "missing_acceptance_evidence": [
+    {
+      "accepted_evidence_ids": [],
+      "agents": [
+        "human",
+        "zcode"
+      ],
+      "blockers": [],
+      "created_at": "2026-12-06T17:28:10+00:00",
+      "delivery_by_repository": {
+        "jcheng-interfaces": {
+          "branch": "docs/piper-single-arm-thor-20261206",
+          "delivery_status": "pushed",
+          "head_sha": "496e2f1c08406062002f67a609ef67a5da090977",
+          "local_changes_present": false,
+          "observed_at": "2026-12-06T17:28:21+00:00",
+          "pr_number": null,
+          "pr_url": null,
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-interfaces"
+        },
+        "jcheng-system": {
+          "branch": "feat/place-bias-20261206",
+          "delivery_status": "pushed",
+          "head_sha": "a7017e2334a98217ab9a1e748b6b0efa9b25610f",
+          "local_changes_present": true,
+          "observed_at": "2026-12-06T17:28:17+00:00",
+          "pr_number": null,
+          "pr_url": null,
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-system"
+        }
+      },
+      "delivery_status": "pushed",
+      "delivery_summary": {
+        "pushed": 2
+      },
+      "evidence": [],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:28:21+00:00",
+      "last_remote_verified_at": "2026-12-06T17:28:21+00:00",
+      "objective": "验证两个不同 Agent 在不同仓库并发写入时不冲突、不丢失、不重复统计",
+      "run_statuses": {
+        "run-20261206T172810Z-d012c5a7": "completed",
+        "run-20261206T172810Z-e952228b": "completed"
+      },
+      "runs": [
+        {
+          "agent": "zcode",
+          "agent_identity_source": "declared",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 591,
+          "heartbeat_state": "active",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T172810Z-d012c5a7",
+          "summary": "wrapped command python3 (2 arguments, not recorded) exited with code 0; process completion is not acceptance",
+          "verification": {
+            "method": null,
+            "note": "exit code 0 only means the process ended; tests and acceptance are separate",
+            "status": "not_run",
+            "verified_at": null
+          }
+        },
+        {
+          "agent": "human",
+          "agent_identity_source": "declared",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 591,
+          "heartbeat_state": "active",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T172810Z-e952228b",
+          "summary": "wrapped command python3 (2 arguments, not recorded) exited with code 0; process completion is not acceptance",
+          "verification": {
+            "method": null,
+            "note": "exit code 0 only means the process ended; tests and acceptance are separate",
+            "status": "not_run",
+            "verified_at": null
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T172810Z-ac284b",
+      "title": "多 Agent 多仓库并发记录验证",
+      "verification_status": "not_run",
+      "verification_summary": {}
+    },
+    {
+      "accepted_evidence_ids": [],
+      "agents": [
+        "unknown"
+      ],
+      "blockers": [],
+      "created_at": "2026-12-06T16:23:58+00:00",
+      "delivery_by_repository": {
+        "jcheng-skills": {
+          "branch": "feat/sgc-multiversion-20261206",
+          "delivery_status": "merged",
+          "head_sha": "ca989ca0e5544dbcfb24a04a696f4dd99639cf4c",
+          "local_changes_present": null,
+          "observed_at": "2026-12-06T17:31:00+00:00",
+          "pr_number": 6,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-skills/pull/6",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-skills"
+        }
+      },
+      "delivery_status": "merged",
+      "delivery_summary": {
+        "merged": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173100Z-f8747e",
+          "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-skills/pull/6",
+          "evidence_type": "pull_request",
+          "limitations": "merge state verified; tests and hardware acceptance not verified",
+          "related_commit": "ca989ca0e5544dbcfb24a04a696f4dd99639cf4c",
+          "result": "unknown",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "gh pr view (state=MERGED)",
+          "verified_at": "2026-12-06T17:31:00+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:31:00+00:00",
+      "last_remote_verified_at": "2026-12-06T17:31:00+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-skills; merge is not verification and the agent identity is unchanged.",
+      "run_statuses": {
+        "run-20261206T173100Z-aed7023b": "completed"
+      },
+      "runs": [
+        {
+          "agent": "unknown",
+          "agent_identity_source": "unknown",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 4444,
+          "heartbeat_state": "stale",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T173100Z-aed7023b",
+          "summary": "backfilled merged PR #6 from GitHub; agent identity is not proven by the PR author field",
+          "verification": {
+            "method": null,
+            "note": "a merged PR is delivery, not test or acceptance evidence",
+            "status": "not_run",
+            "verified_at": null
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T173100Z-974cdd",
+      "title": "历史补录: jcheng-skills PR #6 — feat(skills): SGC closure producer contract and catalog export",
+      "verification_status": "not_run",
+      "verification_summary": {
+        "unknown": 1
+      }
+    }
+  ],
+  "next_actions": [
+    {
+      "agent": "zcode",
+      "next_action": "等待独立复审与 PR #60 合并；合并后把 delivery_status 更新为 merged",
+      "run_id": "run-20261206T165813Z-fb40d317",
+      "task_id": "TASK-20261206T165807Z-98dacf"
+    },
+    {
+      "agent": "zcode",
+      "next_action": "等待 PR #62 复审与合并；合并后观察 merged 并再次 sync",
+      "run_id": "run-20261206T173639Z-a2109e14",
+      "task_id": "TASK-20261206T173635Z-8d8b49"
+    }
+  ],
+  "pending_review": [
+    {
+      "accepted_evidence_ids": [
+        "ev-20261206T173641Z-b97000",
+        "ev-20261206T173641Z-4e6994",
+        "ev-20261206T173641Z-f308f6"
+      ],
+      "agents": [
+        "zcode"
+      ],
+      "blockers": [
+        "Codex 无可执行文件，Antigravity 无已验证无界面模式",
+        "工作区 AGENTS.md 不在 Git 仓库内"
+      ],
+      "created_at": "2026-12-06T17:36:35+00:00",
+      "delivery_by_repository": {
+        "jcheng-ops": {
+          "branch": "feat/agent-activity-activation-20261207",
+          "delivery_status": "pr_open",
+          "head_sha": "8749612182493204d4080b3ae7082e6817b1f1e1",
+          "local_changes_present": true,
+          "observed_at": "2026-12-06T17:37:59+00:00",
+          "pr_number": 62,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/62",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-ops"
+        }
+      },
+      "delivery_status": "pr_open",
+      "delivery_summary": {
+        "pr_open": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173641Z-b97000",
+          "evidence_location": "tests_engineering/",
+          "evidence_type": "test",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "python3 -m pytest -q tests_engineering (306 passed)",
+          "verified_at": "2026-12-06T17:36:41+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173641Z-4e6994",
+          "evidence_location": "scripts/check_engineering_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_engineering_gate.sh",
+          "verified_at": "2026-12-06T17:36:41+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173641Z-f308f6",
+          "evidence_location": "scripts/check_repo_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_repo_gate.sh",
+          "verified_at": "2026-12-06T17:36:41+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:37:59+00:00",
+      "last_remote_verified_at": "2026-12-06T17:37:59+00:00",
+      "objective": "把已合并的记录能力投入日常使用：修正 merged 状态、全生态扫描、规则接入、三 Agent 核查、历史补录、并发验证与共享日报",
+      "run_statuses": {
+        "run-20261206T173639Z-a2109e14": "completed"
+      },
+      "runs": [
+        {
+          "agent": "zcode",
+          "agent_identity_source": "declared",
+          "blockers": [
+            "Codex 无可执行文件，Antigravity 无已验证无界面模式",
+            "工作区 AGENTS.md 不在 Git 仓库内"
+          ],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 78,
+          "heartbeat_state": "active",
+          "next_action": "等待 PR #62 复审与合并；合并后观察 merged 并再次 sync",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T173639Z-a2109e14",
+          "summary": "激活完成：17 仓库 coverage、work/coverage 分离、.github 与 PR head 修正、sync/backfill/三节点、规则接入、5 条历史补录、Zcode+human 并发验证；PR #62 已创建未合并；Codex/Antigravity 真实会话仍未验证",
+          "verification": {
+            "method": "离线测试与两个仓库门禁",
+            "note": "",
+            "status": "passed",
+            "verified_at": "2026-12-06T17:36:41+00:00"
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T173635Z-8d8b49",
+      "title": "Agent Activity Registry 激活与收尾",
       "verification_status": "verified",
       "verification_summary": {
         "passed": 3
@@ -295,10 +880,10 @@
       "delivery_by_repository": {
         "jcheng-ops": {
           "branch": "feat/agent-activity-registry-20261207-v2",
-          "delivery_status": "pr_open",
-          "head_sha": "565bda0d91ab3d642803429a5d3ade8b506421ff",
+          "delivery_status": "merged",
+          "head_sha": "83a7711e786bf8ebc2852c7396724fd845c35ffe",
           "local_changes_present": false,
-          "observed_at": "2026-12-06T17:04:40+00:00",
+          "observed_at": "2026-12-06T17:24:20+00:00",
           "pr_number": 61,
           "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/61",
           "remote_freshness": "fresh",
@@ -306,9 +891,9 @@
           "repository": "jcheng-ops"
         }
       },
-      "delivery_status": "pr_open",
+      "delivery_status": "merged",
       "delivery_summary": {
-        "pr_open": 1
+        "merged": 1
       },
       "evidence": [
         {
@@ -349,8 +934,8 @@
         }
       ],
       "execution_status": "completed",
-      "last_observed_at": "2026-12-06T17:04:40+00:00",
-      "last_remote_verified_at": "2026-12-06T17:04:40+00:00",
+      "last_observed_at": "2026-12-06T17:24:20+00:00",
+      "last_remote_verified_at": "2026-12-06T17:24:20+00:00",
       "objective": "让 Codex/Zcode/Antigravity/人工的任务、代码、实验、测试与交付状态可被统一追踪，且不把 Agent 自报完成当作验收",
       "run_statuses": {
         "run-20261206T165813Z-fb40d317": "completed"
@@ -364,8 +949,8 @@
             "规范检出存在其他参与者未提交的 engineering/technical_debt/registry.yaml，本次改用独立 worktree 隔离"
           ],
           "execution_status": "completed",
-          "heartbeat_age_seconds": 390,
-          "heartbeat_state": "active",
+          "heartbeat_age_seconds": 2349,
+          "heartbeat_state": "stale",
           "next_action": "等待独立复审与 PR #60 合并；合并后把 delivery_status 更新为 merged",
           "order_confidence": "confident",
           "run_id": "run-20261206T165813Z-fb40d317",
@@ -384,11 +969,755 @@
       "verification_summary": {
         "passed": 3
       }
+    },
+    {
+      "accepted_evidence_ids": [],
+      "agents": [
+        "human",
+        "zcode"
+      ],
+      "blockers": [],
+      "created_at": "2026-12-06T17:28:10+00:00",
+      "delivery_by_repository": {
+        "jcheng-interfaces": {
+          "branch": "docs/piper-single-arm-thor-20261206",
+          "delivery_status": "pushed",
+          "head_sha": "496e2f1c08406062002f67a609ef67a5da090977",
+          "local_changes_present": false,
+          "observed_at": "2026-12-06T17:28:21+00:00",
+          "pr_number": null,
+          "pr_url": null,
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-interfaces"
+        },
+        "jcheng-system": {
+          "branch": "feat/place-bias-20261206",
+          "delivery_status": "pushed",
+          "head_sha": "a7017e2334a98217ab9a1e748b6b0efa9b25610f",
+          "local_changes_present": true,
+          "observed_at": "2026-12-06T17:28:17+00:00",
+          "pr_number": null,
+          "pr_url": null,
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-system"
+        }
+      },
+      "delivery_status": "pushed",
+      "delivery_summary": {
+        "pushed": 2
+      },
+      "evidence": [],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:28:21+00:00",
+      "last_remote_verified_at": "2026-12-06T17:28:21+00:00",
+      "objective": "验证两个不同 Agent 在不同仓库并发写入时不冲突、不丢失、不重复统计",
+      "run_statuses": {
+        "run-20261206T172810Z-d012c5a7": "completed",
+        "run-20261206T172810Z-e952228b": "completed"
+      },
+      "runs": [
+        {
+          "agent": "zcode",
+          "agent_identity_source": "declared",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 591,
+          "heartbeat_state": "active",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T172810Z-d012c5a7",
+          "summary": "wrapped command python3 (2 arguments, not recorded) exited with code 0; process completion is not acceptance",
+          "verification": {
+            "method": null,
+            "note": "exit code 0 only means the process ended; tests and acceptance are separate",
+            "status": "not_run",
+            "verified_at": null
+          }
+        },
+        {
+          "agent": "human",
+          "agent_identity_source": "declared",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 591,
+          "heartbeat_state": "active",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T172810Z-e952228b",
+          "summary": "wrapped command python3 (2 arguments, not recorded) exited with code 0; process completion is not acceptance",
+          "verification": {
+            "method": null,
+            "note": "exit code 0 only means the process ended; tests and acceptance are separate",
+            "status": "not_run",
+            "verified_at": null
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T172810Z-ac284b",
+      "title": "多 Agent 多仓库并发记录验证",
+      "verification_status": "not_run",
+      "verification_summary": {}
+    },
+    {
+      "accepted_evidence_ids": [],
+      "agents": [
+        "unknown"
+      ],
+      "blockers": [],
+      "created_at": "2026-12-06T16:23:58+00:00",
+      "delivery_by_repository": {
+        "jcheng-skills": {
+          "branch": "feat/sgc-multiversion-20261206",
+          "delivery_status": "merged",
+          "head_sha": "ca989ca0e5544dbcfb24a04a696f4dd99639cf4c",
+          "local_changes_present": null,
+          "observed_at": "2026-12-06T17:31:00+00:00",
+          "pr_number": 6,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-skills/pull/6",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-skills"
+        }
+      },
+      "delivery_status": "merged",
+      "delivery_summary": {
+        "merged": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173100Z-f8747e",
+          "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-skills/pull/6",
+          "evidence_type": "pull_request",
+          "limitations": "merge state verified; tests and hardware acceptance not verified",
+          "related_commit": "ca989ca0e5544dbcfb24a04a696f4dd99639cf4c",
+          "result": "unknown",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "gh pr view (state=MERGED)",
+          "verified_at": "2026-12-06T17:31:00+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:31:00+00:00",
+      "last_remote_verified_at": "2026-12-06T17:31:00+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-skills; merge is not verification and the agent identity is unchanged.",
+      "run_statuses": {
+        "run-20261206T173100Z-aed7023b": "completed"
+      },
+      "runs": [
+        {
+          "agent": "unknown",
+          "agent_identity_source": "unknown",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 4444,
+          "heartbeat_state": "stale",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T173100Z-aed7023b",
+          "summary": "backfilled merged PR #6 from GitHub; agent identity is not proven by the PR author field",
+          "verification": {
+            "method": null,
+            "note": "a merged PR is delivery, not test or acceptance evidence",
+            "status": "not_run",
+            "verified_at": null
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T173100Z-974cdd",
+      "title": "历史补录: jcheng-skills PR #6 — feat(skills): SGC closure producer contract and catalog export",
+      "verification_status": "not_run",
+      "verification_summary": {
+        "unknown": 1
+      }
+    },
+    {
+      "accepted_evidence_ids": [
+        "ev-20261206T173641Z-b97000",
+        "ev-20261206T173641Z-4e6994",
+        "ev-20261206T173641Z-f308f6"
+      ],
+      "agents": [
+        "zcode"
+      ],
+      "blockers": [
+        "Codex 无可执行文件，Antigravity 无已验证无界面模式",
+        "工作区 AGENTS.md 不在 Git 仓库内"
+      ],
+      "created_at": "2026-12-06T17:36:35+00:00",
+      "delivery_by_repository": {
+        "jcheng-ops": {
+          "branch": "feat/agent-activity-activation-20261207",
+          "delivery_status": "pr_open",
+          "head_sha": "8749612182493204d4080b3ae7082e6817b1f1e1",
+          "local_changes_present": true,
+          "observed_at": "2026-12-06T17:37:59+00:00",
+          "pr_number": 62,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/62",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-ops"
+        }
+      },
+      "delivery_status": "pr_open",
+      "delivery_summary": {
+        "pr_open": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173641Z-b97000",
+          "evidence_location": "tests_engineering/",
+          "evidence_type": "test",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "python3 -m pytest -q tests_engineering (306 passed)",
+          "verified_at": "2026-12-06T17:36:41+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173641Z-4e6994",
+          "evidence_location": "scripts/check_engineering_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_engineering_gate.sh",
+          "verified_at": "2026-12-06T17:36:41+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173641Z-f308f6",
+          "evidence_location": "scripts/check_repo_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_repo_gate.sh",
+          "verified_at": "2026-12-06T17:36:41+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:37:59+00:00",
+      "last_remote_verified_at": "2026-12-06T17:37:59+00:00",
+      "objective": "把已合并的记录能力投入日常使用：修正 merged 状态、全生态扫描、规则接入、三 Agent 核查、历史补录、并发验证与共享日报",
+      "run_statuses": {
+        "run-20261206T173639Z-a2109e14": "completed"
+      },
+      "runs": [
+        {
+          "agent": "zcode",
+          "agent_identity_source": "declared",
+          "blockers": [
+            "Codex 无可执行文件，Antigravity 无已验证无界面模式",
+            "工作区 AGENTS.md 不在 Git 仓库内"
+          ],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 78,
+          "heartbeat_state": "active",
+          "next_action": "等待 PR #62 复审与合并；合并后观察 merged 并再次 sync",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T173639Z-a2109e14",
+          "summary": "激活完成：17 仓库 coverage、work/coverage 分离、.github 与 PR head 修正、sync/backfill/三节点、规则接入、5 条历史补录、Zcode+human 并发验证；PR #62 已创建未合并；Codex/Antigravity 真实会话仍未验证",
+          "verification": {
+            "method": "离线测试与两个仓库门禁",
+            "note": "",
+            "status": "passed",
+            "verified_at": "2026-12-06T17:36:41+00:00"
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T173635Z-8d8b49",
+      "title": "Agent Activity Registry 激活与收尾",
+      "verification_status": "verified",
+      "verification_summary": {
+        "passed": 3
+      }
     }
   ],
   "schema_version": "agent-activity.report.v1",
-  "stale_heartbeats": [],
-  "synced_history": [],
+  "stale_heartbeats": [
+    {
+      "accepted_evidence_ids": [
+        "ev-20261206T165848Z-f47989",
+        "ev-20261206T165848Z-9e5260",
+        "ev-20261206T165848Z-511016"
+      ],
+      "agents": [
+        "zcode"
+      ],
+      "blockers": [
+        "Codex 与 Antigravity 尚未完成真实会话验证，仅提供接入方式与自动测试",
+        "规范检出存在其他参与者未提交的 engineering/technical_debt/registry.yaml，本次改用独立 worktree 隔离"
+      ],
+      "created_at": "2026-12-06T16:58:07+00:00",
+      "delivery_by_repository": {
+        "jcheng-ops": {
+          "branch": "feat/agent-activity-registry-20261207-v2",
+          "delivery_status": "merged",
+          "head_sha": "83a7711e786bf8ebc2852c7396724fd845c35ffe",
+          "local_changes_present": false,
+          "observed_at": "2026-12-06T17:24:20+00:00",
+          "pr_number": 61,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/61",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-ops"
+        }
+      },
+      "delivery_status": "merged",
+      "delivery_summary": {
+        "merged": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T165848Z-f47989",
+          "evidence_location": "tests_engineering/",
+          "evidence_type": "test",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "python3 -m pytest -q tests_engineering",
+          "verified_at": "2026-12-06T16:58:44+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T165848Z-9e5260",
+          "evidence_location": "scripts/check_engineering_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_engineering_gate.sh",
+          "verified_at": "2026-12-06T16:58:44+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T165848Z-511016",
+          "evidence_location": "scripts/check_repo_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_repo_gate.sh",
+          "verified_at": "2026-12-06T16:58:44+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:24:20+00:00",
+      "last_remote_verified_at": "2026-12-06T17:24:20+00:00",
+      "objective": "让 Codex/Zcode/Antigravity/人工的任务、代码、实验、测试与交付状态可被统一追踪，且不把 Agent 自报完成当作验收",
+      "run_statuses": {
+        "run-20261206T165813Z-fb40d317": "completed"
+      },
+      "runs": [
+        {
+          "agent": "zcode",
+          "agent_identity_source": "declared",
+          "blockers": [
+            "Codex 与 Antigravity 尚未完成真实会话验证，仅提供接入方式与自动测试",
+            "规范检出存在其他参与者未提交的 engineering/technical_debt/registry.yaml，本次改用独立 worktree 隔离"
+          ],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 2349,
+          "heartbeat_state": "stale",
+          "next_action": "等待独立复审与 PR #60 合并；合并后把 delivery_status 更新为 merged",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T165813Z-fb40d317",
+          "summary": "实现完成：事件存储/三轴状态/Git 与远端采集/白名单脱敏/日报/包装器/三 Agent 文档与 36 个新测试；PR #60 已创建，未合并；Codex/Antigravity 真实会话未验证",
+          "verification": {
+            "method": "pytest -q tests_engineering 与两个仓库门禁（离线）",
+            "note": "",
+            "status": "passed",
+            "verified_at": "2026-12-06T16:58:44+00:00"
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T165807Z-98dacf",
+      "title": "统一 Agent 工作记录能力（Agent Activity Registry）",
+      "verification_status": "verified",
+      "verification_summary": {
+        "passed": 3
+      }
+    },
+    {
+      "accepted_evidence_ids": [],
+      "agents": [
+        "unknown"
+      ],
+      "blockers": [],
+      "created_at": "2026-12-06T16:23:58+00:00",
+      "delivery_by_repository": {
+        "jcheng-skills": {
+          "branch": "feat/sgc-multiversion-20261206",
+          "delivery_status": "merged",
+          "head_sha": "ca989ca0e5544dbcfb24a04a696f4dd99639cf4c",
+          "local_changes_present": null,
+          "observed_at": "2026-12-06T17:31:00+00:00",
+          "pr_number": 6,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-skills/pull/6",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-skills"
+        }
+      },
+      "delivery_status": "merged",
+      "delivery_summary": {
+        "merged": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173100Z-f8747e",
+          "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-skills/pull/6",
+          "evidence_type": "pull_request",
+          "limitations": "merge state verified; tests and hardware acceptance not verified",
+          "related_commit": "ca989ca0e5544dbcfb24a04a696f4dd99639cf4c",
+          "result": "unknown",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "gh pr view (state=MERGED)",
+          "verified_at": "2026-12-06T17:31:00+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:31:00+00:00",
+      "last_remote_verified_at": "2026-12-06T17:31:00+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-skills; merge is not verification and the agent identity is unchanged.",
+      "run_statuses": {
+        "run-20261206T173100Z-aed7023b": "completed"
+      },
+      "runs": [
+        {
+          "agent": "unknown",
+          "agent_identity_source": "unknown",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 4444,
+          "heartbeat_state": "stale",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T173100Z-aed7023b",
+          "summary": "backfilled merged PR #6 from GitHub; agent identity is not proven by the PR author field",
+          "verification": {
+            "method": null,
+            "note": "a merged PR is delivery, not test or acceptance evidence",
+            "status": "not_run",
+            "verified_at": null
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T173100Z-974cdd",
+      "title": "历史补录: jcheng-skills PR #6 — feat(skills): SGC closure producer contract and catalog export",
+      "verification_status": "not_run",
+      "verification_summary": {
+        "unknown": 1
+      }
+    }
+  ],
+  "synced_history": [
+    {
+      "accepted_evidence_ids": [],
+      "agents": [
+        "unknown"
+      ],
+      "blockers": [],
+      "created_at": "2026-12-06T07:28:55+00:00",
+      "delivery_by_repository": {
+        "jcheng-system": {
+          "branch": "rsh/g1-safety-20261206",
+          "delivery_status": "merged",
+          "head_sha": "ebd7e6f45bf0b86f469b270402b203d604cb2845",
+          "local_changes_present": null,
+          "observed_at": "2026-12-06T17:30:57+00:00",
+          "pr_number": 159,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-system/pull/159",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-system"
+        }
+      },
+      "delivery_status": "merged",
+      "delivery_summary": {
+        "merged": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173057Z-fd51f6",
+          "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-system/pull/159",
+          "evidence_type": "pull_request",
+          "limitations": "merge state verified; tests and hardware acceptance not verified",
+          "related_commit": "ebd7e6f45bf0b86f469b270402b203d604cb2845",
+          "result": "unknown",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "gh pr view (state=MERGED)",
+          "verified_at": "2026-12-06T17:30:57+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:30:57+00:00",
+      "last_remote_verified_at": "2026-12-06T17:30:57+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-system; merge is not verification and the agent identity is unchanged.",
+      "run_statuses": {
+        "run-20261206T173057Z-a5465809": "completed"
+      },
+      "runs": [
+        {
+          "agent": "unknown",
+          "agent_identity_source": "unknown",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 36547,
+          "heartbeat_state": "stale",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T173057Z-a5465809",
+          "summary": "backfilled merged PR #159 from GitHub; agent identity is not proven by the PR author field",
+          "verification": {
+            "method": null,
+            "note": "a merged PR is delivery, not test or acceptance evidence",
+            "status": "not_run",
+            "verified_at": null
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T173057Z-d73f32",
+      "title": "历史补录: jcheng-system PR #159 — fix(safety): RSH Generation-1 hardening (fail-closed reset, state trust, DDS opt-in, shutdown, durable ledger)",
+      "verification_status": "not_run",
+      "verification_summary": {
+        "unknown": 1
+      }
+    },
+    {
+      "accepted_evidence_ids": [],
+      "agents": [
+        "unknown"
+      ],
+      "blockers": [],
+      "created_at": "2026-12-06T05:32:50+00:00",
+      "delivery_by_repository": {
+        "jcheng-perception": {
+          "branch": "feat/retention-observer-20261206",
+          "delivery_status": "merged",
+          "head_sha": "36c29171063f3c9828bea3518b68da1029340e22",
+          "local_changes_present": null,
+          "observed_at": "2026-12-06T17:30:58+00:00",
+          "pr_number": 87,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-perception/pull/87",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-perception"
+        }
+      },
+      "delivery_status": "merged",
+      "delivery_summary": {
+        "merged": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173058Z-6b1c68",
+          "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-perception/pull/87",
+          "evidence_type": "pull_request",
+          "limitations": "merge state verified; tests and hardware acceptance not verified",
+          "related_commit": "36c29171063f3c9828bea3518b68da1029340e22",
+          "result": "unknown",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "gh pr view (state=MERGED)",
+          "verified_at": "2026-12-06T17:30:58+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:30:58+00:00",
+      "last_remote_verified_at": "2026-12-06T17:30:58+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-perception; merge is not verification and the agent identity is unchanged.",
+      "run_statuses": {
+        "run-20261206T173058Z-c6eb8b93": "completed"
+      },
+      "runs": [
+        {
+          "agent": "unknown",
+          "agent_identity_source": "unknown",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 43512,
+          "heartbeat_state": "stale",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T173058Z-c6eb8b93",
+          "summary": "backfilled merged PR #87 from GitHub; agent identity is not proven by the PR author field",
+          "verification": {
+            "method": null,
+            "note": "a merged PR is delivery, not test or acceptance evidence",
+            "status": "not_run",
+            "verified_at": null
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T173058Z-388567",
+      "title": "历史补录: jcheng-perception PR #87 — feat(perception): add the offline retention observer",
+      "verification_status": "not_run",
+      "verification_summary": {
+        "unknown": 1
+      }
+    },
+    {
+      "accepted_evidence_ids": [],
+      "agents": [
+        "unknown"
+      ],
+      "blockers": [],
+      "created_at": "2026-12-06T09:34:08+00:00",
+      "delivery_by_repository": {
+        "jcheng-learning": {
+          "branch": "dtc/g1-batch-replay-20261206",
+          "delivery_status": "merged",
+          "head_sha": "86c5f71182157aa7a597c8ab32d57e6d7825b953",
+          "local_changes_present": null,
+          "observed_at": "2026-12-06T17:30:59+00:00",
+          "pr_number": 67,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-learning/pull/67",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-learning"
+        }
+      },
+      "delivery_status": "merged",
+      "delivery_summary": {
+        "merged": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173059Z-c8ab8e",
+          "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-learning/pull/67",
+          "evidence_type": "pull_request",
+          "limitations": "merge state verified; tests and hardware acceptance not verified",
+          "related_commit": "86c5f71182157aa7a597c8ab32d57e6d7825b953",
+          "result": "unknown",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "gh pr view (state=MERGED)",
+          "verified_at": "2026-12-06T17:30:59+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:30:59+00:00",
+      "last_remote_verified_at": "2026-12-06T17:30:59+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-learning; merge is not verification and the agent identity is unchanged.",
+      "run_statuses": {
+        "run-20261206T173059Z-eddefe41": "completed"
+      },
+      "runs": [
+        {
+          "agent": "unknown",
+          "agent_identity_source": "unknown",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 29034,
+          "heartbeat_state": "stale",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T173059Z-eddefe41",
+          "summary": "backfilled merged PR #67 from GitHub; agent identity is not proven by the PR author field",
+          "verification": {
+            "method": null,
+            "note": "a merged PR is delivery, not test or acceptance evidence",
+            "status": "not_run",
+            "verified_at": null
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T173059Z-cb9808",
+      "title": "历史补录: jcheng-learning PR #67 — feat(replay): batch offline replay over every authorised episode",
+      "verification_status": "not_run",
+      "verification_summary": {
+        "unknown": 1
+      }
+    },
+    {
+      "accepted_evidence_ids": [],
+      "agents": [
+        "unknown"
+      ],
+      "blockers": [],
+      "created_at": "2026-12-06T09:37:57+00:00",
+      "delivery_by_repository": {
+        "jcheng-interfaces": {
+          "branch": "docs/skill-contract-review-20261206",
+          "delivery_status": "merged",
+          "head_sha": "c8394ba48323e08bab10a9a6312557bdd96ed161",
+          "local_changes_present": null,
+          "observed_at": "2026-12-06T17:31:01+00:00",
+          "pr_number": 41,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-interfaces/pull/41",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-interfaces"
+        }
+      },
+      "delivery_status": "merged",
+      "delivery_summary": {
+        "merged": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T173101Z-1c48bf",
+          "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-interfaces/pull/41",
+          "evidence_type": "pull_request",
+          "limitations": "merge state verified; tests and hardware acceptance not verified",
+          "related_commit": "c8394ba48323e08bab10a9a6312557bdd96ed161",
+          "result": "unknown",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "gh pr view (state=MERGED)",
+          "verified_at": "2026-12-06T17:31:01+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:31:01+00:00",
+      "last_remote_verified_at": "2026-12-06T17:31:01+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-interfaces; merge is not verification and the agent identity is unchanged.",
+      "run_statuses": {
+        "run-20261206T173101Z-31e143bc": "completed"
+      },
+      "runs": [
+        {
+          "agent": "unknown",
+          "agent_identity_source": "unknown",
+          "blockers": [],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 28805,
+          "heartbeat_state": "stale",
+          "next_action": "",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T173101Z-31e143bc",
+          "summary": "backfilled merged PR #41 from GitHub; agent identity is not proven by the PR author field",
+          "verification": {
+            "method": null,
+            "note": "a merged PR is delivery, not test or acceptance evidence",
+            "status": "not_run",
+            "verified_at": null
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T173101Z-53c4bf",
+      "title": "历史补录: jcheng-interfaces PR #41 — docs(contract): skill consumer contract v1 acceptance candidate",
+      "verification_status": "not_run",
+      "verification_summary": {
+        "unknown": 1
+      }
+    }
+  ],
   "window": {
     "end": "2026-12-07T16:00:00+00:00",
     "start": "2026-12-06T16:00:00+00:00",
