@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/agent-activity.evidence.v1.schema.json",
+  "title": "Agent Activity Registry evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "evidence_id", "evidence_type", "evidence_location", "result", "verification_method"],
+  "properties": {
+    "schema_version": {"const": "agent-activity.evidence.v1"},
+    "evidence_id": {"type": "string", "pattern": "^ev-[A-Za-z0-9-]{6,90}$"},
+    "evidence_type": {"enum": ["test", "command", "report", "review", "commit", "pull_request", "file", "other"]},
+    "evidence_location": {"type": "string", "minLength": 1},
+    "related_commit": {"type": ["string", "null"]},
+    "result": {"enum": ["passed", "failed", "not_run", "unknown"]},
+    "verification_method": {"type": "string", "minLength": 1},
+    "verified_at": {"type": ["string", "null"], "format": "date-time"},
+    "digest": {"type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$"},
+    "limitations": {"type": "string"}
+  }
+}

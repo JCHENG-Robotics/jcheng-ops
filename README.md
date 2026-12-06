@@ -67,6 +67,11 @@ installed on new hosts.
 > the repository inventory as L3, experimental, role `skill-library` (no runtime
 > or debt change). Release governance, trends, cleanup and priority remain
 > read-only/dry-run; the only production enforcement is the CI quality gate.
+> **Agent Activity Registry (2026-12-07)** adds file-based task/run/evidence
+> recording under `engineering/activity/`, local append-only events, a redacted
+> Git-shared view in `activity/agents/` and Chinese daily reports. It is
+> host-only, has no daemon, and is used for its own delivery; Codex and
+> Antigravity real sessions are not yet validated.
 > English canonical; the Chinese README is a translation.
 
 This repository **sends no motion command**, owns no camera/serial/bus device
@@ -226,9 +231,12 @@ capability.yaml  admission manifest: layer ops, no hardware access, motion_autho
 robot/    robot side: health check (Python, stdlib only), service/timer, installer
 studio/   laptop side: Studio backend watchdog, systemd user unit, installer
 engineering/  host-side Engineering Ops (discovery, audit, debt, dependencies, trends, CI gate, release, reports)
-configs/  engineering.yaml (registry, target mode, analyzer settings)
-schemas/  repo-local Finding/Debt/Inventory/Scan/Health/Gate schemas
-docs/     incident record, architecture, runbook, verification, engineering-ops
+  activity/   Agent Activity Registry (record, observe, redact, report)
+activity/agents/  shared redacted activity events and the regenerable index
+reports/agents/   generated Chinese daily reports (Markdown + JSON)
+configs/  engineering.yaml (registry, target mode, analyzer settings, activity scope)
+schemas/  repo-local Finding/Debt/Inventory/Scan/Health/Gate and agent-activity schemas
+docs/     incident record, architecture, runbook, verification, engineering-ops, agent-activity
 evidence/ journal excerpts and command output from the incident (redacted)
 tests/    unit tests for the health-check decision logic (no robot)
 tests_engineering/  offline tests for Engineering Ops (no target writes)
@@ -320,7 +328,33 @@ and all reports go to an owned run directory under
   governance repository cannot record the merge commit of the manifest that
   records it; runtime repositories still fail on a mismatch.
 
-## 9. License
+## 9. Agent Activity Registry
+
+A third, file-based plane records what each agent is doing, where the work exists
+and whether it was verified, without trusting an agent's self-report. It is
+host-side only: no daemon, database, scheduler or new repository. Execution,
+delivery and verification are separate facts; a stale heartbeat is not a failure
+and an unreadable remote is not "not pushed".
+
+```bash
+cd ~/jcheng/jcheng-ops
+python3 -m engineering activity task create --title "..." --objective "..." --acceptance "..."
+python3 -m engineering activity run start --task TASK-... --agent zcode --repository jcheng-ops --online
+python3 -m engineering activity status
+python3 -m engineering activity report --date 2026-12-07
+python3 -m engineering activity export     # redact into activity/agents/, no commit
+python3 -m engineering activity publish --message "chore(activity): share records" --push
+```
+
+Local events live under `~/.local/state/jcheng/agent-activity/`; the redacted
+shared view and the regenerable index live in `activity/agents/`; daily reports
+go to `reports/agents/`. Zcode is registered for real for this feature; the Codex
+and Antigravity fragments and the `wrap` command are provided but their real
+sessions are not yet validated. See [`docs/AGENT_ACTIVITY.md`](docs/AGENT_ACTIVITY.md),
+[`docs/agent-activity/USAGE.zh-CN.md`](docs/agent-activity/USAGE.zh-CN.md) and
+[`docs/agent-activity/INTEGRATION.md`](docs/agent-activity/INTEGRATION.md).
+
+## 10. License
 
 **Pending.** Like the other JCHENG-Robotics repositories, this repository has
 no `LICENSE`; see [`LICENSE-REVIEW.md`](LICENSE-REVIEW.md). The code depends

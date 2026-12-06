@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/engineering/agent-activity.event.v1.schema.json",
+  "title": "Agent Activity Registry event envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "event_type", "task_id", "occurred_at", "recorded_at", "source", "body"],
+  "properties": {
+    "schema_version": {"const": "agent-activity.event.v1"},
+    "event_id": {"type": "string", "pattern": "^evt-[A-Za-z0-9-]{6,90}$"},
+    "event_type": {
+      "enum": ["task.created", "run.started", "run.updated", "run.heartbeat", "run.observed", "run.ended", "evidence.recorded"]
+    },
+    "task_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$"},
+    "run_id": {"type": ["string", "null"], "pattern": "^run-[A-Za-z0-9-]{6,80}$"},
+    "agent": {"enum": ["codex", "zcode", "antigravity", "human", "unknown", null]},
+    "source": {"type": "string", "minLength": 1},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "observed_at": {"type": ["string", "null"], "format": "date-time"},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "fixture": {"type": "boolean"},
+    "digest": {"type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$"},
+    "redaction": {
+      "type": "object",
+      "properties": {
+        "policy": {"type": "string"},
+        "heartbeats": {"type": "string"}
+      }
+    },
+    "body": {"type": "object"}
+  }
+}

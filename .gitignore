@@ -4,3 +4,5 @@ __pycache__/
 reports/engineering/
 *.egg-info/
 engineering/technical_debt/*.lock
+reports/agents/*.local.json
+activity/agents/**/.tmp-*

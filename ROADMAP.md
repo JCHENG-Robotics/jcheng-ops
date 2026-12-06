@@ -1,6 +1,7 @@
 # jcheng-ops roadmap
 
-> Status: **v0.1.0 + Engineering Ops M1.2–M5 + IG-01 (unreleased)** as of 2026-12-06.
+> Status: **v0.1.0 + Engineering Ops M1.2–M5 + IG-01 + Agent Activity Registry
+> (unreleased)** as of 2026-12-07.
 > Runtime Ops guards are deployed and verified item by item; failure-path drills
 > remain. The camera-stale gateway restart and the `/dev/rrc` wait (2026-11-27)
 > are offline/static-tested only. The 2026-12-01 freeze guard keeps
@@ -54,6 +55,8 @@
 | Repository inventory includes jcheng-skills | Complete (2026-12-05): L3, experimental, role `skill-library` | `configs/engineering.yaml` |
 | Worktree health report | Implemented (2026-12-02) | `python3 -m engineering discover`; 174 linked worktrees reported, 0 deleted |
 | Verified audit import | Implemented (2026-12-02) | 11 imported: 8 `Currently Confirmed`, 3 `Needs Revalidation` |
+| Agent Activity Registry | Implemented and used for its own delivery (2026-12-07) | `engineering/activity/`; `activity/agents/`; `reports/agents/`; `tests_engineering/test_activity_*.py` |
+| Codex / Antigravity activity integration | Adapter and convention provided; real session not validated | `docs/agent-activity/INTEGRATION.md`; `activity wrap` |
 | Watchdog real-trigger drill | Not started | — |
 | Reboot with drop-ins | Not started | Vendor boot moves the arm |
 | Memory attribution for the 4 GB process | Not started | Identity unknown |
@@ -83,21 +86,26 @@
 | EO-M3 | Debt lifecycle and trends: trend store, dry-run cleanup candidates with impact/dynamic checks, priority model | **Complete (2026-12-04, `0feb537`)** — all four exit criteria MET; 242 tests at completion; no deletion or schedule | Owner authorization; three comparable cycles; dry-run only | `docs/engineering-ops/M3-REPORT.md`; `M3-CYCLE-RUNBOOK.md` |
 | EO-M4 | Incremental audit and quality gates: advisory CI gate, policy, budget degradation | **Complete (2026-12-05)** — advisory + enforce live; `quality gate (enforce)` required; weekly report scheduled; no auto-merge | Owner + CI budget; advisory measurement; Board for required check; no schedule | `docs/engineering-ops/M4-AUTHORIZATION.md`; `M4-REPORT.md`; `engineering/quality_gate.py` |
 | EO-M5 | Approved remediation loop: approved debt closures with evidence | **Complete (2026-12-05)** — TD-0009, TD-0008 and TD-0005 Resolved with target-commit `regression_test` evidence; TD-0003 Confirmed; no auto-merge/batch | Owner authorization; evidence chain; rollback | `docs/engineering-ops/M5-AUTHORIZATION.md`; `M5-REPORT.md`; `pilot-m5/` |
+| EO-M1.3 | Agent Activity Registry: append-only events, bounded Git/remote observation, redacted shared export, daily report, wrapper and agent conventions | Implemented (2026-12-07) | Concurrent writers do not overwrite; unpushed work is shareable; self-report never becomes verified; 36 new offline tests (300 total passed); own delivery registered | `engineering/activity/`; `docs/AGENT_ACTIVITY.md`; `reports/agents/` |
 
 ## Next
 
-1. **Decide M2.2+ scope.** M1.2 was independently reviewed and fixed, and
+1. **Review and merge the Agent Activity Registry.** The open PR registers the
+   feature as its own first task and run. Review the event store, redaction and
+   self-report tests; then register one real Codex session and one real
+   Antigravity session before calling either integration validated.
+2. **Decide M2.2+ scope.** M1.2 was independently reviewed and fixed, and
    M2–M5 are complete on main under separate Owner authorizations. Write
    remediation, dependency upgrades, merge-queue changes, auto-merge and any
    further debt batch remain unauthorized; if proposed, record a new
    authorization and rollback point first. Release governance, trends, cleanup
    and priority stay read-only/dry-run.
-2. **Runtime M3 — controlled failure drill.** Create a synthetic user-space stall with
+3. **Runtime M3 — controlled failure drill.** Create a synthetic user-space stall with
    an operator present and confirm the hardware watchdog reboots the board. The
    vendor boot sequence moves the arm; keep the workspace clear.
-3. **Verify reboot persistence.** Confirm `OOMScoreAdjust`, `Restart` and
+4. **Verify reboot persistence.** Confirm `OOMScoreAdjust`, `Restart` and
    `RuntimeWatchdogUSec` survive a reboot.
-4. **Memory attribution.** Add per-cgroup memory accounting or a watchdog that
+5. **Memory attribution.** Add per-cgroup memory accounting or a watchdog that
    records the top processes before the OOM killer chooses a victim.
 
 ## Out of scope

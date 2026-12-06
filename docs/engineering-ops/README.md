@@ -46,6 +46,9 @@ technical debt, compares baselines and reports ecosystem health.
 | [`M4-REPORT.md`](M4-REPORT.md) | M4 increment: advisory/enforce CI gate runner, policy, budget degradation, tests and exit-criteria status. CI wiring/enforcement pending. |
 | [`M3-READINESS.md`](M3-READINESS.md) | Read-only M3 readiness assessment: reusable debt/compare/closure capabilities, seven gaps, exit-criteria status, minimum viable M3 and the authorization request. M3 is not started. |
 | [`USAGE.md`](USAGE.md) | CLI reference, audit baseline modes, exit codes and outputs. |
+| [`../AGENT_ACTIVITY.md`](../AGENT_ACTIVITY.md) | Agent Activity Registry: task/run/evidence model, storage, redaction, wrapper and failure semantics. |
+| [`../agent-activity/USAGE.zh-CN.md`](../agent-activity/USAGE.zh-CN.md) | 中文使用说明：登记、采集、导出、发布、日报、识别过期状态与停用。 |
+| [`../agent-activity/INTEGRATION.md`](../agent-activity/INTEGRATION.md) | Codex / Zcode / Antigravity integration status and conventions. |
 | [`METRICS.md`](METRICS.md) | Metric definitions, coverage and Unknown semantics. |
 | [`BOUNDARIES.md`](BOUNDARIES.md) | Read-only and safety boundaries, including the no-write/no-network defaults. |
 | [`DEBT-LIFECYCLE.md`](DEBT-LIFECYCLE.md) | Technical-debt states, transitions and closure evidence. |

@@ -1,0 +1,397 @@
+{
+  "attention": [
+    {
+      "accepted_evidence_ids": [
+        "ev-20261206T165848Z-f47989",
+        "ev-20261206T165848Z-9e5260",
+        "ev-20261206T165848Z-511016"
+      ],
+      "agents": [
+        "zcode"
+      ],
+      "blockers": [
+        "Codex 与 Antigravity 尚未完成真实会话验证，仅提供接入方式与自动测试",
+        "规范检出存在其他参与者未提交的 engineering/technical_debt/registry.yaml，本次改用独立 worktree 隔离"
+      ],
+      "created_at": "2026-12-06T16:58:07+00:00",
+      "delivery_by_repository": {
+        "jcheng-ops": {
+          "branch": "feat/agent-activity-registry-20261207-v2",
+          "delivery_status": "pr_open",
+          "head_sha": "565bda0d91ab3d642803429a5d3ade8b506421ff",
+          "local_changes_present": false,
+          "observed_at": "2026-12-06T17:04:40+00:00",
+          "pr_number": 61,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/61",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-ops"
+        }
+      },
+      "delivery_status": "pr_open",
+      "delivery_summary": {
+        "pr_open": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T165848Z-f47989",
+          "evidence_location": "tests_engineering/",
+          "evidence_type": "test",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "python3 -m pytest -q tests_engineering",
+          "verified_at": "2026-12-06T16:58:44+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T165848Z-9e5260",
+          "evidence_location": "scripts/check_engineering_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_engineering_gate.sh",
+          "verified_at": "2026-12-06T16:58:44+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T165848Z-511016",
+          "evidence_location": "scripts/check_repo_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_repo_gate.sh",
+          "verified_at": "2026-12-06T16:58:44+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:04:40+00:00",
+      "last_remote_verified_at": "2026-12-06T17:04:40+00:00",
+      "objective": "让 Codex/Zcode/Antigravity/人工的任务、代码、实验、测试与交付状态可被统一追踪，且不把 Agent 自报完成当作验收",
+      "run_statuses": {
+        "run-20261206T165813Z-fb40d317": "completed"
+      },
+      "runs": [
+        {
+          "agent": "zcode",
+          "agent_identity_source": "declared",
+          "blockers": [
+            "Codex 与 Antigravity 尚未完成真实会话验证，仅提供接入方式与自动测试",
+            "规范检出存在其他参与者未提交的 engineering/technical_debt/registry.yaml，本次改用独立 worktree 隔离"
+          ],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 390,
+          "heartbeat_state": "active",
+          "next_action": "等待独立复审与 PR #60 合并；合并后把 delivery_status 更新为 merged",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T165813Z-fb40d317",
+          "summary": "实现完成：事件存储/三轴状态/Git 与远端采集/白名单脱敏/日报/包装器/三 Agent 文档与 36 个新测试；PR #60 已创建，未合并；Codex/Antigravity 真实会话未验证",
+          "verification": {
+            "method": "pytest -q tests_engineering 与两个仓库门禁（离线）",
+            "note": "",
+            "status": "passed",
+            "verified_at": "2026-12-06T16:58:44+00:00"
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T165807Z-98dacf",
+      "title": "统一 Agent 工作记录能力（Agent Activity Registry）",
+      "verification_status": "verified",
+      "verification_summary": {
+        "passed": 3
+      }
+    }
+  ],
+  "by_agent": [
+    {
+      "agent": "zcode",
+      "runs": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "task_ids": [
+        "TASK-20261206T165807Z-98dacf"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "counts": {
+    "events_occurred_in_window": 4,
+    "fixtures_excluded": 0,
+    "runs_with_progress": 1,
+    "tasks_synced_history": 0,
+    "tasks_with_progress": 1
+  },
+  "coverage": {
+    "agents_without_records": [
+      "codex",
+      "antigravity",
+      "human",
+      "unknown"
+    ],
+    "last_collected_at": "2026-12-06T17:04:40+00:00",
+    "last_remote_verified_at": "2026-12-06T17:04:40+00:00",
+    "note": "未登记或未扫描不等于没有工作；只表示当前登记/扫描范围内不可见。",
+    "registered_agents": [
+      "zcode"
+    ],
+    "remote_state_unknown_for": [],
+    "repositories_not_scanned": [],
+    "repositories_observed_in_window": [
+      "jcheng-ops"
+    ],
+    "scope_repositories": [
+      "jcheng-ops"
+    ]
+  },
+  "delivered_merged": [],
+  "filters": {
+    "agent": null,
+    "repository": null,
+    "status": null
+  },
+  "generated_at": "2026-12-06T17:04:43+00:00",
+  "local_unpushed": [],
+  "missing_acceptance_evidence": [],
+  "next_actions": [
+    {
+      "agent": "zcode",
+      "next_action": "等待独立复审与 PR #60 合并；合并后把 delivery_status 更新为 merged",
+      "run_id": "run-20261206T165813Z-fb40d317",
+      "task_id": "TASK-20261206T165807Z-98dacf"
+    }
+  ],
+  "pending_review": [
+    {
+      "accepted_evidence_ids": [
+        "ev-20261206T165848Z-f47989",
+        "ev-20261206T165848Z-9e5260",
+        "ev-20261206T165848Z-511016"
+      ],
+      "agents": [
+        "zcode"
+      ],
+      "blockers": [
+        "Codex 与 Antigravity 尚未完成真实会话验证，仅提供接入方式与自动测试",
+        "规范检出存在其他参与者未提交的 engineering/technical_debt/registry.yaml，本次改用独立 worktree 隔离"
+      ],
+      "created_at": "2026-12-06T16:58:07+00:00",
+      "delivery_by_repository": {
+        "jcheng-ops": {
+          "branch": "feat/agent-activity-registry-20261207-v2",
+          "delivery_status": "pr_open",
+          "head_sha": "565bda0d91ab3d642803429a5d3ade8b506421ff",
+          "local_changes_present": false,
+          "observed_at": "2026-12-06T17:04:40+00:00",
+          "pr_number": 61,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/61",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-ops"
+        }
+      },
+      "delivery_status": "pr_open",
+      "delivery_summary": {
+        "pr_open": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T165848Z-f47989",
+          "evidence_location": "tests_engineering/",
+          "evidence_type": "test",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "python3 -m pytest -q tests_engineering",
+          "verified_at": "2026-12-06T16:58:44+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T165848Z-9e5260",
+          "evidence_location": "scripts/check_engineering_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_engineering_gate.sh",
+          "verified_at": "2026-12-06T16:58:44+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T165848Z-511016",
+          "evidence_location": "scripts/check_repo_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_repo_gate.sh",
+          "verified_at": "2026-12-06T16:58:44+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:04:40+00:00",
+      "last_remote_verified_at": "2026-12-06T17:04:40+00:00",
+      "objective": "让 Codex/Zcode/Antigravity/人工的任务、代码、实验、测试与交付状态可被统一追踪，且不把 Agent 自报完成当作验收",
+      "run_statuses": {
+        "run-20261206T165813Z-fb40d317": "completed"
+      },
+      "runs": [
+        {
+          "agent": "zcode",
+          "agent_identity_source": "declared",
+          "blockers": [
+            "Codex 与 Antigravity 尚未完成真实会话验证，仅提供接入方式与自动测试",
+            "规范检出存在其他参与者未提交的 engineering/technical_debt/registry.yaml，本次改用独立 worktree 隔离"
+          ],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 390,
+          "heartbeat_state": "active",
+          "next_action": "等待独立复审与 PR #60 合并；合并后把 delivery_status 更新为 merged",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T165813Z-fb40d317",
+          "summary": "实现完成：事件存储/三轴状态/Git 与远端采集/白名单脱敏/日报/包装器/三 Agent 文档与 36 个新测试；PR #60 已创建，未合并；Codex/Antigravity 真实会话未验证",
+          "verification": {
+            "method": "pytest -q tests_engineering 与两个仓库门禁（离线）",
+            "note": "",
+            "status": "passed",
+            "verified_at": "2026-12-06T16:58:44+00:00"
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T165807Z-98dacf",
+      "title": "统一 Agent 工作记录能力（Agent Activity Registry）",
+      "verification_status": "verified",
+      "verification_summary": {
+        "passed": 3
+      }
+    }
+  ],
+  "problems": [],
+  "progress": [
+    {
+      "accepted_evidence_ids": [
+        "ev-20261206T165848Z-f47989",
+        "ev-20261206T165848Z-9e5260",
+        "ev-20261206T165848Z-511016"
+      ],
+      "agents": [
+        "zcode"
+      ],
+      "blockers": [
+        "Codex 与 Antigravity 尚未完成真实会话验证，仅提供接入方式与自动测试",
+        "规范检出存在其他参与者未提交的 engineering/technical_debt/registry.yaml，本次改用独立 worktree 隔离"
+      ],
+      "created_at": "2026-12-06T16:58:07+00:00",
+      "delivery_by_repository": {
+        "jcheng-ops": {
+          "branch": "feat/agent-activity-registry-20261207-v2",
+          "delivery_status": "pr_open",
+          "head_sha": "565bda0d91ab3d642803429a5d3ade8b506421ff",
+          "local_changes_present": false,
+          "observed_at": "2026-12-06T17:04:40+00:00",
+          "pr_number": 61,
+          "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/61",
+          "remote_freshness": "fresh",
+          "remote_verification_status": "verified",
+          "repository": "jcheng-ops"
+        }
+      },
+      "delivery_status": "pr_open",
+      "delivery_summary": {
+        "pr_open": 1
+      },
+      "evidence": [
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T165848Z-f47989",
+          "evidence_location": "tests_engineering/",
+          "evidence_type": "test",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "python3 -m pytest -q tests_engineering",
+          "verified_at": "2026-12-06T16:58:44+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T165848Z-9e5260",
+          "evidence_location": "scripts/check_engineering_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_engineering_gate.sh",
+          "verified_at": "2026-12-06T16:58:44+00:00"
+        },
+        {
+          "digest": null,
+          "evidence_id": "ev-20261206T165848Z-511016",
+          "evidence_location": "scripts/check_repo_gate.sh",
+          "evidence_type": "command",
+          "limitations": "",
+          "related_commit": null,
+          "result": "passed",
+          "schema_version": "agent-activity.evidence.v1",
+          "verification_method": "bash scripts/check_repo_gate.sh",
+          "verified_at": "2026-12-06T16:58:44+00:00"
+        }
+      ],
+      "execution_status": "completed",
+      "last_observed_at": "2026-12-06T17:04:40+00:00",
+      "last_remote_verified_at": "2026-12-06T17:04:40+00:00",
+      "objective": "让 Codex/Zcode/Antigravity/人工的任务、代码、实验、测试与交付状态可被统一追踪，且不把 Agent 自报完成当作验收",
+      "run_statuses": {
+        "run-20261206T165813Z-fb40d317": "completed"
+      },
+      "runs": [
+        {
+          "agent": "zcode",
+          "agent_identity_source": "declared",
+          "blockers": [
+            "Codex 与 Antigravity 尚未完成真实会话验证，仅提供接入方式与自动测试",
+            "规范检出存在其他参与者未提交的 engineering/technical_debt/registry.yaml，本次改用独立 worktree 隔离"
+          ],
+          "execution_status": "completed",
+          "heartbeat_age_seconds": 390,
+          "heartbeat_state": "active",
+          "next_action": "等待独立复审与 PR #60 合并；合并后把 delivery_status 更新为 merged",
+          "order_confidence": "confident",
+          "run_id": "run-20261206T165813Z-fb40d317",
+          "summary": "实现完成：事件存储/三轴状态/Git 与远端采集/白名单脱敏/日报/包装器/三 Agent 文档与 36 个新测试；PR #60 已创建，未合并；Codex/Antigravity 真实会话未验证",
+          "verification": {
+            "method": "pytest -q tests_engineering 与两个仓库门禁（离线）",
+            "note": "",
+            "status": "passed",
+            "verified_at": "2026-12-06T16:58:44+00:00"
+          }
+        }
+      ],
+      "task_id": "TASK-20261206T165807Z-98dacf",
+      "title": "统一 Agent 工作记录能力（Agent Activity Registry）",
+      "verification_status": "verified",
+      "verification_summary": {
+        "passed": 3
+      }
+    }
+  ],
+  "schema_version": "agent-activity.report.v1",
+  "stale_heartbeats": [],
+  "synced_history": [],
+  "window": {
+    "end": "2026-12-07T16:00:00+00:00",
+    "start": "2026-12-06T16:00:00+00:00",
+    "timezone": "Asia/Shanghai"
+  }
+}
