@@ -32,6 +32,9 @@ technical debt, compares baselines and reports ecosystem health.
 | [`pilot01/evidence/summary.json`](pilot01/evidence/summary.json) | Machine-readable pilot summary: baseline, findings, debt, worktrees, open PRs, limitations and raw-evidence hashes. |
 | [`evidence/20261202/M1-SUMMARY.json`](evidence/20261202/M1-SUMMARY.json) | Redacted machine-readable M1 evidence summary (no source snippets or private paths). |
 | [`USAGE.md`](USAGE.md) | CLI reference, audit baseline modes, exit codes and outputs. |
+| [`../AGENT_ACTIVITY.md`](../AGENT_ACTIVITY.md) | Agent Activity Registry: task/run/evidence model, storage, redaction, wrapper and failure semantics. |
+| [`../agent-activity/USAGE.zh-CN.md`](../agent-activity/USAGE.zh-CN.md) | 中文使用说明：登记、采集、导出、发布、日报、识别过期状态与停用。 |
+| [`../agent-activity/INTEGRATION.md`](../agent-activity/INTEGRATION.md) | Codex / Zcode / Antigravity integration status and conventions. |
 | [`METRICS.md`](METRICS.md) | Metric definitions, coverage and Unknown semantics. |
 | [`BOUNDARIES.md`](BOUNDARIES.md) | Read-only and safety boundaries, including the no-write/no-network defaults. |
 | [`DEBT-LIFECYCLE.md`](DEBT-LIFECYCLE.md) | Technical-debt states, transitions and closure evidence. |
