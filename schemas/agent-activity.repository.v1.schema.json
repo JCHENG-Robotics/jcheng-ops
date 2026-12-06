@@ -21,6 +21,7 @@
     "behind": {"type": ["integer", "null"]},
     "observed_at": {"type": "string", "format": "date-time"},
     "source": {"type": "string", "minLength": 1},
+    "purpose": {"enum": ["work", "coverage"]},
     "limitations": {"type": "array", "items": {"type": "string"}}
   }
 }

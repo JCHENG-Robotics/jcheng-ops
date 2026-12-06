@@ -329,10 +329,10 @@ host; a real hardware acceptance (this plane never touches hardware).
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
 | PR #61 merged | `gh pr view 61` | MERGED at `2cf9932`; delivery recorded as `merged` | `activity/agents/events/` |
-| Offline tests | `python3 -m pytest -q tests_engineering` | pass (305 engineering tests, 41 activity-related) | `tests_engineering/test_activity_*.py` |
+| Offline tests | `python3 -m pytest -q tests_engineering` | pass (306 engineering tests, 42 activity-related) | `tests_engineering/test_activity_*.py` |
 | Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | `scripts/check_engineering_gate.sh` |
 | Repository gate | `bash scripts/check_repo_gate.sh` | pass (9 runtime tests, links resolve) | `tests/test_ops_health.py` |
-| Ecosystem scope | `activity observe --observe-scope --online` | 17 registered repositories observed; `jcheng-design` excluded as a duplicate checkout | report §8 |
+| Ecosystem scope | `activity observe --observe-scope --coverage-only --online` | 17 registered repositories observed as coverage, not task delivery; `jcheng-design` excluded as a duplicate checkout | report §8 |
 | Sync flow | `activity sync --run ... --online --out reports/agents` | observe -> export -> index -> report; no commit | `reports/agents/`; `activity/agents/index.json` |
 | Historical backfill | `activity backfill-pr ...` | 5 merged PRs recorded with `agent=unknown`, `verification=not_run`, before the recording day | `activity/agents/events/` |
 | Multi-agent/multi-repo | two concurrent runs on `jcheng-system` and `jcheng-interfaces` | both runs retained; one task; no conflict, loss or double count | `reports/agents/` |

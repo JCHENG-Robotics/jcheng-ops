@@ -98,6 +98,7 @@ REPO_FIELDS = {
     "observed_at",
     "source",
     "limitations",
+    "purpose",
 }
 EVIDENCE_FIELDS = {
     "schema_version",

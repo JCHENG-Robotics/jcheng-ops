@@ -17,6 +17,8 @@
   branch that once had a merged PR is `pushed`, not `merged`.
 - `activity sync` performs one reviewable `observe → export → index → report`
   step and never commits or pushes.
+- Repository observations now carry `purpose=work|coverage`. A full-ecosystem
+  scan updates coverage/freshness but never inflates a task's delivery status.
 - `activity backfill-pr` imports one verified merged PR with `agent=unknown`,
   `agent_identity_source=unknown`, `delivery_status=merged` and
   `verification=not_run`. Merge is delivery, not verification.
@@ -49,7 +51,9 @@
 | jcheng-skills | merged | no |
 | .github | merged | yes |
 
-These are **worktree** states, not repository-wide truth. Several canonical
+The scope pass is recorded with `purpose=coverage`, so it updates coverage and
+freshness without being attributed as the activation task's delivery. These are
+**worktree** states, not repository-wide truth. Several canonical
 checkouts sit on branches whose PRs were merged; their `main` may contain newer
 work. The report and JSON keep the per-repository observation with its
 timestamp, so a reader cannot mistake it for a global release state.

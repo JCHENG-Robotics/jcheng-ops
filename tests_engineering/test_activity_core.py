@@ -505,3 +505,35 @@ def test_default_scan_scope_covers_the_registry() -> None:
     assert registry
     assert registry <= scope
     assert "jcheng-design" not in scope  # second checkout of the same remote
+
+
+def test_coverage_observation_is_not_task_delivery(tmp_path: Path) -> None:
+    repo = models.new_repository(
+        repository="jcheng-system",
+        branch="main",
+        base_sha="a" * 40,
+        head_sha="b" * 40,
+        worktree_dirty=False,
+        local_changes_present=False,
+        remote_verification_status="verified",
+        delivery_status="pushed",
+        observed_at=NOW,
+        source="git+remote",
+        purpose="coverage",
+    )
+    observed = models.make_event(
+        "run.observed",
+        task_id="TASK-20261207-0001",
+        run_id="run-20261207T020000Z-aaaaaa",
+        body={"repositories": [repo], "coverage": {"repository_count": 1}},
+        observed_at=NOW,
+        recorded_at=NOW,
+    )
+    state = build_state([task_event(), run_event(), observed])
+    task = state["tasks"]["TASK-20261207-0001"]
+    assert task["delivery_by_repository"] == {}
+    assert task["delivery_status"] == "unknown"
+    assert state["coverage"]["observations"][0]["repository"] == "jcheng-system"
+    assert state["runs"]["run-20261207T020000Z-aaaaaa"]["coverage_list"][0]["repository"] == (
+        "jcheng-system"
+    )

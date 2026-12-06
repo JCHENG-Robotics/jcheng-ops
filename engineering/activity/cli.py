@@ -201,7 +201,11 @@ def _choose_repositories(
 
 
 def _observe(
-    config: EngineeringConfig, names: list[str], *, online: bool
+    config: EngineeringConfig,
+    names: list[str],
+    *,
+    online: bool,
+    coverage_only: bool = False,
 ) -> list[dict[str, Any]]:
     if not names:
         return []
@@ -213,6 +217,7 @@ def _observe(
         token_file=config.activity.github_token_file,
         default_branch=config.activity.default_branch,
         paths=config.activity.repository_paths,
+        purpose="coverage" if coverage_only else "work",
     )
 
 
@@ -484,7 +489,9 @@ def cmd_observe(args: argparse.Namespace) -> int:
     names = _choose_repositories(config, args)
     if not names:
         names = [repo["repository"] for repo in run.get("repository_list", [])]
-    repositories = _observe(config, names, online=args.online)
+    repositories = _observe(
+        config, names, online=args.online, coverage_only=getattr(args, "coverage_only", False)
+    )
     event = models.make_event(
         "run.observed",
         task_id=str(run["task_id"]),
@@ -963,7 +970,12 @@ def cmd_sync(args: argparse.Namespace) -> int:
             or [repo["repository"] for repo in run.get("repository_list", [])]
         )
         if names:
-            observed = _observe(config, names, online=args.online)
+            observed = _observe(
+                config,
+                names,
+                online=args.online,
+                coverage_only=getattr(args, "coverage_only", False),
+            )
             if observed:
                 event = models.make_event(
                     "run.observed",
@@ -1387,6 +1399,7 @@ def add_parser(activity: argparse.ArgumentParser) -> None:
     observe.add_argument("--repository", action="append")
     observe.add_argument("--observe-scope", action="store_true")
     observe.add_argument("--online", action="store_true")
+    observe.add_argument("--coverage-only", action="store_true")
     observe.add_argument("--json", action="store_true")
     observe.set_defaults(func=cmd_observe)
 
@@ -1443,6 +1456,7 @@ def add_parser(activity: argparse.ArgumentParser) -> None:
     sync.add_argument("--run")
     sync.add_argument("--repository", action="append")
     sync.add_argument("--online", action="store_true")
+    sync.add_argument("--coverage-only", action="store_true")
     sync.add_argument("--date")
     sync.add_argument("--since")
     sync.add_argument("--until")
