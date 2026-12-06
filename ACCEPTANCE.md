@@ -329,7 +329,7 @@ host; a real hardware acceptance (this plane never touches hardware).
 | Gate | Command | Result | Evidence |
 |---|---|---|---|
 | PR #61 merged | `gh pr view 61` | MERGED at `2cf9932`; delivery recorded as `merged` | `activity/agents/events/` |
-| Offline tests | `python3 -m pytest -q tests_engineering` | pass (307 engineering tests, 43 activity-related) | `tests_engineering/test_activity_*.py` |
+| Offline tests | `python3 -m pytest -q tests_engineering` | pass (308 engineering tests, 44 activity-related) | `tests_engineering/test_activity_*.py` |
 | Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | `scripts/check_engineering_gate.sh` |
 | Repository gate | `bash scripts/check_repo_gate.sh` | pass (9 runtime tests, links resolve) | `tests/test_ops_health.py` |
 | Ecosystem scope | `activity observe --observe-scope --coverage-only --online` | 17 registered repositories observed as coverage, not task delivery; `jcheng-design` excluded as a duplicate checkout | report §8 |
@@ -339,7 +339,7 @@ host; a real hardware acceptance (this plane never touches hardware).
 | Rules integration | workspace, Zcode, Codex, repository `AGENTS.md` | existing rules preserved; Antigravity's documented `AGENTS.md` support confirmed | rule files; `docs/agent-activity/INTEGRATION.md` |
 | Codex real session | `command -v codex` | **not run**: no executable installed | `docs/agent-activity/INTEGRATION.md` |
 | Antigravity real session | desktop app v2.36.0 | **not run**: GUI started, no verified headless task mode | `docs/agent-activity/INTEGRATION.md` |
-| Privacy/evidence/freshness | `activity validate` and shared audit | 43 local + 43 shared events, 0 errors, 13 expected unverified-end warnings; no sensitive content; remote observations timestamped | `reports/agents/daily-2026-12-07.*` |
+| Privacy/evidence/freshness | `activity validate` and shared audit | 45 local + 45 shared events, 0 errors, 13 expected unverified-end warnings; no sensitive content; remote observations timestamped | `reports/agents/daily-2026-12-07.*` |
 
 Not verified: Codex real session; Antigravity real session; independent review;
 hardware/real-robot acceptance (this plane never touches hardware).

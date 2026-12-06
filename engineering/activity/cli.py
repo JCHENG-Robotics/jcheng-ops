@@ -321,10 +321,13 @@ def cmd_run_update(args: argparse.Namespace) -> int:
     config = _config(args)
     events, _, state = _load(config)
     run = _require_run(state, args.run)
-    if run.get("execution_status") in models.TERMINAL_EXECUTION and not args.reopen:
+    if (
+        run.get("execution_status") in models.TERMINAL_EXECUTION
+        and not (args.reopen or args.correct)
+    ):
         raise EngineeringError(
             f"run {args.run} already ended as {run['execution_status']}; "
-            "use --reopen to record a correction",
+            "use --correct to append a correction, or --reopen to restart it",
             exit_code=2,
         )
     if args.reopen and not args.status:
@@ -361,6 +364,8 @@ def cmd_run_update(args: argparse.Namespace) -> int:
         }
     if args.reopen:
         patch["ended_at"] = None
+    if args.correct and run.get("ended_at"):
+        patch["ended_at"] = run["ended_at"]
     event = models.make_event(
         "run.updated",
         task_id=str(run["task_id"]),
@@ -1369,6 +1374,9 @@ def add_parser(activity: argparse.ArgumentParser) -> None:
     _add_update_arguments(update)
     update.add_argument("--occurred-at")
     update.add_argument("--reopen", action="store_true")
+    update.add_argument(
+        "--correct", action="store_true", help="append a correction to an ended run"
+    )
     update.add_argument("--json", action="store_true")
     update.set_defaults(func=cmd_run_update)
 

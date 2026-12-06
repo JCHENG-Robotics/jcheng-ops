@@ -782,3 +782,60 @@ def test_three_node_script_start_phase_end(tmp_path: Path, repo_factory) -> None
     ).stdout)["tasks"]
     assert tasks[0]["title"] == "three node task"
     assert tasks[0]["execution_status"] == "completed"
+
+
+def test_ended_run_requires_correct_flag_and_keeps_end_time(
+    tmp_path: Path, repo_factory, capsys
+) -> None:
+    repo_factory("repo-a")
+    config = write_config(tmp_path)
+    task_id = _create_completed_task(config, capsys)
+    assert main(["activity", "status", "--config", str(config), "--json"]) == 0
+    run_id = last_json(capsys)["tasks"][0]["runs"][0]["run_id"]
+    assert (
+        main(
+            [
+                "activity",
+                "run",
+                "update",
+                "--config",
+                str(config),
+                "--run",
+                run_id,
+                "--next-action",
+                "should be refused",
+            ]
+        )
+        == 2
+    )
+    assert (
+        main(
+            [
+                "activity",
+                "run",
+                "update",
+                "--config",
+                str(config),
+                "--run",
+                run_id,
+                "--correct",
+                "--next-action",
+                "PR merged; no stale reference",
+                "--json",
+            ]
+        )
+        == 0
+    )
+    events = EventStore(tmp_path / "state").read_events()
+    ended = next(
+        event
+        for event in events
+        if event["event_type"] == "run.ended" and event["run_id"] == run_id
+    )
+    correction = [
+        event
+        for event in events
+        if event["event_type"] == "run.updated" and event["run_id"] == run_id
+    ][-1]
+    assert correction["body"]["patch"]["ended_at"] == ended["body"]["patch"]["ended_at"]
+    assert correction["body"]["patch"]["next_action"] == "PR merged; no stale reference"

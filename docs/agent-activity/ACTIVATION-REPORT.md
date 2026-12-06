@@ -6,8 +6,11 @@
 
 ## 1. What changed in this pass
 
-- The delivery task now records `delivery_status=merged`; the daily report no
-  longer cites the superseded PR #60 (latest observation: PR #61, `2cf9932`).
+- The delivery task now records `delivery_status=merged`; its corrected
+  `summary`/`next_action` remove the superseded PR #60, and the daily report
+  cites PR #61 (`2cf9932`).
+- `activity run update --correct` appends a correction to an ended run without
+  reopening it and without erasing `ended_at`.
 - Scan scope expanded from 14 to the 17 registered ecosystem repositories:
   added `.github`, `jcheng-manipulation` and `jcheng-skills`. `jcheng-design` is
   excluded because it is a second checkout of the `jcheng-manipulation` remote.
@@ -107,8 +110,8 @@ python3 -m engineering activity publish --message "chore(activity): sync records
 ## 6. Privacy, evidence and freshness
 
 - `validate` runs schema, provenance, duplicate, evidence-reference and
-  stale-remote checks over local and shared records. Final result: 43 local and
-  43 shared events, 0 errors, 13 expected warnings (runs that ended without
+  stale-remote checks over local and shared records. Final result: 45 local and
+  45 shared events, 0 errors, 13 expected warnings (runs that ended without
   verification, including backfilled history).
 - Shared export uses a field whitelist and blocks credentials, private keys,
   absolute paths, environment dumps and signed URLs. `.github` is a valid
