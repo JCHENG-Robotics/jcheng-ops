@@ -107,9 +107,12 @@ python3 -m engineering activity publish --message "chore(activity): sync records
 ## 6. Privacy, evidence and freshness
 
 - `validate` runs schema, provenance, duplicate, evidence-reference and
-  stale-remote checks over local and shared records.
+  stale-remote checks over local and shared records. Final result: 43 local and
+  43 shared events, 0 errors, 13 expected warnings (runs that ended without
+  verification, including backfilled history).
 - Shared export uses a field whitelist and blocks credentials, private keys,
-  absolute paths, environment dumps and signed URLs. A blocked record is never
+  absolute paths, environment dumps and signed URLs. `.github` is a valid
+  repository name; path-like names are still rejected. A blocked record is never
   published; diagnostics stay local.
 - No backfilled record claims verification. No `passed` verification exists
   without evidence with a method and timestamp.

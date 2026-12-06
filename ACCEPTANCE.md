@@ -339,7 +339,7 @@ host; a real hardware acceptance (this plane never touches hardware).
 | Rules integration | workspace, Zcode, Codex, repository `AGENTS.md` | existing rules preserved; Antigravity's documented `AGENTS.md` support confirmed | rule files; `docs/agent-activity/INTEGRATION.md` |
 | Codex real session | `command -v codex` | **not run**: no executable installed | `docs/agent-activity/INTEGRATION.md` |
 | Antigravity real session | desktop app v2.36.0 | **not run**: GUI started, no verified headless task mode | `docs/agent-activity/INTEGRATION.md` |
-| Privacy/evidence/freshness | `activity validate` and shared audit | 0 errors; no sensitive content, no unverified `passed`, remote observations timestamped | `reports/agents/daily-2026-12-07.*` |
+| Privacy/evidence/freshness | `activity validate` and shared audit | 43 local + 43 shared events, 0 errors, 13 expected unverified-end warnings; no sensitive content; remote observations timestamped | `reports/agents/daily-2026-12-07.*` |
 
 Not verified: Codex real session; Antigravity real session; independent review;
 hardware/real-robot acceptance (this plane never touches hardware).

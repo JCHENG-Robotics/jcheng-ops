@@ -537,3 +537,30 @@ def test_coverage_observation_is_not_task_delivery(tmp_path: Path) -> None:
     assert state["runs"]["run-20261207T020000Z-aaaaaa"]["coverage_list"][0]["repository"] == (
         "jcheng-system"
     )
+
+
+def test_dot_github_repository_is_shareable_but_paths_are_not() -> None:
+    repo = models.new_repository(
+        repository=".github",
+        branch="main",
+        base_sha="a" * 40,
+        head_sha="b" * 40,
+        worktree_dirty=False,
+        local_changes_present=False,
+        remote_verification_status="verified",
+        delivery_status="pushed",
+        observed_at=NOW,
+        source="git",
+        purpose="coverage",
+    )
+    event = models.make_event(
+        "run.observed",
+        task_id="TASK-20261207-0001",
+        run_id="run-20261207T020000Z-aaaaaa",
+        body={"repositories": [repo], "coverage": {}},
+        observed_at=NOW,
+        recorded_at=NOW,
+    )
+    assert redact_event(event).ok
+    repo["repository"] = "../outside"
+    assert not redact_event(event).ok

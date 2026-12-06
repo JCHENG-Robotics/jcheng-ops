@@ -268,7 +268,10 @@ def _redact_repo(repo: dict[str, Any], index: int) -> tuple[dict[str, Any] | Non
     picked, reasons = _pick(repo, REPO_FIELDS, prefix=f"repository[{index}]")
     if picked.get("schema_version") != REPO_SCHEMA:
         reasons.append("repository: unexpected schema_version")
-    if not re.match(r"^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$", str(picked.get("repository", ""))):
+    if not re.match(
+        r"^(?:\.github|[A-Za-z0-9][A-Za-z0-9._-]{1,63})$",
+        str(picked.get("repository", "")),
+    ):
         reasons.append("repository: name is not a safe repository identifier")
     limitations, limit_reasons = sanitize_value(
         picked.get("limitations", []), field_name=f"repository[{index}].limitations"
