@@ -1,7 +1,7 @@
 # jcheng-ops roadmap
 
 > Status: **v0.1.0 + Engineering Ops M1.2–M5 + IG-01 + Agent Activity Registry
-> (unreleased)** as of 2026-12-07.
+> (merged, activated)** as of 2026-12-07.
 > Runtime Ops guards are deployed and verified item by item; failure-path drills
 > remain. The camera-stale gateway restart and the `/dev/rrc` wait (2026-11-27)
 > are offline/static-tested only. The 2026-12-01 freeze guard keeps
@@ -57,6 +57,7 @@
 | Verified audit import | Implemented (2026-12-02) | 11 imported: 8 `Currently Confirmed`, 3 `Needs Revalidation` |
 | Agent Activity Registry | Implemented and used for its own delivery (2026-12-07) | `engineering/activity/`; `activity/agents/`; `reports/agents/`; `tests_engineering/test_activity_*.py` |
 | Codex / Antigravity activity integration | Adapter and convention provided; real session not validated | `docs/agent-activity/INTEGRATION.md`; `activity wrap` |
+| Agent Activity Registry activation | Merged (#61, `2cf9932`) and in daily use (2026-12-07): 17-repo scope, sync/backfill/helper, real Zcode+human multi-repo runs, 5 historical PRs backfilled | `docs/agent-activity/ACTIVATION-REPORT.md`; `activity/agents/`; `reports/agents/` |
 | Watchdog real-trigger drill | Not started | — |
 | Reboot with drop-ins | Not started | Vendor boot moves the arm |
 | Memory attribution for the 4 GB process | Not started | Identity unknown |

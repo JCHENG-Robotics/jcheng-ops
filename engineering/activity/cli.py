@@ -23,7 +23,7 @@ from ..config import OPS_ROOT, EngineeringConfig, load_config
 from ..util import EngineeringError, atomic_write_text, write_json
 from . import models
 from .clock import now_iso, parse_iso, shanghai_day_window, utc_now
-from .observe import observe_scope
+from .observe import _gh_available, _read_token, _run, observe_scope
 from .redact import redact_event
 from .report import build_report
 from .state import build_state
@@ -874,8 +874,7 @@ def cmd_index(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_export(args: argparse.Namespace) -> int:
-    config = _config(args)
+def _export_records(config: EngineeringConfig, *, dry_run: bool) -> dict[str, Any]:
     events, problems, state = _load(config)
     local_audit = audit_events(events, state, shared=False, problems=problems)
     blocked: list[dict[str, Any]] = []
@@ -894,20 +893,20 @@ def cmd_export(args: argparse.Namespace) -> int:
                 {"event_id": event.get("event_id"), "reasons": result.reasons}
             )
             continue
-        if args.dry_run:
+        if dry_run:
             exported.append(str(result.event["event_id"]))
             continue
         path, created = shared.write(result.event)
         exported.append(str(path.name))
         if not created:
             unchanged += 1
-    index_path = None if args.dry_run else _write_index(config)
+    index_path = None if dry_run else _write_index(config)
     shared_audit = (
         {"ok": True, "error_count": 0, "errors": []}
-        if args.dry_run
+        if dry_run
         else audit_shared_directory(config.activity.shared_root)
     )
-    if blocked and not args.dry_run:
+    if blocked and not dry_run:
         diagnostics = config.activity.local_root / "redaction-blocked"
         diagnostics.mkdir(parents=True, exist_ok=True)
         write_json(
@@ -922,23 +921,290 @@ def cmd_export(args: argparse.Namespace) -> int:
         "shared_audit_ok": shared_audit["ok"],
         "shared_errors": shared_audit["errors"],
         "index_path": str(index_path) if index_path else None,
-        "dry_run": bool(args.dry_run),
+        "dry_run": bool(dry_run),
     }
+    return payload
+
+
+def cmd_export(args: argparse.Namespace) -> int:
+    config = _config(args)
+    payload = _export_records(config, dry_run=args.dry_run)
     _emit(
         payload,
         as_json=args.json,
         text=(
-            f"exported={len(exported)} unchanged={unchanged} blocked={len(blocked)} "
-            f"shared_audit={'ok' if shared_audit['ok'] else 'FAIL'}"
+            f"exported={payload['exported']} unchanged={payload['unchanged']} "
+            f"blocked={len(payload['blocked'])} "
+            f"shared_audit={'ok' if payload['shared_audit_ok'] else 'FAIL'}"
         ),
     )
-    for item in blocked:
+    for item in payload["blocked"]:
         print(
             f"BLOCKED {item['event_id']}: " + "; ".join(item["reasons"]),
             file=sys.stderr,
         )
-    if blocked or not local_audit["ok"] or not shared_audit["ok"]:
+    if payload["blocked"] or not payload["local_audit_ok"] or not payload["shared_audit_ok"]:
         return 3
+    return 0
+
+
+def cmd_sync(args: argparse.Namespace) -> int:
+    """Low-frequency, reviewable sync: observe -> export -> index -> report.
+
+    It never commits or pushes. Review the diff, then run ``publish`` explicitly.
+    """
+    config = _config(args)
+    observed: list[dict[str, Any]] = []
+    if args.run:
+        _, _, state = _load(config)
+        run = _require_run(state, args.run)
+        names = list(
+            args.repository
+            or [repo["repository"] for repo in run.get("repository_list", [])]
+        )
+        if names:
+            observed = _observe(config, names, online=args.online)
+            if observed:
+                event = models.make_event(
+                    "run.observed",
+                    task_id=str(run["task_id"]),
+                    run_id=args.run,
+                    agent=run.get("agent"),
+                    body={
+                        "repositories": observed,
+                        "coverage": {
+                            "online": bool(args.online),
+                            "repository_count": len(observed),
+                            "source": "sync",
+                        },
+                    },
+                    source="cli",
+                    observed_at=max(repo["observed_at"] for repo in observed),
+                )
+                _local_store(config).write(event)
+    export_payload = _export_records(config, dry_run=args.dry_run)
+    events, _, state = _load(config)
+    start, end, label = _window(args)
+    payload, markdown = build_report(
+        state,
+        events,
+        window_start=start,
+        window_end=end,
+        timezone_name=config.activity.display_timezone,
+        agent=getattr(args, "agent", None),
+        repository=getattr(args, "repository", None)
+        and (args.repository[0] if args.repository else None),
+        scope_repositories=config.activity.scan_repositories,
+        generated_at=now_iso(),
+    )
+    written: list[str] = []
+    if args.out and not args.dry_run:
+        directory = Path(args.out).expanduser()
+        directory.mkdir(parents=True, exist_ok=True)
+        stem = f"daily-{label.replace('..', '-')}"
+        (directory / f"{stem}.md").write_text(markdown, encoding="utf-8")
+        write_json(directory / f"{stem}.json", payload)
+        written = [str(directory / f"{stem}.md"), str(directory / f"{stem}.json")]
+    summary = {
+        "observed_repositories": len(observed),
+        "exported": export_payload["exported"],
+        "blocked": len(export_payload["blocked"]),
+        "shared_audit_ok": export_payload["shared_audit_ok"],
+        "report": {
+            "tasks_with_progress": payload["counts"]["tasks_with_progress"],
+            "synced_history": payload["counts"]["tasks_synced_history"],
+            "window": payload["window"],
+        },
+        "written": written,
+        "dry_run": bool(args.dry_run),
+        "note": "sync never commits or pushes; review the diff then run publish explicitly",
+    }
+    _emit(
+        summary,
+        as_json=args.json,
+        text=(
+            f"observed={len(observed)} exported={summary['exported']} "
+            f"blocked={summary['blocked']} shared_audit="
+            f"{'ok' if summary['shared_audit_ok'] else 'FAIL'}"
+            + (f"; report={written[0]}" if written else "")
+        ),
+    )
+    if summary["blocked"] or not summary["shared_audit_ok"]:
+        return 3
+    return 0
+
+
+def _fetch_merged_pr(
+    config: EngineeringConfig, repository: str, number: int
+) -> dict[str, Any]:
+    token = _read_token(config.activity.github_token_file)
+    gh = _gh_available()
+    if not gh or not token:
+        raise EngineeringError(
+            "gh CLI and a GitHub token are required to backfill a merged PR",
+            exit_code=3,
+        )
+    result = _run(
+        [
+            gh,
+            "pr",
+            "view",
+            str(number),
+            "--repo",
+            f"{config.activity.github_owner}/{repository}",
+            "--json",
+            "number,title,state,mergedAt,mergeCommit,url,baseRefName,headRefName",
+        ],
+        timeout=20,
+        env={"GH_TOKEN": token, "GH_PROMPT_DISABLED": "1", "NO_COLOR": "1"},
+    )
+    if result.returncode != 0:
+        raise EngineeringError(
+            f"cannot read {repository}#{number}: {result.stderr.strip()}", exit_code=3
+        )
+    try:
+        payload = json.loads(result.stdout or "{}")
+    except json.JSONDecodeError as exc:
+        raise EngineeringError("gh returned invalid JSON", exit_code=3) from exc
+    if payload.get("state") != "MERGED" or not payload.get("mergedAt"):
+        raise EngineeringError(
+            f"{repository}#{number} is not merged; only merged work is backfilled",
+            exit_code=2,
+        )
+    return payload
+
+
+def cmd_backfill_pr(args: argparse.Namespace) -> int:
+    """Backfill one verifiable merged PR. Identity stays ``unknown`` unless stated."""
+    config = _config(args)
+    pr = _fetch_merged_pr(config, args.repository, args.pr)
+    merged_at = parse_iso(str(pr["mergedAt"])).isoformat()
+    observed_at = now_iso()
+    merge_commit = (pr.get("mergeCommit") or {}).get("oid")
+    title = str(pr.get("title") or f"{args.repository}#{args.pr}").strip()
+    task = models.new_task(
+        title=f"历史补录: {args.repository} PR #{args.pr} — {title}",
+        objective=(
+            f"Backfilled from a merged pull request in {args.repository}; "
+            "merge is not verification and the agent identity is unchanged."
+        ),
+        acceptance_criteria=["PR merge state verified through the GitHub API"],
+        created_at=merged_at,
+    )
+    run = models.new_run(
+        task_id=task["task_id"],
+        agent=args.agent,
+        agent_identity_source=args.identity_source,
+        workspace_alias=config.activity.workspace_alias,
+        machine_alias=config.activity.machine_alias,
+        summary=(
+            f"backfilled merged PR #{args.pr} from GitHub; "
+            "agent identity is not proven by the PR author field"
+        ),
+    )
+    run["started_at"] = merged_at
+    run["updated_at"] = merged_at
+    run["last_heartbeat_at"] = merged_at
+    run["ended_at"] = merged_at
+    run["execution_status"] = "completed"
+    run["verification"] = {
+        "status": "not_run",
+        "method": None,
+        "verified_at": None,
+        "note": "a merged PR is delivery, not test or acceptance evidence",
+    }
+    snapshot = models.new_repository(
+        repository=args.repository,
+        branch=pr.get("headRefName"),
+        base_sha=None,
+        head_sha=merge_commit,
+        worktree_dirty=None,
+        local_changes_present=None,
+        remote_verification_status="verified",
+        delivery_status="merged",
+        observed_at=observed_at,
+        source="gh-api-backfill",
+        pr_url=pr.get("url"),
+        pr_number=int(pr["number"]),
+        limitations=[
+            "backfilled from the GitHub API; no local worktree was observed",
+            "merged is a delivery state, not a verification result",
+        ],
+    )
+    evidence = models.new_evidence(
+        evidence_type="pull_request",
+        evidence_location=str(pr.get("url")),
+        result="unknown",
+        verification_method="gh pr view (state=MERGED)",
+        verified_at=observed_at,
+        related_commit=merge_commit,
+        limitations="merge state verified; tests and hardware acceptance not verified",
+    )
+    events = [
+        models.make_event(
+            "task.created",
+            task_id=task["task_id"],
+            body={"task": task},
+            source="backfill",
+            occurred_at=merged_at,
+            fixture=args.fixture,
+        ),
+        models.make_event(
+            "run.started",
+            task_id=task["task_id"],
+            run_id=run["run_id"],
+            agent=args.agent,
+            body={"run": run, "repositories": [snapshot]},
+            source="backfill",
+            occurred_at=merged_at,
+            observed_at=observed_at,
+            fixture=args.fixture,
+        ),
+        models.make_event(
+            "run.ended",
+            task_id=task["task_id"],
+            run_id=run["run_id"],
+            agent=args.agent,
+            body={
+                "patch": {
+                    "execution_status": "completed",
+                    "ended_at": merged_at,
+                    "updated_at": merged_at,
+                    "summary": run["summary"],
+                    "verification": run["verification"],
+                },
+                "repositories": [snapshot],
+                "evidence": [evidence],
+            },
+            source="backfill",
+            occurred_at=merged_at,
+            observed_at=observed_at,
+            fixture=args.fixture,
+        ),
+    ]
+    store = _local_store(config)
+    for event in events:
+        store.write(event)
+    _emit(
+        {
+            "task_id": task["task_id"],
+            "run_id": run["run_id"],
+            "repository": args.repository,
+            "pr_number": int(pr["number"]),
+            "merged_at": merged_at,
+            "agent": args.agent,
+            "agent_identity_source": args.identity_source,
+            "execution_status": "completed",
+            "delivery_status": "merged",
+            "verification_status": "not_run",
+            "fixture": bool(args.fixture),
+        },
+        as_json=args.json,
+        text=(
+            f"backfilled {args.repository}#{pr['number']}: task={task['task_id']} "
+            f"delivery=merged verification=not_run"
+        ),
+    )
     return 0
 
 
@@ -1172,6 +1438,29 @@ def add_parser(activity: argparse.ArgumentParser) -> None:
     publish.add_argument("--push", action="store_true")
     publish.add_argument("--json", action="store_true")
     publish.set_defaults(func=cmd_publish)
+
+    sync = parser("sync", "observe, export, index and report in one reviewable step")
+    sync.add_argument("--run")
+    sync.add_argument("--repository", action="append")
+    sync.add_argument("--online", action="store_true")
+    sync.add_argument("--date")
+    sync.add_argument("--since")
+    sync.add_argument("--until")
+    sync.add_argument("--out")
+    sync.add_argument("--dry-run", action="store_true")
+    sync.add_argument("--json", action="store_true")
+    sync.set_defaults(func=cmd_sync)
+
+    backfill = parser("backfill-pr", "backfill one verified merged PR")
+    backfill.add_argument("--repository", required=True)
+    backfill.add_argument("--pr", type=int, required=True)
+    backfill.add_argument("--agent", default="unknown", choices=models.AGENTS)
+    backfill.add_argument(
+        "--identity-source", default="unknown", choices=models.IDENTITY_SOURCES
+    )
+    backfill.add_argument("--fixture", action="store_true")
+    backfill.add_argument("--json", action="store_true")
+    backfill.set_defaults(func=cmd_backfill_pr)
 
     validate = parser("validate", "schema and privacy audit", )
     validate.add_argument("--json", action="store_true")

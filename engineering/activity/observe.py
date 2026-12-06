@@ -77,7 +77,7 @@ def is_within(path: Path, root: Path) -> bool:
 
 def resolve_scope(workspace_root: Path, name: str) -> Path | None:
     """Resolve a configured repository without allowing path escape."""
-    if not name or "/" in name or name in (".", "..") or name.startswith("."):
+    if not name or "/" in name or name in (".", "..") or name.startswith(".."):
         return None
     candidate = (workspace_root / name).resolve()
     if not is_within(candidate, workspace_root):
@@ -161,7 +161,7 @@ def _pr_state(
             "--limit",
             "5",
             "--json",
-            "number,url,state,mergedAt,isDraft",
+            "number,url,state,mergedAt,isDraft,headRefOid",
         ],
         timeout=REMOTE_TIMEOUT_S,
         env=environment,
@@ -201,7 +201,11 @@ def delivery_from(
     has_commits = bool(head_sha and base_sha and head_sha != base_sha)
     dirty = bool(worktree_dirty)
 
-    if pr_status == "verified" and pr:
+    pr_matches_head = bool(
+        pr
+        and (not pr.get("headRefOid") or pr.get("headRefOid") == head_sha)
+    )
+    if pr_status == "verified" and pr and pr_matches_head:
         if pr.get("mergedAt"):
             return "merged", False
         if pr.get("state") == "OPEN":
@@ -312,6 +316,14 @@ def observe_repository(
         pr=pr,
         pr_status=pr_status,
     )
+    pr_matches_head = bool(
+        pr and (not pr.get("headRefOid") or pr.get("headRefOid") == head_sha)
+    )
+    if pr and not pr_matches_head:
+        limitations.append(
+            "a pull request exists for this branch but its head differs from local HEAD; "
+            "delivery is not attributed to that PR"
+        )
     pr_url = pr.get("url") if pr else None
     pr_number = pr.get("number") if pr else None
     if pr is not None and pr_url:

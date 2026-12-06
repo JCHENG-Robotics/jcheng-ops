@@ -54,8 +54,8 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 > 只读/dry-run；唯一的生产强制项是 CI quality gate。
 > **Agent Activity Registry（2026-12-07）** 在 `engineering/activity/` 下新增基于
 > 文件的任务/Run/证据记录：本地追加式事件、`activity/agents/` 脱敏共享视图与中文
-> 日报。仅主机侧、无常驻进程；已用于本次交付自身的登记，Codex/Antigravity 真实会话
-> 尚未验证。
+> 日报。仅主机侧、无常驻进程；已作为 PR #61（`2cf9932`）合并并投入日常使用，
+> Codex/Antigravity 真实会话仍未验证。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 本仓库**不发送任何运动命令**，不拥有相机/串口/总线设备，也不替代急停。
@@ -276,8 +276,10 @@ python3 -m engineering activity publish --message "chore(activity): share record
 ```
 
 本地事件在 `~/.local/state/jcheng/agent-activity/`；脱敏共享视图与可重建索引在
-`activity/agents/`；日报在 `reports/agents/`。本次实现任务已用 Zcode 身份真实登记；
-Codex 与 Antigravity 的规则片段和 `wrap` 包装器已提供，但尚未完成真实会话验证。
+`activity/agents/`；日报在 `reports/agents/`。实现已作为 PR #61（`2cf9932`）合并并投入日常使用：17 个仓库扫描范围、
+`activity sync`、`activity backfill-pr` 与三节点 `scripts/agent-activity.sh`。
+Zcode 与并发的人工 Run 已验证；Codex 本机无可执行文件、Antigravity 无已验证的
+无界面模式，二者的真实会话仍未验证。
 详见 [`docs/agent-activity/USAGE.zh-CN.md`](docs/agent-activity/USAGE.zh-CN.md)、
 [`docs/AGENT_ACTIVITY.md`](docs/AGENT_ACTIVITY.md) 与
 [`docs/agent-activity/INTEGRATION.md`](docs/agent-activity/INTEGRATION.md)。

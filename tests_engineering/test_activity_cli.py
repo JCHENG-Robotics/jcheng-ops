@@ -522,3 +522,263 @@ def test_corrupt_local_record_does_not_hide_valid_records(
     payload = last_json(capsys)
     assert payload["tasks"]
     assert payload["problems"]
+
+
+def _create_completed_task(config: Path, capsys) -> str:
+    assert (
+        main(
+            [
+                "activity",
+                "task",
+                "create",
+                "--config",
+                str(config),
+                "--title",
+                "sync task",
+                "--objective",
+                "exercise sync",
+                "--json",
+            ]
+        )
+        == 0
+    )
+    task_id = last_json(capsys)["task_id"]
+    assert (
+        main(
+            [
+                "activity",
+                "run",
+                "start",
+                "--config",
+                str(config),
+                "--task",
+                task_id,
+                "--agent",
+                "zcode",
+                "--json",
+            ]
+        )
+        == 0
+    )
+    run_id = last_json(capsys)["run_id"]
+    assert (
+        main(
+            [
+                "activity",
+                "run",
+                "end",
+                "--config",
+                str(config),
+                "--run",
+                run_id,
+                "--status",
+                "completed",
+                "--summary",
+                "done",
+                "--verification",
+                "not_run",
+                "--no-observe",
+                "--json",
+            ]
+        )
+        == 0
+    )
+    capsys.readouterr()
+    return task_id
+
+
+def test_sync_exports_index_and_report_without_committing(
+    tmp_path: Path, repo_factory, capsys
+) -> None:
+    repo_factory("repo-a")
+    config = write_config(tmp_path)
+    _create_completed_task(config, capsys)
+    out = tmp_path / "reports" / "agents"
+    assert (
+        main(
+            [
+                "activity",
+                "sync",
+                "--config",
+                str(config),
+                "--date",
+                "2026-12-07",
+                "--out",
+                str(out),
+                "--json",
+            ]
+        )
+        == 0
+    )
+    payload = last_json(capsys)
+    assert payload["exported"] >= 1
+    assert payload["shared_audit_ok"] is True
+    assert (tmp_path / "shared" / "index.json").is_file()
+    assert (out / "daily-2026-12-07.md").is_file()
+    assert (out / "daily-2026-12-07.json").is_file()
+    # sync must not create a commit in the workspace repo
+    assert git(tmp_path / "repo-a", "log", "--oneline").stdout.count("\n") == 1
+
+
+def test_backfill_merged_pr_is_historical_and_unverified(
+    tmp_path: Path, repo_factory, capsys, monkeypatch
+) -> None:
+    repo_factory("repo-a")
+    config = write_config(tmp_path)
+    monkeypatch.setattr(
+        activity_cli,
+        "_fetch_merged_pr",
+        lambda config, repository, number: {
+            "number": number,
+            "title": "historical merged work",
+            "state": "MERGED",
+            "mergedAt": "2026-12-05T08:00:00Z",
+            "mergeCommit": {"oid": "a" * 40},
+            "url": "https://github.com/JCHENG-Robotics/repo-a/pull/7",
+            "headRefName": "feat/historical",
+            "baseRefName": "main",
+        },
+    )
+    assert (
+        main(
+            [
+                "activity",
+                "backfill-pr",
+                "--config",
+                str(config),
+                "--repository",
+                "repo-a",
+                "--pr",
+                "7",
+                "--json",
+            ]
+        )
+        == 0
+    )
+    payload = last_json(capsys)
+    assert payload["delivery_status"] == "merged"
+    assert payload["verification_status"] == "not_run"
+    assert payload["agent"] == "unknown"
+    assert payload["agent_identity_source"] == "unknown"
+
+    assert (
+        main(
+            [
+                "activity",
+                "report",
+                "--config",
+                str(config),
+                "--date",
+                "2026-12-05",
+                "--json",
+            ]
+        )
+        == 0
+    )
+    history_report = last_json(capsys)
+    assert history_report["counts"]["tasks_with_progress"] == 1
+    task = history_report["progress"][0]
+    assert task["delivery_by_repository"]["repo-a"]["delivery_status"] == "merged"
+    assert task["verification_status"] == "not_run"
+
+
+def test_backfill_rejects_non_merged_pr(tmp_path: Path, repo_factory, capsys, monkeypatch) -> None:
+    repo_factory("repo-a")
+    config = write_config(tmp_path)
+    monkeypatch.setattr(
+        activity_cli,
+        "_fetch_merged_pr",
+        lambda config, repository, number: (_ for _ in ()).throw(
+            activity_cli.EngineeringError("not merged", exit_code=2)
+        ),
+    )
+    assert (
+        main(
+            [
+                "activity",
+                "backfill-pr",
+                "--config",
+                str(config),
+                "--repository",
+                "repo-a",
+                "--pr",
+                "8",
+            ]
+        )
+        == 2
+    )
+
+
+def test_three_node_script_start_phase_end(tmp_path: Path, repo_factory) -> None:
+    repo_factory("repo-a")
+    config = write_config(tmp_path)
+    state_dir = tmp_path / "state"
+    script = Path(__file__).resolve().parents[1] / "scripts" / "agent-activity.sh"
+    env = {
+        **dict(__import__("os").environ),
+        "AGENT_ACTIVITY_CONFIG": str(config),
+        "AGENT_ACTIVITY_STATE_DIR": str(state_dir),
+    }
+    start = subprocess.run(
+        [
+            "bash",
+            str(script),
+            "start",
+            "--agent",
+            "zcode",
+            "--title",
+            "three node task",
+            "--objective",
+            "verify the helper",
+            "--acceptance",
+            "commands work",
+            "--repository",
+            "repo-a",
+        ],
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
+    )
+    assert start.returncode == 0, start.stderr
+    assert (state_dir / "current-run.json").is_file()
+    for argv in (
+        ["phase", "--summary", "phase one"],
+        [
+            "end",
+            "--status",
+            "completed",
+            "--summary",
+            "finished",
+            "--verification",
+            "not_run",
+        ],
+    ):
+        done = subprocess.run(
+            ["bash", str(script), *argv],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=False,
+        )
+        assert done.returncode == 0, done.stderr
+    assert not (state_dir / "current-run.json").exists()
+    assert main(["activity", "status", "--config", str(config), "--json"]) == 0
+    tasks = json.loads(subprocess.run(
+        [
+            "python3",
+            "-m",
+            "engineering",
+            "activity",
+            "status",
+            "--config",
+            str(config),
+            "--json",
+        ],
+        cwd=str(Path(__file__).resolve().parents[1]),
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout)["tasks"]
+    assert tasks[0]["title"] == "three node task"
+    assert tasks[0]["execution_status"] == "completed"

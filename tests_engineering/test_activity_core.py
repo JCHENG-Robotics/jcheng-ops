@@ -327,6 +327,11 @@ def test_delivery_state_matrix() -> None:
     )
     merged = {"state": "MERGED", "number": 3, "mergedAt": NOW}
     assert delivery_from(remote_status="verified", pr=merged, pr_status="verified", **base)[0] == "merged"
+    stale_branch = {"state": "MERGED", "number": 3, "mergedAt": NOW, "headRefOid": "c" * 40}
+    assert (
+        delivery_from(remote_status="verified", pr=stale_branch, pr_status="verified", **base)[0]
+        == "pushed"
+    )
 
 
 def test_scope_resolution_rejects_escape(tmp_path: Path) -> None:
@@ -337,6 +342,8 @@ def test_scope_resolution_rejects_escape(tmp_path: Path) -> None:
     assert resolve_scope(workspace, "repo-a") == (workspace / "repo-a").resolve()
     assert resolve_scope(workspace, "../outside") is None
     assert resolve_scope(workspace, "missing") is None
+    (workspace / ".github" / ".git").mkdir(parents=True)
+    assert resolve_scope(workspace, ".github") == (workspace / ".github").resolve()
 
 
 @pytest.mark.parametrize(
@@ -487,3 +494,14 @@ def test_observe_distinguishes_local_only_committed_and_pushed(tmp_path: Path) -
     )
     assert local_only["delivery_status"] == "local_only"
     assert local_only["remote_verification_status"] == "unavailable"
+
+
+def test_default_scan_scope_covers_the_registry() -> None:
+    from engineering.config import load_config
+
+    config = load_config(root=Path.cwd())
+    registry = set(config.registry)
+    scope = set(config.activity.scan_repositories)
+    assert registry
+    assert registry <= scope
+    assert "jcheng-design" not in scope  # second checkout of the same remote

@@ -142,6 +142,25 @@ All notable changes to this project are documented here. Format based on
   legacy path is still used by mock task/pose features (32 failing tests); no
   T12 production PR exists. Evidence:
   `docs/engineering-ops/pilot01/transition/`, `transition-02/`.
+- **Agent Activity Registry activation (2026-12-07)**: after PR #61 merged as
+  `2cf9932`, the registry is used daily:
+  - the delivery task now records `merged`; reported PRs no longer describe the
+    superseded #60;
+  - the scan scope covers all 17 registered repositories including `.github`,
+    `jcheng-manipulation` and `jcheng-skills`; `.github` resolution and PR-head
+    attribution were corrected (a stale branch no longer claims a merged PR);
+  - `activity sync` performs one reviewable observe -> export -> index -> report
+    step without committing, and `activity backfill-pr` imports a verified
+    merged PR with `agent=unknown` and `verification=not_run`;
+  - `scripts/agent-activity.sh start|phase|end` reduces the three recording
+    nodes to three commands with local state;
+  - workspace, Zcode, Codex and repository rule files carry the convention
+    without overwriting existing rules; Antigravity's documented directory-based
+    `AGENTS.md` support was confirmed, while Codex has no executable here;
+  - five merged PRs from other repositories were backfilled as history
+    (`occurred_at` before the recording day, identity unknown);
+  - two agents ran concurrently on two different repositories with no lost,
+    conflicting or double-counted records.
 - **Agent Activity Registry (2026-12-07)**: a host-side, file-based record of
   agent work under `engineering/activity/` with the `jcheng-ops activity` CLI:
   - separate Task / Run / Evidence objects and separate execution, delivery and
