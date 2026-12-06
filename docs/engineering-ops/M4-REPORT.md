@@ -1,9 +1,10 @@
 # M4 — CI quality gates
 
-> Status: **completion pending merge of this PR.** Advisory and enforce jobs
-> are wired, `quality gate (enforce)` is a required status check on `main`, and
-> the weekly report workflow is included here. M4 becomes complete on `main`
-> after this PR merges and is re-checked.**
+> Status: **M4 COMPLETE on `main` (2026-12-05; re-checked 2026-12-06).**
+> Advisory and enforce jobs are wired, `quality gate (enforce)` is a required
+> check with `ops-gate`, and `eng-weekly-report` runs Mondays 03:00 UTC. The
+> main re-check at `884bf01` passed 264 tests and both gates; other protection
+> settings are unchanged.**
 
 ## 1. Delivered
 

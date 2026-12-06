@@ -1,9 +1,9 @@
 # M5 — remediation collaboration pilot
 
-> Status: **pilot + batch-2 complete (offline/CI evidence); final acceptance
-> record is this PR.** TD-0009, TD-0008 and TD-0005 are Resolved in the debt
-> registry with target-commit-bound regression records. No auto-merge, batch
-> PR/issue or hardware validation.
+> Status: **M5 COMPLETE on `main` (2026-12-06; pilot + batch-2).** TD-0009,
+> TD-0008 and TD-0005 are Resolved in the debt registry with target-commit-bound
+> regression records. Main re-check at `884bf01` passed 264 tests and both
+> gates. No auto-merge, batch PR/issue or hardware validation.
 
 ## 1. Pilot
 
