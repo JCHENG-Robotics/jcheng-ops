@@ -1,0 +1,62 @@
+{
+  "agent": "zcode",
+  "body": {
+    "repositories": [
+      {
+        "ahead": 1,
+        "base_sha": "308bd0deca2da999337333a3ee68baaee37b54be",
+        "behind": 41,
+        "branch": "feat/agent-activity-registry-20261207",
+        "delivery_status": "committed_unpushed",
+        "head_sha": "4b36fef9f8aa68108487ed4e8b75834813c72d12",
+        "limitations": [],
+        "local_changes_present": true,
+        "observed_at": "2026-12-06T16:58:09+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": true
+      }
+    ],
+    "run": {
+      "agent": "zcode",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-06T16:58:13+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "提交实现、推送分支、创建 PR，然后结束 Run 并导出日报",
+      "run_id": "run-20261206T165813Z-fb40d317",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-06T16:58:13+00:00",
+      "summary": "实现 Activity Registry：事件存储、Git 采集、脱敏导出、日报、包装器、三 Agent 接入文档与测试",
+      "task_id": "TASK-20261206T165807Z-98dacf",
+      "updated_at": "2026-12-06T16:58:13+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:10cc7ab93824647e9280c99a9d8832631a4f41d1909a447258fa6f5909f92acc",
+  "event_id": "evt-20261206T165813Z-d8a028c989",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T16:58:13+00:00",
+  "recorded_at": "2026-12-06T16:58:13+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T165813Z-fb40d317",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261206T165807Z-98dacf"
+}

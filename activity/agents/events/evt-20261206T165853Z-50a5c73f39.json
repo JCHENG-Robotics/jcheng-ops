@@ -1,0 +1,90 @@
+{
+  "agent": "zcode",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261206T165848Z-f47989",
+        "evidence_location": "tests_engineering/",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": null,
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "python3 -m pytest -q tests_engineering",
+        "verified_at": "2026-12-06T16:58:44+00:00"
+      },
+      {
+        "digest": null,
+        "evidence_id": "ev-20261206T165848Z-9e5260",
+        "evidence_location": "scripts/check_engineering_gate.sh",
+        "evidence_type": "command",
+        "limitations": "",
+        "related_commit": null,
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "bash scripts/check_engineering_gate.sh",
+        "verified_at": "2026-12-06T16:58:44+00:00"
+      },
+      {
+        "digest": null,
+        "evidence_id": "ev-20261206T165848Z-511016",
+        "evidence_location": "scripts/check_repo_gate.sh",
+        "evidence_type": "command",
+        "limitations": "",
+        "related_commit": null,
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "bash scripts/check_repo_gate.sh",
+        "verified_at": "2026-12-06T16:58:44+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-06T16:58:53+00:00",
+      "execution_status": "completed",
+      "next_action": "等待独立复审与 PR #60 合并；合并后把 delivery_status 更新为 merged",
+      "summary": "实现完成：事件存储/三轴状态/Git 与远端采集/白名单脱敏/日报/包装器/三 Agent 文档与 36 个新测试；PR #60 已创建，未合并；Codex/Antigravity 真实会话未验证",
+      "updated_at": "2026-12-06T16:58:53+00:00",
+      "verification": {
+        "method": "pytest -q tests_engineering 与两个仓库门禁（离线）",
+        "note": "",
+        "status": "passed",
+        "verified_at": "2026-12-06T16:58:44+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 2,
+        "base_sha": "308bd0deca2da999337333a3ee68baaee37b54be",
+        "behind": 41,
+        "branch": "feat/agent-activity-registry-20261207",
+        "delivery_status": "pr_open",
+        "head_sha": "cc58585dc451a592c77db64065d739b8f8b20c86",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-06T16:58:48+00:00",
+        "pr_number": 60,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/60",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:acaa78c57069f9d92951be63bd61ad9f4cc046c64418884546cdc83ef929d6a6",
+  "event_id": "evt-20261206T165853Z-50a5c73f39",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T16:58:53+00:00",
+  "recorded_at": "2026-12-06T16:58:53+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T165813Z-fb40d317",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261206T165807Z-98dacf"
+}

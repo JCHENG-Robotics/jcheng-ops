@@ -1,0 +1,30 @@
+{
+  "agent": "zcode",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "blockers": [
+        "Codex 与 Antigravity 尚未完成真实会话验证，仅提供接入方式与自动测试",
+        "规范检出存在其他参与者未提交的 engineering/technical_debt/registry.yaml，本次改用独立 worktree 隔离"
+      ],
+      "next_action": "提交实现、推送功能分支并创建 PR；随后记录 pushed/pr_open 并生成本地与共享日报",
+      "summary": "阶段1 数据契约与事件存储（Task/Run/Evidence，执行/交付/验证三轴）；阶段2 有界 Git/远端采集与 delivery 状态；阶段3 白名单脱敏导出、中文日报、包装器、Schema、36 个离线测试与三 Agent 接入文档；两个仓库门禁均通过",
+      "updated_at": "2026-12-06T16:58:17+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:fad77ef3654ac3661e3b763915fad5d0bb5bfd3a06236271cdd5b8c2a30e90fb",
+  "event_id": "evt-20261206T165817Z-12acad71aa",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T16:58:17+00:00",
+  "recorded_at": "2026-12-06T16:58:17+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T165813Z-fb40d317",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261206T165807Z-98dacf"
+}

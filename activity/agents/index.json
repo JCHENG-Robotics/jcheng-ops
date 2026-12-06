@@ -1,0 +1,33 @@
+{
+  "event_count": 6,
+  "generated_from_events": true,
+  "last_recorded_at": "2026-12-06T16:58:53+00:00",
+  "note": "derived view; edit events, then regenerate. Do not hand-edit this file.",
+  "runs": {
+    "run-20261206T165813Z-fb40d317": {
+      "agent": "zcode",
+      "execution_status": "completed",
+      "run_id": "run-20261206T165813Z-fb40d317",
+      "task_id": "TASK-20261206T165807Z-98dacf",
+      "verification": "passed"
+    }
+  },
+  "schema_version": "agent-activity.index.v1",
+  "tasks": {
+    "TASK-20261206T165807Z-98dacf": {
+      "agents": [
+        "zcode"
+      ],
+      "delivery_summary": {
+        "pr_open": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261206T165813Z-fb40d317"
+      ],
+      "task_id": "TASK-20261206T165807Z-98dacf",
+      "title": "统一 Agent 工作记录能力（Agent Activity Registry）",
+      "verification_status": "verified"
+    }
+  }
+}
