@@ -1,0 +1,30 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "PR merge state verified through the GitHub API"
+      ],
+      "created_at": "2026-12-06T09:34:08+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-learning; merge is not verification and the agent identity is unchanged.",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261206T173059Z-cb9808",
+      "title": "历史补录: jcheng-learning PR #67 — feat(replay): batch offline replay over every authorised episode"
+    }
+  },
+  "digest": "sha256:bc2d983ca50dc59c61ac7ec79c11b4a5b8b7c3586b8c45151dfc082331f36806",
+  "event_id": "evt-20261206T173059Z-bb618e5661",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T09:34:08+00:00",
+  "recorded_at": "2026-12-06T17:30:59+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "backfill",
+  "task_id": "TASK-20261206T173059Z-cb9808"
+}

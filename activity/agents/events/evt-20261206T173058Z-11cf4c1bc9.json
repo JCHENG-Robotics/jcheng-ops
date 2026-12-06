@@ -1,0 +1,30 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "PR merge state verified through the GitHub API"
+      ],
+      "created_at": "2026-12-06T05:32:50+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-perception; merge is not verification and the agent identity is unchanged.",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261206T173058Z-388567",
+      "title": "历史补录: jcheng-perception PR #87 — feat(perception): add the offline retention observer"
+    }
+  },
+  "digest": "sha256:5dc966784f4dcea514bdfead072b8cb8d3d0368503a2e8ed23872d44529fadc3",
+  "event_id": "evt-20261206T173058Z-11cf4c1bc9",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T05:32:50+00:00",
+  "recorded_at": "2026-12-06T17:30:58+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "backfill",
+  "task_id": "TASK-20261206T173058Z-388567"
+}

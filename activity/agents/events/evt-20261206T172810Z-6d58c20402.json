@@ -1,0 +1,64 @@
+{
+  "agent": "zcode",
+  "body": {
+    "repositories": [
+      {
+        "ahead": null,
+        "base_sha": null,
+        "behind": null,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": null,
+        "limitations": [
+          "repository is not a git checkout under the configured workspace root; no local read was performed"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-06T17:28:10+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "remote_verification_status": "unknown",
+        "repository": "jcheng-system",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "declared",
+        "worktree_dirty": null
+      }
+    ],
+    "run": {
+      "agent": "zcode",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-06T17:28:10+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261206T172810Z-d012c5a7",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-06T17:28:10+00:00",
+      "summary": "read-only validation on jcheng-system",
+      "task_id": "TASK-20261206T172810Z-ac284b",
+      "updated_at": "2026-12-06T17:28:10+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:7607d8acd7ab7b34a71b9baa1bafab8ecaa27179c06b95250ca149a37bfde090",
+  "event_id": "evt-20261206T172810Z-6d58c20402",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T17:28:10+00:00",
+  "recorded_at": "2026-12-06T17:28:10+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T172810Z-d012c5a7",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261206T172810Z-ac284b"
+}

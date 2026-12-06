@@ -1,0 +1,30 @@
+{
+  "agent": "zcode",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "blockers": [
+        "Codex 无可执行文件，Antigravity 无已验证无界面模式",
+        "工作区 AGENTS.md 不在 Git 仓库内"
+      ],
+      "next_action": "结束 Run、全生态 coverage 观察、sync 并发布",
+      "summary": "完成 scope 17 仓库、.github 解析、PR head 归属、coverage/work 分离、sync/backfill、三节点脚本与规则接入；5 条历史补录；Zcode+human 并发验证；306 测试与门禁通过",
+      "updated_at": "2026-12-06T17:36:39+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:6ec2392a79762a524ad8fd9e10bdd2d9e961db6d4b74eb726ac06061108196cd",
+  "event_id": "evt-20261206T173639Z-0ac411ad11",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T17:36:39+00:00",
+  "recorded_at": "2026-12-06T17:36:39+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T173639Z-a2109e14",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261206T173635Z-8d8b49"
+}

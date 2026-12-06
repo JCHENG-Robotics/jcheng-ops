@@ -1,0 +1,33 @@
+{
+  "agent": "zcode",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "ended_at": "2026-12-06T17:28:11+00:00",
+      "execution_status": "completed",
+      "summary": "wrapped command python3 (2 arguments, not recorded) exited with code 0; process completion is not acceptance",
+      "updated_at": "2026-12-06T17:28:11+00:00",
+      "verification": {
+        "method": null,
+        "note": "exit code 0 only means the process ended; tests and acceptance are separate",
+        "status": "not_run",
+        "verified_at": null
+      }
+    },
+    "repositories": []
+  },
+  "digest": "sha256:b8f7c5835c189e5d4a40d386fdb077ac015afcfd36416df7d2010944523f7a34",
+  "event_id": "evt-20261206T172811Z-7280982006",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T17:28:11+00:00",
+  "recorded_at": "2026-12-06T17:28:11+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T172810Z-d012c5a7",
+  "schema_version": "agent-activity.event.v1",
+  "source": "wrapper",
+  "task_id": "TASK-20261206T172810Z-ac284b"
+}

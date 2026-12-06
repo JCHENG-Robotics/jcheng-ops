@@ -1,0 +1,43 @@
+{
+  "agent": "zcode",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 1
+    },
+    "repositories": [
+      {
+        "ahead": 6,
+        "base_sha": "af7952aa789c01e61b4837048198e80b074b2e43",
+        "behind": 1,
+        "branch": "feat/place-bias-20261206",
+        "delivery_status": "pushed",
+        "head_sha": "a7017e2334a98217ab9a1e748b6b0efa9b25610f",
+        "limitations": [],
+        "local_changes_present": true,
+        "observed_at": "2026-12-06T17:28:17+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "remote_verification_status": "verified",
+        "repository": "jcheng-system",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": true
+      }
+    ]
+  },
+  "digest": "sha256:5cebf13fb25a2ed221e8cce640c5611cd94b08d3b287b6eb7be016f087b02bc6",
+  "event_id": "evt-20261206T172820Z-b7f5a5584c",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-06T17:28:17+00:00",
+  "occurred_at": "2026-12-06T17:28:20+00:00",
+  "recorded_at": "2026-12-06T17:28:20+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T172810Z-d012c5a7",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261206T172810Z-ac284b"
+}

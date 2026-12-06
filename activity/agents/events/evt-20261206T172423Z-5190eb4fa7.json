@@ -1,0 +1,43 @@
+{
+  "agent": "zcode",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 1
+    },
+    "repositories": [
+      {
+        "ahead": 3,
+        "base_sha": "063228feeb23ce4af847a5975461d06694ae7f3c",
+        "behind": 1,
+        "branch": "feat/agent-activity-registry-20261207-v2",
+        "delivery_status": "merged",
+        "head_sha": "83a7711e786bf8ebc2852c7396724fd845c35ffe",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-06T17:24:20+00:00",
+        "pr_number": 61,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/61",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:393893375a27fb6d974953a4ee4c56bea3eea724b59d3e7e1d42022289926273",
+  "event_id": "evt-20261206T172423Z-5190eb4fa7",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-06T17:24:20+00:00",
+  "occurred_at": "2026-12-06T17:24:23+00:00",
+  "recorded_at": "2026-12-06T17:24:23+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T165813Z-fb40d317",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261206T165807Z-98dacf"
+}
