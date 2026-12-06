@@ -224,12 +224,16 @@ items:
     affected_repository: jcheng-simulation
     affected_component: piper_x URDF / world physics
     source_evidence: evidence/20261206_ocu_closure/l2_nominal.json
-    status: OPEN
+    status: MITIGATED
     risk_classification: high
-    existing_mitigation: The L2 result explicitly excludes contact and task success.
-    residual_risk: No contact-aware L2 evidence; a task campaign would be misleading.
-    closure_criteria: Primitive collision fallback or a mesh-capable engine, with a contact test.
-    required_evidence_level: offline-physics
+    existing_mitigation: >
+      Mitigated by selecting gz-physics-bullet-featherstone, which builds all 11
+      STL collisions (0 failures) and a gravity/contact probe rests at z=0.025 m.
+      Contact stiffness/friction remain engine defaults.
+    residual_risk: >
+      Contact parameters are uncalibrated; task-level contact accuracy is unknown.
+    closure_criteria: Calibrated contact parameters and a grasp/insert test.
+    required_evidence_level: offline-physics-plus-measurement
     hardware_verification_required: false
     owner: jcheng-simulation
     related_pr: null
@@ -298,6 +302,102 @@ items:
     residual_risk: Contract-governance confusion; no runtime effect found.
     closure_criteria: Governance decision to upgrade or to document the permanent pin.
     required_evidence_level: governance
+    hardware_verification_required: false
+    owner: jcheng-simulation
+    related_pr: null
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: false
+
+  - debt_id: SD-014
+    title: Gazebo partition is forced and orphan servers survive SIGINT
+    description: >
+      robot.launch.py forces GZ_PARTITION=jcheng-sim, and a gz sim child can
+      survive SIGINT to ros2 launch. A leftover server shares
+      /sim/controller_manager on domain 43 and makes the next run look broken.
+    hazard_ref: DTC-PROCESS
+    affected_repository: jcheng-simulation
+    affected_component: launch and process lifecycle
+    source_evidence: docs/SIMULATION-PROCESS-AUDIT.md
+    status: PARTIALLY_MITIGATED
+    risk_classification: medium
+    existing_mitigation: >
+      scripts/process_owner.py manages only explicitly owned processes and
+      leaves zero leftovers; the collision runner uses it.
+    residual_risk: Partition is still shared; a unique per-experiment partition and
+      a supervisor are not implemented.
+    closure_criteria: Per-experiment partition plus a supervisor that reaps children.
+    required_evidence_level: offline-repeated
+    hardware_verification_required: false
+    owner: jcheng-simulation
+    related_pr: null
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: false
+
+  - debt_id: SD-015
+    title: Piper X task parameters are UNKNOWN
+    description: >
+      Finger pad geometry/friction, tray dimensions/mass/material, insertion slot
+      and clearance, camera calibration and workcell frames are not measured.
+    hazard_ref: DTC-PARAMS
+    affected_repository: jcheng-simulation
+    affected_component: physical_parameters.yaml
+    source_evidence: FIELD-MEASUREMENT-REQUEST.md
+    status: BLOCKED
+    risk_classification: high
+    existing_mitigation: Values stay UNKNOWN; no friction/mass/calibration was invented.
+    residual_risk: Grasp, placement and insertion cannot be validated.
+    closure_criteria: Field measurements recorded with provenance and used in the world.
+    required_evidence_level: measurement
+    hardware_verification_required: true
+    owner: jcheng-simulation
+    related_pr: null
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: true
+
+  - debt_id: SD-016
+    title: Studio dependencies cannot be fetched from the registries
+    description: >
+      registry.npmjs.org times out and files.pythonhosted.org read-times-out, so
+      neither the React frontend nor the FastAPI backend can be installed or
+      tested on this host; the offline workbench is not delivered.
+    hazard_ref: DTC-STUDIO
+    affected_repository: jcheng-studio
+    affected_component: frontend
+    source_evidence: docs/DTC-20261206-G1-REPORT.md (G)
+    status: BLOCKED
+    risk_classification: low
+    existing_mitigation: >
+      An isolated venv was created and installation was attempted; the exact
+      registry errors are recorded. No global environment was modified.
+    residual_risk: No verified workbench UI over real L2/L3 evidence.
+    closure_criteria: Reachable registry or a vendored node_modules, then a built UI test.
+    required_evidence_level: offline-build
+    hardware_verification_required: false
+    owner: jcheng-studio
+    related_pr: null
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: false
+
+  - debt_id: SD-017
+    title: Concave STL collision treatment is unmeasured
+    description: >
+      Bullet Featherstone builds the STL collisions, but whether concave link
+      meshes are treated as convex hulls was not measured; contact on concave
+      features may differ from the CAD geometry.
+    hazard_ref: DTC-COLLISION
+    affected_repository: jcheng-simulation
+    affected_component: piper_x collision geometry
+    source_evidence: docs/COLLISION-GEOMETRY-MANIFEST.md
+    status: OPEN
+    risk_classification: medium
+    existing_mitigation: No replacement geometry was introduced; contact is only shown on a flat probe.
+    residual_risk: Concave contact regions may be over-approximated.
+    closure_criteria: Per-link collision-shape inspection with a concave contact test.
+    required_evidence_level: offline-physics
     hardware_verification_required: false
     owner: jcheng-simulation
     related_pr: null
