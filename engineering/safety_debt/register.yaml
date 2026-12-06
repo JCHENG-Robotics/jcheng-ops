@@ -1,0 +1,306 @@
+# OCU / RSH Safety Debt Register — single source of truth.
+#
+# This is the authoritative register for *safety* debt (as distinct from the
+# audit technical-debt register in ../technical_debt/registry.yaml). Do not
+# create a second safety register in another repository.
+#
+# Rules enforced by scripts/check_safety_debt.py:
+#   * debt_id is unique and matches SD-NNN;
+#   * status is one of the allowed values;
+#   * a debt that needs hardware verification can never be CLOSED;
+#   * every debt has non-empty closure criteria and evidence references.
+#
+# Status is evidence-based. CI green, a document, an interface, a mock test or
+# a green soak do NOT close a debt.
+schema_version: 1
+updated_at: "2026-12-06T00:00:00+00:00"
+scope: [RSH-20261206-G1, OCU-20261206-CLOSURE]
+items:
+  - debt_id: SD-001
+    title: Durable ledger has no cross-process file lock
+    description: >
+      DurableCommandLedger serialises writers with an in-process lock only. Two
+      processes sharing one ledger path could both admit the same command id.
+    hazard_ref: RSH-INV-006
+    affected_repository: jcheng-system
+    affected_component: jcheng_system_core.durable_ledger
+    source_evidence: docs/RSH-20261206-G1-REPORT.md#i2
+    status: PARTIALLY_MITIGATED
+    risk_classification: high
+    existing_mitigation: Single-writer deployment assumption; in-process RLock; append-only fsync.
+    residual_risk: Cross-process duplicate dispatch if the assumption is broken.
+    closure_criteria: OS-level file lock or a single-writer broker, with a two-process fault test.
+    required_evidence_level: offline-multiprocess
+    hardware_verification_required: false
+    owner: jcheng-system
+    related_pr: JCHENG-Robotics/jcheng-system#159
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: true
+
+  - debt_id: SD-002
+    title: Torn ledger record fails closed but needs manual repair
+    description: >
+      A partially written JSONL record makes the ledger unavailable and refuses
+      motion until an operator repairs or rotates the file.
+    hazard_ref: RSH-INV-006
+    affected_repository: jcheng-system
+    affected_component: jcheng_system_core.durable_ledger
+    source_evidence: docs/RSH-20261206-G1-REPORT.md#i2
+    status: MITIGATED
+    risk_classification: medium
+    existing_mitigation: Load raises LedgerUnavailable; motion refused; corruption test added.
+    residual_risk: Availability loss; no automatic recovery; operator must verify integrity.
+    closure_criteria: Documented recovery runbook plus an integrity check on the repaired file.
+    required_evidence_level: offline-fault-injection
+    hardware_verification_required: false
+    owner: jcheng-system
+    related_pr: JCHENG-Robotics/jcheng-system#159
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: true
+
+  - debt_id: SD-003
+    title: Unknown command outcome needs operator reconciliation
+    description: >
+      OUTCOME_UNKNOWN blocks blind re-execution but cannot be resolved by software
+      alone; a human must reconcile it against trusted device state.
+    hazard_ref: RSH-INV-006
+    affected_repository: jcheng-system
+    affected_component: MotionArbiter / DurableCommandLedger
+    source_evidence: docs/RSH-20261206-G1-REPORT.md#i2
+    status: OPEN
+    risk_classification: high
+    existing_mitigation: Orphan recovery marks UNKNOWN and refuses retry.
+    residual_risk: Requires a documented reconciliation procedure and authority.
+    closure_criteria: Approved operator procedure with evidence capture and review.
+    required_evidence_level: offline-plus-procedure
+    hardware_verification_required: true
+    owner: jcheng-system
+    related_pr: JCHENG-Robotics/jcheng-system#159
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: true
+
+  - debt_id: SD-004
+    title: Real DDS discovery, timing and SROS2 enforcement unverified
+    description: >
+      The gate is unit-tested as pure Python; real middleware discovery, timing,
+      domain isolation and SROS2 access control were not exercised.
+    hazard_ref: RSH-INV-003
+    affected_repository: jcheng-system
+    affected_component: jcheng_vendor runtime nodes
+    source_evidence: docs/RSH-20261206-G1-REPORT.md#i1
+    status: VERIFICATION_REQUIRED
+    risk_classification: high
+    existing_mitigation: Env gate + enable_motion opt-in + lease/arm/generation.
+    residual_risk: Middleware or policy misconfiguration could expose the surface.
+    closure_criteria: Isolated DDS/SROS2 acceptance run with a hostile-client test.
+    required_evidence_level: isolated-dds
+    hardware_verification_required: true
+    owner: jcheng-system
+    related_pr: JCHENG-Robotics/jcheng-system#159
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: true
+
+  - debt_id: SD-005
+    title: Privileged-domain identity compromise
+    description: >
+      A client with a valid SROS2 identity in the privileged domain, while the
+      process runs with enable_motion=true, can request a lease and arm.
+    hazard_ref: RSH-INV-003
+    affected_repository: jcheng-system
+    affected_component: vendor_gate / lease authority
+    source_evidence: docs/RSH-20261206-G1-REPORT.md#i1
+    status: OPEN
+    risk_classification: high
+    existing_mitigation: Two gates (env + opt-in) and credential separation.
+    residual_risk: Credential theft or over-broad domain membership.
+    closure_criteria: Threat model approved, credential rotation and revocation tested.
+    required_evidence_level: security-review
+    hardware_verification_required: false
+    owner: jcheng-system
+    related_pr: JCHENG-Robotics/jcheng-system#159
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: true
+
+  - debt_id: SD-006
+    title: Crash, SIGKILL and power-loss stop behaviour unverified
+    description: >
+      Software shutdown covers graceful paths only. Process kill, host crash and
+      power loss depend on an independent watchdog and hardware safety chain.
+    hazard_ref: RSH-INV-004
+    affected_repository: jcheng-ops
+    affected_component: watchdog / host
+    source_evidence: docs/RSH-20261206-G1-REPORT.md#f
+    status: VERIFICATION_REQUIRED
+    risk_classification: critical
+    existing_mitigation: Graceful shutdown stops motion and revokes authority.
+    residual_risk: No software guarantee for abrupt termination.
+    closure_criteria: Bench test of kill/crash/power-loss with an independent watchdog.
+    required_evidence_level: hardware-lab
+    hardware_verification_required: true
+    owner: jcheng-ops
+    related_pr: null
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: true
+
+  - debt_id: SD-007
+    title: Physical E-stop chain not connected or verified
+    description: >
+      Only a software latch and an offline feedback interface exist. No physical
+      E-stop, STO, relay or interlock has been tested.
+    hazard_ref: RSH-INV-005
+    affected_repository: jcheng-system
+    affected_component: safety_feedback / hardware
+    source_evidence: docs/RSH-20261206-G1-REPORT.md#g
+    status: BLOCKED
+    risk_classification: critical
+    existing_mitigation: Fail-closed HardwareSafetyGate; software latch.
+    residual_risk: No validated physical stop path.
+    closure_criteria: Independent hardware safety validation by qualified personnel.
+    required_evidence_level: hardware-lab
+    hardware_verification_required: true
+    owner: jcheng-system
+    related_pr: JCHENG-Robotics/jcheng-system#159
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: true
+
+  - debt_id: SD-008
+    title: Base control is open-loop with a measured-truth exemption
+    description: >
+      BASE_PULSE skips the measured-state label check (freshness still applies).
+      There is no odometry or measured base state.
+    hazard_ref: RSH-INV-002
+    affected_repository: jcheng-system
+    affected_component: SafetySupervisor / BaseAuthority
+    source_evidence: docs/RSH-20261206-G1-REPORT.md#i3
+    status: PARTIALLY_MITIGATED
+    risk_classification: medium
+    existing_mitigation: Duty/duration limits, base-scope lease, writes disabled by default.
+    residual_risk: No measured confirmation of base motion or stop.
+    closure_criteria: Measured base state or an explicit deployment restriction.
+    required_evidence_level: hardware-lab
+    hardware_verification_required: true
+    owner: jcheng-system
+    related_pr: JCHENG-Robotics/jcheng-system#159
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: true
+
+  - debt_id: SD-009
+    title: Installed contract artifact integrity not verified
+    description: >
+      Source version, tag and manifest hash agree, but no clean-environment build
+      and install identity check has been run.
+    hazard_ref: RSH-INV-007
+    affected_repository: jcheng-interfaces
+    affected_component: packaging / manifest
+    source_evidence: docs/RSH-20261206-G1-REPORT.md#i4
+    status: VERIFICATION_REQUIRED
+    risk_classification: medium
+    existing_mitigation: Exact contract-hash handshake; manifest check.
+    residual_risk: Installed artifact could differ from the reviewed source.
+    closure_criteria: Clean build, install and runtime handshake check with recorded digests.
+    required_evidence_level: clean-build
+    hardware_verification_required: false
+    owner: jcheng-interfaces
+    related_pr: JCHENG-Robotics/jcheng-interfaces#39
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: true
+
+  - debt_id: SD-010
+    title: Gazebo dartsim cannot build the Piper X collision meshes
+    description: >
+      The L2 run loads visual meshes but dartsim reports mesh collision
+      construction is not implemented, so the arm has no collision geometry in
+      this build. Contact, grasp and insertion physics are not simulated.
+    hazard_ref: OCU-L2-CONTACT
+    affected_repository: jcheng-simulation
+    affected_component: piper_x URDF / world physics
+    source_evidence: evidence/20261206_ocu_closure/l2_nominal.json
+    status: OPEN
+    risk_classification: high
+    existing_mitigation: The L2 result explicitly excludes contact and task success.
+    residual_risk: No contact-aware L2 evidence; a task campaign would be misleading.
+    closure_criteria: Primitive collision fallback or a mesh-capable engine, with a contact test.
+    required_evidence_level: offline-physics
+    hardware_verification_required: false
+    owner: jcheng-simulation
+    related_pr: null
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: false
+
+  - debt_id: SD-011
+    title: Gazebo staged startup can race controller activation
+    description: >
+      The first controller spawner can configure before gz_ros_control has
+      activated the hardware, producing a startup failure. Orphaned gz servers
+      from a previous run worsen it.
+    hazard_ref: OCU-L2-STARTUP
+    affected_repository: jcheng-simulation
+    affected_component: robot.launch.py staged startup
+    source_evidence: evidence/20261206_ocu_closure/l2_nominal.json
+    status: PARTIALLY_MITIGATED
+    risk_classification: medium
+    existing_mitigation: Fail-closed stage watchdog; clean-run retry is reproducible.
+    residual_risk: Intermittent startup failure; no automatic retry or readiness gate.
+    closure_criteria: Readiness gate on hardware activation, plus a repeat-run test.
+    required_evidence_level: offline-repeated
+    hardware_verification_required: false
+    owner: jcheng-simulation
+    related_pr: null
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: false
+
+  - debt_id: SD-012
+    title: Single real dataset and unknown episode outcome
+    description: >
+      L3 integrity is shown on one episode from one real dataset. The episode
+      outcome is 'unknown' and the dataset is one session/device/scene.
+    hazard_ref: OCU-L3-PROVENANCE
+    affected_repository: jcheng-learning
+    affected_component: native replay
+    source_evidence: evidence/20261206_ocu_closure/l3_ep0000.json
+    status: OPEN
+    risk_classification: medium
+    existing_mitigation: Provenance, SHA256SUMS and per-episode integrity checks.
+    residual_risk: Results do not generalise; no task-success label.
+    closure_criteria: Multiple sessions/devices with confirmed outcome labels.
+    required_evidence_level: dataset-audit
+    hardware_verification_required: false
+    owner: jcheng-learning
+    related_pr: null
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: false
+
+  - debt_id: SD-013
+    title: Simulation manifest pins an older interface contract
+    description: >
+      jcheng-simulation capability.yaml declares interfaces ">=0.3,<0.4" with an
+      older contract hash, while the ecosystem deployed 0.8.0. This may be a
+      legitimate offline-plant pin, but it is a second contract fact.
+    hazard_ref: RSH-INV-007
+    affected_repository: jcheng-simulation
+    affected_component: capability.yaml
+    source_evidence: capability.yaml
+    status: OPEN
+    risk_classification: low
+    existing_mitigation: Declared and test-asserted; the plant joins no motion graph.
+    residual_risk: Contract-governance confusion; no runtime effect found.
+    closure_criteria: Governance decision to upgrade or to document the permanent pin.
+    required_evidence_level: governance
+    hardware_verification_required: false
+    owner: jcheng-simulation
+    related_pr: null
+    review_status: pending
+    last_updated: "2026-12-06T00:00:00+00:00"
+    deployment_blocking: false

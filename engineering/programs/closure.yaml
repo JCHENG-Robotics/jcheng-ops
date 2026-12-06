@@ -1,0 +1,88 @@
+# Cross-repository program closure tracking.
+#
+# Status vocabulary: LOCAL_DEVELOPMENT, PR_OPEN, CI_PASS, REVIEW_REQUIRED,
+# APPROVED, MERGED, RELEASED, POST_MERGE_VERIFIED, BLOCKED.
+# A status records what is true now, not what is planned.
+schema_version: 1
+updated_at: "2026-12-06T00:00:00+00:00"
+programs:
+  - program_id: HXE
+    scope: Historical experience mining and integration
+    status: MERGED
+    evidence: jcheng-learning runs/ and evidence/
+    open_pr: []
+    merged_pr: []
+    required_review: none_outstanding
+    remaining_blocker: null
+    hardware_validation_requirement: none
+    completion_criteria: merged offline evidence, negative results retained
+
+  - program_id: ARE
+    scope: Architecture review and ecosystem boundaries
+    status: MERGED
+    evidence: jcheng-ops SCHEMA_OWNERSHIP.md, audits
+    open_pr: []
+    merged_pr: []
+    required_review: none_outstanding
+    remaining_blocker: null
+    hardware_validation_requirement: none
+    completion_criteria: merged decisions
+
+  - program_id: OCU-G1
+    scope: Offline capability completion generation 1
+    status: MERGED
+    evidence: OCU-20261206-G1 report; merged PRs #15/#65/#14/#33/#158/#41/#62
+    open_pr: []
+    merged_pr: [15, 65, 14, 33, 158, 41, 62]
+    required_review: none_outstanding
+    remaining_blocker: null
+    hardware_validation_requirement: none
+    completion_criteria: merged offline ladder, benchmark v2, applications task
+
+  - program_id: RSH-G1
+    scope: Runtime safety hardening generation 1
+    status: REVIEW_REQUIRED
+    evidence: docs/RSH-20261206-G1-REPORT.md
+    open_pr:
+      - JCHENG-Robotics/jcheng-system#159
+      - JCHENG-Robotics/jcheng-applications#34
+      - JCHENG-Robotics/jcheng-interfaces#39
+    merged_pr: []
+    required_review: independent maintainer approval (branch protection)
+    remaining_blocker: REVIEW_REQUIRED on all three PRs; CI passes
+    hardware_validation_requirement: E-stop, STO, crash/power-loss, DDS/SROS2
+    completion_criteria: merged after independent review, then post-merge regression
+
+  - program_id: RSH-Closure
+    scope: RSH closure and integration audit
+    status: BLOCKED
+    evidence: RSH closure audit section I
+    open_pr:
+      - JCHENG-Robotics/jcheng-system#159
+    merged_pr: []
+    required_review: independent maintainer approval
+    remaining_blocker: merge blocked by REVIEW_REQUIRED; no self-approval allowed
+    hardware_validation_requirement: unchanged from RSH-G1
+    completion_criteria: merge, then post-merge verification
+
+  - program_id: OCU-Closure
+    scope: Offline capability closure and evidence integration
+    status: PRE_MERGE_INTEGRATION
+    evidence: OCU-20261206-CLOSURE report; L2/L3/benchmark/ops evidence
+    open_pr: []
+    merged_pr: []
+    required_review: per-repository review before merge
+    remaining_blocker: PRs not yet opened; contact physics unsupported; studio workbench not built
+    hardware_validation_requirement: see Safety Debt SD-004..SD-008
+    completion_criteria: merged evidence, cross-repo pipeline, honest residual risks
+
+  - program_id: SKILLS-G1
+    scope: Offline skill library generation 1
+    status: LOCAL_DEVELOPMENT
+    evidence: jcheng-skills branch feat/gen1-offline-skill-library-20261206
+    open_pr: []
+    merged_pr: []
+    required_review: repository owner review
+    remaining_blocker: concurrent development; not modified by OCU Closure
+    hardware_validation_requirement: none for the offline library
+    completion_criteria: owner-defined

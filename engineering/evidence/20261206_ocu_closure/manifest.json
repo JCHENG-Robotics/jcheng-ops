@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-12-06T00:00:00+00:00",
+  "items": [
+    {
+      "artifact": {
+        "local_path": "/home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/ocu-simulation/evidence/20261206_ocu_closure/l2_nominal.json",
+        "repo_path": "evidence/20261206_ocu_closure/l2_nominal.json",
+        "sha256": "sha256:1b48c669c3fb2bf3cb76b7f68f5d8ef68c1a7f5305714b7c944e2980784d74bc"
+      },
+      "branch": "ocu/closure-l2-20261206",
+      "commit_sha": "2e5c523",
+      "evidence_id": "EV-L2-001",
+      "evidence_level": "L2",
+      "integration_state": "PRE_MERGE_INTEGRATION",
+      "repository": "jcheng-simulation",
+      "reproduction": "python3 scripts/l2_gazebo_evidence.py --out evidence/20261206_ocu_closure/l2_nominal.json",
+      "safety_status": "NO",
+      "source_class": "simulation"
+    },
+    {
+      "artifact": {
+        "local_path": "/home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/ocu-simulation/evidence/20261206_ocu_closure/l2_missing_world.json",
+        "repo_path": "evidence/20261206_ocu_closure/l2_missing_world.json",
+        "sha256": "sha256:95a7dfa9d639a2ce09d180599b710a5e63d425c33c50eb01bcd44b955a5e7e09"
+      },
+      "branch": "ocu/closure-l2-20261206",
+      "commit_sha": "2e5c523",
+      "evidence_id": "EV-L2-002",
+      "evidence_level": "L2",
+      "integration_state": "PRE_MERGE_INTEGRATION",
+      "repository": "jcheng-simulation",
+      "reproduction": "python3 scripts/l2_gazebo_evidence.py --scenario missing-world",
+      "safety_status": "NO",
+      "source_class": "simulation"
+    },
+    {
+      "artifact": {
+        "local_path": "/home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/ocu-learning/evidence/20261206_ocu_closure/l3_ep0000.json",
+        "repo_path": "evidence/20261206_ocu_closure/l3_ep0000.json",
+        "sha256": "sha256:ba64d66ba9e8826773cedcb794b2dab752353547577190b9d757ec6447b57d32"
+      },
+      "branch": "ocu/closure-l3-20261206",
+      "commit_sha": "0361f86",
+      "evidence_id": "EV-L3-001",
+      "evidence_level": "L3",
+      "integration_state": "PRE_MERGE_INTEGRATION",
+      "repository": "jcheng-learning",
+      "reproduction": "JCHENG_OCU_REAL_DATASET=<data> python3 scripts/ocu_l3_replay_evidence.py --episode ep_0000",
+      "safety_status": "NO",
+      "source_class": "recorded"
+    },
+    {
+      "artifact": {
+        "local_path": "/home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/ocu-benchmark/evidence/20261206_ocu_closure/l2_report.json",
+        "repo_path": "evidence/20261206_ocu_closure/l2_report.json",
+        "sha256": "sha256:72cea29809b10de060d81038da1ae59de7932d79de0a0c42652d039762a9eaa3"
+      },
+      "branch": "ocu/closure-evidence-20261206",
+      "commit_sha": "7c49ff9",
+      "evidence_id": "EV-BENCH-001",
+      "evidence_level": "L2",
+      "integration_state": "PRE_MERGE_INTEGRATION",
+      "repository": "jcheng-benchmark",
+      "reproduction": "python3 -m jcheng_benchmark unified --spec benchmarks/suites/ocu-l2-gazebo-cell-v1.yaml --data evidence/20261206_ocu_closure/samples_l2.jsonl --repository-sha 2e5c523",
+      "safety_status": "NO",
+      "source_class": "simulation"
+    },
+    {
+      "artifact": {
+        "local_path": "/home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/ocu-benchmark/evidence/20261206_ocu_closure/l3_report.json",
+        "repo_path": "evidence/20261206_ocu_closure/l3_report.json",
+        "sha256": "sha256:2500baaa547447360119af9e4cc0f2dcc8f12b362584a0abc79eda46781295b6"
+      },
+      "branch": "ocu/closure-evidence-20261206",
+      "commit_sha": "7c49ff9",
+      "evidence_id": "EV-BENCH-002",
+      "evidence_level": "L3",
+      "integration_state": "PRE_MERGE_INTEGRATION",
+      "repository": "jcheng-benchmark",
+      "reproduction": "python3 -m jcheng_benchmark unified --spec benchmarks/suites/ocu-l3-real-replay-v1.yaml --data evidence/20261206_ocu_closure/samples_l3.jsonl --repository-sha 0361f86",
+      "safety_status": "NO",
+      "source_class": "recorded"
+    },
+    {
+      "artifact": {
+        "local_path": "/home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/ocu-ops/engineering/safety_debt/register.yaml",
+        "repo_path": "engineering/safety_debt/register.yaml",
+        "sha256": "sha256:20951e1c16e6f484b607c82150c989adcc13811fb2fefe175721b025bfd7649b"
+      },
+      "branch": "ocu/closure-governance-20261206",
+      "commit_sha": "af71a6d",
+      "evidence_id": "EV-SD-001",
+      "evidence_level": "L0",
+      "integration_state": "LOCAL_DEVELOPMENT",
+      "repository": "jcheng-ops",
+      "reproduction": "python3 scripts/check_safety_debt.py",
+      "safety_status": "NO",
+      "source_class": "synthetic"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "OCU-20261206-CLOSURE"
+}
