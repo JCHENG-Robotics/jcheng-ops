@@ -1,0 +1,9 @@
+TD-0010/TD-0011 revalidation
+repository: JCHENG-Robotics/jcheng-teleop
+target_commit: acff7b4 (origin/main)
+date_utc: 2026-12-06T08:49:08Z
+worktree: detached from origin/main; offline, no device access
+
+== runner lifecycle (recorder fault stop + abnormal-exit cleanup) ==
+...............                                                          [100%]
+15 passed in 0.15s

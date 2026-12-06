@@ -1,9 +1,9 @@
 # M5 — remediation collaboration pilot
 
-> Status: **M5 COMPLETE on `main` (2026-12-06; pilot + batch-2).** TD-0009,
-> TD-0008 and TD-0005 are Resolved in the debt registry with target-commit-bound
-> regression records. Main re-check at `884bf01` passed 264 tests and both
-> gates. No auto-merge, batch PR/issue or hardware validation.
+> Status: **M5 COMPLETE on `main` (2026-12-06; pilot + batch-2/3).** All 11
+> audited debts (TD-0001…TD-0011) are Resolved with target-commit-bound
+> regression records; batch-3 revalidated fixes that were already merged. No
+> auto-merge, batch PR/issue or hardware validation.
 
 ## 1. Pilot
 
@@ -31,17 +31,38 @@ already merged; no new business code and no hardware claim.
 | TD-0005 / SYS-005 | `jcheng-system` | PR #135 | `fcc380d` | 76 executor/idempotency tests passed |
 
 - Evidence: `pilot-m5/TD-0008-VERIFICATION.txt`, `pilot-m5/TD-0005-VERIFICATION.txt`.
-- TD-0003 remains **Confirmed**: reporting/timing fixes are merged, but the
-  explicit residual policy review (invalid-feedback quick-stop, reset phrase)
-  and `physical_stop=unverified` remain open by prior decision.
-- TD-0001/0002/0004/0006/0007/0010/0011 have no merged fix in scope and were not
-  touched.
+
+## 1c. Batch-3 closures (remaining audited debts, existing merged fixes)
+
+Owner authorization "我全部授权" (2026-12-06) extended M5 to every remaining
+audited debt. Each fix was already merged; batch-3 revalidated it on the current
+main in a detached worktree, with no business-repo write and no hardware claim.
+
+| Debt | Repo | Fix | Target | Revalidation |
+|---|---|---|---|---|
+| TD-0001 / SYS-001 | `jcheng-system` | #97/#101/#106/#111 | `ebd7e6f` | 21 freshness/watchdog tests |
+| TD-0002 / SYS-002 | `jcheng-system` | #100/#102 | `ebd7e6f` | 44 stop outcome/safety tests |
+| TD-0003 / SYS-003 | `jcheng-system` | #114/#123/#131/#159 | `ebd7e6f` | 44 stop outcome/safety tests |
+| TD-0004 / SYS-004 | `jcheng-system` | #67/#81/#124 | `ebd7e6f` | 42 executor/control tests |
+| TD-0006 / STD-001 | `jcheng-studio` | #37 | `3adc9d5` | 20 device-switch safety tests |
+| TD-0007 / STD-002 | `jcheng-studio` | #37 | `3adc9d5` | 20 device-switch safety tests |
+| TD-0010 / TLP-001 | `jcheng-teleop` | #21 | `acff7b4` | 15 runner-lifecycle tests |
+| TD-0011 / TLP-002 | `jcheng-teleop` | #21 | `acff7b4` | 15 runner-lifecycle tests |
+
+- Evidence: `pilot-m5/TD-0001-0004-VERIFICATION.txt`,
+  `pilot-m5/TD-0006-0007-VERIFICATION.txt`,
+  `pilot-m5/TD-0010-0011-VERIFICATION.txt`.
+- TD-0003 residual policy items are covered by the merged fail-closed reset
+  (#159) and honest-stop tests; `physical_stop` remains **unverified** and is
+  not claimed.
+- All repairs are offline-only. No ROS/DDS/CAN/device/motion access and no
+  physical-safety validation.
 
 ## 2. Exit criteria
 
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
-| 1 | Debts Confirmed → Resolved with complete evidence chain | **MET** | TD-0009/0008/0005 Resolved; audit → fix PR → revalidation at target commit |
+| 1 | Debts Confirmed → Resolved with complete evidence chain | **MET** | all 11 audited debts Resolved; audit → fix PR → revalidation at target commit |
 | 2 | No auto-merge / batch Issue/PR | **MET** | registry-only closures; no auto-merge; no Issue/PR batch creation |
 | 3 | Approver and rollback point | **MET** | Owner authorization; rollback to fix-PR revert |
 
@@ -59,7 +80,8 @@ already merged; no new business code and no hardware claim.
 ## 4. Limits
 
 - Closures prove targeted regression tests pass at the recorded target commits;
-  they are not hardware or runtime validation. TD-0005 stays executor-local.
-- Debts without a merged fix (TD-0001/0002/0004/0006/0007/0010/0011) and TD-0003
-  remain open; closing them needs separate write authorization.
-- This PR does not merge itself and does not authorize further remediation.
+  they are not hardware or runtime validation. TD-0005 stays executor-local and
+  `physical_stop` is unverified for the system debts.
+- All audited debts are now Resolved. Reopening one requires new source evidence
+  or a failed reproduction at a later commit; no further remediation is claimed.
+- This PR does not merge itself and does not authorize hardware work.

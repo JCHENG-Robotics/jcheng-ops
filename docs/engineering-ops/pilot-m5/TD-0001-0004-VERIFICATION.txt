@@ -1,0 +1,15 @@
+TD-0001..TD-0004 revalidation
+repository: JCHENG-Robotics/jcheng-system
+target_commit: ebd7e6f (origin/main)
+date_utc: 2026-12-06T08:48:23Z
+worktree: detached from origin/main; offline, no ROS/DDS/CAN/device/motion
+
+== freshness + watchdog (TD-0001) ==
+.....................                                                    [100%]
+21 passed in 0.14s
+== stop outcome/safety (TD-0002, TD-0003) ==
+............................................                             [100%]
+44 passed in 19.17s
+== executor/control envelope clamp (TD-0004) ==
+..........................................                               [100%]
+42 passed in 7.19s
