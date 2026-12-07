@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- The [safety debt register](engineering/safety_debt/register.yaml) records SD-015 as partially mitigated. It still blocks deployment.
+
 - OCU Closure governance (2026-12-06): Safety Debt Register SD-001..SD-013 with
   `scripts/check_safety_debt.py` (hardware-verified debt can never close),
   `scripts/evidence_governance.py` (checksums, evidence-level/source-class,

@@ -22,6 +22,10 @@
 > unauthorized. The CI quality gate is the only production enforcement added.
 > No motion command is sent by this repository.
 
+## Safety debt SD-015 (2026-12-07)
+
+The [register](engineering/safety_debt/register.yaml) records user-provided caliper measurements and an offline tray contact check as partial mitigation. The hardware verification requirement and deployment blocker remain open.
+
 ## 1. Gates
 
 | Gate | Command | Level | Result | Evidence |

@@ -24,6 +24,10 @@
 > skill library. Current offline suite: 267 tests (258 engineering + 9 runtime);
 > both gates pass on 2026-12-06.
 
+## Safety debt SD-015 (2026-12-07)
+
+The [safety debt register](engineering/safety_debt/register.yaml) records SD-015 as partially mitigated. It still blocks deployment. Closure requires provenance for the remaining task parameters and a verified grasp, placement and insertion run.
+
 ## Current state
 
 | Item | State | Evidence |
