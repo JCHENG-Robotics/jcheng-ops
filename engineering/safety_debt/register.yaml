@@ -344,11 +344,18 @@ items:
     affected_repository: jcheng-simulation
     affected_component: physical_parameters.yaml
     source_evidence: FIELD-MEASUREMENT-REQUEST.md
-    status: BLOCKED
+    status: PARTIALLY_MITIGATED
     risk_classification: high
-    existing_mitigation: Values stay UNKNOWN; no friction/mass/calibration was invented.
-    residual_risk: Grasp, placement and insertion cannot be validated.
-    closure_criteria: Field measurements recorded with provenance and used in the world.
+    existing_mitigation: >
+      User-provided caliper values (finger stroke/pads, tray 128x86x44 mm 69 g,
+      slot 87 mm / 4.89 mm) are recorded as MEASURED with provenance, and a tray
+      model built from them settles on the ground with the measured mass.
+    residual_risk: >
+      Friction, pad thickness, slot depth/axis (145.68 mm), tray load state,
+      table, base pose and camera calibration remain unknown; C2-C5 unverified.
+    closure_criteria: >
+      All task parameters measured with provenance and used in a verified
+      grasp/placement/insertion run.
     required_evidence_level: measurement
     hardware_verification_required: true
     owner: jcheng-simulation
