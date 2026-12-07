@@ -1,0 +1,27 @@
+{
+  "agent": "zcode",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "ended_at": "2026-12-06T16:58:53+00:00",
+      "next_action": "已交付；后续真实接入验证转入激活任务",
+      "summary": "实现完成并已合并（PR #61，merge commit 2cf9932）；离线测试与两个仓库门禁通过；Codex/Antigravity 真实会话在激活阶段仍未验证",
+      "updated_at": "2026-12-06T17:42:09+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:240d215af285ce3552e4d9aa560a8c229cf3c3fcbbc1dca13ee9fd2d02d687e9",
+  "event_id": "evt-20261206T174209Z-44c5270b3a",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T17:42:09+00:00",
+  "recorded_at": "2026-12-06T17:42:09+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T165813Z-fb40d317",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261206T165807Z-98dacf"
+}

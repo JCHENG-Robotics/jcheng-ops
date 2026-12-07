@@ -1,7 +1,7 @@
 {
-  "event_count": 9,
+  "event_count": 45,
   "generated_from_events": true,
-  "last_recorded_at": "2026-12-06T17:04:43+00:00",
+  "last_recorded_at": "2026-12-06T17:42:14+00:00",
   "note": "derived view; edit events, then regenerate. Do not hand-edit this file.",
   "runs": {
     "run-20261206T165813Z-fb40d317": {
@@ -9,6 +9,62 @@
       "execution_status": "completed",
       "run_id": "run-20261206T165813Z-fb40d317",
       "task_id": "TASK-20261206T165807Z-98dacf",
+      "verification": "passed"
+    },
+    "run-20261206T172810Z-d012c5a7": {
+      "agent": "zcode",
+      "execution_status": "completed",
+      "run_id": "run-20261206T172810Z-d012c5a7",
+      "task_id": "TASK-20261206T172810Z-ac284b",
+      "verification": "not_run"
+    },
+    "run-20261206T172810Z-e952228b": {
+      "agent": "human",
+      "execution_status": "completed",
+      "run_id": "run-20261206T172810Z-e952228b",
+      "task_id": "TASK-20261206T172810Z-ac284b",
+      "verification": "not_run"
+    },
+    "run-20261206T173057Z-a5465809": {
+      "agent": "unknown",
+      "execution_status": "completed",
+      "run_id": "run-20261206T173057Z-a5465809",
+      "task_id": "TASK-20261206T173057Z-d73f32",
+      "verification": "not_run"
+    },
+    "run-20261206T173058Z-c6eb8b93": {
+      "agent": "unknown",
+      "execution_status": "completed",
+      "run_id": "run-20261206T173058Z-c6eb8b93",
+      "task_id": "TASK-20261206T173058Z-388567",
+      "verification": "not_run"
+    },
+    "run-20261206T173059Z-eddefe41": {
+      "agent": "unknown",
+      "execution_status": "completed",
+      "run_id": "run-20261206T173059Z-eddefe41",
+      "task_id": "TASK-20261206T173059Z-cb9808",
+      "verification": "not_run"
+    },
+    "run-20261206T173100Z-aed7023b": {
+      "agent": "unknown",
+      "execution_status": "completed",
+      "run_id": "run-20261206T173100Z-aed7023b",
+      "task_id": "TASK-20261206T173100Z-974cdd",
+      "verification": "not_run"
+    },
+    "run-20261206T173101Z-31e143bc": {
+      "agent": "unknown",
+      "execution_status": "completed",
+      "run_id": "run-20261206T173101Z-31e143bc",
+      "task_id": "TASK-20261206T173101Z-53c4bf",
+      "verification": "not_run"
+    },
+    "run-20261206T173639Z-a2109e14": {
+      "agent": "zcode",
+      "execution_status": "completed",
+      "run_id": "run-20261206T173639Z-a2109e14",
+      "task_id": "TASK-20261206T173635Z-8d8b49",
       "verification": "passed"
     }
   },
@@ -19,7 +75,7 @@
         "zcode"
       ],
       "delivery_summary": {
-        "pr_open": 1
+        "merged": 1
       },
       "execution_status": "completed",
       "run_ids": [
@@ -27,6 +83,113 @@
       ],
       "task_id": "TASK-20261206T165807Z-98dacf",
       "title": "统一 Agent 工作记录能力（Agent Activity Registry）",
+      "verification_status": "verified"
+    },
+    "TASK-20261206T172810Z-ac284b": {
+      "agents": [
+        "human",
+        "zcode"
+      ],
+      "delivery_summary": {
+        "pushed": 2
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261206T172810Z-d012c5a7",
+        "run-20261206T172810Z-e952228b"
+      ],
+      "task_id": "TASK-20261206T172810Z-ac284b",
+      "title": "多 Agent 多仓库并发记录验证",
+      "verification_status": "not_run"
+    },
+    "TASK-20261206T173057Z-d73f32": {
+      "agents": [
+        "unknown"
+      ],
+      "delivery_summary": {
+        "merged": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261206T173057Z-a5465809"
+      ],
+      "task_id": "TASK-20261206T173057Z-d73f32",
+      "title": "历史补录: jcheng-system PR #159 — fix(safety): RSH Generation-1 hardening (fail-closed reset, state trust, DDS opt-in, shutdown, durable ledger)",
+      "verification_status": "not_run"
+    },
+    "TASK-20261206T173058Z-388567": {
+      "agents": [
+        "unknown"
+      ],
+      "delivery_summary": {
+        "merged": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261206T173058Z-c6eb8b93"
+      ],
+      "task_id": "TASK-20261206T173058Z-388567",
+      "title": "历史补录: jcheng-perception PR #87 — feat(perception): add the offline retention observer",
+      "verification_status": "not_run"
+    },
+    "TASK-20261206T173059Z-cb9808": {
+      "agents": [
+        "unknown"
+      ],
+      "delivery_summary": {
+        "merged": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261206T173059Z-eddefe41"
+      ],
+      "task_id": "TASK-20261206T173059Z-cb9808",
+      "title": "历史补录: jcheng-learning PR #67 — feat(replay): batch offline replay over every authorised episode",
+      "verification_status": "not_run"
+    },
+    "TASK-20261206T173100Z-974cdd": {
+      "agents": [
+        "unknown"
+      ],
+      "delivery_summary": {
+        "merged": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261206T173100Z-aed7023b"
+      ],
+      "task_id": "TASK-20261206T173100Z-974cdd",
+      "title": "历史补录: jcheng-skills PR #6 — feat(skills): SGC closure producer contract and catalog export",
+      "verification_status": "not_run"
+    },
+    "TASK-20261206T173101Z-53c4bf": {
+      "agents": [
+        "unknown"
+      ],
+      "delivery_summary": {
+        "merged": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261206T173101Z-31e143bc"
+      ],
+      "task_id": "TASK-20261206T173101Z-53c4bf",
+      "title": "历史补录: jcheng-interfaces PR #41 — docs(contract): skill consumer contract v1 acceptance candidate",
+      "verification_status": "not_run"
+    },
+    "TASK-20261206T173635Z-8d8b49": {
+      "agents": [
+        "zcode"
+      ],
+      "delivery_summary": {
+        "pr_open": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261206T173639Z-a2109e14"
+      ],
+      "task_id": "TASK-20261206T173635Z-8d8b49",
+      "title": "Agent Activity Registry 激活与收尾",
       "verification_status": "verified"
     }
   }

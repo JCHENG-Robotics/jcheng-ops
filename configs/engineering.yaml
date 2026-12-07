@@ -177,6 +177,9 @@ agent_activity:
     - jcheng-studio
     - jcheng-applications
     - jcheng-research
+    - jcheng-manipulation
+    - jcheng-skills
+    - .github
   github_owner: JCHENG-Robotics
   github_token_file: "~/.config/jcheng/github-token"
   default_branch: main

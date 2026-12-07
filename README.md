@@ -70,8 +70,8 @@ installed on new hosts.
 > **Agent Activity Registry (2026-12-07)** adds file-based task/run/evidence
 > recording under `engineering/activity/`, local append-only events, a redacted
 > Git-shared view in `activity/agents/` and Chinese daily reports. It is
-> host-only, has no daemon, and is used for its own delivery; Codex and
-> Antigravity real sessions are not yet validated.
+> host-only, has no daemon, merged as PR #61 (`2cf9932`) and is activated for
+> daily use; Codex and Antigravity real sessions remain unvalidated.
 > English canonical; the Chinese README is a translation.
 
 This repository **sends no motion command**, owns no camera/serial/bus device
@@ -348,9 +348,14 @@ python3 -m engineering activity publish --message "chore(activity): share record
 
 Local events live under `~/.local/state/jcheng/agent-activity/`; the redacted
 shared view and the regenerable index live in `activity/agents/`; daily reports
-go to `reports/agents/`. Zcode is registered for real for this feature; the Codex
-and Antigravity fragments and the `wrap` command are provided but their real
-sessions are not yet validated. See [`docs/AGENT_ACTIVITY.md`](docs/AGENT_ACTIVITY.md),
+go to `reports/agents/`. The implementation merged as PR #61 (`2cf9932`) and is
+activated for daily use: 17-repository scope, `activity sync`,
+`activity backfill-pr` and the three-node `scripts/agent-activity.sh` helper.
+Zcode and a concurrent human run are validated; Codex has no executable here and
+Antigravity has no verified headless mode, so their real sessions remain
+unvalidated. See
+[`docs/agent-activity/ACTIVATION-REPORT.md`](docs/agent-activity/ACTIVATION-REPORT.md),
+[`docs/AGENT_ACTIVITY.md`](docs/AGENT_ACTIVITY.md),
 [`docs/agent-activity/USAGE.zh-CN.md`](docs/agent-activity/USAGE.zh-CN.md) and
 [`docs/agent-activity/INTEGRATION.md`](docs/agent-activity/INTEGRATION.md).
 

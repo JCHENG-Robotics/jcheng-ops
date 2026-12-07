@@ -1,0 +1,68 @@
+{
+  "agent": "unknown",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261206T173100Z-f8747e",
+        "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-skills/pull/6",
+        "evidence_type": "pull_request",
+        "limitations": "merge state verified; tests and hardware acceptance not verified",
+        "related_commit": "ca989ca0e5544dbcfb24a04a696f4dd99639cf4c",
+        "result": "unknown",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "gh pr view (state=MERGED)",
+        "verified_at": "2026-12-06T17:31:00+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-06T16:23:58+00:00",
+      "execution_status": "completed",
+      "summary": "backfilled merged PR #6 from GitHub; agent identity is not proven by the PR author field",
+      "updated_at": "2026-12-06T16:23:58+00:00",
+      "verification": {
+        "method": null,
+        "note": "a merged PR is delivery, not test or acceptance evidence",
+        "status": "not_run",
+        "verified_at": null
+      }
+    },
+    "repositories": [
+      {
+        "ahead": null,
+        "base_sha": null,
+        "behind": null,
+        "branch": "feat/sgc-multiversion-20261206",
+        "delivery_status": "merged",
+        "head_sha": "ca989ca0e5544dbcfb24a04a696f4dd99639cf4c",
+        "limitations": [
+          "backfilled from the GitHub API; no local worktree was observed",
+          "merged is a delivery state, not a verification result"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-06T17:31:00+00:00",
+        "pr_number": 6,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-skills/pull/6",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-skills",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "gh-api-backfill",
+        "worktree_dirty": null
+      }
+    ]
+  },
+  "digest": "sha256:b1c9f88ebbc30072a25684c337ccb40c2f6635d3bd9b8fbfd9ba9a90c48a2c08",
+  "event_id": "evt-20261206T173100Z-2a26373ed4",
+  "event_type": "run.ended",
+  "observed_at": "2026-12-06T17:31:00+00:00",
+  "occurred_at": "2026-12-06T16:23:58+00:00",
+  "recorded_at": "2026-12-06T17:31:00+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T173100Z-aed7023b",
+  "schema_version": "agent-activity.event.v1",
+  "source": "backfill",
+  "task_id": "TASK-20261206T173100Z-974cdd"
+}

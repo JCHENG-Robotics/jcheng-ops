@@ -1,0 +1,30 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "PR merge state verified through the GitHub API"
+      ],
+      "created_at": "2026-12-06T07:28:55+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-system; merge is not verification and the agent identity is unchanged.",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261206T173057Z-d73f32",
+      "title": "历史补录: jcheng-system PR #159 — fix(safety): RSH Generation-1 hardening (fail-closed reset, state trust, DDS opt-in, shutdown, durable ledger)"
+    }
+  },
+  "digest": "sha256:90844ae7804d7a5f68695708df05e775ba2ec2ef957cd27edbfeb7a78bfd2acd",
+  "event_id": "evt-20261206T173057Z-182001b449",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T07:28:55+00:00",
+  "recorded_at": "2026-12-06T17:30:57+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "backfill",
+  "task_id": "TASK-20261206T173057Z-d73f32"
+}

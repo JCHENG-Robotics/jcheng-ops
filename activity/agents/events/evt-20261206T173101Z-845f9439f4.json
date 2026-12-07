@@ -1,0 +1,30 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "PR merge state verified through the GitHub API"
+      ],
+      "created_at": "2026-12-06T09:37:57+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-interfaces; merge is not verification and the agent identity is unchanged.",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261206T173101Z-53c4bf",
+      "title": "历史补录: jcheng-interfaces PR #41 — docs(contract): skill consumer contract v1 acceptance candidate"
+    }
+  },
+  "digest": "sha256:b9e1f0b3a8af265ac4c44223bd592a8b1f3cd54f868ba6f998c16d9fdf71748a",
+  "event_id": "evt-20261206T173101Z-845f9439f4",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T09:37:57+00:00",
+  "recorded_at": "2026-12-06T17:31:01+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "backfill",
+  "task_id": "TASK-20261206T173101Z-53c4bf"
+}

@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "两个 Run 均存在",
+        "Task 只计一次"
+      ],
+      "created_at": "2026-12-06T17:28:10+00:00",
+      "objective": "验证两个不同 Agent 在不同仓库并发写入时不冲突、不丢失、不重复统计",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261206T172810Z-ac284b",
+      "title": "多 Agent 多仓库并发记录验证"
+    }
+  },
+  "digest": "sha256:09fb7ac66a622167ef4419656d3686f21a4d62a6b1d687fc3eb6194c6eebc4cd",
+  "event_id": "evt-20261206T172810Z-99a70eab4a",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T17:28:10+00:00",
+  "recorded_at": "2026-12-06T17:28:10+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261206T172810Z-ac284b"
+}

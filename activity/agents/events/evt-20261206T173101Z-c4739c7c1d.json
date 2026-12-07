@@ -1,0 +1,65 @@
+{
+  "agent": "unknown",
+  "body": {
+    "repositories": [
+      {
+        "ahead": null,
+        "base_sha": null,
+        "behind": null,
+        "branch": "docs/skill-contract-review-20261206",
+        "delivery_status": "merged",
+        "head_sha": "c8394ba48323e08bab10a9a6312557bdd96ed161",
+        "limitations": [
+          "backfilled from the GitHub API; no local worktree was observed",
+          "merged is a delivery state, not a verification result"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-06T17:31:01+00:00",
+        "pr_number": 41,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-interfaces/pull/41",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-interfaces",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "gh-api-backfill",
+        "worktree_dirty": null
+      }
+    ],
+    "run": {
+      "agent": "unknown",
+      "agent_identity_source": "unknown",
+      "blockers": [],
+      "ended_at": "2026-12-06T09:37:57+00:00",
+      "execution_status": "completed",
+      "last_heartbeat_at": "2026-12-06T09:37:57+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261206T173101Z-31e143bc",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-06T09:37:57+00:00",
+      "summary": "backfilled merged PR #41 from GitHub; agent identity is not proven by the PR author field",
+      "task_id": "TASK-20261206T173101Z-53c4bf",
+      "updated_at": "2026-12-06T09:37:57+00:00",
+      "verification": {
+        "method": null,
+        "note": "a merged PR is delivery, not test or acceptance evidence",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:75e10f1d42e14c88dfa33889aceaed2e4a171f60926d6cdeb03bf457095b5f97",
+  "event_id": "evt-20261206T173101Z-c4739c7c1d",
+  "event_type": "run.started",
+  "observed_at": "2026-12-06T17:31:01+00:00",
+  "occurred_at": "2026-12-06T09:37:57+00:00",
+  "recorded_at": "2026-12-06T17:31:01+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T173101Z-31e143bc",
+  "schema_version": "agent-activity.event.v1",
+  "source": "backfill",
+  "task_id": "TASK-20261206T173101Z-53c4bf"
+}

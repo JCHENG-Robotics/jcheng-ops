@@ -177,6 +177,7 @@ def new_repository(
     ahead: int | None = None,
     behind: int | None = None,
     limitations: list[str] | None = None,
+    purpose: str = "work",
 ) -> dict[str, Any]:
     return {
         "schema_version": REPO_SCHEMA,
@@ -195,6 +196,7 @@ def new_repository(
         "observed_at": observed_at,
         "source": source,
         "limitations": list(limitations or []),
+        "purpose": purpose,
     }
 
 
@@ -352,6 +354,8 @@ def validate_repository(repo: Any, prefix: str = "repository") -> list[str]:
         _err(errors, f"{prefix}: observed_at must be ISO 8601")
     if not isinstance(repo.get("source"), str) or not repo.get("source"):
         _err(errors, f"{prefix}: source is required")
+    if repo.get("purpose", "work") not in ("work", "coverage"):
+        _err(errors, f"{prefix}: purpose must be work or coverage")
     return errors
 
 

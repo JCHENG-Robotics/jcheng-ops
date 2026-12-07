@@ -1,6 +1,8 @@
 # Agent Activity Registry 中文使用说明
 
-> 状态：**已实现，并已用本任务自身完成一次真实登记**（2026-12-07）。
+> 状态：**已合并（PR #61，`2cf9932`）并投入日常使用**（2026-12-07）。扫描范围
+> 覆盖 17 个注册仓库；已接入工作区/Zcode/Codex/仓库规则文件；Zcode 与并发人工 Run
+> 已真实验证；Codex 与 Antigravity 真实会话仍未验证。
 > 能力归属 `jcheng-ops` 的 Engineering Ops 平面；纯文件、无守护进程、无数据库。
 > 它只记录和核验，不分派任务、不执行记录中的命令、不自动合并 PR。
 
@@ -162,6 +164,40 @@ python3 -m engineering activity publish \
 * 在 `main/master` 上拒绝执行；不 force push、不建 PR、不合并。
 * 没有 `--push` 时只产生本地 Commit。
 
+### 3.9 三节点与低频同步（推荐日常用法）
+
+三节点只调用现有 CLI，不新增守护进程：
+
+```bash
+# 开始（自动创建 Task + Run，run_id 存在本地状态里）
+scripts/agent-activity.sh start --agent zcode --title "<标题>" \
+  --objective "<目标>" --acceptance "<标准>" --repository jcheng-ops --online
+
+# 阶段完成（可多次）
+scripts/agent-activity.sh phase --summary "..." --next-action "..."
+
+# 结束（没有验收证据时必须如实写 not_run）
+scripts/agent-activity.sh end --status completed --summary "..." --verification not_run
+```
+
+低频共享同步（不自动提交，人工审阅）：
+
+```bash
+python3 -m engineering activity sync --run <run-id> --online --out reports/agents
+git status --short
+python3 -m engineering activity validate
+python3 -m engineering activity publish --message "chore(activity): sync records"
+```
+
+补录一条可核实的已合并 PR（身份无法确认时保持 unknown）：
+
+```bash
+python3 -m engineering activity backfill-pr --repository jcheng-system --pr 159
+```
+
+补录事件的 `occurred_at` 是合并时间，因此会进入“今日仅同步的历史任务”，
+不会冒充当天新成果；`verification` 固定为 `not_run`。
+
 ## 4. 只读取 GitHub 的助手如何看见这些记录
 
 1. 执行 `export`，再执行 `publish --push`（或随实现 PR 一起提交）。
@@ -220,7 +256,15 @@ Agent 私有对话、浏览器会话、Shell 历史或未授权云端任务。
 * **误登记**：追加一条新事件更正结论（`run update --reopen --status ...` 或新的
   Run），保留原始记录，便于审计。
 
-## 8. 什么不会自动上传
+## 8. 同步范围（17 个注册仓库）
+
+`.github`、`jcheng-ops`、`jcheng-system`、`jcheng-interfaces`、`jcheng-perception`、
+`jcheng-mobile`、`jcheng-learning`、`jcheng-teleop`、`jcheng-devices`、
+`jcheng-scenarios`、`jcheng-simulation`、`jcheng-benchmark`、`jcheng-studio`、
+`jcheng-applications`、`jcheng-research`、`jcheng-manipulation`、`jcheng-skills`。
+`jcheng-design` 是同一 remote 的第二份检出，不重复计入。
+
+## 9. 什么不会自动上传
 
 * 本地未推送代码本身；共享的只是“存在未推送工作”的脱敏描述。
 * 心跳、原始命令参数、stdout/stderr、绝对路径、机器敏感标识。
@@ -229,7 +273,7 @@ Agent 私有对话、浏览器会话、Shell 历史或未授权云端任务。
 * 数据集原始内容、私有媒体链接、带签名参数的 URL。
 * fixture/演示记录（`--fixture` 或 `FIXTURE-` 前缀）永不导出，也不计入真实日报。
 
-## 9. 退出码
+## 10. 退出码
 
 | 码 | 含义 |
 |---:|---|
@@ -238,7 +282,7 @@ Agent 私有对话、浏览器会话、Shell 历史或未授权云端任务。
 | 3 | 校验失败、记录被敏感规则阻止、publish 拒绝 |
 | 4 | 内部错误 |
 
-## 10. 相关文件
+## 11. 相关文件
 
 * 实现：`engineering/activity/`
 * Schema：`schemas/agent-activity.*.v1.schema.json`

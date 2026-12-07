@@ -327,6 +327,11 @@ def test_delivery_state_matrix() -> None:
     )
     merged = {"state": "MERGED", "number": 3, "mergedAt": NOW}
     assert delivery_from(remote_status="verified", pr=merged, pr_status="verified", **base)[0] == "merged"
+    stale_branch = {"state": "MERGED", "number": 3, "mergedAt": NOW, "headRefOid": "c" * 40}
+    assert (
+        delivery_from(remote_status="verified", pr=stale_branch, pr_status="verified", **base)[0]
+        == "pushed"
+    )
 
 
 def test_scope_resolution_rejects_escape(tmp_path: Path) -> None:
@@ -337,6 +342,8 @@ def test_scope_resolution_rejects_escape(tmp_path: Path) -> None:
     assert resolve_scope(workspace, "repo-a") == (workspace / "repo-a").resolve()
     assert resolve_scope(workspace, "../outside") is None
     assert resolve_scope(workspace, "missing") is None
+    (workspace / ".github" / ".git").mkdir(parents=True)
+    assert resolve_scope(workspace, ".github") == (workspace / ".github").resolve()
 
 
 @pytest.mark.parametrize(
@@ -487,3 +494,73 @@ def test_observe_distinguishes_local_only_committed_and_pushed(tmp_path: Path) -
     )
     assert local_only["delivery_status"] == "local_only"
     assert local_only["remote_verification_status"] == "unavailable"
+
+
+def test_default_scan_scope_covers_the_registry() -> None:
+    from engineering.config import load_config
+
+    config = load_config(root=Path.cwd())
+    registry = set(config.registry)
+    scope = set(config.activity.scan_repositories)
+    assert registry
+    assert registry <= scope
+    assert "jcheng-design" not in scope  # second checkout of the same remote
+
+
+def test_coverage_observation_is_not_task_delivery(tmp_path: Path) -> None:
+    repo = models.new_repository(
+        repository="jcheng-system",
+        branch="main",
+        base_sha="a" * 40,
+        head_sha="b" * 40,
+        worktree_dirty=False,
+        local_changes_present=False,
+        remote_verification_status="verified",
+        delivery_status="pushed",
+        observed_at=NOW,
+        source="git+remote",
+        purpose="coverage",
+    )
+    observed = models.make_event(
+        "run.observed",
+        task_id="TASK-20261207-0001",
+        run_id="run-20261207T020000Z-aaaaaa",
+        body={"repositories": [repo], "coverage": {"repository_count": 1}},
+        observed_at=NOW,
+        recorded_at=NOW,
+    )
+    state = build_state([task_event(), run_event(), observed])
+    task = state["tasks"]["TASK-20261207-0001"]
+    assert task["delivery_by_repository"] == {}
+    assert task["delivery_status"] == "unknown"
+    assert state["coverage"]["observations"][0]["repository"] == "jcheng-system"
+    assert state["runs"]["run-20261207T020000Z-aaaaaa"]["coverage_list"][0]["repository"] == (
+        "jcheng-system"
+    )
+
+
+def test_dot_github_repository_is_shareable_but_paths_are_not() -> None:
+    repo = models.new_repository(
+        repository=".github",
+        branch="main",
+        base_sha="a" * 40,
+        head_sha="b" * 40,
+        worktree_dirty=False,
+        local_changes_present=False,
+        remote_verification_status="verified",
+        delivery_status="pushed",
+        observed_at=NOW,
+        source="git",
+        purpose="coverage",
+    )
+    event = models.make_event(
+        "run.observed",
+        task_id="TASK-20261207-0001",
+        run_id="run-20261207T020000Z-aaaaaa",
+        body={"repositories": [repo], "coverage": {}},
+        observed_at=NOW,
+        recorded_at=NOW,
+    )
+    assert redact_event(event).ok
+    repo["repository"] = "../outside"
+    assert not redact_event(event).ok

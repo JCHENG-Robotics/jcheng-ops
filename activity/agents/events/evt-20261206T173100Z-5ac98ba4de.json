@@ -1,0 +1,30 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "PR merge state verified through the GitHub API"
+      ],
+      "created_at": "2026-12-06T16:23:58+00:00",
+      "objective": "Backfilled from a merged pull request in jcheng-skills; merge is not verification and the agent identity is unchanged.",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261206T173100Z-974cdd",
+      "title": "历史补录: jcheng-skills PR #6 — feat(skills): SGC closure producer contract and catalog export"
+    }
+  },
+  "digest": "sha256:984eff6dc76ff13713879780ac8f081e02d4e8ee6e48c16947031ae6246aad62",
+  "event_id": "evt-20261206T173100Z-5ac98ba4de",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-06T16:23:58+00:00",
+  "recorded_at": "2026-12-06T17:31:00+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "backfill",
+  "task_id": "TASK-20261206T173100Z-974cdd"
+}

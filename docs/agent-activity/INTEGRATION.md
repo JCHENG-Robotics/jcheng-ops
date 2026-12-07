@@ -1,9 +1,10 @@
 # Agent integration for the Activity Registry
 
-> Status (2026-12-07): the Zcode run that delivered this feature is registered
-> for real. Codex and Antigravity integrations are **provided and unit-tested**,
-> but no real session from either agent has been registered yet. Do not read that
-> as "not working" or as "already working"; it is exactly "not yet validated".
+> Status (2026-12-07, activation pass): Zcode is registered for real (delivery
+> run and activation run). Codex has **no executable in this environment**;
+> Antigravity ships a GUI and documents directory-based `AGENTS.md`, but no
+> headless task was run. Both remain **provided, not yet validated with a real
+> session**. Their rule files were installed without overwriting user content.
 
 The registry does not depend on any cloud API. Any agent that can run a shell
 command can use `activity wrap`; any agent that reads an instruction file can
@@ -55,8 +56,9 @@ Real-session validation: **the implementation task itself** (see
 
 What exists here:
 
-* `~/.codex/` is present, but there is **no `~/.codex/AGENTS.md`**, and no Codex
-  cloud API is assumed or called.
+* `~/.codex/` is present, but `codex` is **not installed on PATH** and no Codex
+  cloud API is assumed or called. A `~/.codex/AGENTS.md` rule fragment was
+  created during activation; it is inert until a Codex executable or app reads it.
 * Codex sessions in this environment are not automatically visible to the
   registry. Nothing reads Codex conversation logs.
 
@@ -76,10 +78,13 @@ validated with a real session."
 
 What exists here:
 
-* `~/.gemini/antigravity/` and the desktop app are installed. Its rule-file
-  mechanism was **not verified** during this task, and its conversation store was
-  deliberately not read.
-* The wrapper is agent-agnostic and works regardless of rule-file support.
+* `~/.gemini/antigravity/` and the desktop app (v2.36.0) are installed. Its own
+  bundled documentation confirms rules are read from directory-based
+  `GEMINI.md` / `AGENTS.md`, walking up to the repository root, with a 24 KB
+  per-file cap.
+* The desktop app started when invoked with `--version`; there is **no verified
+  headless task mode**, and its conversation store was deliberately not read.
+  The wrapper is agent-agnostic and works regardless.
 
 Use
 [`conventions/antigravity-rules.snippet.md`](conventions/antigravity-rules.snippet.md)

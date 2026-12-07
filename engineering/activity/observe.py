@@ -77,7 +77,7 @@ def is_within(path: Path, root: Path) -> bool:
 
 def resolve_scope(workspace_root: Path, name: str) -> Path | None:
     """Resolve a configured repository without allowing path escape."""
-    if not name or "/" in name or name in (".", "..") or name.startswith("."):
+    if not name or "/" in name or name in (".", "..") or name.startswith(".."):
         return None
     candidate = (workspace_root / name).resolve()
     if not is_within(candidate, workspace_root):
@@ -161,7 +161,7 @@ def _pr_state(
             "--limit",
             "5",
             "--json",
-            "number,url,state,mergedAt,isDraft",
+            "number,url,state,mergedAt,isDraft,headRefOid",
         ],
         timeout=REMOTE_TIMEOUT_S,
         env=environment,
@@ -201,7 +201,11 @@ def delivery_from(
     has_commits = bool(head_sha and base_sha and head_sha != base_sha)
     dirty = bool(worktree_dirty)
 
-    if pr_status == "verified" and pr:
+    pr_matches_head = bool(
+        pr
+        and (not pr.get("headRefOid") or pr.get("headRefOid") == head_sha)
+    )
+    if pr_status == "verified" and pr and pr_matches_head:
         if pr.get("mergedAt"):
             return "merged", False
         if pr.get("state") == "OPEN":
@@ -236,6 +240,7 @@ def observe_repository(
     token: str | None,
     gh_path: str | None,
     default_branch: str = "main",
+    purpose: str = "work",
 ) -> dict[str, Any]:
     observed_at = now_iso()
     limitations: list[str] = []
@@ -253,6 +258,7 @@ def observe_repository(
             observed_at=observed_at,
             source="git",
             limitations=["not a readable git worktree"],
+            purpose=purpose,
         )
 
     branch = _value(_git(repo, "rev-parse", "--abbrev-ref", "HEAD"))
@@ -312,6 +318,14 @@ def observe_repository(
         pr=pr,
         pr_status=pr_status,
     )
+    pr_matches_head = bool(
+        pr and (not pr.get("headRefOid") or pr.get("headRefOid") == head_sha)
+    )
+    if pr and not pr_matches_head:
+        limitations.append(
+            "a pull request exists for this branch but its head differs from local HEAD; "
+            "delivery is not attributed to that PR"
+        )
     pr_url = pr.get("url") if pr else None
     pr_number = pr.get("number") if pr else None
     if pr is not None and pr_url:
@@ -336,10 +350,11 @@ def observe_repository(
         ahead=ahead,
         behind=behind,
         limitations=limitations,
+        purpose=purpose,
     )
 
 
-def declared_only(name: str, reason: str) -> dict[str, Any]:
+def declared_only(name: str, reason: str, *, purpose: str = "work") -> dict[str, Any]:
     return new_repository(
         repository=name,
         branch=None,
@@ -352,6 +367,7 @@ def declared_only(name: str, reason: str) -> dict[str, Any]:
         observed_at=now_iso(),
         source="declared",
         limitations=[reason],
+        purpose=purpose,
     )
 
 
@@ -365,6 +381,7 @@ def observe_scope(
     gh_path: str | None = None,
     default_branch: str = "main",
     paths: dict[str, str] | None = None,
+    purpose: str = "work",
 ) -> list[dict[str, Any]]:
     token = _read_token(token_file) if online else None
     gh = gh_path if gh_path is not None else _gh_available()
@@ -382,6 +399,7 @@ def observe_scope(
                     name,
                     "repository is not a git checkout under the configured workspace root; "
                     "no local read was performed",
+                    purpose=purpose,
                 )
             )
             continue
@@ -394,6 +412,7 @@ def observe_scope(
                 token=token,
                 gh_path=gh,
                 default_branch=default_branch,
+                purpose=purpose,
             )
         )
     return snapshots

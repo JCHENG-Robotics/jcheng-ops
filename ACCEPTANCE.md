@@ -1,7 +1,7 @@
 # Acceptance report — jcheng-ops
 
 > Status: **runtime Ops inconclusive; Engineering Ops M1.2–M5 complete; Agent
-> Activity Registry implemented** as of 2026-12-07 for v0.1.0 + Engineering Ops
+> Activity Registry merged and activated** as of 2026-12-07 for v0.1.0 + Engineering Ops
 > (unreleased).
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the robot-side guards, the camera-stale restart for the read-only
@@ -320,14 +320,38 @@ Not verified: Codex real session; Antigravity real session; GitHub CI/PR state
 on a network where `gh` is unavailable; multi-machine merge with a real second
 host; a real hardware acceptance (this plane never touches hardware).
 
-## 14. Sign-off
+## 14. Agent Activity Registry activation (2026-12-07)
+
+> PR #61 merged as `2cf9932`. This section records the activation pass: the
+> registry is in daily use, but the Codex and Antigravity real sessions are still
+> not validated and this is not an independent review.
+
+| Gate | Command | Result | Evidence |
+|---|---|---|---|
+| PR #61 merged | `gh pr view 61` | MERGED at `2cf9932`; delivery recorded as `merged` | `activity/agents/events/` |
+| Offline tests | `python3 -m pytest -q tests_engineering` | pass (308 engineering tests, 44 activity-related) | `tests_engineering/test_activity_*.py` |
+| Engineering gate | `bash scripts/check_engineering_gate.sh` | pass | `scripts/check_engineering_gate.sh` |
+| Repository gate | `bash scripts/check_repo_gate.sh` | pass (9 runtime tests, links resolve) | `tests/test_ops_health.py` |
+| Ecosystem scope | `activity observe --observe-scope --coverage-only --online` | 17 registered repositories observed as coverage, not task delivery; `jcheng-design` excluded as a duplicate checkout | report §8 |
+| Sync flow | `activity sync --run ... --online --out reports/agents` | observe -> export -> index -> report; no commit | `reports/agents/`; `activity/agents/index.json` |
+| Historical backfill | `activity backfill-pr ...` | 5 merged PRs recorded with `agent=unknown`, `verification=not_run`, before the recording day | `activity/agents/events/` |
+| Multi-agent/multi-repo | two concurrent runs on `jcheng-system` and `jcheng-interfaces` | both runs retained; one task; no conflict, loss or double count | `reports/agents/` |
+| Rules integration | workspace, Zcode, Codex, repository `AGENTS.md` | existing rules preserved; Antigravity's documented `AGENTS.md` support confirmed | rule files; `docs/agent-activity/INTEGRATION.md` |
+| Codex real session | `command -v codex` | **not run**: no executable installed | `docs/agent-activity/INTEGRATION.md` |
+| Antigravity real session | desktop app v2.36.0 | **not run**: GUI started, no verified headless task mode | `docs/agent-activity/INTEGRATION.md` |
+| Privacy/evidence/freshness | `activity validate` and shared audit | 45 local + 45 shared events, 0 errors, 13 expected unverified-end warnings; no sensitive content; remote observations timestamped | `reports/agents/daily-2026-12-07.*` |
+
+Not verified: Codex real session; Antigravity real session; independent review;
+hardware/real-robot acceptance (this plane never touches hardware).
+
+## 15. Sign-off
 
 | Role | Name | Date |
 |---|---|---|
-| Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1); 2026-12-06 (M2–M5 docs); 2026-12-07 (Agent Activity Registry) |
+| Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1); 2026-12-06 (M2–M5 docs); 2026-12-07 (Agent Activity Registry, activation) |
 | Reviewer | pending | — |
 
-## 15. Machine-readable report
+## 16. Machine-readable report
 
 None. Per-run reports, when produced, must validate against
 `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.

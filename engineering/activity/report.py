@@ -160,6 +160,9 @@ def build_report(
         for repo in task.get("repositories", []):
             if in_window(repo.get("observed_at"), window_start, window_end):
                 observed_today.add(str(repo.get("repository")))
+    for observation in state.get("coverage", {}).get("observations", []):
+        if in_window(observation.get("observed_at"), window_start, window_end):
+            observed_today.add(str(observation.get("repository")))
 
     def bucket(predicate) -> list[dict[str, Any]]:
         return [item for item in progress if predicate(item)]
@@ -228,6 +231,11 @@ def build_report(
             for repo in item["delivery_by_repository"].values()
             if repo.get("delivery_status") == "unknown"
             or repo.get("remote_verification_status") not in ("verified",)
+        }
+        | {
+            str(observation.get("repository"))
+            for observation in state.get("coverage", {}).get("observations", [])
+            if observation.get("remote_verification_status") != "verified"
         }
     )
 

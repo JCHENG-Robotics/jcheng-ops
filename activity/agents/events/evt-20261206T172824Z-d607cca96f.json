@@ -1,0 +1,43 @@
+{
+  "agent": "human",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 1
+    },
+    "repositories": [
+      {
+        "ahead": 4,
+        "base_sha": "d3a50e151b5331cffdd67c3f926dec328e2fd60a",
+        "behind": 16,
+        "branch": "docs/piper-single-arm-thor-20261206",
+        "delivery_status": "pushed",
+        "head_sha": "496e2f1c08406062002f67a609ef67a5da090977",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-06T17:28:21+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "remote_verification_status": "verified",
+        "repository": "jcheng-interfaces",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:015bba6b9137521300b384a2d105809b6f99019fa063f2fc3c64c891532e6063",
+  "event_id": "evt-20261206T172824Z-d607cca96f",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-06T17:28:21+00:00",
+  "occurred_at": "2026-12-06T17:28:24+00:00",
+  "recorded_at": "2026-12-06T17:28:24+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T172810Z-e952228b",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261206T172810Z-ac284b"
+}

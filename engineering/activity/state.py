@@ -48,6 +48,14 @@ def _age_seconds(value: str | None, now: datetime) -> int | None:
     return max(0, int((now - parsed).total_seconds()))
 
 
+def _split_purpose(
+    incoming: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    work = [repo for repo in incoming if repo.get("purpose", "work") != "coverage"]
+    coverage = [repo for repo in incoming if repo.get("purpose") == "coverage"]
+    return work, coverage
+
+
 def _merge_repositories(
     target: dict[str, dict[str, Any]], incoming: list[dict[str, Any]]
 ) -> None:
@@ -186,12 +194,15 @@ def build_state(
             run.update(
                 {
                     "repositories": {},
+                    "coverage_repositories": {},
                     "evidence": {},
                     "event_ids": [event.get("event_id")],
                     "fixture": bool(event.get("fixture")),
                 }
             )
-            _merge_repositories(run["repositories"], body.get("repositories") or [])
+            work, coverage = _split_purpose(body.get("repositories") or [])
+            _merge_repositories(run["repositories"], work)
+            _merge_repositories(run["coverage_repositories"], coverage)
             existing = runs.get(str(run_id))
             if existing is not None:
                 conflicts.append(
@@ -233,14 +244,18 @@ def build_state(
 
         if event_type in ("run.updated", "run.ended"):
             _merge_patch(run, body.get("patch") or {})
-            _merge_repositories(run["repositories"], body.get("repositories") or [])
+            work, coverage = _split_purpose(body.get("repositories") or [])
+            _merge_repositories(run["repositories"], work)
+            _merge_repositories(run["coverage_repositories"], coverage)
             _merge_evidence(run["evidence"], body.get("evidence") or [], conflicts)
             if event_type == "run.ended":
                 run["ended_at"] = (body.get("patch") or {}).get("ended_at") or event.get(
                     "recorded_at"
                 )
         elif event_type == "run.observed":
-            _merge_repositories(run["repositories"], body.get("repositories") or [])
+            work, coverage = _split_purpose(body.get("repositories") or [])
+            _merge_repositories(run["repositories"], work)
+            _merge_repositories(run["coverage_repositories"], coverage)
         elif event_type == "evidence.recorded":
             _merge_evidence(run["evidence"], body.get("evidence") or [], conflicts)
         elif event_type == "run.heartbeat":
@@ -278,6 +293,7 @@ def build_state(
                 repo["remote_freshness"] = "unknown"
         run["evidence"] = list(run["evidence"].values())
         run["repository_list"] = list(run["repositories"].values())
+        run["coverage_list"] = list(run["coverage_repositories"].values())
 
     # ---- derive task-level facts ----------------------------------------
     for task_id, task in tasks.items():
@@ -374,12 +390,11 @@ def build_state(
     registered_agents = sorted(
         {run.get("agent") for run in runs.values() if run.get("agent")} & set(AGENTS)
     )
-    all_observed = [
-        repo
-        for task in tasks.values()
-        for repo in task["repositories"]
-        if repo.get("observed_at")
-    ]
+    coverage_snapshots: dict[str, dict[str, Any]] = {}
+    for run in runs.values():
+        _merge_repositories(coverage_snapshots, run.get("coverage_list", []))
+        _merge_repositories(coverage_snapshots, run.get("repository_list", []))
+    all_observed = [repo for repo in coverage_snapshots.values() if repo.get("observed_at")]
     last_collected_at = max(
         (str(repo.get("observed_at")) for repo in all_observed), default=None
     )
@@ -408,6 +423,20 @@ def build_state(
             ],
             "last_collected_at": last_collected_at,
             "last_remote_verified_at": last_remote_at,
+            "observations": [
+                {
+                    "repository": repo.get("repository"),
+                    "delivery_status": repo.get("delivery_status"),
+                    "remote_verification_status": repo.get("remote_verification_status"),
+                    "remote_freshness": repo.get("remote_freshness"),
+                    "observed_at": repo.get("observed_at"),
+                    "worktree_dirty": repo.get("worktree_dirty"),
+                    "source": repo.get("source"),
+                }
+                for repo in sorted(
+                    all_observed, key=lambda item: str(item.get("repository"))
+                )
+            ],
             "note": (
                 "no record for an agent does not mean that agent did no work; "
                 "only that nothing was registered or scanned"

@@ -1,0 +1,45 @@
+{
+  "agent": "human",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 1
+    },
+    "repositories": [
+      {
+        "ahead": null,
+        "base_sha": null,
+        "behind": null,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": null,
+        "limitations": [
+          "repository is not a git checkout under the configured workspace root; no local read was performed"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-06T17:28:13+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "remote_verification_status": "unknown",
+        "repository": "jcheng-interfaces",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "declared",
+        "worktree_dirty": null
+      }
+    ]
+  },
+  "digest": "sha256:e962b3a52ef5667da6858af211fcc9c181df2d7f631ec4155f48d2227402de0d",
+  "event_id": "evt-20261206T172813Z-357dcd2656",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-06T17:28:13+00:00",
+  "occurred_at": "2026-12-06T17:28:13+00:00",
+  "recorded_at": "2026-12-06T17:28:13+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261206T172810Z-e952228b",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261206T172810Z-ac284b"
+}

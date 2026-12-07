@@ -1,6 +1,9 @@
 # Agent Activity Registry
 
-> Status: **implemented and used once for its own delivery** (2026-12-07).
+> Status: **activated for daily use** (2026-12-07): the implementation PR #61 is
+> merged, the scan scope covers the 17 registered ecosystem repositories,
+> workspace/global rule files carry the three-node convention, and a daily
+> report plus shared index are generated from real, backfilled and new work.
 > Plane: Engineering Ops, host-side, file-based, no daemon. It records agent
 > work; it does not assign work, execute recorded commands or merge PRs.
 > A self-reported completion is never promoted to acceptance without evidence.
@@ -81,6 +84,18 @@ and the command exits non-zero. There is no "publish anyway" flag.
 python3 -m engineering activity export
 python3 -m engineering activity validate
 python3 -m engineering activity publish --message "chore(activity): share records" --push
+
+# low-frequency reviewable sync (observe -> export -> index -> report), no commit
+python3 -m engineering activity sync --run run-... --online --out reports/agents
+
+# backfill one verifiable merged PR (identity stays unknown unless stated)
+python3 -m engineering activity backfill-pr --repository jcheng-system --pr 123
+
+# three nodes with minimal typing (local state tracks the active run)
+scripts/agent-activity.sh start --agent zcode --title "..." --objective "..." \
+  --acceptance "..." --repository jcheng-ops --online
+scripts/agent-activity.sh phase --summary "..." --next-action "..."
+scripts/agent-activity.sh end --status completed --summary "..." --verification not_run
 ```
 
 `publish` stages only JSON files under `activity/agents/`, refuses if any other
@@ -90,7 +105,10 @@ that local work exists.
 
 ## 4. Observation scope and truth
 
-Only repositories listed in `agent_activity.scan_repositories` are inspected,
+The default scope is the 17 registered repositories (`.github`, all `jcheng-*`
+product repos including `jcheng-manipulation` and `jcheng-skills`); `jcheng-design`
+is excluded as a second checkout of the same remote. Only repositories listed in
+`agent_activity.scan_repositories` are inspected,
 and only under `agent_activity.workspace_root` (absolute paths are rejected).
 `repository_paths` maps an alias to a relative path when a linked worktree must
 be observed under its canonical name. The collector never scans the home
