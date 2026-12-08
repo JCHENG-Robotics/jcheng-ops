@@ -1,0 +1,85 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:86451f30d944c8dd30debd1744d588a360e9285f2b34cf85813e94b23b18e0c7",
+        "evidence_id": "ev-20261208T082908Z-2b835f",
+        "evidence_location": "jcheng-simulation/evidence/20261208_ocm_leveling/summary.json",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "5a121eb39c7a515f29e504329d841c52bf662fba",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Matched MuJoCo attitude probes, leveling experiments and held-out clearance evaluation",
+        "verified_at": "2026-12-08T08:29:08+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T08:29:15+00:00",
+      "execution_status": "completed",
+      "summary": "Completed 27 scoped attitude experiments and a held-out clearance diagnostic. Nominal backoff recovered 0.144 degrees and 0.191 mm XY. Original C5 policy blocked all trials without insertion. Prior same-view main reproduced 36 records and 380 replay observations. Local gate 172 passed, 3 skipped.",
+      "updated_at": "2026-12-08T08:29:15+00:00",
+      "verification": {
+        "method": "Checked physics pairs and lineage, benchmark gate, nominal transport bounds and held-out clearance residuals",
+        "note": "",
+        "status": "passed",
+        "verified_at": "2026-12-08T08:29:08+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 1,
+        "base_sha": "92ed0df62555da65101182cdb8459081582499ac",
+        "behind": 1,
+        "branch": "feat/ocm-tilt-main-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "5a121eb39c7a515f29e504329d841c52bf662fba",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T08:29:08+00:00",
+        "pr_number": 33,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/33",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "9fdf2ff8623202bfa73afc412886e0535fa7ab3a",
+        "behind": 0,
+        "branch": "chore/ocm-tilt-activity-20261208",
+        "delivery_status": "local_only",
+        "head_sha": "9fdf2ff8623202bfa73afc412886e0535fa7ab3a",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T08:29:12+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:b8f1a742c6d60405c05baf43200fd216c593578782cfc5c4ff061f4fde1f6bde",
+  "event_id": "evt-20261208T082915Z-cd31fe9675",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T08:29:15+00:00",
+  "recorded_at": "2026-12-08T08:29:15+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T075623Z-fc8e59cb",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-TILT"
+}

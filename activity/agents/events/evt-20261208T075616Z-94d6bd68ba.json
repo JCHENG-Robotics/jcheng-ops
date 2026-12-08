@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Paired guarded tilt response and closed-loop evidence, explicit clearance and error budget, legacy compatibility, and a verified zero-insert diagnostic."
+      ],
+      "created_at": "2026-12-08T07:56:16+00:00",
+      "objective": "Measure coupled flange-to-tray tilt response, validate guarded pre-insertion leveling, and quantify vision error against held-out simulator pose.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-TILT",
+      "title": "OCM bounded tray tilt and C5 clearance validation"
+    }
+  },
+  "digest": "sha256:9364cdd0d094c59eaa950530f975a3809669596ea98f693cc972d369bf4135dc",
+  "event_id": "evt-20261208T075616Z-94d6bd68ba",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:56:16+00:00",
+  "recorded_at": "2026-12-08T07:56:16+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-TILT"
+}
