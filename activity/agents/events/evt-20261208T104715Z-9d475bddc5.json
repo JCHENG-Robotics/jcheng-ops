@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Audit formal rerun hashes and capture interval coverage before sharing registry evidence.",
+      "summary": "Fixed a manifest-only import failure and reran the complete experiment. The initial diagnostic traces show stable mapped clocks, a latched guard on clock steps, fallback on delayed primary packets, and a stop on expiry of witness synchronization.",
+      "updated_at": "2026-12-08T10:47:15+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:05f1bdc1e768073d52c98948525d60e3abde9a7894b07839a0add18b9f916705",
+  "event_id": "evt-20261208T104715Z-9d475bddc5",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T10:47:15+00:00",
+  "recorded_at": "2026-12-08T10:47:15+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T104045Z-e908c1e1",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-CLOCK-BOUNDS"
+}

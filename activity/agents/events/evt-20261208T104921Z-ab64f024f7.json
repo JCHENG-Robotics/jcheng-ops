@@ -1,0 +1,64 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 2,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 16,
+        "base_sha": "3965ceb6b74119061adf05850072fa765507a2f2",
+        "behind": 3,
+        "branch": "feat/ocm-clock-bounds-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "ff01e79687d18fb9a5108ebd9495a447ec0d4bd2",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T10:49:14+00:00",
+        "pr_number": 42,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/42",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 4,
+        "base_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "behind": 0,
+        "branch": "chore/ocm-clock-bounds-activity-20261208",
+        "delivery_status": "committed_unpushed",
+        "head_sha": "6d63289c8b62d364601b5d883d6ad1b0b4acf2ed",
+        "limitations": [],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T10:49:18+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:24f25ad78956cf96faa5cbc90efd7cab467188517a13a04dbc3b1ee77a65eab6",
+  "event_id": "evt-20261208T104921Z-ab64f024f7",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-08T10:49:18+00:00",
+  "occurred_at": "2026-12-08T10:49:21+00:00",
+  "recorded_at": "2026-12-08T10:49:21+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T104045Z-e908c1e1",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-CLOCK-BOUNDS"
+}
