@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Run Benchmark v2 on checked campaign artifacts; archive report and open review branches.",
+      "summary": "Frozen revision ae5419b4 executed real MuJoCo 3.17.0 nominal RGB-D, signed response, negative controls and C5 admission. CRM baseline failure replicated with residual variation. Confirmatory and held-out evidence handled separately.",
+      "updated_at": "2026-12-08T06:40:25+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:adb11a55bf5aab8bde2284de22ce923321f027a2f4a3d636f9af774308a015f5",
+  "event_id": "evt-20261208T064025Z-84735f191c",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T06:40:25+00:00",
+  "recorded_at": "2026-12-08T06:40:25+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T062405Z-ea20baaa",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1"
+}

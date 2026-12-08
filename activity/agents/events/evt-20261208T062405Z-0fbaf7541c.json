@@ -1,0 +1,128 @@
+{
+  "agent": "codex",
+  "body": {
+    "repositories": [
+      {
+        "ahead": null,
+        "base_sha": null,
+        "behind": null,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": null,
+        "limitations": [
+          "repository is not a git checkout under the configured workspace root; no local read was performed"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T06:24:05+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "unknown",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "declared",
+        "worktree_dirty": null
+      },
+      {
+        "ahead": null,
+        "base_sha": null,
+        "behind": null,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": null,
+        "limitations": [
+          "repository is not a git checkout under the configured workspace root; no local read was performed"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T06:24:05+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "unknown",
+        "repository": "jcheng-research",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "declared",
+        "worktree_dirty": null
+      },
+      {
+        "ahead": null,
+        "base_sha": null,
+        "behind": null,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": null,
+        "limitations": [
+          "repository is not a git checkout under the configured workspace root; no local read was performed"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T06:24:05+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "unknown",
+        "repository": "jcheng-benchmark",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "declared",
+        "worktree_dirty": null
+      },
+      {
+        "ahead": null,
+        "base_sha": null,
+        "behind": null,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": null,
+        "limitations": [
+          "repository is not a git checkout under the configured workspace root; no local read was performed"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T06:24:05+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "unknown",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "declared",
+        "worktree_dirty": null
+      }
+    ],
+    "run": {
+      "agent": "codex",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-08T06:24:05+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "Verify remote baselines and create isolated OCM branches.",
+      "run_id": "run-20261208T062405Z-ea20baaa",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-08T06:24:05+00:00",
+      "summary": "Repository reconnaissance completed locally; registering standalone OCM work for simulation only. Shared GSH and KIC worktrees and models are read-only.",
+      "task_id": "OCM-20261208-G1",
+      "updated_at": "2026-12-08T06:24:05+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:0ac0e6a5a0383a08a0fbb250a3069b468fc972bdd7bcc9e356ae98753bfb1dab",
+  "event_id": "evt-20261208T062405Z-0fbaf7541c",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T06:24:05+00:00",
+  "recorded_at": "2026-12-08T06:24:05+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T062405Z-ea20baaa",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1"
+}

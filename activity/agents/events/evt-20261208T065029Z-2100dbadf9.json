@@ -1,0 +1,39 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261208T065029Z-0dc3c7",
+        "evidence_location": "jcheng-simulation/tests/test_ocm_transport.py",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": "868e196b880e63da6da47f06964e48f9b1383316",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "python3 -m pytest -q tests/test_ocm_transport.py tests/test_ocm_rgbd.py",
+        "verified_at": "2026-12-08T06:50:29+00:00"
+      }
+    ],
+    "patch": {
+      "next_action": "Finish the matching scenario re-run and publish the reviewed registry records.",
+      "summary": "Verified the contact gate unit regression against the patched runner. Archived the original frozen campaign separately.",
+      "updated_at": "2026-12-08T06:50:29+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:7a19a8b4307ff10ea924ab3078e7223d9dcebed7c715de36faee56e2365e30c9",
+  "event_id": "evt-20261208T065029Z-2100dbadf9",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T06:50:29+00:00",
+  "recorded_at": "2026-12-08T06:50:29+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T064917Z-45670d72",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1"
+}

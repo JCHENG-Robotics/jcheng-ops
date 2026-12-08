@@ -1,7 +1,7 @@
 {
-  "event_count": 45,
+  "event_count": 56,
   "generated_from_events": true,
-  "last_recorded_at": "2026-12-06T17:42:14+00:00",
+  "last_recorded_at": "2026-12-08T06:51:57+00:00",
   "note": "derived view; edit events, then regenerate. Do not hand-edit this file.",
   "runs": {
     "run-20261206T165813Z-fb40d317": {
@@ -66,10 +66,41 @@
       "run_id": "run-20261206T173639Z-a2109e14",
       "task_id": "TASK-20261206T173635Z-8d8b49",
       "verification": "passed"
+    },
+    "run-20261208T062405Z-ea20baaa": {
+      "agent": "codex",
+      "execution_status": "completed",
+      "run_id": "run-20261208T062405Z-ea20baaa",
+      "task_id": "OCM-20261208-G1",
+      "verification": "failed"
+    },
+    "run-20261208T064917Z-45670d72": {
+      "agent": "codex",
+      "execution_status": "completed",
+      "run_id": "run-20261208T064917Z-45670d72",
+      "task_id": "OCM-20261208-G1",
+      "verification": "passed"
     }
   },
   "schema_version": "agent-activity.index.v1",
   "tasks": {
+    "OCM-20261208-G1": {
+      "agents": [
+        "codex"
+      ],
+      "delivery_summary": {
+        "merged": 1,
+        "pr_open": 3
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261208T062405Z-ea20baaa",
+        "run-20261208T064917Z-45670d72"
+      ],
+      "task_id": "OCM-20261208-G1",
+      "title": "OCM Generation-1 | Object-Centric Manipulation",
+      "verification_status": "verified"
+    },
     "TASK-20261206T165807Z-98dacf": {
       "agents": [
         "zcode"
