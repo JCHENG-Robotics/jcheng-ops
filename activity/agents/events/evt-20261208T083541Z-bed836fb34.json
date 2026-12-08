@@ -1,0 +1,84 @@
+{
+  "agent": "codex",
+  "body": {
+    "repositories": [
+      {
+        "ahead": 1,
+        "base_sha": "92ed0df62555da65101182cdb8459081582499ac",
+        "behind": 1,
+        "branch": "feat/ocm-tilt-main-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "5a121eb39c7a515f29e504329d841c52bf662fba",
+        "limitations": [
+          "remote branch could not be queried; push state unknown, not 'not pushed'"
+        ],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T08:35:23+00:00",
+        "pr_number": 33,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/33",
+        "purpose": "work",
+        "remote_verification_status": "unavailable",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 1,
+        "base_sha": "9fdf2ff8623202bfa73afc412886e0535fa7ab3a",
+        "behind": 0,
+        "branch": "chore/ocm-tilt-activity-20261208",
+        "delivery_status": "merged",
+        "head_sha": "559794620b47a2d277df7742921e6688a032658f",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T08:35:36+00:00",
+        "pr_number": 72,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/72",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ],
+    "run": {
+      "agent": "codex",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-08T08:35:41+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261208T083541Z-cb07de7e",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-08T08:35:41+00:00",
+      "summary": "Continue the OCM offline roadmap with staged air approach and clearance observations.",
+      "task_id": "OCM-20261208-G1-APPROACH",
+      "updated_at": "2026-12-08T08:35:41+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:f6c3b144f80aa37b2cc45746429d1293d33029a243d583066ea60e08309fb36b",
+  "event_id": "evt-20261208T083541Z-bed836fb34",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T08:35:41+00:00",
+  "recorded_at": "2026-12-08T08:35:41+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T083541Z-cb07de7e",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-APPROACH"
+}

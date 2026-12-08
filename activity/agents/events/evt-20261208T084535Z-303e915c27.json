@@ -1,0 +1,64 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 2,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 2,
+        "base_sha": "3965ceb6b74119061adf05850072fa765507a2f2",
+        "behind": 0,
+        "branch": "feat/ocm-preinsert-approach-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "32c4d2fb91d26eaf9dad96d64ace70eaa3aba6b6",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T08:45:29+00:00",
+        "pr_number": 36,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/36",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "behind": 0,
+        "branch": "chore/ocm-approach-activity-20261208",
+        "delivery_status": "local_only",
+        "head_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T08:45:32+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:55451026fcb104a1d3d267d39ac267a8211c96a7f4ee861b7596f6820dcbda3b",
+  "event_id": "evt-20261208T084535Z-303e915c27",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-08T08:45:32+00:00",
+  "occurred_at": "2026-12-08T08:45:35+00:00",
+  "recorded_at": "2026-12-08T08:45:35+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T083541Z-cb07de7e",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-APPROACH"
+}

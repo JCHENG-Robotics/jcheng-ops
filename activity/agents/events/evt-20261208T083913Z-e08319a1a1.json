@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Run an equal-time hover control and guarded non-contact descent with a staged vision loss control.",
+      "summary": "Simulation #33 is on main; actual main reproduced the nominal guarded leveling result.",
+      "updated_at": "2026-12-08T08:39:13+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:45a5ed1bd2c7ea4a5eacbdb33557ac8e46950990257ff283c89ec08b360a443e",
+  "event_id": "evt-20261208T083913Z-e08319a1a1",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T08:39:13+00:00",
+  "recorded_at": "2026-12-08T08:39:13+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T083541Z-cb07de7e",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-APPROACH"
+}
