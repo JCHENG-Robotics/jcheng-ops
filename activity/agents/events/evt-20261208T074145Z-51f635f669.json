@@ -1,0 +1,83 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 3,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 3,
+        "base_sha": "3357da383968a34588124a6e4e352b8b019cc9a1",
+        "behind": 0,
+        "branch": "feat/ocm-same-view-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "cb93f638ec7731a838882f8698bb1288a635e4d6",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:41:34+00:00",
+        "pr_number": 31,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/31",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 6,
+        "base_sha": "c17936ff2d7c9b88557eba94abd541a5ebb84fb0",
+        "behind": 0,
+        "branch": "docs/ocm-g1-post-main-20261208",
+        "delivery_status": "committed_unpushed",
+        "head_sha": "2fbbdb7142928ec0a42c497ae323cd0e954254ce",
+        "limitations": [],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T07:41:38+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-research",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "ef9de5e3b48f0369e35d2c2fc1aa2f76343ef895",
+        "behind": 0,
+        "branch": "chore/ocm-same-view-activity-20261208",
+        "delivery_status": "local_only",
+        "head_sha": "ef9de5e3b48f0369e35d2c2fc1aa2f76343ef895",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:41:41+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:307d2c798015f884b3298b5eed86c406d098a8689474d95d90fb10feab072f58",
+  "event_id": "evt-20261208T074145Z-51f635f669",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-08T07:41:41+00:00",
+  "occurred_at": "2026-12-08T07:41:45+00:00",
+  "recorded_at": "2026-12-08T07:41:45+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T073323Z-067cba7d",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-SAME-VIEW"
+}

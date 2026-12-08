@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Publish the reviewed simulation diff and attach its scoped validation evidence.",
+      "summary": "Verified 380 RGB-D estimates and 32 matched C4 simulations plus four separate C5 clearance controls. All C5 attempts issued zero insertion commands. The merged Ops scope index correctly marks the parent program failed.",
+      "updated_at": "2026-12-08T07:40:33+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:9013de9f2ca5415feee4ea4c8c6901267e3260bc5bc6aaca60b18de5d0108ecc",
+  "event_id": "evt-20261208T074033Z-e976e4cc6a",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:40:33+00:00",
+  "recorded_at": "2026-12-08T07:40:33+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T073323Z-067cba7d",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-SAME-VIEW"
+}

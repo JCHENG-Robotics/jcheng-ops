@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Check the frozen RGB-D replay and paired real MuJoCo C4 trials, then compare C5 clearance budgets.",
+      "summary": "Implemented opt-in common-view selection on Simulation main in an isolated branch. Preserved independent estimator and its disagreement/contact guards.",
+      "updated_at": "2026-12-08T07:36:30+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:44c8ac52f37a2e0a043366288051b286312c4c44c115c452ab23551f17946920",
+  "event_id": "evt-20261208T073630Z-8dab63004e",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:36:30+00:00",
+  "recorded_at": "2026-12-08T07:36:30+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T073323Z-067cba7d",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-SAME-VIEW"
+}
