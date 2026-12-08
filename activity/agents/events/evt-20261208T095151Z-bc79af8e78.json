@@ -1,0 +1,82 @@
+{
+  "agent": "codex",
+  "body": {
+    "repositories": [
+      {
+        "ahead": 8,
+        "base_sha": "3965ceb6b74119061adf05850072fa765507a2f2",
+        "behind": 0,
+        "branch": "feat/ocm-view-handover-20261208",
+        "delivery_status": "merged",
+        "head_sha": "1151c9b3072622cd0873809e84c7f5908aa8e201",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T09:51:45+00:00",
+        "pr_number": 39,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/39",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 3,
+        "base_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "behind": 0,
+        "branch": "chore/ocm-view-handover-activity-20261208",
+        "delivery_status": "merged",
+        "head_sha": "36336214513f5ff556e1d5a01f57bdd4af99b058",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T09:51:48+00:00",
+        "pr_number": 75,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/75",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ],
+    "run": {
+      "agent": "codex",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-08T09:51:51+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261208T095151Z-8e064b10",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-08T09:51:51+00:00",
+      "summary": "",
+      "task_id": "OCM-20261208-G1-FIXTURE-REFERENCE",
+      "updated_at": "2026-12-08T09:51:51+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:4f0a77f1c640d0da400dcad69946662cf12b05102b5e421532093ab59064c588",
+  "event_id": "evt-20261208T095151Z-bc79af8e78",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:51:51+00:00",
+  "recorded_at": "2026-12-08T09:51:51+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T095151Z-8e064b10",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-FIXTURE-REFERENCE"
+}

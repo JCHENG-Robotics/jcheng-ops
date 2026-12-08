@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Finish the fully correlated bias and witness dropout controls, then publish verified evidence.",
+      "summary": "Four nominal approach trials reproduced exactly on actual main after excluding observer wall time. Independent optical calibration rejects the two-camera shared bias at the 80 mm datum station in all three scenes.",
+      "updated_at": "2026-12-08T09:58:12+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:3c8683c4446c19ee21109f5b331f9e102702ee65f15e8f78ce2780f241556fba",
+  "event_id": "evt-20261208T095812Z-b041f0ce5f",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:58:12+00:00",
+  "recorded_at": "2026-12-08T09:58:12+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T095151Z-8e064b10",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-FIXTURE-REFERENCE"
+}

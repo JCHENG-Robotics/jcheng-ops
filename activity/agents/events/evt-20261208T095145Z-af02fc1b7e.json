@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Measure independent fixture coverage and fixed-route clean controls, prove common-mode fault detection before the next air command, bound the scope with witness loss and correlated disturbances, and preserve positive standoff and zero insertion."
+      ],
+      "created_at": "2026-12-08T09:51:45+00:00",
+      "objective": "Qualify the fixture datum against a separately calibrated fixture-only RGB-D witness and compare common-mode extrinsic bias against the prior paired-camera gate.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-FIXTURE-REFERENCE",
+      "title": "OCM G1 independent reference for common-mode RGB-D calibration bias"
+    }
+  },
+  "digest": "sha256:559d0040d25bcdd5023ebd2fa3a1c5a815864534f70758a8851abaa5097233ac",
+  "event_id": "evt-20261208T095145Z-af02fc1b7e",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:51:45+00:00",
+  "recorded_at": "2026-12-08T09:51:45+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-FIXTURE-REFERENCE"
+}

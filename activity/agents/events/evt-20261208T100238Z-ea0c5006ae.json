@@ -1,0 +1,64 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 2,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 10,
+        "base_sha": "3965ceb6b74119061adf05850072fa765507a2f2",
+        "behind": 3,
+        "branch": "feat/ocm-fixture-reference-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "a4b436cd571782aba3683a314eb027c60b794432",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T10:02:30+00:00",
+        "pr_number": 40,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/40",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 2,
+        "base_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "behind": 0,
+        "branch": "chore/ocm-fixture-reference-activity-20261208",
+        "delivery_status": "committed_unpushed",
+        "head_sha": "eb25579d9876c79038a370a4b20804677db2f7c4",
+        "limitations": [],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T10:02:35+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:91d96b07e75a0853769f606dde84820672240cb892e0b12b3d5eb1179d26ed03",
+  "event_id": "evt-20261208T100238Z-ea0c5006ae",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-08T10:02:35+00:00",
+  "occurred_at": "2026-12-08T10:02:38+00:00",
+  "recorded_at": "2026-12-08T10:02:38+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T095151Z-8e064b10",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-FIXTURE-REFERENCE"
+}
