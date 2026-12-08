@@ -1,0 +1,82 @@
+{
+  "agent": "codex",
+  "body": {
+    "repositories": [
+      {
+        "ahead": 3,
+        "base_sha": "3357da383968a34588124a6e4e352b8b019cc9a1",
+        "behind": 0,
+        "branch": "feat/ocm-same-view-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "cb93f638ec7731a838882f8698bb1288a635e4d6",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:56:16+00:00",
+        "pr_number": 31,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/31",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 1,
+        "base_sha": "ef9de5e3b48f0369e35d2c2fc1aa2f76343ef895",
+        "behind": 0,
+        "branch": "chore/ocm-same-view-activity-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "c711bc3a70b8e055ef664c1f30412abe4af2d50b",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:56:19+00:00",
+        "pr_number": 71,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/71",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ],
+    "run": {
+      "agent": "codex",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-08T07:56:23+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261208T075623Z-fc8e59cb",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-08T07:56:23+00:00",
+      "summary": "Advance the next OCM roadmap item: attitude response and validated observation margin.",
+      "task_id": "OCM-20261208-G1-TILT",
+      "updated_at": "2026-12-08T07:56:23+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:76b9147c0755eed3ac496c03c5f83eea137ad218daa15e92702c0ef3bee90cdd",
+  "event_id": "evt-20261208T075623Z-0149b75af4",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:56:23+00:00",
+  "recorded_at": "2026-12-08T07:56:23+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T075623Z-fc8e59cb",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-TILT"
+}

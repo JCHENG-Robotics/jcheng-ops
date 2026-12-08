@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Archive guarded simulation evidence and publish scoped activity record.",
+      "summary": "Completed five signed probes, seven matched hold and level pairs, and eight bounded backoff runs. Nominal tilt reached 0.144 degrees at 0.191 mm XY, and all 27 runs retained zero insertion commands.",
+      "updated_at": "2026-12-08T08:23:16+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:64ebe8a3ffc624d5797bb08b6dd50578c9d5df8ba0ba8bf7ed09374c61669b52",
+  "event_id": "evt-20261208T082316Z-efe2fd99b9",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T08:23:16+00:00",
+  "recorded_at": "2026-12-08T08:23:16+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T075623Z-fc8e59cb",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-TILT"
+}

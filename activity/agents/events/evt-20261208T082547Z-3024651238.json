@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Verify merged same-view outputs and publish the bounded leveling evidence.",
+      "summary": "Simulation PR 31 and Ops PR 71 merged independently. Ops main gate passed and published same-view status is verified. Testing the merged Simulator baseline before publishing the next change.",
+      "updated_at": "2026-12-08T08:25:47+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:8e7dccadf40ac4233ac560df242958d0525f83b9ad737848371c57d7652b21a7",
+  "event_id": "evt-20261208T082547Z-3024651238",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T08:25:47+00:00",
+  "recorded_at": "2026-12-08T08:25:47+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T075623Z-fc8e59cb",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-TILT"
+}
