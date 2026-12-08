@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Merge each target into its own review checkout, regenerate the registry projection and run physical and repository regressions.",
+      "summary": "Confirmed exact live PR heads and recreated both conflicts in read-only merge checks. The Simulation review file extends the mainline approach by only the station callback. The Ops overlap is a generated index.",
+      "updated_at": "2026-12-08T12:00:47+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:bbc288930aecb030ab0d8a60102500895487e47e9e5c045c99c399d1b00f3b10",
+  "event_id": "evt-20261208T120047Z-2aa61bf2f2",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T12:00:47+00:00",
+  "recorded_at": "2026-12-08T12:00:47+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T115946Z-f884b124",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-STACK-CONFLICTS"
+}

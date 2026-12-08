@@ -1,0 +1,82 @@
+{
+  "agent": "codex",
+  "body": {
+    "repositories": [
+      {
+        "ahead": 10,
+        "base_sha": "3965ceb6b74119061adf05850072fa765507a2f2",
+        "behind": 3,
+        "branch": "feat/ocm-fixture-reference-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "a4b436cd571782aba3683a314eb027c60b794432",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T10:06:38+00:00",
+        "pr_number": 40,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/40",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 3,
+        "base_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "behind": 0,
+        "branch": "chore/ocm-fixture-reference-activity-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "a2f193b95d60b7ef0b6b610b48b3dea605c1d27e",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T10:06:41+00:00",
+        "pr_number": 76,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/76",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ],
+    "run": {
+      "agent": "codex",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-08T10:06:45+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261208T100645Z-ea65e2e0",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-08T10:06:45+00:00",
+      "summary": "",
+      "task_id": "OCM-20261208-G1-ASYNC-VISION",
+      "updated_at": "2026-12-08T10:06:45+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:665ae866e991054c98b0b146559b8acf6c79224e868173968353ae1e870eccf2",
+  "event_id": "evt-20261208T100645Z-ce4d9592ab",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T10:06:45+00:00",
+  "recorded_at": "2026-12-08T10:06:45+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T100645Z-ea65e2e0",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-ASYNC-VISION"
+}

@@ -1,0 +1,89 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:6dc85406a69c251a3a241272fe07af4d39aa684a48b17ac38b4f68cb98d240c4",
+        "evidence_id": "ev-20261208T104914Z-9a90d0",
+        "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/42",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "ff01e79687d18fb9a5108ebd9495a447ec0d4bd2",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Captured interval and delivery proof, matched simulation and repository gate",
+        "verified_at": "2026-12-08T10:49:14+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T10:49:14+00:00",
+      "execution_status": "completed",
+      "summary": "Verified thirteen simulated independent-clock cases and a matched shared-clock replay. Four primary clock or delay faults handed over. Witness clock failure and uncorrected device times stopped motion. C5 remains blocked with zero insertion.",
+      "updated_at": "2026-12-08T10:49:14+00:00",
+      "verification": {
+        "method": "Nine causal interval evidence checks and Simulation repository gate (231 passed, 3 skipped)",
+        "note": "Verification applies to this child offline device-clock experiment. Hardware clocks, network and C5 insertion remain unverified.",
+        "status": "passed",
+        "verified_at": "2026-12-08T10:49:14+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 16,
+        "base_sha": "3965ceb6b74119061adf05850072fa765507a2f2",
+        "behind": 3,
+        "branch": "feat/ocm-clock-bounds-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "ff01e79687d18fb9a5108ebd9495a447ec0d4bd2",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T10:49:14+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 4,
+        "base_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "behind": 0,
+        "branch": "chore/ocm-clock-bounds-activity-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "6d63289c8b62d364601b5d883d6ad1b0b4acf2ed",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T10:49:14+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:ad7c79a1a4fd536471ae04d3c394f65972b14a1fbbf9ef71b3f13d183123a183",
+  "event_id": "evt-20261208T104914Z-7dfbf78145",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T10:49:14+00:00",
+  "recorded_at": "2026-12-08T10:49:14+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T104045Z-e908c1e1",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-CLOCK-BOUNDS"
+}

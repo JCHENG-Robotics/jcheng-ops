@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Use images rendered from actual historical MuJoCo states, test admissible asynchronous pairs and deliberate timing faults, record every accepted command with its provenance, and preserve the air floor, C5 block and zero insertion."
+      ],
+      "created_at": "2026-12-08T10:06:38+00:00",
+      "objective": "Simulate independently timed RGB-D capture and delivery on the guarded air approach and verify the decision boundary for stale or noncoherent samples.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-ASYNC-VISION",
+      "title": "OCM G1 asynchronous RGB-D freshness and handover"
+    }
+  },
+  "digest": "sha256:e50e510dda914be1f8fe4ac88a1b0a6dbc6b330b81b3e0f76714a2cb2bdc8938",
+  "event_id": "evt-20261208T100638Z-0568023b7c",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T10:06:38+00:00",
+  "recorded_at": "2026-12-08T10:06:38+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-ASYNC-VISION"
+}

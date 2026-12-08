@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Finish the repository gate and submit both stacked PRs with the scoped evidence.",
+      "summary": "Formal rerun completed: nine checks passed across thirteen offset, drift and queue episodes. The shared-clock comparison reproduced the frozen nominal episode after excluding renderer wall time.",
+      "updated_at": "2026-12-08T10:48:22+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:a257f75de2a21aace4ae3d486a7b19e6548462e17850822364f0b6aded9cda4d",
+  "event_id": "evt-20261208T104822Z-5804304d83",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T10:48:22+00:00",
+  "recorded_at": "2026-12-08T10:48:22+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T104045Z-e908c1e1",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-CLOCK-BOUNDS"
+}

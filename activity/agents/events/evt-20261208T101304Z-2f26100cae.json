@@ -1,0 +1,89 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:8693d31b82082cc129d6e1841f287a213bca3fe18e84ff8e8dd06fb9bdbbd055",
+        "evidence_id": "ev-20261208T101304Z-4d81b0",
+        "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/41",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "4d92676b4e6feb25c74474cdf76d9c55026a9671",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Causal timestamp check for each command, matched approaches and offline gate",
+        "verified_at": "2026-12-08T10:13:04+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T10:13:04+00:00",
+      "execution_status": "completed",
+      "summary": "Verified thirteen closed-loop simulated timing episodes on real historical renders. Five timing-fault handovers completed and five negative controls stopped at first bad update. C5 remains blocked and no insertion commands were dispatched.",
+      "updated_at": "2026-12-08T10:13:04+00:00",
+      "verification": {
+        "method": "Nine causal and physical evidence checks and Simulation repository gate (226 passed, 3 skipped)",
+        "note": "Verification is scoped to the child simulated RGB-D timing task. Hardware timing and C5 insertion remain unverified.",
+        "status": "passed",
+        "verified_at": "2026-12-08T10:13:04+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 12,
+        "base_sha": "3965ceb6b74119061adf05850072fa765507a2f2",
+        "behind": 3,
+        "branch": "feat/ocm-async-vision-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "4d92676b4e6feb25c74474cdf76d9c55026a9671",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T10:13:04+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 3,
+        "base_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "behind": 0,
+        "branch": "chore/ocm-async-vision-activity-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "a2f193b95d60b7ef0b6b610b48b3dea605c1d27e",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T10:13:04+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:418b9637b95b4201f5af920a3cda985b2c81338708d5ca16f74a8003ef21652e",
+  "event_id": "evt-20261208T101304Z-2f26100cae",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T10:13:04+00:00",
+  "recorded_at": "2026-12-08T10:13:04+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T100645Z-ea65e2e0",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-ASYNC-VISION"
+}

@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Freeze the timing ledger, run repository gates, and publish only the scoped activity evidence.",
+      "summary": "All thirteen historical-state optical trials completed. Nine analysis checks pass: the stale, skewed and future-primary trials use a time-coherent backup; five unusable-reference controls stop before another command.",
+      "updated_at": "2026-12-08T10:11:05+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:1c97b7b707f8619fd19fd39a1610ae6bb467d521bebd5834358e4cdce5bca8d0",
+  "event_id": "evt-20261208T101105Z-e6dacb9971",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T10:11:05+00:00",
+  "recorded_at": "2026-12-08T10:11:05+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T100645Z-ea65e2e0",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-ASYNC-VISION"
+}

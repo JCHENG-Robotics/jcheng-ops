@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Demonstrate causal time-interval authorization, guarded fallback and refusal under timing faults on real historical MuJoCo image states, preserve no-contact standoff and gate C5 with zero insertion."
+      ],
+      "created_at": "2026-12-08T10:40:38+00:00",
+      "objective": "Qualify camera capture ages and inter-stream coherence under independent clock offsets, drift and deterministic delivery queues.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-CLOCK-BOUNDS",
+      "title": "OCM G1 RGB-D independent clock bounds and queued delivery"
+    }
+  },
+  "digest": "sha256:21769f0c00340f60f2e9a427218bc8bbc3064c8c998c01b90870f22b6b2bd88d",
+  "event_id": "evt-20261208T104038Z-b5282197f4",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T10:40:38+00:00",
+  "recorded_at": "2026-12-08T10:40:38+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-CLOCK-BOUNDS"
+}
