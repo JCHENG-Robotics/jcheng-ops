@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Freeze the command-level traces, verify repository gates and publish the child evidence.",
+      "summary": "All 15 physics cases finished. The three primary-loss arms reached every station under backup control, and dropout, missing datum and drift controls stopped before another command.",
+      "updated_at": "2026-12-08T09:21:58+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:261e0700f6a86abc69031318232f817151e0e8a10a42f359e746e4e23118b354",
+  "event_id": "evt-20261208T092158Z-0b4e55889c",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:21:58+00:00",
+  "recorded_at": "2026-12-08T09:21:58+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T091755Z-07515440",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-VIEW-HANDOVER"
+}

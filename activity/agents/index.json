@@ -1,7 +1,7 @@
 {
-  "event_count": 89,
+  "event_count": 95,
   "generated_from_events": true,
-  "last_recorded_at": "2026-12-08T09:13:00+00:00",
+  "last_recorded_at": "2026-12-08T09:24:03+00:00",
   "note": "derived view; edit events, then regenerate. Do not hand-edit this file.",
   "runs": {
     "run-20261206T165813Z-fb40d317": {
@@ -122,6 +122,13 @@
       "run_id": "run-20261208T090503Z-7d29b3ce",
       "task_id": "OCM-20261208-G1-DUAL-VIEW",
       "verification": "passed"
+    },
+    "run-20261208T091755Z-07515440": {
+      "agent": "codex",
+      "execution_status": "completed",
+      "run_id": "run-20261208T091755Z-07515440",
+      "task_id": "OCM-20261208-G1-VIEW-HANDOVER",
+      "verification": "passed"
     }
   },
   "schema_version": "agent-activity.index.v1",
@@ -236,6 +243,22 @@
       ],
       "task_id": "OCM-20261208-G1-TILT",
       "title": "OCM bounded tray tilt and C5 clearance validation",
+      "verification_status": "verified"
+    },
+    "OCM-20261208-G1-VIEW-HANDOVER": {
+      "agents": [
+        "codex"
+      ],
+      "delivery_summary": {
+        "committed_unpushed": 1,
+        "pr_open": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261208T091755Z-07515440"
+      ],
+      "task_id": "OCM-20261208-G1-VIEW-HANDOVER",
+      "title": "OCM G1 bounded camera handover in air approach",
       "verification_status": "verified"
     },
     "TASK-20261206T165807Z-98dacf": {
