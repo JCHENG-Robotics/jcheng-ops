@@ -1,0 +1,85 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:5439039d20f929ea87b23ea319dc3a15b43717f132b5160dda9828b294052e0a",
+        "evidence_id": "ev-20261208T071212Z-8b91de",
+        "evidence_location": "jcheng-research/experiments/20261208-ocm-generation-1/data/review-verification.json",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "868e196b880e63da6da47f06964e48f9b1383316",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Checked 120 simulator comparisons and 12 benchmark verdict and metric pairs on the frozen evidence",
+        "verified_at": "2026-12-08T07:12:12+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T07:12:27+00:00",
+      "execution_status": "completed",
+      "summary": "Verified only the OCM interlock correction on 128 artifacts, 120 comparable records and all 12 identical benchmark verdicts.",
+      "updated_at": "2026-12-08T07:12:27+00:00",
+      "verification": {
+        "method": "Rechecked tests/test_ocm_transport.py and tests/test_ocm_rgbd.py and the frozen simulator and benchmark comparison",
+        "note": "",
+        "status": "passed",
+        "verified_at": "2026-12-08T07:12:12+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 2,
+        "base_sha": "3d328cd2cae9246e36a5e6170b4f2f2e811bf6d8",
+        "behind": 0,
+        "branch": "feat/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "868e196b880e63da6da47f06964e48f9b1383316",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:12:12+00:00",
+        "pr_number": 29,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/29",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 3,
+        "base_sha": "c17936ff2d7c9b88557eba94abd541a5ebb84fb0",
+        "behind": 0,
+        "branch": "docs/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "ce2837fbdd5f7d4516d348061a59488527a8d46a",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:12:21+00:00",
+        "pr_number": 58,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-research/pull/58",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-research",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:d6371b127ef1078b8a5a26944bcc546242a478152fb271c07f0728046d25427f",
+  "event_id": "evt-20261208T071227Z-1740a830cd",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:12:27+00:00",
+  "recorded_at": "2026-12-08T07:12:27+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T071024Z-ababaace",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-INTERLOCK"
+}
