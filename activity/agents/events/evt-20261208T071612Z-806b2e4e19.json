@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Merged main passes the Simulation repo gate and reproduces the six campaigns and twelve benchmark metrics and verdicts, independent of the program acceptance result."
+      ],
+      "created_at": "2026-12-08T07:16:12+00:00",
+      "objective": "Verify the merged OCM simulation against the frozen reviewed trajectory and Benchmark v2 evidence.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-MAIN-REGRESSION",
+      "title": "OCM Simulation merged-main regression"
+    }
+  },
+  "digest": "sha256:6253224dc4594785d5382bfaacfc808d79efc35743efbeffdd31f1125178a3bc",
+  "event_id": "evt-20261208T071612Z-806b2e4e19",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:16:12+00:00",
+  "recorded_at": "2026-12-08T07:16:12+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-MAIN-REGRESSION"
+}

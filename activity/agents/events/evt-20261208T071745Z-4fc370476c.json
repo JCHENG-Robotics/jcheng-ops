@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Replay the complete six-campaign suite against the main integration and compare trajectories and v2 metrics.",
+      "summary": "Checked out actual Simulation main at 3357da3 after merge. The OCM and CRM source files match reviewed inputs. An intervening GSH release changed force-statistics code in the imported library.",
+      "updated_at": "2026-12-08T07:17:45+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:2b9dbac439e5271bb611dc99a56f7c52f0b50cc63a20822a6e02daf85fe67fd9",
+  "event_id": "evt-20261208T071745Z-4fc370476c",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:17:45+00:00",
+  "recorded_at": "2026-12-08T07:17:45+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T071628Z-12292e68",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-MAIN-REGRESSION"
+}

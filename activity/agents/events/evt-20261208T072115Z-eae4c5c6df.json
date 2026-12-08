@@ -1,0 +1,89 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:292de6651e0db4a89b4057ecddc11130437eb25e8147860af5e034fd04d2933a",
+        "evidence_id": "ev-20261208T072115Z-fc3205",
+        "evidence_location": "jcheng-research/experiments/20261208-ocm-generation-1/data/main-regression.json",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "3357da383968a34588124a6e4e352b8b019cc9a1",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Actual Simulation main gate and measurement and score comparison against reviewed run",
+        "verified_at": "2026-12-08T07:21:15+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T07:21:15+00:00",
+      "execution_status": "completed",
+      "summary": "Merged Simulation main reproduced all 120 measurement records and 12 v2 benchmark metrics and verdicts. The 8 depth arrays were identical and RGB varied by one channel count. Repository gate passed 169 tests with 3 skipped.",
+      "updated_at": "2026-12-08T07:21:15+00:00",
+      "verification": {
+        "method": "Simulation check_repo_gate and comparison of six real MuJoCo main campaigns and twelve v2 reports",
+        "note": "",
+        "status": "passed",
+        "verified_at": "2026-12-08T07:21:15+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 0,
+        "base_sha": "3357da383968a34588124a6e4e352b8b019cc9a1",
+        "behind": 0,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": "3357da383968a34588124a6e4e352b8b019cc9a1",
+        "limitations": [
+          "detached HEAD; branch-based push and PR state are unknown"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T07:21:15+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "unavailable",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "d671a9122fe44fca5ac318cdba86a86c28b1ff33",
+        "behind": 0,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": "d671a9122fe44fca5ac318cdba86a86c28b1ff33",
+        "limitations": [
+          "detached HEAD; branch-based push and PR state are unknown"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T07:21:15+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "unavailable",
+        "repository": "jcheng-benchmark",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:7464e4fe36dcf8fc49e94785e6cf4c77f256605ca7d5de4cb3ffd4c1661ded0f",
+  "event_id": "evt-20261208T072115Z-eae4c5c6df",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:21:15+00:00",
+  "recorded_at": "2026-12-08T07:21:15+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T071628Z-12292e68",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-MAIN-REGRESSION"
+}

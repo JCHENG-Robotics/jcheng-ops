@@ -1,7 +1,7 @@
 {
-  "event_count": 59,
+  "event_count": 64,
   "generated_from_events": true,
-  "last_recorded_at": "2026-12-08T07:14:32+00:00",
+  "last_recorded_at": "2026-12-08T07:21:16+00:00",
   "note": "derived view; edit events, then regenerate. Do not hand-edit this file.",
   "runs": {
     "run-20261206T165813Z-fb40d317": {
@@ -87,6 +87,13 @@
       "run_id": "run-20261208T071024Z-ababaace",
       "task_id": "OCM-20261208-G1-INTERLOCK",
       "verification": "passed"
+    },
+    "run-20261208T071628Z-12292e68": {
+      "agent": "codex",
+      "execution_status": "completed",
+      "run_id": "run-20261208T071628Z-12292e68",
+      "task_id": "OCM-20261208-G1-MAIN-REGRESSION",
+      "verification": "passed"
     }
   },
   "schema_version": "agent-activity.index.v1",
@@ -121,6 +128,21 @@
       ],
       "task_id": "OCM-20261208-G1-INTERLOCK",
       "title": "OCM contact-hold interlock regression",
+      "verification_status": "verified"
+    },
+    "OCM-20261208-G1-MAIN-REGRESSION": {
+      "agents": [
+        "codex"
+      ],
+      "delivery_summary": {
+        "unknown": 2
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261208T071628Z-12292e68"
+      ],
+      "task_id": "OCM-20261208-G1-MAIN-REGRESSION",
+      "title": "OCM Simulation merged-main regression",
       "verification_status": "verified"
     },
     "TASK-20261206T165807Z-98dacf": {
