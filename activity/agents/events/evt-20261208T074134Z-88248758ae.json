@@ -1,0 +1,104 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:4b1a92c9aa3e44c37aa9a6294194229cf4672829624738f9c43fd3007d586633",
+        "evidence_id": "ev-20261208T074123Z-b31a3f",
+        "evidence_location": "jcheng-simulation/evidence/20261208_ocm_same_view/summary.json",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "cb93f638ec7731a838882f8698bb1288a635e4d6",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Archived matched same-camera experiment and C5 clearance measurements",
+        "verified_at": "2026-12-08T07:41:23+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T07:41:34+00:00",
+      "execution_status": "completed",
+      "summary": "Completed scoped OCM same-camera validation: 380 replay results, 32 matched transport runs and four Level D clearance diagnostics. Observed the coverage and precision trade-off. All 36 trials issued zero insert commands. Simulation gate passed 170 tests with 3 skipped.",
+      "updated_at": "2026-12-08T07:41:34+00:00",
+      "verification": {
+        "method": "Checked replay control equality, paired MuJoCo model and observation lineage, and Simulation repository gate",
+        "note": "",
+        "status": "passed",
+        "verified_at": "2026-12-08T07:41:23+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 3,
+        "base_sha": "3357da383968a34588124a6e4e352b8b019cc9a1",
+        "behind": 0,
+        "branch": "feat/ocm-same-view-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "cb93f638ec7731a838882f8698bb1288a635e4d6",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:41:23+00:00",
+        "pr_number": 31,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/31",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 6,
+        "base_sha": "c17936ff2d7c9b88557eba94abd541a5ebb84fb0",
+        "behind": 0,
+        "branch": "docs/ocm-g1-post-main-20261208",
+        "delivery_status": "committed_unpushed",
+        "head_sha": "2fbbdb7142928ec0a42c497ae323cd0e954254ce",
+        "limitations": [],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T07:41:27+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-research",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "ef9de5e3b48f0369e35d2c2fc1aa2f76343ef895",
+        "behind": 0,
+        "branch": "chore/ocm-same-view-activity-20261208",
+        "delivery_status": "local_only",
+        "head_sha": "ef9de5e3b48f0369e35d2c2fc1aa2f76343ef895",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:41:30+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:33346a3635b8184fd05f7e0801a5dbf38d42f97053912e7a47a77aab8e2c2ce4",
+  "event_id": "evt-20261208T074134Z-88248758ae",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:41:34+00:00",
+  "recorded_at": "2026-12-08T07:41:34+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T073323Z-067cba7d",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-SAME-VIEW"
+}

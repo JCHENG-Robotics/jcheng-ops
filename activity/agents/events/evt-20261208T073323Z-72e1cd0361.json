@@ -1,0 +1,105 @@
+{
+  "agent": "codex",
+  "body": {
+    "repositories": [
+      {
+        "ahead": 0,
+        "base_sha": "3357da383968a34588124a6e4e352b8b019cc9a1",
+        "behind": 0,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": "3357da383968a34588124a6e4e352b8b019cc9a1",
+        "limitations": [
+          "detached HEAD; branch-based push and PR state are unknown"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T07:33:17+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "unavailable",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 5,
+        "base_sha": "c17936ff2d7c9b88557eba94abd541a5ebb84fb0",
+        "behind": 0,
+        "branch": "docs/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "committed_unpushed",
+        "head_sha": "b6c7e27e9bdc4e8783772c2ac04f41723c988666",
+        "limitations": [
+          "a pull request exists for this branch but its head differs from local HEAD; delivery is not attributed to that PR"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T07:33:17+00:00",
+        "pr_number": 58,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-research/pull/58",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-research",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 3,
+        "base_sha": "038d69bdbf8e61cc806471a0c5c8935c0640e9a5",
+        "behind": 0,
+        "branch": "chore/ocm-g1-activity-20261208",
+        "delivery_status": "merged",
+        "head_sha": "c4da7b0f67885afdb8333d735d8b7ad94ffe0e4c",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:33:20+00:00",
+        "pr_number": 70,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/70",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ],
+    "run": {
+      "agent": "codex",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-08T07:33:23+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261208T073323Z-067cba7d",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-08T07:33:23+00:00",
+      "summary": "Proceed with report roadmap: test same-camera relative observation and C5 error budget offline.",
+      "task_id": "OCM-20261208-G1-SAME-VIEW",
+      "updated_at": "2026-12-08T07:33:23+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:d8a920b307a328eac7e0a2e610b77097c6eb392a58dd4afc027ccae4b99f807a",
+  "event_id": "evt-20261208T073323Z-72e1cd0361",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:33:23+00:00",
+  "recorded_at": "2026-12-08T07:33:23+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T073323Z-067cba7d",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-SAME-VIEW"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Reproduce the original estimator baseline, quantify lateral error and observation losses under matched faults, and report physical simulation results and conservative C5 admission only."
+      ],
+      "created_at": "2026-12-08T07:33:16+00:00",
+      "objective": "Test same-camera tray and slot measurements against the frozen dual-view baseline in offline replay and bounded MuJoCo C4 control.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-SAME-VIEW",
+      "title": "OCM same-view relative alignment validation"
+    }
+  },
+  "digest": "sha256:fbbc5b6fc52346b7182ff3cf7d5bd5008059ed867dec61f09d7418f445f055a3",
+  "event_id": "evt-20261208T073316Z-96121f0a57",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:33:16+00:00",
+  "recorded_at": "2026-12-08T07:33:16+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-SAME-VIEW"
+}
