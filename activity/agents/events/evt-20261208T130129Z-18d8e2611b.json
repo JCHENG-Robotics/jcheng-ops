@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Verify capture provenance and clean agreement, report invalid observations, signed directional deviations and reserve exceedances per declared perturbation, preserve original C5 blockage and zero insertion."
+      ],
+      "created_at": "2026-12-08T13:01:29+00:00",
+      "objective": "Freeze rendered same-camera station frames and evaluate old empirical and original reserve behavior under held-out sensor perturbations without changing motion or C5 admission.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-C5-SENSOR-BUDGET",
+      "title": "OCM G1 C5 RGB-D reserve held-out sensor challenge"
+    }
+  },
+  "digest": "sha256:e47777d8ed3effa8fe5dfed20e98e54816726075ffa4032386a77a5cd87aefa5",
+  "event_id": "evt-20261208T130129Z-18d8e2611b",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T13:01:29+00:00",
+  "recorded_at": "2026-12-08T13:01:29+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-C5-SENSOR-BUDGET"
+}
