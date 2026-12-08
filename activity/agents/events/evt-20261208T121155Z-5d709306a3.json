@@ -1,0 +1,89 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:d6152ff34dcacf07ed68fc34f3918a1978fb4870da21f2a6d1661a8883a1803f",
+        "evidence_id": "ev-20261208T121155Z-fbd0bb",
+        "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/38",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "24d5ec1b033a28bd6ce362862c54deb27c8a860b",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Frozen-campaign comparison on the final merge tree and live GitHub mergeability",
+        "verified_at": "2026-12-08T12:11:55+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T12:11:55+00:00",
+      "execution_status": "completed",
+      "summary": "Updated Simulation PR 38 and Ops PR 77 through branch-only merges. GitHub reports both heads conflict-free. Simulation matched 68 physics cases with 54 evidence checks; Ops preserved the exact 116-event union after the base PR merged.",
+      "updated_at": "2026-12-08T12:11:55+00:00",
+      "verification": {
+        "method": "Simulation gate 258 passed and 3 skipped; 68 frozen comparisons; 54 campaign checks; Ops repository gate 9 and engineering gate 308 passed; live GitHub mergeability verified for both.",
+        "note": "Scoped to review-branch conflict resolution. Mainline approval and OCM C5 acceptance remain separate.",
+        "status": "passed",
+        "verified_at": "2026-12-08T12:11:55+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 10,
+        "base_sha": "53b15dd35c483f283ef614f027370a7a068d659b",
+        "behind": 0,
+        "branch": "fix/ocm-simulation-38-latest-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "24d5ec1b033a28bd6ce362862c54deb27c8a860b",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T12:11:55+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 8,
+        "base_sha": "1cbaf336cb231d8a8981aacb556444e696696ec1",
+        "behind": 0,
+        "branch": "fix/ocm-ops-77-conflict-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "a9a1edbfe29db76804fe2b087e747b752531971b",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T12:11:55+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:8d691a467cdc607ea092748e0cf0b2f1e94000bb8ed325941b074149032c62bd",
+  "event_id": "evt-20261208T121155Z-5d709306a3",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T12:11:55+00:00",
+  "recorded_at": "2026-12-08T12:11:55+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T115946Z-f884b124",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-STACK-CONFLICTS"
+}

@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Replay the expanded #38 campaign on its actual latest two-parent merge candidate.",
+      "summary": "Both initial trees passed their scoped gates. During regression, Simulation #41 merged into #38 and GSH #43 entered main. Preserve both later changes on a fresh checkout; the Ops conflict resolution passed and is being delivered.",
+      "updated_at": "2026-12-08T12:06:16+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:f0fbb213d3202a6ee33bd4e6d0f0ffc5aee140bb735e0c50ea5177758c3973ca",
+  "event_id": "evt-20261208T120616Z-a7e56ba81b",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T12:06:16+00:00",
+  "recorded_at": "2026-12-08T12:06:16+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T115946Z-f884b124",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-STACK-CONFLICTS"
+}

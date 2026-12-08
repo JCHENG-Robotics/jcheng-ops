@@ -1,0 +1,82 @@
+{
+  "agent": "codex",
+  "body": {
+    "repositories": [
+      {
+        "ahead": 16,
+        "base_sha": "3965ceb6b74119061adf05850072fa765507a2f2",
+        "behind": 3,
+        "branch": "feat/ocm-clock-bounds-20261208",
+        "delivery_status": "merged",
+        "head_sha": "ff01e79687d18fb9a5108ebd9495a447ec0d4bd2",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T11:59:39+00:00",
+        "pr_number": 42,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/42",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 5,
+        "base_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "behind": 0,
+        "branch": "chore/ocm-clock-bounds-activity-20261208",
+        "delivery_status": "merged",
+        "head_sha": "0bd0367c25ec459d3ee17955ab9f4e17460655cb",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T11:59:42+00:00",
+        "pr_number": 78,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/78",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ],
+    "run": {
+      "agent": "codex",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-08T11:59:46+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261208T115946Z-f884b124",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-08T11:59:46+00:00",
+      "summary": "",
+      "task_id": "OCM-20261208-G1-STACK-CONFLICTS",
+      "updated_at": "2026-12-08T11:59:46+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:9158c423225295fafd6a0919be93de54d445c0165b5f7b3467ef9a1b73d24355",
+  "event_id": "evt-20261208T115946Z-420490ef5e",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T11:59:46+00:00",
+  "recorded_at": "2026-12-08T11:59:46+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T115946Z-f884b124",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-STACK-CONFLICTS"
+}

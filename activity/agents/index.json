@@ -1,7 +1,7 @@
 {
-  "event_count": 116,
+  "event_count": 123,
   "generated_from_events": true,
-  "last_recorded_at": "2026-12-08T10:49:21+00:00",
+  "last_recorded_at": "2026-12-08T12:12:02+00:00",
   "note": "derived view; edit events, then regenerate. Do not hand-edit this file.",
   "runs": {
     "run-20261206T165813Z-fb40d317": {
@@ -150,6 +150,13 @@
       "run_id": "run-20261208T104045Z-e908c1e1",
       "task_id": "OCM-20261208-G1-CLOCK-BOUNDS",
       "verification": "passed"
+    },
+    "run-20261208T115946Z-f884b124": {
+      "agent": "codex",
+      "execution_status": "completed",
+      "run_id": "run-20261208T115946Z-f884b124",
+      "task_id": "OCM-20261208-G1-STACK-CONFLICTS",
+      "verification": "passed"
     }
   },
   "schema_version": "agent-activity.index.v1",
@@ -296,6 +303,21 @@
       ],
       "task_id": "OCM-20261208-G1-SAME-VIEW",
       "title": "OCM same-view relative alignment validation",
+      "verification_status": "verified"
+    },
+    "OCM-20261208-G1-STACK-CONFLICTS": {
+      "agents": [
+        "codex"
+      ],
+      "delivery_summary": {
+        "committed_unpushed": 2
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261208T115946Z-f884b124"
+      ],
+      "task_id": "OCM-20261208-G1-STACK-CONFLICTS",
+      "title": "Resolve OCM Simulation #38 and Ops #77 merge conflicts",
       "verification_status": "verified"
     },
     "OCM-20261208-G1-TILT": {

@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Both PR heads update without history rewrite, merged-input regressions pass, the shared index validates, and GitHub reports both former merge conflicts cleared."
+      ],
+      "created_at": "2026-12-08T11:59:39+00:00",
+      "objective": "Update the two existing review heads against their real bases, preserving OCM approach behavior and append-only activity evidence.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-STACK-CONFLICTS",
+      "title": "Resolve OCM Simulation #38 and Ops #77 merge conflicts"
+    }
+  },
+  "digest": "sha256:45abfe6b4870f9a6f222c1b85c295c0b21dc02f391ed30a2f315c4af8385f418",
+  "event_id": "evt-20261208T115939Z-16c6a1adbe",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T11:59:39+00:00",
+  "recorded_at": "2026-12-08T11:59:39+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-STACK-CONFLICTS"
+}
