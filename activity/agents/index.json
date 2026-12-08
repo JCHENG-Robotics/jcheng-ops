@@ -1,7 +1,7 @@
 {
-  "event_count": 82,
+  "event_count": 89,
   "generated_from_events": true,
-  "last_recorded_at": "2026-12-08T08:45:35+00:00",
+  "last_recorded_at": "2026-12-08T09:13:00+00:00",
   "note": "derived view; edit events, then regenerate. Do not hand-edit this file.",
   "runs": {
     "run-20261206T165813Z-fb40d317": {
@@ -115,6 +115,13 @@
       "run_id": "run-20261208T083541Z-cb07de7e",
       "task_id": "OCM-20261208-G1-APPROACH",
       "verification": "passed"
+    },
+    "run-20261208T090503Z-7d29b3ce": {
+      "agent": "codex",
+      "execution_status": "completed",
+      "run_id": "run-20261208T090503Z-7d29b3ce",
+      "task_id": "OCM-20261208-G1-DUAL-VIEW",
+      "verification": "passed"
     }
   },
   "schema_version": "agent-activity.index.v1",
@@ -150,6 +157,22 @@
       ],
       "task_id": "OCM-20261208-G1-APPROACH",
       "title": "OCM guarded pre-insertion air approach",
+      "verification_status": "verified"
+    },
+    "OCM-20261208-G1-DUAL-VIEW": {
+      "agents": [
+        "codex"
+      ],
+      "delivery_summary": {
+        "committed_unpushed": 1,
+        "pr_open": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261208T090503Z-7d29b3ce"
+      ],
+      "task_id": "OCM-20261208-G1-DUAL-VIEW",
+      "title": "OCM G1 independent optical coverage at pre-insertion stations",
       "verification_status": "verified"
     },
     "OCM-20261208-G1-INTERLOCK": {

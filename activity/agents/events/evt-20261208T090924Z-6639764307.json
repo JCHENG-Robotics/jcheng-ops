@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Confirm the development-only selected mount on the fixed withheld cases and score all declared faults.",
+      "summary": "The initial four optical candidates missed at least two stations. Freeze this as development evidence and inspect six neighbouring camera placements on the nominal case only.",
+      "updated_at": "2026-12-08T09:09:24+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:caf85306dcf8bb210f46f1b0397a58ad968675c2cab5044db2f655719b2c4d49",
+  "event_id": "evt-20261208T090924Z-6639764307",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:09:24+00:00",
+  "recorded_at": "2026-12-08T09:09:24+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T090503Z-7d29b3ce",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-DUAL-VIEW"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Collect paired rendered camera and truth evidence at all declared stations, test individual camera disappearance and both-camera loss, report coverage and alignment margins with C5 insertion kept blocked and zero insertion commands."
+      ],
+      "created_at": "2026-12-08T09:04:56+00:00",
+      "objective": "Evaluate a second fixed same-camera RGB-D path on the frozen air-approach station grid, including individual camera loss and pose discrepancies.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-DUAL-VIEW",
+      "title": "OCM G1 independent optical coverage at pre-insertion stations"
+    }
+  },
+  "digest": "sha256:e32e4cd4509eb68b2312d2ed4180a919ed5557fc1e6103d50ef9d4d030cc97b8",
+  "event_id": "evt-20261208T090456Z-b0866c18b2",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:04:56+00:00",
+  "recorded_at": "2026-12-08T09:04:56+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-DUAL-VIEW"
+}

@@ -1,0 +1,64 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 2,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 6,
+        "base_sha": "3965ceb6b74119061adf05850072fa765507a2f2",
+        "behind": 0,
+        "branch": "feat/ocm-dual-view-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "8077bf93d875e79d5e25dafbd374cb9e5be9b66b",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T09:12:52+00:00",
+        "pr_number": 38,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/38",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 1,
+        "base_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "behind": 0,
+        "branch": "chore/ocm-dual-view-activity-20261208",
+        "delivery_status": "committed_unpushed",
+        "head_sha": "ffafb5920496e2df238a18170dbaed4d0c46f484",
+        "limitations": [],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T09:12:56+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:6376bbaff3f9e50d387bd9c8340dcca34e0bc270445cbe0c9442111f90d5e887",
+  "event_id": "evt-20261208T091300Z-5f8f03ec9e",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-08T09:12:56+00:00",
+  "occurred_at": "2026-12-08T09:13:00+00:00",
+  "recorded_at": "2026-12-08T09:13:00+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T090503Z-7d29b3ce",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-DUAL-VIEW"
+}
