@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Compare clean matched paths and one-camera loss, preserve the positive air floor and original C5 blockage, distinguish safe handover from dropout and calibration drift, and record zero insertion commands."
+      ],
+      "created_at": "2026-12-08T09:17:49+00:00",
+      "objective": "Exercise live same-camera handover during the frozen air approach with an independently latched fixture pose check and explicit failure injection.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-VIEW-HANDOVER",
+      "title": "OCM G1 bounded camera handover in air approach"
+    }
+  },
+  "digest": "sha256:4cb717c6023afa2cbb7689ef1031df8ec6f8b906ed7efacb21adfb06c4b72492",
+  "event_id": "evt-20261208T091749Z-c2332667da",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:17:49+00:00",
+  "recorded_at": "2026-12-08T09:17:49+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-VIEW-HANDOVER"
+}

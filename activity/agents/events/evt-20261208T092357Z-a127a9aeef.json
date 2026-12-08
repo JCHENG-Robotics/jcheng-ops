@@ -1,0 +1,89 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:974d878f9919ebc794c24db8712d54bb24dc109305cd56a1ca87264a7f8eb0ec",
+        "evidence_id": "ev-20261208T092356Z-91580a",
+        "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/39",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "1151c9b3072622cd0873809e84c7f5908aa8e201",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Actuation traces, matched MuJoCo runs, timed fault controls and offline gate",
+        "verified_at": "2026-12-08T09:23:56+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T09:23:57+00:00",
+      "execution_status": "completed",
+      "summary": "Verified live RGB-D handover on three matched no-contact routes and that six negative controls stop before another command. Original C5 preflight stayed blocked; zero insertion commands.",
+      "updated_at": "2026-12-08T09:23:57+00:00",
+      "verification": {
+        "method": "Ten physics evidence checks and Simulation repository gate (219 passed, 3 skipped)",
+        "note": "Child verification covers the fixed-fixture offline handover experiment only. C5 insertion and physical calibration remain unverified.",
+        "status": "passed",
+        "verified_at": "2026-12-08T09:23:56+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 8,
+        "base_sha": "3965ceb6b74119061adf05850072fa765507a2f2",
+        "behind": 0,
+        "branch": "feat/ocm-view-handover-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "1151c9b3072622cd0873809e84c7f5908aa8e201",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T09:23:56+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 2,
+        "base_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "behind": 0,
+        "branch": "chore/ocm-view-handover-activity-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "fc15f1a24078c87189cb61c5d1588421f22ce4ea",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T09:23:56+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:64b26c815258e6982e102124de6d1af1426da7ae25d7a4c1b6983d7d6b56689b",
+  "event_id": "evt-20261208T092357Z-a127a9aeef",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:23:57+00:00",
+  "recorded_at": "2026-12-08T09:23:57+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T091755Z-07515440",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-VIEW-HANDOVER"
+}

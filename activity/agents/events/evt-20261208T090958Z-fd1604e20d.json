@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Evaluate the frozen mount under independent camera loss, common occlusion, and calibration shift on the declared confirmation cases.",
+      "summary": "Four of ten development mounts covered all four fixed stations. Freeze the southeast high mount using coverage then maximum relative translation error as the selection criteria.",
+      "updated_at": "2026-12-08T09:09:58+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:1332fd26bd09fb55a7fde8c4494e657c8e3b0e9531ca48031d345970c432c9f7",
+  "event_id": "evt-20261208T090958Z-fd1604e20d",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:09:58+00:00",
+  "recorded_at": "2026-12-08T09:09:58+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T090503Z-7d29b3ce",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-DUAL-VIEW"
+}
