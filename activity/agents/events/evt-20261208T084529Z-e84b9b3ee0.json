@@ -1,0 +1,89 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:a65a50d5f059c3ce4476fb906db5c85ff3dcba5797955257c5552de67538915a",
+        "evidence_id": "ev-20261208T084528Z-a6c5ac",
+        "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/36",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "32c4d2fb91d26eaf9dad96d64ace70eaa3aba6b6",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Matched MuJoCo episode checks and offline repository gate on the review head",
+        "verified_at": "2026-12-08T08:45:28+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T08:45:29+00:00",
+      "execution_status": "completed",
+      "summary": "Completed the air-only experiment. Both clean descents reached the 30 mm station. Vision loss and failed C4 controls stopped. C5 insertion remains blocked in all nine episodes; zero insertion commands.",
+      "updated_at": "2026-12-08T08:45:29+00:00",
+      "verification": {
+        "method": "Seven campaign checks and Simulation repository gate (213 passed, 3 skipped)",
+        "note": "Verification applies only to the child approach experiment. C4 benchmark acceptance and C5 insertion remain unverified.",
+        "status": "passed",
+        "verified_at": "2026-12-08T08:45:28+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 2,
+        "base_sha": "3965ceb6b74119061adf05850072fa765507a2f2",
+        "behind": 0,
+        "branch": "feat/ocm-preinsert-approach-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "32c4d2fb91d26eaf9dad96d64ace70eaa3aba6b6",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T08:45:28+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "behind": 0,
+        "branch": "chore/ocm-approach-activity-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T08:45:29+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:8183d01e746d098d08ac179b3ac8909d7ea4bfc4a9a7efc3980c58e9eeb1badb",
+  "event_id": "evt-20261208T084529Z-e84b9b3ee0",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T08:45:29+00:00",
+  "recorded_at": "2026-12-08T08:45:29+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T083541Z-cb07de7e",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-APPROACH"
+}

@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Finish the committed-source replay, publish verified evidence and submit both review branches.",
+      "summary": "Two matched pilot descents reached the 30 mm station and two injected vision losses halted at the 60 mm station. The existing C5 gate rejected every endpoint.",
+      "updated_at": "2026-12-08T08:43:45+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:449afb811f6eab270c3e150c90bfe59b6252f523c066d80cf065da9e7af42130",
+  "event_id": "evt-20261208T084345Z-21508867ff",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T08:43:45+00:00",
+  "recorded_at": "2026-12-08T08:43:45+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T083541Z-cb07de7e",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-APPROACH"
+}

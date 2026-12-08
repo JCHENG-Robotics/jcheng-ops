@@ -1,0 +1,89 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:5a4da52e65177b99a953950fe15a5a01c15e2eeaebb0280eea7e4ff90f3e878b",
+        "evidence_id": "ev-20261208T091252Z-5191b4",
+        "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/38",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "8077bf93d875e79d5e25dafbd374cb9e5be9b66b",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Matched station evidence, held-out coverage, calibration faults and offline repository gate",
+        "verified_at": "2026-12-08T09:12:51+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T09:12:52+00:00",
+      "execution_status": "completed",
+      "summary": "Confirmed independent same-camera RGB-D coverage at 12 stations and verified simulated loss and disagreement behavior. All C5 preflights remained blocked; zero insertion commands.",
+      "updated_at": "2026-12-08T09:12:52+00:00",
+      "verification": {
+        "method": "Nine evidence checks and Simulation repository gate (215 passed, 3 skipped)",
+        "note": "Coverage applies to the child shadow observation experiment. Closed-loop fallback and C5 insertion remain unverified.",
+        "status": "passed",
+        "verified_at": "2026-12-08T09:12:51+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 6,
+        "base_sha": "3965ceb6b74119061adf05850072fa765507a2f2",
+        "behind": 0,
+        "branch": "feat/ocm-dual-view-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "8077bf93d875e79d5e25dafbd374cb9e5be9b66b",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T09:12:52+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 1,
+        "base_sha": "e390b992ccc13f52ba9c01fce47fd88d7dfce6d4",
+        "behind": 0,
+        "branch": "chore/ocm-dual-view-activity-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "ffafb5920496e2df238a18170dbaed4d0c46f484",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T09:12:52+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:6343e908f93ce2240fa1c5c1999b862ce61073b20318253dde0d91b6d5ca6bf3",
+  "event_id": "evt-20261208T091252Z-a4edcf3019",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:12:52+00:00",
+  "recorded_at": "2026-12-08T09:12:52+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T090503Z-7d29b3ce",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-DUAL-VIEW"
+}

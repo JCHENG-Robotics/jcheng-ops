@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Matched probe and approach evidence with hysteresis and coverage checks, finite lower-clearance guard, zero insertion commands, and explicit residual blockers."
+      ],
+      "created_at": "2026-12-08T08:35:23+00:00",
+      "objective": "Validate a bounded no-contact handoff from tray leveling into a positive standoff above the fixture, and measure near-slot clearance estimation.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-APPROACH",
+      "title": "OCM guarded pre-insertion air approach"
+    }
+  },
+  "digest": "sha256:6084003d54bf51fce675213b2fa8cdbdbdee00070d13683041a87730d33422ef",
+  "event_id": "evt-20261208T083523Z-511389c295",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T08:35:23+00:00",
+  "recorded_at": "2026-12-08T08:35:23+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-APPROACH"
+}

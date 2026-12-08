@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Screen fixed backup optics on center_step only, then verify the selected configuration on separate scenarios.",
+      "summary": "The previous approach PRs are under review. Frozen station and controller evidence is available at the Simulation PR head. The new optical experiment is isolated.",
+      "updated_at": "2026-12-08T09:06:19+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:bfbdabd930afea157b83b082dc76a0b8665b3f1e472f07e5786555fce3509c2d",
+  "event_id": "evt-20261208T090619Z-d24f7116ac",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:06:19+00:00",
+  "recorded_at": "2026-12-08T09:06:19+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T090503Z-7d29b3ce",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-DUAL-VIEW"
+}

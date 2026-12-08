@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Verify startup and witness-loss controls on the fixed camera layout, including the all-sensors common-bias counterexample.",
+      "summary": "Two of six reference camera layouts saw the slot at all four nominal stations. Freeze the low southern fixture-only view using complete coverage and lowest maximum fixture translation error.",
+      "updated_at": "2026-12-08T09:56:06+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:7c2f36057655d938808b01dd78ace7a0dd79a38df29d5214bcd60c3d3994087d",
+  "event_id": "evt-20261208T095606Z-1223910f82",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:56:06+00:00",
+  "recorded_at": "2026-12-08T09:56:06+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T095151Z-8e064b10",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-FIXTURE-REFERENCE"
+}

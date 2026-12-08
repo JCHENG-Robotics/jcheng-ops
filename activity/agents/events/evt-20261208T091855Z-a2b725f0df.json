@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Inject losses between 60 and 40 mm and compare guard rejection against actual dispatched motion.",
+      "summary": "Isolated from the pending dual-view PR. Use only the validated near-side backup and freeze a paired vision-derived fixture datum at 80 mm.",
+      "updated_at": "2026-12-08T09:18:55+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:14dde2d9eff8c23f10915e407b7fc4c585d4a91394fad5e57ac4c7748e1e8a35",
+  "event_id": "evt-20261208T091855Z-a2b725f0df",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T09:18:55+00:00",
+  "recorded_at": "2026-12-08T09:18:55+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T091755Z-07515440",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-VIEW-HANDOVER"
+}
