@@ -1,0 +1,104 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 4,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 2,
+        "base_sha": "3d328cd2cae9246e36a5e6170b4f2f2e811bf6d8",
+        "behind": 0,
+        "branch": "feat/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "868e196b880e63da6da47f06964e48f9b1383316",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T06:54:05+00:00",
+        "pr_number": 29,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/29",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 2,
+        "base_sha": "c17936ff2d7c9b88557eba94abd541a5ebb84fb0",
+        "behind": 0,
+        "branch": "docs/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "50a5e0d50b041e2e635d6fa8fd23b91bc1a9e044",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T06:54:08+00:00",
+        "pr_number": 58,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-research/pull/58",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-research",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 1,
+        "base_sha": "f99c578fdc479044a0fd7213e521c0165a58897f",
+        "behind": 1,
+        "branch": "feat/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "merged",
+        "head_sha": "123045996f6cb2f69c9fd7245f0dcd8aa27dadd4",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T06:54:11+00:00",
+        "pr_number": 27,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/27",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-benchmark",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 2,
+        "base_sha": "ecb3060b3b49c1d89a99577b8b977ea75381032a",
+        "behind": 2,
+        "branch": "feat/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "pushed",
+        "head_sha": "7b9e41204b5a937c77834f18e3fea14f608368b7",
+        "limitations": [
+          "a pull request exists for this branch but its head differs from local HEAD; delivery is not attributed to that PR"
+        ],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T06:54:14+00:00",
+        "pr_number": 69,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/69",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:72ddb4963b3c6a3e80d5f2263ff3d353a8b1d6eef1f2ac3ccbc4a938998d1e7d",
+  "event_id": "evt-20261208T065417Z-64f74981c4",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-08T06:54:14+00:00",
+  "occurred_at": "2026-12-08T06:54:17+00:00",
+  "recorded_at": "2026-12-08T06:54:17+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T064917Z-45670d72",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1"
+}

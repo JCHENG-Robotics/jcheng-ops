@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Compare clean-room CRM reproduction and run separate oracle, rendered RGB-D and local response experiments.",
+      "summary": "Four isolated OCM worktrees created from remote main. Simulation #23 and Benchmark #22 are merged; Research #53 is open. KIC TCP and independent K2 observation remain unresolved.",
+      "updated_at": "2026-12-08T06:29:44+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:a219ac122ee6201a3118ac0ba58c22d4b6b1165a346bc1947ba76d5df918b863",
+  "event_id": "evt-20261208T062944Z-47069f4597",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T06:29:44+00:00",
+  "recorded_at": "2026-12-08T06:29:44+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T062405Z-ea20baaa",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1"
+}

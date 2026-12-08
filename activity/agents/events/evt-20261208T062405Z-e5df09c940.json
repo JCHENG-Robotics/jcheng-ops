@@ -1,0 +1,30 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Reproduce DTC-CRM, execute and preserve physical and rendered-image diagnostics, report 21 gate outcomes with reproducible evidence and dependency limits, publish changes through reviewable PRs."
+      ],
+      "created_at": "2026-12-08T06:24:05+00:00",
+      "objective": "Offline MuJoCo object observation, controllability and control diagnostics with isolated Simulation, Research, Benchmark and Ops worktrees. Perception, System, Interfaces, Skills, Applications, Learning and Studio dependency audit. Shared models read-only.",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1",
+      "title": "OCM Generation-1 | Object-Centric Manipulation"
+    }
+  },
+  "digest": "sha256:124448228d8b24391a79b6e1244d76967ca4aace425d8633966a8bf8185db64f",
+  "event_id": "evt-20261208T062405Z-e5df09c940",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T06:24:05+00:00",
+  "recorded_at": "2026-12-08T06:24:05+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1"
+}
