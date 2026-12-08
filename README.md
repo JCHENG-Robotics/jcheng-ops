@@ -79,6 +79,10 @@ and does not replace the e-stop.
 
 ---
 
+## Safety debt SD-015 (2026-12-07)
+
+The [safety debt register](engineering/safety_debt/register.yaml) records SD-015 as partially mitigated. It still blocks deployment.
+
 ## 1. Why this exists
 
 At 09:20 on 2026-11-24 the robot suffered an OOM: the kernel killed a ~4 GB
