@@ -1,0 +1,68 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 2,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 0,
+        "base_sha": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "behind": 0,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "limitations": [
+          "detached HEAD; branch-based push and PR state are unknown"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T12:56:23+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "unavailable",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "behind": 0,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "limitations": [
+          "detached HEAD; branch-based push and PR state are unknown"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T12:56:24+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "unavailable",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:14dc10b889df4050c3ad2614625b98a655cddfa796f0e9949c86d1bf0d67170c",
+  "event_id": "evt-20261208T125624Z-cc32fbab41",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-08T12:56:24+00:00",
+  "occurred_at": "2026-12-08T12:56:24+00:00",
+  "recorded_at": "2026-12-08T12:56:24+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T124457Z-be524b72",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-STACK-MAIN-VERIFICATION"
+}

@@ -1,7 +1,7 @@
 {
-  "event_count": 123,
+  "event_count": 134,
   "generated_from_events": true,
-  "last_recorded_at": "2026-12-08T12:12:02+00:00",
+  "last_recorded_at": "2026-12-08T12:56:31+00:00",
   "note": "derived view; edit events, then regenerate. Do not hand-edit this file.",
   "runs": {
     "run-20261206T165813Z-fb40d317": {
@@ -157,6 +157,20 @@
       "run_id": "run-20261208T115946Z-f884b124",
       "task_id": "OCM-20261208-G1-STACK-CONFLICTS",
       "verification": "passed"
+    },
+    "run-20261208T124457Z-be524b72": {
+      "agent": "codex",
+      "execution_status": "completed",
+      "run_id": "run-20261208T124457Z-be524b72",
+      "task_id": "OCM-20261208-G1-STACK-MAIN-VERIFICATION",
+      "verification": "passed"
+    },
+    "run-20261208T125148Z-f41aa365": {
+      "agent": "codex",
+      "execution_status": "completed",
+      "run_id": "run-20261208T125148Z-f41aa365",
+      "task_id": "OCM-20261208-G1-C5-GEOMETRY",
+      "verification": "passed"
     }
   },
   "schema_version": "agent-activity.index.v1",
@@ -208,6 +222,22 @@
       ],
       "task_id": "OCM-20261208-G1-ASYNC-VISION",
       "title": "OCM G1 asynchronous RGB-D freshness and handover",
+      "verification_status": "verified"
+    },
+    "OCM-20261208-G1-C5-GEOMETRY": {
+      "agents": [
+        "codex"
+      ],
+      "delivery_summary": {
+        "local_only": 1,
+        "pr_open": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261208T125148Z-f41aa365"
+      ],
+      "task_id": "OCM-20261208-G1-C5-GEOMETRY",
+      "title": "OCM G1 model-derived C5 aperture and margin audit",
       "verification_status": "verified"
     },
     "OCM-20261208-G1-CLOCK-BOUNDS": {
@@ -318,6 +348,21 @@
       ],
       "task_id": "OCM-20261208-G1-STACK-CONFLICTS",
       "title": "Resolve OCM Simulation #38 and Ops #77 merge conflicts",
+      "verification_status": "verified"
+    },
+    "OCM-20261208-G1-STACK-MAIN-VERIFICATION": {
+      "agents": [
+        "codex"
+      ],
+      "delivery_summary": {
+        "unknown": 2
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261208T124457Z-be524b72"
+      ],
+      "task_id": "OCM-20261208-G1-STACK-MAIN-VERIFICATION",
+      "title": "Track independent review and verify OCM stack on actual main",
       "verification_status": "verified"
     },
     "OCM-20261208-G1-TILT": {

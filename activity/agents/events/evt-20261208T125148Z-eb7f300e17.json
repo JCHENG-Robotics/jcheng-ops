@@ -1,0 +1,82 @@
+{
+  "agent": "codex",
+  "body": {
+    "repositories": [
+      {
+        "ahead": 0,
+        "base_sha": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "behind": 0,
+        "branch": "feat/ocm-c5-geometry-budget-20261208",
+        "delivery_status": "local_only",
+        "head_sha": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T12:51:42+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "behind": 0,
+        "branch": "chore/ocm-main-and-c5-evidence-20261208",
+        "delivery_status": "local_only",
+        "head_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T12:51:45+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ],
+    "run": {
+      "agent": "codex",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-08T12:51:48+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261208T125148Z-f41aa365",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-08T12:51:48+00:00",
+      "summary": "",
+      "task_id": "OCM-20261208-G1-C5-GEOMETRY",
+      "updated_at": "2026-12-08T12:51:48+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:37590ea0f4fa9c79f9134125a442b22cf25e91154546d66260f5d10fc6996243",
+  "event_id": "evt-20261208T125148Z-eb7f300e17",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T12:51:48+00:00",
+  "recorded_at": "2026-12-08T12:51:48+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T125148Z-f41aa365",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-C5-GEOMETRY"
+}

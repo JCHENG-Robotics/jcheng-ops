@@ -1,0 +1,91 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:c5d8a837c7d2ef72c9ecd3b228f7f8505555a4c75eaf2e753a2b264822d52c83",
+        "evidence_id": "ev-20261208T125109Z-fa5061",
+        "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/38",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Replayed both actual-main commits and independently challenged three review regressions",
+        "verified_at": "2026-12-08T12:51:09+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T12:51:09+00:00",
+      "execution_status": "completed",
+      "summary": "Independently approved PRs #38 and #77 were integrated into their actual main branches. All 68 matching physics replays, 55 campaign checks, the two repository gates and registry verification passed. C5 insertion remains blocked.",
+      "updated_at": "2026-12-08T12:51:09+00:00",
+      "verification": {
+        "method": "Simulation main 261 passed and 3 skipped; 68 frozen replay matches; 55 evidence checks; Ops main 9 repository and 308 engineering tests plus byte-identical 123-event registry index",
+        "note": "",
+        "status": "passed",
+        "verified_at": "2026-12-08T12:51:09+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 0,
+        "base_sha": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "behind": 0,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "limitations": [
+          "detached HEAD; branch-based push and PR state are unknown",
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T12:51:09+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "behind": 0,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "limitations": [
+          "detached HEAD; branch-based push and PR state are unknown",
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T12:51:09+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:282ac5055a8c5b397b7594df91325ef344b27be2674fdad372d2a43a81c6039d",
+  "event_id": "evt-20261208T125109Z-1db5360fbe",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T12:51:09+00:00",
+  "recorded_at": "2026-12-08T12:51:09+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T124457Z-be524b72",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-STACK-MAIN-VERIFICATION"
+}

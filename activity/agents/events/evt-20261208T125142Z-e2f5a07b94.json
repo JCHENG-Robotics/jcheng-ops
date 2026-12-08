@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Reproduce axis clearances independently, verify blocked insertion accounting, distinguish model depth from lateral clearance, and document conditional dimensional and angular sensitivity with no actuation."
+      ],
+      "created_at": "2026-12-08T12:51:42+00:00",
+      "objective": "Derive the modeled tray and pocket from the collision boxes and compare nominal and budgeted margins on the fresh main air-approach evidence.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-C5-GEOMETRY",
+      "title": "OCM G1 model-derived C5 aperture and margin audit"
+    }
+  },
+  "digest": "sha256:460f182f46e8dbabcd432b4562376a2382484b6b2b174e229fab14c7028d4d98",
+  "event_id": "evt-20261208T125142Z-e2f5a07b94",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T12:51:42+00:00",
+  "recorded_at": "2026-12-08T12:51:42+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-C5-GEOMETRY"
+}
