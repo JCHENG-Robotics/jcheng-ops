@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Evaluate the fixed replay profiles and publish signed margin results and validity counts.",
+      "summary": "All five declared scenarios, including two new scenes, reached the four air stations. Capture retained 40 immutable same-camera frame pairs from the original control route.",
+      "updated_at": "2026-12-08T13:05:17+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:5677feda126ccd0858d07947d6d4b411cd1d9c96d77ef739dafb4bbd8fd2ff46",
+  "event_id": "evt-20261208T130517Z-e4069c1875",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T13:05:17+00:00",
+  "recorded_at": "2026-12-08T13:05:17+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T130136Z-44bd5b91",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-C5-SENSOR-BUDGET"
+}

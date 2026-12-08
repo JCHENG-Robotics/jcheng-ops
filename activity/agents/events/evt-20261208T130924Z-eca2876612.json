@@ -1,0 +1,64 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 2,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 3,
+        "base_sha": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "behind": 0,
+        "branch": "feat/ocm-c5-sensor-budget-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "3eeb53ab8764abee73ea2a76b31de3d03ca12f87",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T13:09:17+00:00",
+        "pr_number": 45,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 1,
+        "base_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "behind": 0,
+        "branch": "chore/ocm-c5-sensor-budget-activity-20261208",
+        "delivery_status": "committed_unpushed",
+        "head_sha": "e1030ef30954d143df4a47b64ee232435e36078a",
+        "limitations": [],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T13:09:21+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:a36ced86ff8b6e83ae88af653919e5f74cc606fb71f86647fcad267d0a987421",
+  "event_id": "evt-20261208T130924Z-eca2876612",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-08T13:09:21+00:00",
+  "occurred_at": "2026-12-08T13:09:24+00:00",
+  "recorded_at": "2026-12-08T13:09:24+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T130136Z-44bd5b91",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-C5-SENSOR-BUDGET"
+}

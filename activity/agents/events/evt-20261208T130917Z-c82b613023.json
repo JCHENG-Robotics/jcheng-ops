@@ -1,0 +1,89 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:8f08d0ead436f19f1e974b09f9673b8773966a5d5a1981b3c55edef106fb848c",
+        "evidence_id": "ev-20261208T130917Z-295c40",
+        "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "3eeb53ab8764abee73ea2a76b31de3d03ca12f87",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Frozen image capture and held-out replay compared against simulated truth and fixed prior error bound",
+        "verified_at": "2026-12-08T13:09:17+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T13:09:17+00:00",
+      "execution_status": "completed",
+      "summary": "Verified 40 frozen view-station frames and 400 replay combinations. Old empirical reserve exceeded by five +1 mm depth-offset and eight right-registration replays. Five original air routes stay C5-blocked, zero insertion commands.",
+      "updated_at": "2026-12-08T13:09:17+00:00",
+      "verification": {
+        "method": "Five evidence checks, source and frame integrity, and Simulation gate 267 passed, 3 skipped",
+        "note": "Verification covers the child offline fault replay and measured counterexamples. C5 insertion and hardware calibration remain unverified.",
+        "status": "passed",
+        "verified_at": "2026-12-08T13:09:17+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 3,
+        "base_sha": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "behind": 0,
+        "branch": "feat/ocm-c5-sensor-budget-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "3eeb53ab8764abee73ea2a76b31de3d03ca12f87",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T13:09:17+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 1,
+        "base_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "behind": 0,
+        "branch": "chore/ocm-c5-sensor-budget-activity-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "e1030ef30954d143df4a47b64ee232435e36078a",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T13:09:17+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:5fb627787eb56c25d662ec38775fc6ab1756f6906e8c2eb790e9062a2b0e0f42",
+  "event_id": "evt-20261208T130917Z-c82b613023",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T13:09:17+00:00",
+  "recorded_at": "2026-12-08T13:09:17+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T130136Z-44bd5b91",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-C5-SENSOR-BUDGET"
+}
