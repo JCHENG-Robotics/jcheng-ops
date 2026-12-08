@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Publish corrected shared activity and verify the branch index status.",
+      "summary": "Reviewed release and QA state. Separated interlock regression verification from OCM acceptance. Completed 190 offline rendered RGB-D fault replay observations and reproduced ten control frames.",
+      "updated_at": "2026-12-08T07:13:54+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:02bd2fd152ca8d459399ed2055b0e99b70f1a09cb7e29b94798d922f9fa4a190",
+  "event_id": "evt-20261208T071354Z-63ab5d4d18",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:13:54+00:00",
+  "recorded_at": "2026-12-08T07:13:54+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T070320Z-2cf889f8",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1"
+}

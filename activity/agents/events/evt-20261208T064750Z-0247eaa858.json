@@ -1,0 +1,39 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261208T064750Z-eb0839",
+        "evidence_location": "jcheng-research/experiments/20261208-ocm-generation-1/data/summary.json",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": null,
+        "result": "failed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Benchmark v2 OCM C4 suite on committed source and matched 10-case and 4-case campaigns",
+        "verified_at": "2026-12-08T06:47:50+00:00"
+      }
+    ],
+    "patch": {
+      "next_action": "Record final partial acceptance with failed declared performance thresholds and publish the redacted task-only registry events.",
+      "summary": "Checked frozen raw simulation manifests and ran six Benchmark v2 arms over two campaigns. All 12 performance verdicts failed declared contract or performance thresholds. The Simulation high-priority stage is verified for tagged L2 only.",
+      "updated_at": "2026-12-08T06:47:50+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:1823c1ccb76276f516f36023d75c7509c9049155a6d318fba3da6a3736a18543",
+  "event_id": "evt-20261208T064750Z-0247eaa858",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T06:47:50+00:00",
+  "recorded_at": "2026-12-08T06:47:50+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T062405Z-ea20baaa",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1"
+}

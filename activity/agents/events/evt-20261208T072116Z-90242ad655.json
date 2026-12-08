@@ -1,0 +1,68 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 2,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 0,
+        "base_sha": "3357da383968a34588124a6e4e352b8b019cc9a1",
+        "behind": 0,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": "3357da383968a34588124a6e4e352b8b019cc9a1",
+        "limitations": [
+          "detached HEAD; branch-based push and PR state are unknown"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T07:21:16+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "unavailable",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "d671a9122fe44fca5ac318cdba86a86c28b1ff33",
+        "behind": 0,
+        "branch": null,
+        "delivery_status": "unknown",
+        "head_sha": "d671a9122fe44fca5ac318cdba86a86c28b1ff33",
+        "limitations": [
+          "detached HEAD; branch-based push and PR state are unknown"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T07:21:16+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "unavailable",
+        "repository": "jcheng-benchmark",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:f5a39a53d099a7f23d5b2279f31f4e0295b9435b6cbdb19bd0a23d6d82def6f2",
+  "event_id": "evt-20261208T072116Z-90242ad655",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-08T07:21:16+00:00",
+  "occurred_at": "2026-12-08T07:21:16+00:00",
+  "recorded_at": "2026-12-08T07:21:16+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T071628Z-12292e68",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-MAIN-REGRESSION"
+}

@@ -1,0 +1,82 @@
+{
+  "agent": "codex",
+  "body": {
+    "repositories": [
+      {
+        "ahead": 2,
+        "base_sha": "3d328cd2cae9246e36a5e6170b4f2f2e811bf6d8",
+        "behind": 0,
+        "branch": "feat/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "868e196b880e63da6da47f06964e48f9b1383316",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:10:10+00:00",
+        "pr_number": 29,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/29",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 3,
+        "base_sha": "c17936ff2d7c9b88557eba94abd541a5ebb84fb0",
+        "behind": 0,
+        "branch": "docs/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "ce2837fbdd5f7d4516d348061a59488527a8d46a",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:10:18+00:00",
+        "pr_number": 58,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-research/pull/58",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-research",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ],
+    "run": {
+      "agent": "codex",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-08T07:10:24+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261208T071024Z-ababaace",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-08T07:10:24+00:00",
+      "summary": "Separately scoped verification of the existing OCM contact-hold interlock regression evidence.",
+      "task_id": "OCM-20261208-G1-INTERLOCK",
+      "updated_at": "2026-12-08T07:10:24+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:e25cc74dbb3ff76c36ea8784a86b016e9fb3db1db64cca643e9e67d5987d7aa1",
+  "event_id": "evt-20261208T071024Z-b213d536a1",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:10:24+00:00",
+  "recorded_at": "2026-12-08T07:10:24+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T071024Z-ababaace",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-INTERLOCK"
+}

@@ -1,0 +1,112 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "ended_at": "2026-12-08T07:14:12+00:00",
+      "execution_status": "completed",
+      "summary": "Completed the continuation scope with a fault replay supplement and a scoped activity correction. The OCM program acceptance remains failed on twelve declared benchmark verdicts.",
+      "updated_at": "2026-12-08T07:14:12+00:00",
+      "verification": {
+        "method": null,
+        "note": "",
+        "status": "not_run",
+        "verified_at": null
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 2,
+        "base_sha": "3d328cd2cae9246e36a5e6170b4f2f2e811bf6d8",
+        "behind": 0,
+        "branch": "feat/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "merged",
+        "head_sha": "868e196b880e63da6da47f06964e48f9b1383316",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:13:55+00:00",
+        "pr_number": 29,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/29",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 1,
+        "base_sha": "f99c578fdc479044a0fd7213e521c0165a58897f",
+        "behind": 1,
+        "branch": "feat/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "merged",
+        "head_sha": "123045996f6cb2f69c9fd7245f0dcd8aa27dadd4",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:13:59+00:00",
+        "pr_number": 27,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/27",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-benchmark",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 4,
+        "base_sha": "c17936ff2d7c9b88557eba94abd541a5ebb84fb0",
+        "behind": 0,
+        "branch": "docs/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "f6091b8b203142f005769716f2cafab25f919005",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:14:04+00:00",
+        "pr_number": 58,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-research/pull/58",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-research",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 2,
+        "base_sha": "ecb3060b3b49c1d89a99577b8b977ea75381032a",
+        "behind": 2,
+        "branch": "feat/ocm-g1-object-centric-manipulation-20261208",
+        "delivery_status": "pushed",
+        "head_sha": "7b9e41204b5a937c77834f18e3fea14f608368b7",
+        "limitations": [
+          "a pull request exists for this branch but its head differs from local HEAD; delivery is not attributed to that PR"
+        ],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T07:14:08+00:00",
+        "pr_number": 69,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/69",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:dc5b3b4babe31cd6daf6579f2b1bb11636bb3ed67a33f86c5eead52950c0ae10",
+  "event_id": "evt-20261208T071412Z-37111147ea",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T07:14:12+00:00",
+  "recorded_at": "2026-12-08T07:14:12+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T070320Z-2cf889f8",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1"
+}
