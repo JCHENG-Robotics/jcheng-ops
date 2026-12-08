@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Retain actual physics snapshots and test independently phased render capture with declared delivery delays.",
+      "summary": "The fixture-reference PRs are still open, with the already reproduced air-approach on main. Base the timing experiment on the exact reviewed fixture-reference branches.",
+      "updated_at": "2026-12-08T10:07:32+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:05ca049296e156f1a535d4d0ad9a2893cac4a2c89868a26eb41082f964e3227c",
+  "event_id": "evt-20261208T100732Z-9d28335381",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T10:07:32+00:00",
+  "recorded_at": "2026-12-08T10:07:32+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T100645Z-ea65e2e0",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-ASYNC-VISION"
+}
