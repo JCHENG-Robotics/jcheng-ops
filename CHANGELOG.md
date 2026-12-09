@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-09.** The Agent Activity Registry now includes the [main regression and aperture audit](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79) and the [fixture depth replay record](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81). Overall OCM G1 verification remains failed. Physical camera calibration and insertion remain unverified.
+
 - The [safety debt register](engineering/safety_debt/register.yaml) records SD-015 as partially mitigated. It still blocks deployment.
 
 - OCU Closure governance (2026-12-06): Safety Debt Register SD-001..SD-013 with

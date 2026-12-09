@@ -16,7 +16,7 @@
 > only; the live `systemctl disable --now armpi-gateway-pose.service` action is
 > still required. The ArmPi probe deployment is legacy since 2026-11-28
 > (ADR-0007).
-> Current offline suite on this branch: **300 engineering tests (264 before +
+> Recorded offline suite at registry activation: **300 engineering tests (264 before +
 > 36 activity) plus 9 runtime tests**, both repository gates pass (2026-12-07). M2–M5 are complete on
 > main under separate Owner authorizations; M2.2+ write remediation remains
 > unauthorized. The CI quality gate is the only production enforcement added.
@@ -25,6 +25,13 @@
 ## Safety debt SD-015 (2026-12-07)
 
 The [register](engineering/safety_debt/register.yaml) records user-provided caliper measurements and an offline tray contact check as partial mitigation. The hardware verification requirement and deployment blocker remain open.
+
+## OCM evidence registry (2026-12-09)
+
+- **Merged Simulation evidence.** The [main regression](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79) records 68 matched replay files and 55 scoped evidence checks at Simulation commit `26aa294`. The [aperture audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) reproduced C5 rejection at all eight reconstructed endpoints.
+- **Registered branch evidence.** The [fixture depth record](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81) covers 520 offline replay combinations and reports that the check passed all 40 clean frames and flagged all 13 previously observed reserve exceedances. Its [Simulation source PR](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/47) is still open on a feature branch.
+
+Verification covers these scoped records. The parent OCM G1 result remains failed, and the physical camera calibration and insertion gates remain open.
 
 ## 1. Gates
 
