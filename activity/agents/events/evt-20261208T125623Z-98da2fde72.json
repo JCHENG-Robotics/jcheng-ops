@@ -1,0 +1,89 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:5b865e587f49590abe59a719871feb20dc40594150fa16bbb72115e371d4afc2",
+        "evidence_id": "ev-20261208T125623Z-402326",
+        "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "271d379c8a37090ed1d257e413420ab7f35407a5",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Compiled geometry replay, original gate comparison, targeted and full offline gates",
+        "verified_at": "2026-12-08T12:56:23+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-08T12:56:23+00:00",
+      "execution_status": "completed",
+      "summary": "Verified the compiled 129 by 87 mm opening and 4.89 mm pocket depth. Eight air endpoints reproduce the original negative C5 budgets, and ideal modeled half-clearance remains below the original observation reserve. Geometry replay issued no actuator or insertion commands.",
+      "updated_at": "2026-12-08T12:56:23+00:00",
+      "verification": {
+        "method": "Read-only compiled collision geometry, eight frozen-main endpoint margin comparisons, three named checks and Simulation gate 264 passed, 3 skipped",
+        "note": "Verification applies to the modeled geometry audit. C5 operational acceptance and real fixture calibration remain unverified.",
+        "status": "passed",
+        "verified_at": "2026-12-08T12:56:23+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 1,
+        "base_sha": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "behind": 0,
+        "branch": "feat/ocm-c5-geometry-budget-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "271d379c8a37090ed1d257e413420ab7f35407a5",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T12:56:23+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "behind": 0,
+        "branch": "chore/ocm-main-and-c5-evidence-20261208",
+        "delivery_status": "unknown",
+        "head_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-08T12:56:23+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:864a23928861d3bd3429cf0bace5bab06f27ba9e658df8708541a1266f79d505",
+  "event_id": "evt-20261208T125623Z-98da2fde72",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T12:56:23+00:00",
+  "recorded_at": "2026-12-08T12:56:23+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T125148Z-f41aa365",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-C5-GEOMETRY"
+}

@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Run merged-main physical and repository gates; verify the generated activity index read-only.",
+      "summary": "Both final PR heads have independent approval and passed CI; squash merges 26aa294 and b26c552 are verified on the default branches. Simulation has reviewed completeness and camera-layout fixes; Ops has no inline findings.",
+      "updated_at": "2026-12-08T12:46:55+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:4c34305794fa7f2ceb9c50e6ddf77a8d273b8a926cec6bbb9bb9bbfc9e70ce86",
+  "event_id": "evt-20261208T124655Z-5271638f9b",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T12:46:55+00:00",
+  "recorded_at": "2026-12-08T12:46:55+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T124457Z-be524b72",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-STACK-MAIN-VERIFICATION"
+}

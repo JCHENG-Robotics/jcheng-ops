@@ -1,0 +1,64 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 2,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 1,
+        "base_sha": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "behind": 0,
+        "branch": "feat/ocm-c5-geometry-budget-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "271d379c8a37090ed1d257e413420ab7f35407a5",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-08T12:56:24+00:00",
+        "pr_number": 44,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "behind": 0,
+        "branch": "chore/ocm-main-and-c5-evidence-20261208",
+        "delivery_status": "local_only",
+        "head_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "limitations": [],
+        "local_changes_present": true,
+        "observed_at": "2026-12-08T12:56:27+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": true
+      }
+    ]
+  },
+  "digest": "sha256:adce61e031f06b26ddb01ac3b50be9347bcae546c6172221362225853a78726d",
+  "event_id": "evt-20261208T125631Z-0a70502eea",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-08T12:56:27+00:00",
+  "occurred_at": "2026-12-08T12:56:31+00:00",
+  "recorded_at": "2026-12-08T12:56:31+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T125148Z-f41aa365",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-C5-GEOMETRY"
+}

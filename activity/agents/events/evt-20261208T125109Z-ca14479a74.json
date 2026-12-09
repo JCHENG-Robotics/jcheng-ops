@@ -1,0 +1,39 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:c624c88c9535bf27fdb6092270011adb1b057a1795bbb52f034b6efbbbf7e456",
+        "evidence_id": "ev-20261208T125109Z-8c1229",
+        "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/77",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Ops repository gate 9 passed, engineering gate 308 passed, byte-identical shared index reconstruction and validation",
+        "verified_at": "2026-12-08T12:51:09+00:00"
+      }
+    ],
+    "patch": {
+      "next_action": "Close the merged-main verification and preserve its source evidence.",
+      "summary": "Ops actual main b26c552 exactly regenerates the 123-event index and passed both repository gates.",
+      "updated_at": "2026-12-08T12:51:09+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:9c9b661cf6f593cae8eeb3ef3b8018aef3ccac2cf2d9d40831a961e4cf2c0e15",
+  "event_id": "evt-20261208T125109Z-ca14479a74",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T12:51:09+00:00",
+  "recorded_at": "2026-12-08T12:51:09+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T124457Z-be524b72",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-STACK-MAIN-VERIFICATION"
+}

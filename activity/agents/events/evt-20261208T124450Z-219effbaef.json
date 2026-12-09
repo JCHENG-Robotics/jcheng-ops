@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Both specified PR merges are verified on the real default branches and relevant regressions pass. Any review changes and remaining C5 limits are recorded against the tested commits."
+      ],
+      "created_at": "2026-12-08T12:44:50+00:00",
+      "objective": "Follow independent review of Simulation #38 and Ops #77, fix feedback within scope, and replay repository and evidence gates on both actual main branches after integration.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261208-G1-STACK-MAIN-VERIFICATION",
+      "title": "Track independent review and verify OCM stack on actual main"
+    }
+  },
+  "digest": "sha256:aff94a4ff3cea5351b3591b72ba7df6970a0770c28f08d976104021c17c2c0c3",
+  "event_id": "evt-20261208T124450Z-219effbaef",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T12:44:50+00:00",
+  "recorded_at": "2026-12-08T12:44:50+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-STACK-MAIN-VERIFICATION"
+}

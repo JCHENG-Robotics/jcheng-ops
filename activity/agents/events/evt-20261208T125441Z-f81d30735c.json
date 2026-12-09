@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Complete the new read-only analysis checks and publish main and geometry evidence separately scoped.",
+      "summary": "Verified the compiled 129 by 87 mm aperture and 4.89 mm pocket depth against actual main. The eight valid air endpoints reproduce the original C5 gate. Even level centered nominal 0.50 mm half-clearance is below the existing observation reserve.",
+      "updated_at": "2026-12-08T12:54:41+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:2d22d39a783d1b8a16173d358e5c8b34e84a8ad3a84817a33b9554d14af417e0",
+  "event_id": "evt-20261208T125441Z-f81d30735c",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-08T12:54:41+00:00",
+  "recorded_at": "2026-12-08T12:54:41+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261208T125148Z-f41aa365",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261208-G1-C5-GEOMETRY"
+}
