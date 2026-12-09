@@ -83,6 +83,10 @@ and does not replace the e-stop.
 
 The [safety debt register](engineering/safety_debt/register.yaml) records SD-015 as partially mitigated. It still blocks deployment.
 
+## OCM evidence registry (2026-12-09)
+
+The Agent Activity Registry now includes the [main regression and aperture audit](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79) and the [fixture depth replay record](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81). Overall OCM G1 verification remains failed. Physical camera calibration and insertion remain unverified.
+
 ## 1. Why this exists
 
 At 09:20 on 2026-11-24 the robot suffered an OOM: the kernel killed a ~4 GB

@@ -28,6 +28,10 @@
 
 The [safety debt register](engineering/safety_debt/register.yaml) records SD-015 as partially mitigated. It still blocks deployment. Closure requires provenance for the remaining task parameters and a verified grasp, placement and insertion run.
 
+## OCM evidence registry (2026-12-09)
+
+The Agent Activity Registry now includes the [main regression and aperture audit](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79) and the [fixture depth replay record](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81). Overall OCM G1 verification remains failed. Physical camera calibration and insertion remain unverified. Keep the fixture-depth source marked pending until it is merged and its scope is reviewed.
+
 ## Current state
 
 | Item | State | Evidence |
@@ -95,10 +99,9 @@ The [safety debt register](engineering/safety_debt/register.yaml) records SD-015
 
 ## Next
 
-1. **Review and merge the Agent Activity Registry.** The open PR registers the
-   feature as its own first task and run. Review the event store, redaction and
-   self-report tests; then register one real Codex session and one real
-   Antigravity session before calling either integration validated.
+1. **Review new registry evidence.** The registry is active. Keep child experiment
+   verification separate from the overall OCM result and track the source PR
+   until its evidence reaches Simulation main.
 2. **Decide M2.2+ scope.** M1.2 was independently reviewed and fixed, and
    M2–M5 are complete on main under separate Owner authorizations. Write
    remediation, dependency upgrades, merge-queue changes, auto-merge and any
