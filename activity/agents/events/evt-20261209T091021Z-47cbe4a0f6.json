@@ -1,0 +1,82 @@
+{
+  "agent": "codex",
+  "body": {
+    "repositories": [
+      {
+        "ahead": 3,
+        "base_sha": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "behind": 0,
+        "branch": "feat/ocm-c5-sensor-budget-20261208",
+        "delivery_status": "pr_open",
+        "head_sha": "3eeb53ab8764abee73ea2a76b31de3d03ca12f87",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-09T09:10:14+00:00",
+        "pr_number": 45,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 2,
+        "base_sha": "b26c55274bac76d4a129e7e15a7345ea254c513f",
+        "behind": 1,
+        "branch": "chore/ocm-c5-sensor-budget-activity-20261208",
+        "delivery_status": "merged",
+        "head_sha": "236b0f5ea46374a77755c553cc6ab46be144421b",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-09T09:10:18+00:00",
+        "pr_number": 80,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-ops/pull/80",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ],
+    "run": {
+      "agent": "codex",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-09T09:10:21+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261209T091021Z-42f073f6",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-09T09:10:21+00:00",
+      "summary": "",
+      "task_id": "OCM-20261209-G1-RGBD-FIXTURE-CHECK",
+      "updated_at": "2026-12-09T09:10:21+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:fbf943678f702ef6112a9283c762c42894f8de4dfec8a6234ab75ddbc34a093d",
+  "event_id": "evt-20261209T091021Z-47cbe4a0f6",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-09T09:10:21+00:00",
+  "recorded_at": "2026-12-09T09:10:21+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261209T091021Z-42f073f6",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261209-G1-RGBD-FIXTURE-CHECK"
+}

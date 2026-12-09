@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Freeze the reference and decision thresholds, compare clean and held-out conditions including the two earlier quality-valid failures, report false rejects and undetected bounds, keep replay diagnostic and verify no insertion."
+      ],
+      "created_at": "2026-12-09T09:10:14+00:00",
+      "objective": "Collect stationary fixture-only reference renders before approach and measure whether a fixed patch-consistency check separates depth faults from clean recorded station inputs.",
+      "related_task_ids": [
+        "OCM-20261208-G1"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "OCM-20261209-G1-RGBD-FIXTURE-CHECK",
+      "title": "OCM G1 independent fixture depth consistency check"
+    }
+  },
+  "digest": "sha256:576f4985b2d0ed1dadd1b24e7a4d044ef879fc30db138b00c8f6a2c6986baaa3",
+  "event_id": "evt-20261209T091014Z-2ba4992924",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-09T09:10:14+00:00",
+  "recorded_at": "2026-12-09T09:10:14+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261209-G1-RGBD-FIXTURE-CHECK"
+}

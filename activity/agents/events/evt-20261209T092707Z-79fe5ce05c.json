@@ -1,0 +1,64 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 2,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 5,
+        "base_sha": "26aa294ed37f94a4be23e73bf93ec8288cdea43a",
+        "behind": 3,
+        "branch": "feat/ocm-c5-fixture-depth-check-20261209",
+        "delivery_status": "pr_open",
+        "head_sha": "d9e23cf60045ef40aed08ef34106a2dbed11a99f",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-09T09:26:59+00:00",
+        "pr_number": 47,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/47",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-simulation",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 0,
+        "base_sha": "850030d241065a92db7e6db1cf01de6c945ae84c",
+        "behind": 0,
+        "branch": "chore/ocm-c5-fixture-depth-activity-20261209",
+        "delivery_status": "local_only",
+        "head_sha": "850030d241065a92db7e6db1cf01de6c945ae84c",
+        "limitations": [],
+        "local_changes_present": true,
+        "observed_at": "2026-12-09T09:27:03+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": true
+      }
+    ]
+  },
+  "digest": "sha256:8d71448d1f16dd7034a07200ff84c297b7b3c73d6f61b5e6fc21b7a87ed2df02",
+  "event_id": "evt-20261209T092707Z-79fe5ce05c",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-09T09:27:03+00:00",
+  "occurred_at": "2026-12-09T09:27:07+00:00",
+  "recorded_at": "2026-12-09T09:27:07+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261209T091021Z-42f073f6",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261209-G1-RGBD-FIXTURE-CHECK"
+}

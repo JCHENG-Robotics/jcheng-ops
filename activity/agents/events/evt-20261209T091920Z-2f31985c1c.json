@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Freeze a 0.20 mm depth residual threshold before evaluating the archived air-approach frames.",
+      "summary": "Simulation #45 is approved and open. Ops #80 records are present in Ops main via #79.",
+      "updated_at": "2026-12-09T09:19:20+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:b5b0f7aec4e2f0f30a1dd03a41dc93d972cbc4db1ee5fb952e51a99162419f08",
+  "event_id": "evt-20261209T091920Z-2f31985c1c",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-09T09:19:20+00:00",
+  "recorded_at": "2026-12-09T09:19:20+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261209T091021Z-42f073f6",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261209-G1-RGBD-FIXTURE-CHECK"
+}
