@@ -1,7 +1,7 @@
 {
-  "event_count": 140,
+  "event_count": 147,
   "generated_from_events": true,
-  "last_recorded_at": "2026-12-08T13:09:24+00:00",
+  "last_recorded_at": "2026-12-09T09:27:07+00:00",
   "note": "derived view; edit events, then regenerate. Do not hand-edit this file.",
   "runs": {
     "run-20261206T165813Z-fb40d317": {
@@ -177,6 +177,13 @@
       "execution_status": "completed",
       "run_id": "run-20261208T130136Z-44bd5b91",
       "task_id": "OCM-20261208-G1-C5-SENSOR-BUDGET",
+      "verification": "passed"
+    },
+    "run-20261209T091021Z-42f073f6": {
+      "agent": "codex",
+      "execution_status": "completed",
+      "run_id": "run-20261209T091021Z-42f073f6",
+      "task_id": "OCM-20261209-G1-RGBD-FIXTURE-CHECK",
       "verification": "passed"
     }
   },
@@ -418,6 +425,22 @@
       ],
       "task_id": "OCM-20261208-G1-VIEW-HANDOVER",
       "title": "OCM G1 bounded camera handover in air approach",
+      "verification_status": "verified"
+    },
+    "OCM-20261209-G1-RGBD-FIXTURE-CHECK": {
+      "agents": [
+        "codex"
+      ],
+      "delivery_summary": {
+        "local_only": 1,
+        "pr_open": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261209T091021Z-42f073f6"
+      ],
+      "task_id": "OCM-20261209-G1-RGBD-FIXTURE-CHECK",
+      "title": "OCM G1 independent fixture depth consistency check",
       "verification_status": "verified"
     },
     "TASK-20261206T165807Z-98dacf": {

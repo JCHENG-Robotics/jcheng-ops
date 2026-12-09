@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Run the repository gate and deliver the fixed policy, raw references, and replay reports.",
+      "summary": "All 13 previously observed empirical reserve exceedances were flagged, with 40 clean frames accepted. Simulation #45 was updated for incomplete campaign coverage and the 400 original replays agreed to numeric roundoff.",
+      "updated_at": "2026-12-09T09:24:42+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:9443db6f81f69e9f850ca35ce99bb71f5bcab72d3627950b69c374ffc48a8a94",
+  "event_id": "evt-20261209T092442Z-4eefdf63e6",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-09T09:24:42+00:00",
+  "recorded_at": "2026-12-09T09:24:42+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261209T091021Z-42f073f6",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261209-G1-RGBD-FIXTURE-CHECK"
+}

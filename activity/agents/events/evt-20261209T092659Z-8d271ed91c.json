@@ -1,0 +1,47 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:33f2f81f289d673e870db9b8c67ced282d6a2148c240559af7343fc84b091bdf",
+        "evidence_id": "ev-20261209T092659Z-f12d68",
+        "evidence_location": "https://github.com/JCHENG-Robotics/jcheng-simulation/pull/47",
+        "evidence_type": "report",
+        "limitations": "",
+        "related_commit": "d9e23cf60045ef40aed08ef34106a2dbed11a99f",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Two independent static renders reproduced marker masks and per-frame decisions. The Simulation gate passed with 272 tests and 3 skips.",
+        "verified_at": "2026-12-09T09:25:56+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-09T09:26:03+00:00",
+      "execution_status": "completed",
+      "next_action": "Obtain independent review of Simulation #45 and #47 before mainline verification.",
+      "summary": "The offline fixture diagnostic flagged 13 of 13 prior reserve exceedances and accepted 40 of 40 clean frames across 520 replays. Updated Simulation #45 for missing station coverage and opened dependent Simulation #47.",
+      "updated_at": "2026-12-09T09:26:59+00:00",
+      "verification": {
+        "method": "MuJoCo 3.17.0 EGL static capture, frozen RGB-D replay, and Simulation repository gate",
+        "note": "Fixed fixture and same-host simulation only. Physical camera calibration, tray-local artifacts and C5 insertion remain unverified.",
+        "status": "passed",
+        "verified_at": "2026-12-09T09:25:56+00:00"
+      }
+    },
+    "repositories": []
+  },
+  "digest": "sha256:cd2c172107126f6f3fed373a51344c50af9f3234f41b6f628c2f715695bf607d",
+  "event_id": "evt-20261209T092659Z-8d271ed91c",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-09T09:26:59+00:00",
+  "recorded_at": "2026-12-09T09:26:59+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261209T091021Z-42f073f6",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "OCM-20261209-G1-RGBD-FIXTURE-CHECK"
+}
