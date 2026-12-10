@@ -6,6 +6,20 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-08/10 — debt review notes and OCM activity evidence (docs only).**
+  Added `docs/GSH-20261208-G1-DEBT.md`, `docs/KIC-20261208-G1.1-DEBT.md`,
+  `docs/KIC-20261208-G1.2-DEBT.md` and `docs/OCM-20261208-G1-DEBT.md`. They are
+  proposals/status annotations: the audit-fed
+  `engineering/technical_debt/register.yaml` and its lock were not edited, no
+  debt was closed, and no simulation result became a hardware claim. The
+  published OCM Generation-1 activity records (#70–#81) add 17 runs across 16
+  offline tasks to `activity/agents/` and the regenerable index: all 17 runs
+  completed, 15 `passed` their offline checks, one `failed`, one `not_run`.
+  All OCM runs carry `agent=codex` with `agent_identity_source=declared`, which
+  is not a validated Codex session. The index holds 147 events / 24 tasks / 26
+  runs through 2026-12-09; daily reports exist only for 2026-12-07.
+  Both gates pass on 2026-12-10: 308 engineering + 9 runtime tests.
+
 - The [safety debt register](engineering/safety_debt/register.yaml) records SD-015 as partially mitigated. It still blocks deployment.
 
 - OCU Closure governance (2026-12-06): Safety Debt Register SD-001..SD-013 with

@@ -12,10 +12,10 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 installed on new hosts.
 
 > Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1.2
-> through M5 complete, with 267 offline tests (258 engineering + 9 runtime)
-> plus Release Governance Phase F (read-only) and Governance Pilot 01;
-> independent review of M1.2 was performed** — v0.1.0 + Engineering Ops
-> M1–M5 (unreleased, 2026-12-06). The four
+> through M5 complete, with 317 offline tests (308 engineering + 9 runtime),
+> both gates passing on 2026-12-10, plus Release Governance Phase F (read-only)
+> and Governance Pilot 01; independent review of M1.2 was performed** — v0.1.0
+> + Engineering Ops M1–M5 (unreleased, 2026-12-10). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
 > policies, OOM protection) are installed and verified item by item; the laptop
 > Studio watchdog is installed and both the restart and refuse-to-restart
@@ -67,11 +67,19 @@ installed on new hosts.
 > the repository inventory as L3, experimental, role `skill-library` (no runtime
 > or debt change). Release governance, trends, cleanup and priority remain
 > read-only/dry-run; the only production enforcement is the CI quality gate.
-> **Agent Activity Registry (2026-12-07)** adds file-based task/run/evidence
-> recording under `engineering/activity/`, local append-only events, a redacted
-> Git-shared view in `activity/agents/` and Chinese daily reports. It is
-> host-only, has no daemon, merged as PR #61 (`2cf9932`) and is activated for
-> daily use; Codex and Antigravity real sessions remain unvalidated.
+> **Agent Activity Registry (2026-12-07, activated through 2026-12-09)** adds
+> file-based task/run/evidence recording under `engineering/activity/`, local
+> append-only events, a redacted Git-shared view in `activity/agents/` and
+> Chinese daily reports. It is host-only, has no daemon, merged as PR #61
+> (`2cf9932`) and is activated for daily use with the 17-repository scan scope
+> and the three-node `scripts/agent-activity.sh` helper. By 2026-12-09 the
+> shared view held 147 events, 24 tasks and 26 runs (last recorded
+> 2026-12-09T09:27Z); 17 of its runs cover 16 offline OCM Generation-1 tasks
+> and carry the label `codex` with identity source `declared`. That label is
+> self-declared, not platform authentication, so a real Codex session is still
+> not validated and Antigravity remains unvalidated. The daily report has only
+> been generated for 2026-12-07; the 2026-12-08/09 OCM records exist in the
+> event store and index but not yet in a daily report.
 > English canonical; the Chinese README is a translation.
 
 This repository **sends no motion command**, owns no camera/serial/bus device
@@ -81,7 +89,24 @@ and does not replace the e-stop.
 
 ## Safety debt SD-015 (2026-12-07)
 
-The [safety debt register](engineering/safety_debt/register.yaml) records SD-015 as partially mitigated. It still blocks deployment.
+The [safety debt register](engineering/safety_debt/register.yaml) records SD-015 as partially mitigated. It still blocks deployment. User-provided caliper values (finger stroke/pads, tray 128x86x44 mm 69 g, slot 87 mm / 4.89 mm) are recorded with provenance and an offline tray model settles at the measured mass. Friction, pad thickness, slot depth/axis, tray load state, table, base pose and camera calibration remain unknown; C2–C5 and a verified grasp/placement/insertion run remain open.
+
+## Safety debt register and the 2026-12-08 debt notes (2026-12-10)
+
+The register holds **17 entries**: 5 `OPEN`, 5 `PARTIALLY_MITIGATED`, 3
+`VERIFICATION_REQUIRED`, 2 `MITIGATED` and 2 `BLOCKED`; ten entries are marked
+deployment-blocking (SD-001–SD-009 and SD-015) and every hardware-verified debt
+stays open. Between
+2026-12-08 and 2026-12-10 four review notes were added under `docs/` —
+[GSH G1](docs/GSH-20261208-G1-DEBT.md),
+[KIC G1.1](docs/KIC-20261208-G1.1-DEBT.md),
+[KIC G1.2](docs/KIC-20261208-G1.2-DEBT.md) and
+[OCM G1](docs/OCM-20261208-G1-DEBT.md). They are **proposals and status
+annotations only**: none edits `engineering/technical_debt/registry.yaml` or its
+lock file, none closes a debt, and none turns simulation evidence into a
+hardware claim. GSH reclassifies X-002 from "engines disagree" to
+`BLOCKED — models not equivalent` (static comparison only); OCM keeps C5
+preflight blocked and proposes no closure.
 
 ## 1. Why this exists
 
@@ -355,8 +380,13 @@ shared view and the regenerable index live in `activity/agents/`; daily reports
 go to `reports/agents/`. The implementation merged as PR #61 (`2cf9932`) and is
 activated for daily use: 17-repository scope, `activity sync`,
 `activity backfill-pr` and the three-node `scripts/agent-activity.sh` helper.
-Zcode and a concurrent human run are validated; Codex has no executable here and
-Antigravity has no verified headless mode, so their real sessions remain
+Zcode and a concurrent human run are validated. The index was regenerated on
+2026-12-09 from 147 events (24 tasks, 26 runs); the daily report has only been
+generated for 2026-12-07, so the 2026-12-08/09 OCM runs are in the event store
+and index but not in a daily report. Seventeen OCM Generation-1 runs carry the
+label `codex` with `agent_identity_source=declared`; that is a self-declared
+label, not tool-provided identity, so a real Codex session is still unvalidated.
+Antigravity has no verified headless mode, so its real session also remains
 unvalidated. See
 [`docs/agent-activity/ACTIVATION-REPORT.md`](docs/agent-activity/ACTIVATION-REPORT.md),
 [`docs/AGENT_ACTIVITY.md`](docs/AGENT_ACTIVITY.md),
