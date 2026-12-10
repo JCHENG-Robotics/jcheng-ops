@@ -1,7 +1,7 @@
 # Acceptance report — jcheng-ops
 
 > Status: **runtime Ops inconclusive; Engineering Ops M1.2–M5 complete; Agent
-> Activity Registry merged and activated** as of 2026-12-07 for v0.1.0 + Engineering Ops
+> Activity Registry merged and activated** as of 2026-12-10 for v0.1.0 + Engineering Ops
 > (unreleased).
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the robot-side guards, the camera-stale restart for the read-only
@@ -16,15 +16,15 @@
 > only; the live `systemctl disable --now armpi-gateway-pose.service` action is
 > still required. The ArmPi probe deployment is legacy since 2026-11-28
 > (ADR-0007).
-> Current offline suite on this branch: **300 engineering tests (264 before +
-> 36 activity) plus 9 runtime tests**, both repository gates pass (2026-12-07). M2–M5 are complete on
+> Current offline suite on this branch: **308 engineering tests (264 before +
+> 44 activity) plus 9 runtime tests**, both repository gates pass (2026-12-10). M2–M5 are complete on
 > main under separate Owner authorizations; M2.2+ write remediation remains
 > unauthorized. The CI quality gate is the only production enforcement added.
 > No motion command is sent by this repository.
 
 ## Safety debt SD-015 (2026-12-07)
 
-The [register](engineering/safety_debt/register.yaml) records user-provided caliper measurements and an offline tray contact check as partial mitigation. The hardware verification requirement and deployment blocker remain open.
+The [register](engineering/safety_debt/register.yaml) records user-provided caliper measurements and an offline tray contact check as partial mitigation. The hardware verification requirement and deployment blocker remain open. Four 2026-12-08 debt review notes (GSH, KIC G1.1/G1.2, OCM) are proposals only; none was imported and none closed a debt.
 
 ## 1. Gates
 
@@ -348,14 +348,33 @@ host; a real hardware acceptance (this plane never touches hardware).
 Not verified: Codex real session; Antigravity real session; independent review;
 hardware/real-robot acceptance (this plane never touches hardware).
 
-## 15. Sign-off
+## 15. Debt review notes and OCM activity evidence (2026-12-08 – 2026-12-10)
+
+> Proposals and offline simulation evidence only. No registry import, debt
+> closure, production enforcement or hardware claim follows from this section.
+
+| Gate | Command | Result | Evidence |
+|---|---|---|---|
+| Engineering gate | `bash scripts/check_engineering_gate.sh` | pass (308 tests, 2026-12-10) | gate output |
+| Repository gate | `bash scripts/check_repo_gate.sh` | pass (9 runtime tests; links resolve, 2026-12-10) | `tests/test_ops_health.py` |
+| Debt notes | review of the four new files | GSH, KIC G1.1, KIC G1.2 and OCM are proposal/status annotations; `engineering/technical_debt/registry.yaml` unchanged | `docs/GSH-20261208-G1-DEBT.md`; `docs/KIC-20261208-G1.1-DEBT.md`; `docs/KIC-20261208-G1.2-DEBT.md`; `docs/OCM-20261208-G1-DEBT.md` |
+| Safety debt register | `python3 scripts/check_safety_debt.py` | pass (exit 0), 17 entries valid: 5 OPEN, 5 PARTIALLY_MITIGATED, 3 VERIFICATION_REQUIRED, 2 MITIGATED, 2 BLOCKED; 17 `review pending` warnings; no hardware-verified debt closed | `engineering/safety_debt/register.yaml` |
+| OCM activity evidence | published events #70–#81 | 17 runs / 16 offline tasks; 16 ended: 14 `passed`, 1 `failed`, 1 `not_run`; one still open; all `agent=codex`, identity `declared` | `activity/agents/events/`; `activity/agents/index.json` |
+| Shared index | `activity/agents/index.json` | regenerated 2026-12-09: 147 events, 24 tasks, 26 runs (last recorded 2026-12-09T09:27Z) | `activity/agents/index.json` |
+| Daily report freshness | `reports/agents/` | only `daily-2026-12-07.{md,json}` exists; no 2026-12-08/09 report, so OCM work is absent from daily reports | `reports/agents/` |
+
+Not verified: any physical calibration or grasp behind GSH/KIC/OCM; OCM C5
+insertion (still blocked); a real Codex or Antigravity activity session (both
+integrations remain `declared`/unvalidated); a 2026-12-08/09 daily report.
+
+## 16. Sign-off
 
 | Role | Name | Date |
 |---|---|---|
-| Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1); 2026-12-06 (M2–M5 docs); 2026-12-07 (Agent Activity Registry, activation) |
+| Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1); 2026-12-06 (M2–M5 docs); 2026-12-07 (Agent Activity Registry, activation); 2026-12-10 (debt notes and OCM evidence) |
 | Reviewer | pending | — |
 
-## 16. Machine-readable report
+## 17. Machine-readable report
 
 None. Per-run reports, when produced, must validate against
 `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.

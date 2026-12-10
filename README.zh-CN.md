@@ -9,10 +9,10 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 上的 ArmPi Debug Studio。平台已于 2026-11-28 **冻结**（ADR-0007）；这些探针保留为
 参考部署，不再安装到新主机。
 
-> 状态：**Runtime Ops 已部署（遗留参考）；Engineering Ops M1.2–M5 已完成，267 项
-> 离线测试（258 项 engineering + 9 项 runtime），并加入只读的 Release
-> Governance Phase F 与治理试点 01；M1.2 独立复审已执行** — v0.1.0 +
-> Engineering Ops M1–M5（未发布，2026-12-06）。机器人侧的四层防护（15 s
+> 状态：**Runtime Ops 已部署（遗留参考）；Engineering Ops M1.2–M5 已完成，317 项
+> 离线测试（308 项 engineering + 9 项 runtime），两套门禁于 2026-12-10 通过，
+> 并加入只读的 Release Governance Phase F 与治理试点 01；M1.2 独立复审已执行**
+> — v0.1.0 + Engineering Ops M1–M5（未发布，2026-12-10）。机器人侧的四层防护（15 s
 > 硬件看门狗、30 s 健康巡检、重启策略、OOM 保护）已安装并逐项验证；笔记本侧
 > Studio 看护已安装并跑通“重启/拒绝重启”两条分支。只读网关的相机 stale 重启与
 > `/dev/rrc` 等待于 2026-11-27 加入，仅有离线/静态测试，尚未在机器人上观察到。
@@ -52,10 +52,16 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 > **jcheng-skills** 已登记为 L3、experimental、角色 `skill-library`（仅清单项，
 > 不改运行时或债务）。Release governance、trends、cleanup、priority 仍为
 > 只读/dry-run；唯一的生产强制项是 CI quality gate。
-> **Agent Activity Registry（2026-12-07）** 在 `engineering/activity/` 下新增基于
-> 文件的任务/Run/证据记录：本地追加式事件、`activity/agents/` 脱敏共享视图与中文
-> 日报。仅主机侧、无常驻进程；已作为 PR #61（`2cf9932`）合并并投入日常使用，
-> Codex/Antigravity 真实会话仍未验证。
+> **Agent Activity Registry（2026-12-07，已激活至 2026-12-09）** 在
+> `engineering/activity/` 下新增基于文件的任务/Run/证据记录：本地追加式事件、
+> `activity/agents/` 脱敏共享视图与中文日报。仅主机侧、无常驻进程；已作为
+> PR #61（`2cf9932`）合并并投入日常使用，扫描范围为 17 个仓库，并提供三节点
+> `scripts/agent-activity.sh` 辅助脚本。截至 2026-12-09，共享视图有 147 个事件、
+> 24 个任务、26 个 Run（最后记录时间 2026-12-09T09:27Z）；其中 17 个 Run 属于
+> 16 个离线 OCM Generation-1 任务，标签为 `codex`、身份来源为 `declared`。该标签
+> 是自我声明而非平台认证，因此 Codex 真实会话仍未验证，Antigravity 也未验证。
+> 日报目前只生成到 2026-12-07；2026-12-08/09 的 OCM 记录已进入事件库与索引，
+> 但尚未进入日报。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 本仓库**不发送任何运动命令**，不拥有相机/串口/总线设备，也不替代急停。
@@ -64,7 +70,20 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 
 ## 安全债务 SD-015（2026-12-07）
 
-[安全债务登记](engineering/safety_debt/register.yaml)将 SD-015 更新为部分缓解，仍阻断部署。
+[安全债务登记](engineering/safety_debt/register.yaml)将 SD-015 更新为部分缓解，仍阻断部署。用户提供的卡尺值（指行程/指垫、托盘 128x86x44 mm 69 g、槽 87 mm / 4.89 mm）已带来源记录，离线托盘模型按实测质量落地。摩擦、指垫厚度、槽深/轴、托盘负载状态、桌面、基座位姿与相机标定仍未知；C2–C5 与经过验证的抓取/放置/插入运行仍未完成。
+
+## 安全债务登记与 2026-12-08 债务记录（2026-12-10）
+
+登记表现有 **17 项**：5 项 `OPEN`、5 项 `PARTIALLY_MITIGATED`、3 项
+`VERIFICATION_REQUIRED`、2 项 `MITIGATED`、2 项 `BLOCKED`；其中 10 项标记为阻断
+部署（SD-001–SD-009 与 SD-015），所有需硬件验证的债务保持未关闭。2026-12-08 至 2026-12-10 在 `docs/` 下
+新增四份复核记录：[GSH G1](docs/GSH-20261208-G1-DEBT.md)、
+[KIC G1.1](docs/KIC-20261208-G1.1-DEBT.md)、
+[KIC G1.2](docs/KIC-20261208-G1.2-DEBT.md) 与
+[OCM G1](docs/OCM-20261208-G1-DEBT.md)。它们**只是提案与状态注记**：均未修改
+`engineering/technical_debt/registry.yaml` 或其锁文件，未关闭任何债务，也未把
+仿真证据升级为硬件结论。GSH 将 X-002 从“引擎不一致”改判为
+`BLOCKED — 模型不等价`（仅静态比较）；OCM 维持 C5 preflight 阻断且不提议关闭。
 
 ## 1. 为什么存在
 
@@ -282,8 +301,11 @@ python3 -m engineering activity publish --message "chore(activity): share record
 本地事件在 `~/.local/state/jcheng/agent-activity/`；脱敏共享视图与可重建索引在
 `activity/agents/`；日报在 `reports/agents/`。实现已作为 PR #61（`2cf9932`）合并并投入日常使用：17 个仓库扫描范围、
 `activity sync`、`activity backfill-pr` 与三节点 `scripts/agent-activity.sh`。
-Zcode 与并发的人工 Run 已验证；Codex 本机无可执行文件、Antigravity 无已验证的
-无界面模式，二者的真实会话仍未验证。
+Zcode 与并发的人工 Run 已验证。索引于 2026-12-09 由 147 个事件重建（24 个任务、
+26 个 Run）；日报只生成到 2026-12-07，因此 2026-12-08/09 的 OCM 运行在事件库与
+索引中，但不在日报中。17 个 OCM Generation-1 Run 的标签为 `codex`、
+`agent_identity_source=declared`；这是自我声明而非工具提供的身份，因此 Codex
+真实会话仍未验证。Antigravity 无已验证的无界面模式，其真实会话也未验证。
 详见 [`docs/agent-activity/USAGE.zh-CN.md`](docs/agent-activity/USAGE.zh-CN.md)、
 [`docs/AGENT_ACTIVITY.md`](docs/AGENT_ACTIVITY.md) 与
 [`docs/agent-activity/INTEGRATION.md`](docs/agent-activity/INTEGRATION.md)。

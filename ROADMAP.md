@@ -1,7 +1,7 @@
 # jcheng-ops roadmap
 
 > Status: **v0.1.0 + Engineering Ops M1.2–M5 + IG-01 + Agent Activity Registry
-> (merged, activated)** as of 2026-12-07.
+> (merged, activated)** as of 2026-12-10.
 > Runtime Ops guards are deployed and verified item by item; failure-path drills
 > remain. The camera-stale gateway restart and the `/dev/rrc` wait (2026-11-27)
 > are offline/static-tested only. The 2026-12-01 freeze guard keeps
@@ -21,12 +21,23 @@
 > B4 waiver removal; physical stop unverified). Post-pilot transition 01–06,
 > Release Governance Phase F and IG-01 (read-only; dry-run dispatch only) are on
 > main. `jcheng-skills` is registered in the inventory as an L3 experimental
-> skill library. Current offline suite: 267 tests (258 engineering + 9 runtime);
-> both gates pass on 2026-12-06.
+> skill library. Current offline suite: 317 tests (308 engineering + 9 runtime);
+> both gates pass on 2026-12-10.
 
 ## Safety debt SD-015 (2026-12-07)
 
 The [safety debt register](engineering/safety_debt/register.yaml) records SD-015 as partially mitigated. It still blocks deployment. Closure requires provenance for the remaining task parameters and a verified grasp, placement and insertion run.
+
+## Safety debt register and 2026-12-08 debt notes
+
+The register holds 17 entries (5 OPEN, 5 PARTIALLY_MITIGATED, 3
+VERIFICATION_REQUIRED, 2 MITIGATED, 2 BLOCKED); no hardware-verified debt is
+closed. Four review notes were added on 2026-12-08 —
+`docs/GSH-20261208-G1-DEBT.md`, `docs/KIC-20261208-G1.1-DEBT.md`,
+`docs/KIC-20261208-G1.2-DEBT.md`, `docs/OCM-20261208-G1-DEBT.md`. They are
+proposal/status annotations only: they do not edit the audit-fed registry or its
+lock and they close nothing. GSH reclassifies X-002 as `BLOCKED — models not
+equivalent` on static comparison; OCM keeps C5 blocked.
 
 ## Current state
 
@@ -61,7 +72,9 @@ The [safety debt register](engineering/safety_debt/register.yaml) records SD-015
 | Verified audit import | Implemented (2026-12-02) | 11 imported: 8 `Currently Confirmed`, 3 `Needs Revalidation` |
 | Agent Activity Registry | Implemented and used for its own delivery (2026-12-07) | `engineering/activity/`; `activity/agents/`; `reports/agents/`; `tests_engineering/test_activity_*.py` |
 | Codex / Antigravity activity integration | Adapter and convention provided; real session not validated | `docs/agent-activity/INTEGRATION.md`; `activity wrap` |
-| Agent Activity Registry activation | Merged (#61, `2cf9932`) and in daily use (2026-12-07): 17-repo scope, sync/backfill/helper, real Zcode+human multi-repo runs, 5 historical PRs backfilled | `docs/agent-activity/ACTIVATION-REPORT.md`; `activity/agents/`; `reports/agents/` |
+| Agent Activity Registry activation | Merged (#61, `2cf9932`) and in daily use (2026-12-07); by 2026-12-09 the shared view holds 147 events / 24 tasks / 26 runs, 17-repo scope, sync/backfill/helper, real Zcode+human multi-repo runs, 5 historical PRs backfilled | `docs/agent-activity/ACTIVATION-REPORT.md`; `activity/agents/index.json`; `activity/agents/`; `reports/agents/` |
+| OCM Generation-1 activity evidence | Published 2026-12-08/09 (#70–#81): 17 runs across 16 offline OCM tasks, all `agent=codex` with `agent_identity_source=declared`; 16 ended runs are 14 `passed` offline checks, 1 `failed`, 1 `not_run`, and the 2026-12-09 run is still open; no daily report for 12-08/09 | `activity/agents/events/`; `activity/agents/index.json`; `docs/OCM-20261208-G1-DEBT.md` |
+| Safety/technical debt review notes (GSH/KIC/OCM) | Proposed/annotated only (2026-12-08): no registry import, no closure, no hardware claim | `docs/GSH-20261208-G1-DEBT.md`; `docs/KIC-20261208-G1.1-DEBT.md`; `docs/KIC-20261208-G1.2-DEBT.md`; `docs/OCM-20261208-G1-DEBT.md` |
 | Watchdog real-trigger drill | Not started | — |
 | Reboot with drop-ins | Not started | Vendor boot moves the arm |
 | Memory attribution for the 4 GB process | Not started | Identity unknown |
@@ -95,10 +108,16 @@ The [safety debt register](engineering/safety_debt/register.yaml) records SD-015
 
 ## Next
 
-1. **Review and merge the Agent Activity Registry.** The open PR registers the
-   feature as its own first task and run. Review the event store, redaction and
-   self-report tests; then register one real Codex session and one real
-   Antigravity session before calling either integration validated.
+1. **Finish the Agent Activity Registry's own follow-up.** PR #61 is merged and
+   the registry is in daily use. Two items remain: generate the missing
+   2026-12-08/09 daily reports and register one real Codex session and one real
+   Antigravity session before calling either integration validated. The 17 OCM
+   runs labelled `codex` are `declared`, not tool-verified, so they do not close
+   this item.
+2. **Review the 2026-12-08 debt notes before any import.** GSH, KIC G1.1/G1.2 and
+   OCM are proposals; importing them requires a human review of IDs and evidence
+   and the normal audit/import lock update, never a hand edit. No debt should be
+   closed on simulation evidence.
 2. **Decide M2.2+ scope.** M1.2 was independently reviewed and fixed, and
    M2–M5 are complete on main under separate Owner authorizations. Write
    remediation, dependency upgrades, merge-queue changes, auto-merge and any
