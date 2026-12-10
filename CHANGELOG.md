@@ -13,8 +13,8 @@ All notable changes to this project are documented here. Format based on
   `engineering/technical_debt/register.yaml` and its lock were not edited, no
   debt was closed, and no simulation result became a hardware claim. The
   published OCM Generation-1 activity records (#70–#81) add 17 runs across 16
-  offline tasks to `activity/agents/` and the regenerable index: 14 ended runs
-  `passed` their offline checks, one `failed`, one `not_run`, one still open.
+  offline tasks to `activity/agents/` and the regenerable index: all 17 runs
+  completed, 15 `passed` their offline checks, one `failed`, one `not_run`.
   All OCM runs carry `agent=codex` with `agent_identity_source=declared`, which
   is not a validated Codex session. The index holds 147 events / 24 tasks / 26
   runs through 2026-12-09; daily reports exist only for 2026-12-07.

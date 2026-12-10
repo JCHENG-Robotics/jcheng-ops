@@ -359,7 +359,7 @@ hardware/real-robot acceptance (this plane never touches hardware).
 | Repository gate | `bash scripts/check_repo_gate.sh` | pass (9 runtime tests; links resolve, 2026-12-10) | `tests/test_ops_health.py` |
 | Debt notes | review of the four new files | GSH, KIC G1.1, KIC G1.2 and OCM are proposal/status annotations; `engineering/technical_debt/registry.yaml` unchanged | `docs/GSH-20261208-G1-DEBT.md`; `docs/KIC-20261208-G1.1-DEBT.md`; `docs/KIC-20261208-G1.2-DEBT.md`; `docs/OCM-20261208-G1-DEBT.md` |
 | Safety debt register | `python3 scripts/check_safety_debt.py` | pass (exit 0), 17 entries valid: 5 OPEN, 5 PARTIALLY_MITIGATED, 3 VERIFICATION_REQUIRED, 2 MITIGATED, 2 BLOCKED; 17 `review pending` warnings; no hardware-verified debt closed | `engineering/safety_debt/register.yaml` |
-| OCM activity evidence | published events #70–#81 | 17 runs / 16 offline tasks; 16 ended: 14 `passed`, 1 `failed`, 1 `not_run`; one still open; all `agent=codex`, identity `declared` | `activity/agents/events/`; `activity/agents/index.json` |
+| OCM activity evidence | published events #70–#81 | 17 runs / 16 offline tasks; all 17 completed: 15 `passed`, 1 `failed`, 1 `not_run`; all `agent=codex`, identity `declared` | `activity/agents/events/`; `activity/agents/index.json` |
 | Shared index | `activity/agents/index.json` | regenerated 2026-12-09: 147 events, 24 tasks, 26 runs (last recorded 2026-12-09T09:27Z) | `activity/agents/index.json` |
 | Daily report freshness | `reports/agents/` | only `daily-2026-12-07.{md,json}` exists; no 2026-12-08/09 report, so OCM work is absent from daily reports | `reports/agents/` |
 
