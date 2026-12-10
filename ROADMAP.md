@@ -39,6 +39,8 @@ proposal/status annotations only: they do not edit the audit-fed registry or its
 lock and they close nothing. GSH reclassifies X-002 as `BLOCKED — models not
 equivalent` on static comparison; OCM keeps C5 blocked.
 
+The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md) reached Simulation main through [PR #45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) on 2026-12-10. The diagnostic flagged all 13 previously observed reserve exceedances across 520 offline replay combinations, and all 40 clean frames passed. C5 remains blocked. Physical camera calibration and insertion remain unverified.
+
 ## Current state
 
 | Item | State | Evidence |

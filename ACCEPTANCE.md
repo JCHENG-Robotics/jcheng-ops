@@ -367,6 +367,8 @@ Not verified: any physical calibration or grasp behind GSH/KIC/OCM; OCM C5
 insertion (still blocked); a real Codex or Antigravity activity session (both
 integrations remain `declared`/unvalidated); a 2026-12-08/09 daily report.
 
+The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md) reached Simulation main through [PR #45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) on 2026-12-10. The diagnostic flagged all 13 previously observed reserve exceedances across 520 offline replay combinations, and all 40 clean frames passed. C5 remains blocked. Physical camera calibration and insertion remain unverified. The registry record in [Ops #81](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81) describes this scoped offline experiment. The earlier [main regression record](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79) recorded 68 matching replays and 55 scoped evidence checks. Overall OCM G1 verification remains failed.
+
 ## 16. Sign-off
 
 | Role | Name | Date |
