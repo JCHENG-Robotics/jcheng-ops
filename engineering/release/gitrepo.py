@@ -157,6 +157,22 @@ class GitRepo:
     def resolve(self, ref: str) -> str | None:
         return workspace.resolve_ref(self.path, ref)
 
+    def is_ancestor(self, ancestor: str, descendant: str | None = None) -> bool:
+        """True when ``ancestor`` is a reachable ancestor of ``descendant``.
+
+        A historical manifest records a commit that was the validated state at
+        the time; it need not equal today's default-branch head. Reachability
+        across the default branch keeps the claim honest without rewriting
+        history.
+        """
+        target = descendant or self.default_sha
+        if not target:
+            return False
+        return workspace.git_ok(
+            self.path, "merge-base", "--is-ancestor", ancestor, target, timeout=20
+        )
+
+
     def log(self, base: str, head: str) -> list[dict[str, str]]:
         """Return commit records from ``base`` (exclusive) to ``head``."""
         revision = head if base == EMPTY_TREE else f"{base}..{head}"
