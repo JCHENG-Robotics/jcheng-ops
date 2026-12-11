@@ -131,7 +131,8 @@ def _validate_feature(
     scope = feature.get("scope") or {}
 
     # --- delivery/maturity coherence -------------------------------------
-    if maturity is None and delivery not in {"not_started", "planned"}:
+    historical = support in {"frozen", "retired"}
+    if maturity is None and delivery not in {"not_started", "planned"} and not historical:
         findings.append(_finding(
             "MAT-DELIVERY-MATURITY", "error", base,
             f"maturity is null but delivery_status is {delivery!r}"))
@@ -326,6 +327,8 @@ def _feature_status(feature: dict[str, Any]) -> str:
         return "stable_approved"
     if maturity == "stable":
         return "claimed_stable_unapproved"
+    if maturity is None and (feature.get("support_status") in {"frozen", "retired"}):
+        return "historical_frozen"
     if blocked:
         return "blocked"
     rc_gates_ok = all(

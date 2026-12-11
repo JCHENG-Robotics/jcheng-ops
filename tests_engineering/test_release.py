@@ -521,3 +521,42 @@ def test_dot_github_repository_is_discovered(config, workspace: Path) -> None:
     assert ".github" in _by_repo(audit)
     status = run_status(config)
     assert ".github" in _by_repo(status)
+
+
+# --- historical manifest ancestry ------------------------------------------
+# A manifest records the state validated at the time. Its commit need not equal
+# today's default-branch head, but it must be reachable (an ancestor) or a tag.
+
+def _init_repo(path: Path) -> list[str]:
+    path.mkdir()
+    subprocess.run(["git", "init", "-q", "-b", "main", str(path)], check=True)
+    subprocess.run(["git", "-C", str(path), "config", "user.email", "t@example.com"], check=True)
+    subprocess.run(["git", "-C", str(path), "config", "user.name", "T"], check=True)
+    shas = []
+    for i in range(2):
+        (path / "VERSION").write_text(f"0.{i}.0\n", encoding="utf-8")
+        (path / "unique.txt").write_text(f"{path.name}-{i}\n", encoding="utf-8")
+        subprocess.run(["git", "-C", str(path), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(path), "commit", "-qm", f"c{i}"], check=True)
+        shas.append(subprocess.run(
+            ["git", "-C", str(path), "rev-parse", "HEAD"],
+            capture_output=True, text=True, check=True).stdout.strip())
+    return shas
+
+
+def test_gitrepo_is_ancestor_accepts_historical_commit(tmp_path: Path) -> None:
+    from engineering.release.gitrepo import GitRepo
+
+    first, second = _init_repo(tmp_path / "repo")
+    repo = GitRepo(name="r", path=tmp_path / "repo", default_branch="main", default_sha=second)
+    assert repo.is_ancestor(first) is True
+    assert repo.is_ancestor(second) is True
+
+
+def test_gitrepo_is_ancestor_rejects_unrelated_commit(tmp_path: Path) -> None:
+    from engineering.release.gitrepo import GitRepo
+
+    first, second = _init_repo(tmp_path / "repo")
+    other, _ = _init_repo(tmp_path / "other")
+    repo = GitRepo(name="r", path=tmp_path / "repo", default_branch="main", default_sha=second)
+    assert repo.is_ancestor(other) is False

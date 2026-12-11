@@ -182,8 +182,28 @@ def run_verify(
         checks: dict[str, Any] = {"repository": name, "commit_sha": commit_sha, "git_tag": tag}
 
         known_commits = {repo.default_sha} | {tag_entry.sha for tag_entry in repo.tags}
-        commit_ok = commit_sha in known_commits
+        commit_sha = str(commit_sha) if commit_sha else None
+        exact = commit_sha in known_commits
+        historical = bool(
+            commit_sha
+            and not exact
+            and repo.is_ancestor(commit_sha)
+        )
+        commit_ok = bool(exact or historical)
         checks["commit_known"] = commit_ok
+        checks["commit_reachable"] = historical
+        if historical:
+            findings.append(
+                finding(
+                    "VERIFY-COMMIT-HISTORICAL",
+                    repository=name,
+                    severity="Info",
+                    message=(
+                        f"commit_sha {commit_sha} is a historical ancestor of the "
+                        f"default branch {repo.default_sha}; accepted read-only"
+                    ),
+                )
+            )
         if not commit_ok:
             # The governance repository cannot record the commit that merges the
             # manifest that records it. A mismatch there is expected and stays a
