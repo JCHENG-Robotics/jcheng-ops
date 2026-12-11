@@ -6,6 +6,19 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-11 — read-only feature-maturity auditor (ESS-G3).** Added
+  `engineering maturity inventory|verify|render`: registry/schema validation,
+  advancement-rule enforcement and EN/ZH matrix rendering. `stable` requires an
+  approved owner record bound to a revision plus independent review; hardware
+  `stable` also requires G9; failed evidence is excluded; duplicate gates and
+  external-dependency cycles are rejected; the registry commit is bound and a
+  mutable commit is refused. The feature-registry schema is bundled in the
+  installed package. `engineering release verify` now accepts reachable
+  historical commits. Advisory only: no target repository is written and no
+  approval is granted. A local run over the 17 `.github` registries reports 20
+  features with 0 errors and 0 warnings. Both gates pass on 2026-12-11: 331
+  engineering + 9 runtime tests (39 in the targeted maturity/release run).
+
 - **2026-12-08/10 — debt review notes and OCM activity evidence (docs only).**
   Added `docs/GSH-20261208-G1-DEBT.md`, `docs/KIC-20261208-G1.1-DEBT.md`,
   `docs/KIC-20261208-G1.2-DEBT.md` and `docs/OCM-20261208-G1-DEBT.md`. They are
