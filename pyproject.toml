@@ -26,3 +26,6 @@ jcheng-ops = "engineering.cli:main"
 
 [tool.setuptools]
 packages = ["engineering", "engineering.activity", "engineering.analyzers", "engineering.release"]
+
+[tool.setuptools.package-data]
+engineering = ["data/*.json"]

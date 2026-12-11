@@ -258,3 +258,14 @@ def test_stable_evidence_must_bind_to_tested_revision(tmp_path: Path) -> None:
     _write(tmp_path, _registry([feat]))
     report = maturity.run_verify(tmp_path, schema_path=SCHEMA, registry_dir=tmp_path)
     assert "MAT-EVIDENCE-REVISION" in _codes(report)
+
+
+def test_bundled_schema_is_present_for_installed_distributions() -> None:
+    data = Path(maturity.__file__).resolve().parent / "data" / "feature-registry.v1.schema.json"
+    assert data.is_file()
+
+
+def test_default_schema_falls_back_to_bundled(tmp_path: Path) -> None:
+    _write(tmp_path, _registry([_feature()]))
+    report = maturity.run_verify(tmp_path, registry_dir=tmp_path)
+    assert report["summary"]["features"] == 1

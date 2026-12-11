@@ -419,11 +419,12 @@ def run_verify(
     else:
         schema_file = root / SCHEMA_RELATIVE
         if not schema_file.is_file():
-            # Default discovery may fall back to the copy shipped beside the
-            # Ops package. The canonical schema lives in ``.github/schemas``.
+            # Default discovery may fall back to the schema bundled inside the
+            # installed package (``engineering/data``). The canonical schema
+            # lives in ``.github/schemas``.
             schema_file = (
-                Path(__file__).resolve().parents[1]
-                / "schemas"
+                Path(__file__).resolve().parent
+                / "data"
                 / SCHEMA_RELATIVE.name
             )
     if not schema_file.is_file():
