@@ -228,6 +228,24 @@ def _validate_feature(
                 findings.append(_finding(
                     "MAT-STABLE-OFFLINE-EVIDENCE", "error", base,
                     "offline stable requires a passing L0/L1/L2 record"))
+        else:
+            # A hardware-motion claim must actually pass the hardware/safety
+            # gate; omitting or leaving it NOT_RUN must not advance.
+            if gate_index.get("G9") != "PASS":
+                findings.append(_finding(
+                    "MAT-STABLE-HARDWARE-G9", "error", base,
+                    "hardware_motion stable requires G9 PASS"))
+        # The passing evidence that justifies stable must be bound to the same
+        # revision as the feature, or an older test run can validate an
+        # untested revision.
+        tested = revision.get("tested_commit_sha")
+        if tested and not any(
+            e.get("outcome") == "pass" and e.get("tested_commit_sha") == tested
+            for e in evidence
+        ):
+            findings.append(_finding(
+                "MAT-EVIDENCE-REVISION", "error", base,
+                "stable requires passing evidence bound to the tested_commit_sha"))
         if approval.get("decision") != "approved" or not approval.get("owner_approval_ref"):
             findings.append(_finding(
                 "MAT-STABLE-NO-APPROVAL", "error", base,

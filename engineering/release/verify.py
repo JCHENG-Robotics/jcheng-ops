@@ -10,6 +10,7 @@ available locally.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -183,13 +184,16 @@ def run_verify(
 
         known_commits = {repo.default_sha} | {tag_entry.sha for tag_entry in repo.tags}
         commit_sha = str(commit_sha) if commit_sha else None
+        # Only an immutable 40-hex commit may be evaluated; mutable names such
+        # as "HEAD" resolve differently per checkout and must not pass.
+        immutable = bool(commit_sha and re.fullmatch(r"[0-9a-f]{40}", commit_sha))
         exact = commit_sha in known_commits
         historical = bool(
-            commit_sha
+            immutable
             and not exact
-            and repo.is_ancestor(commit_sha)
+            and repo.is_ancestor(commit_sha)  # type: ignore[arg-type]
         )
-        commit_ok = bool(exact or historical)
+        commit_ok = bool(immutable and (exact or historical))
         checks["commit_known"] = commit_ok
         checks["commit_reachable"] = historical
         if historical:

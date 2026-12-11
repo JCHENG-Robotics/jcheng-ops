@@ -224,3 +224,37 @@ def test_explicit_missing_schema_raises(tmp_path: Path) -> None:
     _write(tmp_path, _registry([_feature()]))
     with pytest.raises(maturity.MaturityError):
         maturity.run_verify(tmp_path, schema_path=tmp_path / "missing.json", registry_dir=tmp_path)
+
+
+def test_hardware_stable_requires_g9_pass(tmp_path: Path) -> None:
+    feat = _feature(
+        id="devices.hw.offline", maturity="stable", delivery_status="complete",
+        verification_status="verified", support_status="active",
+        scope={"mode": "hardware_motion", "platforms": ["x"], "environment": [],
+               "included": [], "excluded": []},
+        evidence=[_evidence(tested_commit_sha=SHA)],
+        gates=[{"gate": g, "status": "PASS", "note": None}
+               for g in ["G0","G1","G2","G3","G4","G5","G6","G7","G8"]]
+              + [{"gate": "G9", "status": "NOT_RUN", "note": "pending"}],
+        review={"reviewer": "r", "evidence_ref": "x", "decision": "approved"},
+        approval={"owner_approval_ref": "A", "decision": "approved"},
+    )
+    _write(tmp_path, _registry([feat]))
+    report = maturity.run_verify(tmp_path, schema_path=SCHEMA, registry_dir=tmp_path)
+    assert "MAT-STABLE-HARDWARE-G9" in _codes(report)
+
+
+def test_stable_evidence_must_bind_to_tested_revision(tmp_path: Path) -> None:
+    other = "b" * 40
+    feat = _feature(
+        id="devices.stable.offline", maturity="stable", delivery_status="complete",
+        verification_status="verified", support_status="active",
+        revision={"tested_commit_sha": SHA, "release_ref": None, "artifact_sha256": None},
+        evidence=[_evidence(tested_commit_sha=other)],
+        gates=[{"gate": g, "status": "PASS", "note": None} for g in maturity.GATES],
+        review={"reviewer": "r", "evidence_ref": "x", "decision": "approved"},
+        approval={"owner_approval_ref": "A", "decision": "approved"},
+    )
+    _write(tmp_path, _registry([feat]))
+    report = maturity.run_verify(tmp_path, schema_path=SCHEMA, registry_dir=tmp_path)
+    assert "MAT-EVIDENCE-REVISION" in _codes(report)
