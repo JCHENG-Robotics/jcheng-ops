@@ -146,6 +146,10 @@ def _validate_feature(
     for gate in gates:
         gid = str(gate.get("gate"))
         status = str(gate.get("status"))
+        if gid in gate_index:
+            findings.append(_finding(
+                "MAT-DUP-GATE", "error", f"{base}/gates/{gid}",
+                f"duplicate gate {gid} would let a later status mask an earlier one"))
         gate_index[gid] = status
         if status == "NOT_APPLICABLE" and not str(gate.get("note") or "").strip():
             findings.append(_finding(
@@ -284,11 +288,23 @@ def validate_registry(
         deps: set[str] = set()
         for dep in feature.get("dependencies") or []:
             ref = dep.get("required_feature")
-            if ref:
-                ref = str(ref)
-                local = ref.split(":")[-1]
-                deps.add(local)
-                if ":" not in ref and ref not in ids:
+            if not ref:
+                continue
+            ref = str(ref)
+            if ":" in ref:
+                qualifier, _, local_id = ref.partition(":")
+                # Only a same-repository qualified reference is a local edge;
+                # an external feature with a coincidentally equal id must not
+                # manufacture a false local cycle.
+                if qualifier == repo:
+                    deps.add(local_id)
+                elif local_id not in ids:
+                    findings.append(_finding(
+                        "MAT-DEP-EXTERNAL", "info", f"{path}#{fid}",
+                        f"external dependency {ref!r} is not resolved locally"))
+            else:
+                deps.add(ref)
+                if ref not in ids:
                     findings.append(_finding(
                         "MAT-DEP-MISSING", "warning", f"{path}#{fid}",
                         f"dependency feature {ref!r} is not in this registry"))
@@ -375,19 +391,23 @@ def run_verify(
     registry_commit: str | None = None,
 ) -> dict[str, Any]:
     root = Path(root).resolve()
-    schema_file = (
-        Path(schema_path).expanduser().resolve()
-        if schema_path
-        else (root / SCHEMA_RELATIVE)
-    )
-    if not schema_file.is_file():
-        # Fall back to the copy shipped beside the Ops package. The canonical
-        # schema lives in ``.github/schemas``; keep the copy in sync.
-        schema_file = (
-            Path(__file__).resolve().parents[1]
-            / "schemas"
-            / SCHEMA_RELATIVE.name
-        )
+    if schema_path is not None:
+        # An explicitly supplied schema must be usable; never silently
+        # substitute a different (possibly weaker) schema for a typo or a
+        # missing mounted file.
+        schema_file = Path(schema_path).expanduser().resolve()
+        if not schema_file.is_file():
+            raise MaturityError(f"explicit schema not found: {schema_file}")
+    else:
+        schema_file = root / SCHEMA_RELATIVE
+        if not schema_file.is_file():
+            # Default discovery may fall back to the copy shipped beside the
+            # Ops package. The canonical schema lives in ``.github/schemas``.
+            schema_file = (
+                Path(__file__).resolve().parents[1]
+                / "schemas"
+                / SCHEMA_RELATIVE.name
+            )
     if not schema_file.is_file():
         raise MaturityError(f"schema not found: {schema_file}")
     schema = json.loads(schema_file.read_text(encoding="utf-8"))

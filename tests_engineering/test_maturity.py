@@ -199,3 +199,28 @@ def test_inventory_lists_features(tmp_path: Path) -> None:
     inv = maturity.run_inventory(tmp_path, registry_dir=tmp_path)
     assert inv["count"] == 1
     assert inv["features"][0]["id"] == "devices.profile_validation.offline"
+
+
+def test_duplicate_gate_ids_rejected(tmp_path: Path) -> None:
+    feat = _feature(gates=[
+        {"gate": "G1", "status": "FAIL", "note": None},
+        {"gate": "G1", "status": "PASS", "note": None},
+    ])
+    _write(tmp_path, _registry([feat]))
+    report = maturity.run_verify(tmp_path, schema_path=SCHEMA, registry_dir=tmp_path)
+    assert "MAT-DUP-GATE" in _codes(report)
+
+
+def test_external_qualified_dependency_is_not_a_local_cycle(tmp_path: Path) -> None:
+    feat = _feature(dependencies=[
+        {"name": "external", "required_feature": "jcheng-other:devices.profile_validation.offline"}
+    ])
+    _write(tmp_path, _registry([feat]))
+    report = maturity.run_verify(tmp_path, schema_path=SCHEMA, registry_dir=tmp_path)
+    assert "MAT-DEP-CYCLE" not in _codes(report)
+
+
+def test_explicit_missing_schema_raises(tmp_path: Path) -> None:
+    _write(tmp_path, _registry([_feature()]))
+    with pytest.raises(maturity.MaturityError):
+        maturity.run_verify(tmp_path, schema_path=tmp_path / "missing.json", registry_dir=tmp_path)
