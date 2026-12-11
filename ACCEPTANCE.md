@@ -1,14 +1,14 @@
 # Acceptance report — jcheng-ops
 
 > Status: **runtime Ops inconclusive; Engineering Ops M1.2–M5 complete; Agent
-> Activity Registry merged and activated** as of 2026-12-10 for v0.1.0 + Engineering Ops
+> Activity Registry merged and activated; feature-maturity auditor added** as of 2026-12-11 for v0.1.0 + Engineering Ops
 > (unreleased).
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the robot-side guards, the camera-stale restart for the read-only
 > gateway, the `/dev/rrc` start wait, the frozen pose-gateway guard, the laptop
 > Studio watchdog and its `/v1` wiring, the repository gate, and Engineering
-> Ops M1.2, M2, M3, M4, M5, Governance Pilot 01, T12 final acceptance and
-> Release Governance Phase F (host-side, read-only unless noted).
+> Ops M1.2, M2, M3, M4, M5, Governance Pilot 01, T12 final acceptance,
+> Release Governance Phase F and the feature-maturity auditor (host-side, read-only unless noted).
 > All installed-item gates pass; the failure-path drills have not run, so the
 > operational acceptance is not complete. The watchdog has never fired in a real
 > wedge and the reboot path has not been exercised. The camera-stale restart,
@@ -16,8 +16,9 @@
 > only; the live `systemctl disable --now armpi-gateway-pose.service` action is
 > still required. The ArmPi probe deployment is legacy since 2026-11-28
 > (ADR-0007).
-> Current offline suite on this branch: **308 engineering tests (264 before +
-> 44 activity) plus 9 runtime tests**, both repository gates pass (2026-12-10). M2–M5 are complete on
+> Current offline suite on this branch: **331 engineering tests plus 9 runtime
+> tests**, both repository gates pass (2026-12-11); the 23 new engineering tests
+> cover the feature-maturity auditor and the historical-commit verifier fix. M2–M5 are complete on
 > main under separate Owner authorizations; M2.2+ write remediation remains
 > unauthorized. The CI quality gate is the only production enforcement added.
 > No motion command is sent by this repository.
@@ -367,14 +368,33 @@ Not verified: any physical calibration or grasp behind GSH/KIC/OCM; OCM C5
 insertion (still blocked); a real Codex or Antigravity activity session (both
 integrations remain `declared`/unvalidated); a 2026-12-08/09 daily report.
 
-## 16. Sign-off
+## 16. Feature-maturity auditor (ESS-G3, 2026-12-11)
+
+> Read-only tooling over registry files. It accepts no robot, runtime, product
+> or deployment claim and grants no approval.
+
+| Gate | Command | Result | Evidence |
+|---|---|---|---|
+| Maturity tests | `python3 -m pytest -q tests_engineering/test_maturity.py tests_engineering/test_release.py` | pass (39 tests, 2026-12-11) | `tests_engineering/test_maturity.py`; `tests_engineering/test_release.py` |
+| Engineering gate | `python3 -m pytest -q tests_engineering` | pass (331 tests, 2026-12-11) | local gate output |
+| Repository gate | `python3 -m pytest -q tests` | pass (9 runtime tests, 2026-12-11) | `tests/test_ops_health.py` |
+| Advisory verification | `python3 -m engineering maturity verify --workspace ~/jcheng --registry-dir ~/jcheng/.github/features/registries --schema ~/jcheng/.github/schemas/feature-registry.v1.schema.json` | pass: 17 registries, 20 features, 8 stable, 3 beta, 8 experimental, 1 not started, 0 errors, 0 warnings (2026-12-11) | report written to a temporary directory |
+| Read-only guarantee | code review of `engineering/maturity.py` and `engineering/cli.py` | no write to a target repository; only the requested report/output path is written | PR #85 diff |
+
+Verified: registry/schema validation, advancement rules, matrix rendering on a
+local run. Not verified: any hardware `stable` claim (G9 was not exercised), the
+independent-review evidence behind any `stable` record (the registry carries an
+approved ESS-G2 review decision but no review `evidence_ref`), and CI
+enforcement — the `.github` workflow uses `continue-on-error` and cannot block.
+
+## 17. Sign-off
 
 | Role | Name | Date |
 |---|---|---|
-| Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1); 2026-12-06 (M2–M5 docs); 2026-12-07 (Agent Activity Registry, activation); 2026-12-10 (debt notes and OCM evidence) |
+| Operator | JerichoCheng | 2026-11-30 (Runtime Ops); 2026-12-02 (Engineering Ops M1); 2026-12-06 (M2–M5 docs); 2026-12-07 (Agent Activity Registry, activation); 2026-12-10 (debt notes and OCM evidence); 2026-12-11 (feature-maturity auditor) |
 | Reviewer | pending | — |
 
-## 17. Machine-readable report
+## 18. Machine-readable report
 
 None. Per-run reports, when produced, must validate against
 `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.

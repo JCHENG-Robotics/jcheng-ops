@@ -10,9 +10,9 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 参考部署，不再安装到新主机。
 
 > 状态：**Runtime Ops 已部署（遗留参考）；Engineering Ops M1.2–M5 已完成，317 项
-> 离线测试（308 项 engineering + 9 项 runtime），两套门禁于 2026-12-10 通过，
-> 并加入只读的 Release Governance Phase F 与治理试点 01；M1.2 独立复审已执行**
-> — v0.1.0 + Engineering Ops M1–M5（未发布，2026-12-10）。机器人侧的四层防护（15 s
+> 离线测试（331 项 engineering + 9 项 runtime），两套门禁于 2026-12-11 通过，
+> 并加入只读的 Release Governance Phase F、功能成熟度审计器（ESS-G3）与治理试点 01；M1.2 独立复审已执行**
+> — v0.1.0 + Engineering Ops M1–M5（未发布，2026-12-11）。机器人侧的四层防护（15 s
 > 硬件看门狗、30 s 健康巡检、重启策略、OOM 保护）已安装并逐项验证；笔记本侧
 > Studio 看护已安装并跑通“重启/拒绝重启”两条分支。只读网关的相机 stale 重启与
 > `/dev/rrc` 等待于 2026-11-27 加入，仅有离线/静态测试，尚未在机器人上观察到。
@@ -281,6 +281,31 @@ python3 -m engineering health --scan ~/.local/state/jcheng/engineering/<scan>/sc
   的 `regression_test` 证据关闭。未新增业务仓库代码、未自动合并、未批量
   创建 PR/issue、未做硬件验证。见
   [`docs/engineering-ops/M5-REPORT.md`](docs/engineering-ops/M5-REPORT.md)。
+
+### 功能成熟度审计器（ESS-G3，2026-12-11）
+
+[#85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) 增加针对 `.github`
+功能注册表的只读审计器。它按 `feature-registry.v1.schema.json` 校验每个注册表、
+执行晋升规则并渲染矩阵；绝不修改注册表、批准功能或写入其他仓库。
+
+```bash
+cd ~/jcheng/jcheng-ops
+python3 -m engineering maturity inventory --workspace ~/jcheng
+python3 -m engineering maturity verify --workspace ~/jcheng \
+  --registry-dir ~/jcheng/.github/features/registries \
+  --schema ~/jcheng/.github/schemas/feature-registry.v1.schema.json \
+  --output /tmp/maturity-report.json
+python3 -m engineering maturity render --report /tmp/maturity-report.json --output-dir /tmp/matrix
+```
+
+审计器执行的规则：`stable` 需要绑定版本的所有者批准记录与已记录的独立复审决定；硬件
+`stable` 还需要 G9；失败证据不计入 `stable` 资格；拒绝重复 gate 与外部依赖环；
+绑定注册表提交并拒绝可变提交。报告为 advisory —— `verify` 仅在硬错误时非零退出。
+2026-12-11 对 17 个 `.github` 注册表的本地运行报告 20 项功能、0 错误、0 警告。
+这不涉及任何机器人、运行时或硬件行为。
+
+同一 PR 还修复了 `engineering release verify`：可达的历史提交不再仅因不在当前
+head 而被拒绝。功能注册表 schema 随安装包分发，无需额外获取。
 
 ## 9. Agent 工作记录（Agent Activity Registry）
 
