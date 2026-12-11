@@ -374,6 +374,7 @@ def _feature_status(feature: dict[str, Any]) -> str:
         and rc_gates_ok
         and bool((feature.get("revision") or {}).get("tested_commit_sha"))
         and bool(feature.get("evidence"))
+        and not any(e.get("outcome") == "fail" for e in feature.get("evidence") or [])
     )
     if technical_ok and approval.get("decision") != "approved":
         return "eligible_for_stable_pending_approval"

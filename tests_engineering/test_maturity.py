@@ -269,3 +269,14 @@ def test_default_schema_falls_back_to_bundled(tmp_path: Path) -> None:
     _write(tmp_path, _registry([_feature()]))
     report = maturity.run_verify(tmp_path, registry_dir=tmp_path)
     assert report["summary"]["features"] == 1
+
+
+def test_failed_evidence_blocks_stable_eligibility(tmp_path: Path) -> None:
+    feat = _feature(
+        id="devices.rc.offline", maturity="release_candidate", delivery_status="complete",
+        verification_status="verified", support_status="active",
+        evidence=[_evidence(outcome="fail")],
+        gates=[{"gate": g, "status": "PASS", "note": None}
+               for g in ["G0","G1","G2","G3","G4","G5","G6","G7","G8"]],
+    )
+    assert maturity._feature_status(feat) == "in_development"
