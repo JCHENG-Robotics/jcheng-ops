@@ -93,6 +93,8 @@ The [safety debt register](engineering/safety_debt/register.yaml) records SD-015
 
 ## Safety debt register and the 2026-12-08 debt notes (2026-12-10)
 
+The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md) reached Simulation main through [PR #45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) on 2026-12-10. The diagnostic flagged all 13 previously observed reserve exceedances across 520 offline replay combinations, and all 40 clean frames passed. C5 remains blocked. Physical camera calibration and insertion remain unverified.
+
 The register holds **17 entries**: 5 `OPEN`, 5 `PARTIALLY_MITIGATED`, 3
 `VERIFICATION_REQUIRED`, 2 `MITIGATED` and 2 `BLOCKED`; ten entries are marked
 deployment-blocking (SD-001–SD-009 and SD-015) and every hardware-verified debt
