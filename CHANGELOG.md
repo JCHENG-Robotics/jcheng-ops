@@ -12,8 +12,9 @@ All notable changes to this project are documented here. Format based on
   approved owner record bound to a revision plus independent review; hardware
   `stable` also requires G9; failed evidence is excluded; duplicate gates and
   same-repository dependency cycles are rejected (cross-repository cycles are not
-detected); the registry commit is bound and a
-  mutable commit is refused. The feature-registry schema is bundled in the
+detected). `--registry-commit` is an optional self-reference check that
+  rejects a `tested_commit_sha` equal to the supplied commit; it does not
+  verify containment and does not reject `HEAD`. The feature-registry schema is bundled in the
   installed package. `engineering release verify` now accepts reachable
   historical commits. Advisory only: no target repository is written and no
   approval is granted. A local run over the 17 `.github` registries reports 20

@@ -302,7 +302,8 @@ python3 -m engineering maturity render --report /tmp/maturity-report.json --outp
 
 审计器执行的规则：`stable` 需要绑定版本的所有者批准记录与已记录的独立复审决定；硬件
 `stable` 还需要 G9；失败证据不计入 `stable` 资格；拒绝重复 gate 与同一仓库内的依赖环（跨仓库依赖环未检测）；
-绑定注册表提交并拒绝可变提交。报告为 advisory —— `verify` 仅在硬错误时非零退出。
+可选的 `--registry-commit` 只做自引用检查，拒绝与该提交相同的 `tested_commit_sha`；
+它不校验提交是否包含注册表，也不拒绝 `HEAD`。报告为 advisory —— `verify` 仅在硬错误时非零退出。
 2026-12-11 对 17 个 `.github` 注册表的本地运行报告 20 项功能、0 错误、0 警告。
 这不涉及任何机器人、运行时或硬件行为。
 
