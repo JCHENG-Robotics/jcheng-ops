@@ -27,6 +27,14 @@
 
 The [register](engineering/safety_debt/register.yaml) records user-provided caliper measurements and an offline tray contact check as partial mitigation. The hardware verification requirement and deployment blocker remain open. Four 2026-12-08 debt review notes (GSH, KIC G1.1/G1.2, OCM) are proposals only; none was imported and none closed a debt.
 
+## OCM evidence registry (2026-12-09)
+
+- **Merged Simulation evidence.** The [main regression](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79) records 68 matched replay files and 55 scoped evidence checks at Simulation commit `26aa294`. The [aperture audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) merged to Simulation `main` as `b4b17835` on 2026-12-08T13:14:57Z and reproduced C5 rejection at all eight reconstructed endpoints. The registry event snapshot
+  (`evt-20261208T125631Z-0a70502eea.json`) predates that merge and still records `pr_open`; the merge observation above is verified against the repository, not inferred from the snapshot.
+- **Registered branch evidence.** The [fixture depth record](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81) covers 520 offline replay combinations and reports that the check passed all 40 clean frames and flagged all 13 previously observed reserve exceedances. Its [Simulation source PR](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/47) is still open on a feature branch.
+
+Verification covers these scoped records. The parent OCM G1 result remains failed, and the physical camera calibration and insertion gates remain open.
+
 ## 1. Gates
 
 | Gate | Command | Level | Result | Evidence |

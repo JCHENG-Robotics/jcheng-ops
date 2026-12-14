@@ -36,6 +36,7 @@ detected). `--registry-commit` is an optional self-reference check that
   is not a validated Codex session. The index holds 147 events / 24 tasks / 26
   runs through 2026-12-09; daily reports exist only for 2026-12-07.
   Both gates pass on 2026-12-10: 308 engineering + 9 runtime tests.
+  The registry also carries the [main regression and aperture audit](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79) and the [fixture depth replay record](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81); overall OCM G1 verification remains failed, and physical camera calibration and insertion remain unverified.
 
 - The [safety debt register](engineering/safety_debt/register.yaml) records SD-015 as partially mitigated. It still blocks deployment.
 
