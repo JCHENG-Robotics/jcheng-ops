@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Implement variant layout, then verify selection and responsive presentation with offline fixtures.",
+      "summary": "Located the device picker and verified the catalog maps four entries to three platforms. The DexHand workstation has a direct route.",
+      "updated_at": "2026-12-14T07:34:39+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:b0aa4002e7b9b99086eb1f25c068e71ae73635056f30cb8e28a5eed491885847",
+  "event_id": "evt-20261214T073439Z-36978992bc",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T07:34:39+00:00",
+  "recorded_at": "2026-12-14T07:34:39+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T073414Z-6e3e40c6",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T073401Z-139abf"
+}

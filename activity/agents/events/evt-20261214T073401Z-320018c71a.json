@@ -1,0 +1,30 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Catalog entries retain their own routes and switching behavior. Desktop and narrow layouts display device images and variant choices."
+      ],
+      "created_at": "2026-12-14T07:34:01+00:00",
+      "objective": "Group the Studio device picker into vertical device rows with images and selectable variant columns.",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261214T073401Z-139abf",
+      "title": "Studio device variants"
+    }
+  },
+  "digest": "sha256:b9c09220a5dbb1ca53e839d8b298ba0ecfcca393db3a87b29fc19b5e2f5bd2b0",
+  "event_id": "evt-20261214T073401Z-320018c71a",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T07:34:01+00:00",
+  "recorded_at": "2026-12-14T07:34:01+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T073401Z-139abf"
+}

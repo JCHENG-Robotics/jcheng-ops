@@ -1,0 +1,66 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261214T075025Z-fc1125",
+        "evidence_location": "frontend/e2e/device-picker.spec.ts",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": "cbeb268a58ff76d3b0811b1661d5b3579d7a997c",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "20 offline Playwright tests including 4 picker tests, 17 frontend tests, 15 repository tests and 10 device catalog tests passed. Both connected web endpoints rendered the picker.",
+        "verified_at": "2026-12-14T07:50:25+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-14T07:50:29+00:00",
+      "execution_status": "completed",
+      "summary": "Grouped Studio into three platform rows with four registered configurations and a disabled PiPER dual-arm preview. Updated the local and LAN web entry points with the existing workstation changes preserved.",
+      "updated_at": "2026-12-14T07:50:29+00:00",
+      "verification": {
+        "method": "Production builds, repository gate, catalog tests, frontend unit tests, mock Playwright suite and read-only deployed browser checks",
+        "note": "Web UI only. Second LAN interface offline. No device control or hardware acceptance.",
+        "status": "passed",
+        "verified_at": "2026-12-14T07:50:25+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 1,
+        "base_sha": "66cd230a96a4dd808198ded710bb73b2d8fa8c1c",
+        "behind": 0,
+        "branch": "codex/studio-device-variants",
+        "delivery_status": "pushed",
+        "head_sha": "cbeb268a58ff76d3b0811b1661d5b3579d7a997c",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-14T07:50:25+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-studio",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:401c3de379616a35cb5675489c09f5b9e8a5d1a7bcd674c452106eeca44f5e6c",
+  "event_id": "evt-20261214T075029Z-339ffe1ee2",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T07:50:29+00:00",
+  "recorded_at": "2026-12-14T07:50:29+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T073414Z-6e3e40c6",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T073401Z-139abf"
+}
