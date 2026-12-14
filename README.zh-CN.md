@@ -296,7 +296,8 @@ python3 -m engineering health --scan ~/.local/state/jcheng/engineering/<scan>/sc
 
 ```bash
 cd ~/jcheng/jcheng-ops
-python3 -m engineering maturity inventory --workspace ~/jcheng
+python3 -m engineering maturity inventory --workspace ~/jcheng \
+  --registry-dir ~/jcheng/.github/features/registries
 python3 -m engineering maturity verify --workspace ~/jcheng \
   --registry-dir ~/jcheng/.github/features/registries \
   --schema ~/jcheng/.github/schemas/feature-registry.v1.schema.json \
@@ -304,7 +305,7 @@ python3 -m engineering maturity verify --workspace ~/jcheng \
 python3 -m engineering maturity render --report /tmp/maturity-report.json --output-dir /tmp/matrix
 ```
 
-审计器执行的规则：`stable` 需要绑定版本的所有者批准记录与已记录的独立复审决定；硬件
+审计器执行的规则：`stable` 需要存在所有者批准引用与已记录的独立复审决定；该引用不被解析，其批准版本也不与 `revision.tested_commit_sha` 比较——版本校验只作用于通过的证据，不作用于批准本身；硬件
 `stable` 还需要 G9；失败证据不计入 `stable` 资格；拒绝重复 gate 与同一仓库内的依赖环（跨仓库依赖环未检测）；
 可选的 `--registry-commit` 只做自引用检查，拒绝与该提交相同的 `tested_commit_sha`；
 它不校验提交是否包含注册表，也不拒绝 `HEAD`。报告为 advisory —— `verify` 仅在硬错误时非零退出。

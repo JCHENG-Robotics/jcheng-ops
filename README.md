@@ -373,7 +373,8 @@ writes to another repository.
 
 ```bash
 cd ~/jcheng/jcheng-ops
-python3 -m engineering maturity inventory --workspace ~/jcheng
+python3 -m engineering maturity inventory --workspace ~/jcheng \
+  --registry-dir ~/jcheng/.github/features/registries
 python3 -m engineering maturity verify --workspace ~/jcheng \
   --registry-dir ~/jcheng/.github/features/registries \
   --schema ~/jcheng/.github/schemas/feature-registry.v1.schema.json \
@@ -381,8 +382,10 @@ python3 -m engineering maturity verify --workspace ~/jcheng \
 python3 -m engineering maturity render --report /tmp/maturity-report.json --output-dir /tmp/matrix
 ```
 
-Rules enforced by the auditor: `stable` needs an approved owner record bound to
-a revision plus a recorded independent-review decision; hardware `stable` also requires G9;
+Rules enforced by the auditor: `stable` needs a present owner-approval reference plus a
+recorded independent-review decision; the reference is not resolved and its approved
+revision is not compared with `revision.tested_commit_sha` — the revision check applies
+to the passing evidence, not to the approval. Hardware `stable` also requires G9;
 failed evidence is excluded from `stable` eligibility; duplicate gates and same-repository dependency cycles are rejected
 (cross-repository cycles are not detected, because the auditor validates each
 registry separately); an optional `--registry-commit` value enables a

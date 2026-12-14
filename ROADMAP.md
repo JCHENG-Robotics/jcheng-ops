@@ -54,7 +54,9 @@ The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/
 
 `python3 -m engineering maturity inventory|verify|render` validates the 17
 `.github` feature registries (20 features) and enforces the advancement rules:
-`stable` needs an owner approval bound to a revision plus independent review,
+`stable` needs a present owner-approval reference plus independent review
+(the reference is not resolved and its approved revision is not compared with
+the evidence revision),
 hardware `stable` needs G9, failed evidence is excluded, duplicate gates and
 same-repository dependency cycles are rejected (cross-repository cycles are not
 detected). An optional `--registry-commit` self-reference check rejects a

@@ -9,7 +9,9 @@ All notable changes to this project are documented here. Format based on
 - **2026-12-11 — read-only feature-maturity auditor (ESS-G3).** Added
   `engineering maturity inventory|verify|render`: registry/schema validation,
   advancement-rule enforcement and EN/ZH matrix rendering. `stable` requires an
-  approved owner record bound to a revision plus independent review; hardware
+  present owner-approval reference plus independent review (the reference is
+  not resolved and its approved revision is not compared with the evidence
+  revision); hardware
   `stable` also requires G9; failed evidence is excluded; duplicate gates and
   same-repository dependency cycles are rejected (cross-repository cycles are not
 detected). `--registry-commit` is an optional self-reference check that
