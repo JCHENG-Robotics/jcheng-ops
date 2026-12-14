@@ -28,6 +28,10 @@
 
 The [safety debt register](engineering/safety_debt/register.yaml) records SD-015 as partially mitigated. It still blocks deployment. Closure requires provenance for the remaining task parameters and a verified grasp, placement and insertion run.
 
+## OCM evidence registry (2026-12-09)
+
+The Agent Activity Registry now includes the [main regression and aperture audit](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79) and the [fixture depth replay record](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81). Overall OCM G1 verification remains failed. Physical camera calibration and insertion remain unverified. Keep the fixture-depth source marked pending until it is merged and its scope is reviewed.
+
 ## Safety debt register and 2026-12-08 debt notes
 
 The register holds 17 entries (5 OPEN, 5 PARTIALLY_MITIGATED, 3
@@ -116,6 +120,10 @@ The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/
    Antigravity session before calling either integration validated. The 17 OCM
    runs labelled `codex` are `declared`, not tool-verified, so they do not close
    this item.
+
+   Also review the newly registered OCM activity evidence: keep child
+   experiment verification separate from the overall OCM result and track the
+   source PR until its evidence reaches Simulation main.
 2. **Review the 2026-12-08 debt notes before any import.** GSH, KIC G1.1/G1.2 and
    OCM are proposals; importing them requires a human review of IDs and evidence
    and the normal audit/import lock update, never a hand edit. No debt should be

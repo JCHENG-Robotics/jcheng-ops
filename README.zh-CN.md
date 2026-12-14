@@ -87,6 +87,10 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 仿真证据升级为硬件结论。GSH 将 X-002 从“引擎不一致”改判为
 `BLOCKED — 模型不等价`（仅静态比较）；OCM 维持 C5 preflight 阻断且不提议关闭。
 
+## OCM 证据登记（2026-12-09）
+
+活动登记已收录[主线回归和槽口审计](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79)，以及[夹具深度回放记录](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81)。OCM G1 总体验收仍未通过，实机相机标定与插入仍待验证。
+
 ## 1. 为什么存在
 
 2026-11-24 09:20，机器人发生一次 OOM：内核杀掉了一个约 4 GB 的 `python3`
