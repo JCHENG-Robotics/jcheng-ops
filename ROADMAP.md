@@ -52,7 +52,8 @@ The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/
 `.github` feature registries (20 features) and enforces the advancement rules:
 `stable` needs an owner approval bound to a revision plus independent review,
 hardware `stable` needs G9, failed evidence is excluded, duplicate gates and
-external-dependency cycles are rejected, and the registry commit is bound.
+same-repository dependency cycles are rejected (cross-repository cycles are not
+detected), and the registry commit is bound.
 It is read-only and advisory; the `.github` CI job uses `continue-on-error`.
 A local run on 2026-12-11 reported 0 errors and 0 warnings. It does not verify
 any hardware or runtime behaviour and does not make a feature deployable.

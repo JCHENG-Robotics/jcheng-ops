@@ -379,8 +379,9 @@ python3 -m engineering maturity render --report /tmp/maturity-report.json --outp
 
 Rules enforced by the auditor: `stable` needs an approved owner record bound to
 a revision plus a recorded independent-review decision; hardware `stable` also requires G9;
-failed evidence is excluded from `stable` eligibility; duplicate gates and
-external-dependency cycles are rejected; the registry commit is bound and a
+failed evidence is excluded from `stable` eligibility; duplicate gates and same-repository dependency cycles are rejected
+(cross-repository cycles are not detected, because the auditor validates each
+registry separately); the registry commit is bound and a
 mutable commit is refused. The report is advisory — `verify` exits non-zero
 only on hard errors. On 2026-12-11 a local run over the 17 `.github` registries
 reported 20 features with 0 errors and 0 warnings. This says nothing about any

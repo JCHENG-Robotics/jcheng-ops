@@ -11,7 +11,8 @@ All notable changes to this project are documented here. Format based on
   advancement-rule enforcement and EN/ZH matrix rendering. `stable` requires an
   approved owner record bound to a revision plus independent review; hardware
   `stable` also requires G9; failed evidence is excluded; duplicate gates and
-  external-dependency cycles are rejected; the registry commit is bound and a
+  same-repository dependency cycles are rejected (cross-repository cycles are not
+detected); the registry commit is bound and a
   mutable commit is refused. The feature-registry schema is bundled in the
   installed package. `engineering release verify` now accepts reachable
   historical commits. Advisory only: no target repository is written and no
