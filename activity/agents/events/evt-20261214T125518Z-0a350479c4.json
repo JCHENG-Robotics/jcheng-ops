@@ -1,0 +1,45 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 1,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 5,
+        "base_sha": "fb8aa8e14c3cb8451fb05034f1d75e2dbe3432bb",
+        "behind": 0,
+        "branch": "codex/studio-orin-vla",
+        "delivery_status": "pushed",
+        "head_sha": "6514ecf691f8dcb1afc91bd7900c63d6b7f975d5",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-14T12:55:15+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-studio",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:8b4613188a09cf87dc9db6f6e99664d386ec6b7f4069942b6ba9592d32f7cb4c",
+  "event_id": "evt-20261214T125518Z-0a350479c4",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-14T12:55:15+00:00",
+  "occurred_at": "2026-12-14T12:55:18+00:00",
+  "recorded_at": "2026-12-14T12:55:18+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T124554Z-35135379",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T124544Z-46cb72"
+}

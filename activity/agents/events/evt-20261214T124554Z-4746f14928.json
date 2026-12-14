@@ -1,0 +1,63 @@
+{
+  "agent": "codex",
+  "body": {
+    "repositories": [
+      {
+        "ahead": 4,
+        "base_sha": "fb8aa8e14c3cb8451fb05034f1d75e2dbe3432bb",
+        "behind": 0,
+        "branch": "codex/studio-orin-vla",
+        "delivery_status": "pushed",
+        "head_sha": "b7a8dd400e6054417e06ea2d1369c24b1890238c",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-14T12:45:50+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-studio",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ],
+    "run": {
+      "agent": "codex",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-14T12:45:54+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261214T124554Z-35135379",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-14T12:45:54+00:00",
+      "summary": "",
+      "task_id": "TASK-20261214T124544Z-46cb72",
+      "updated_at": "2026-12-14T12:45:54+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:fa371b154a5205b7acb72fc32d1bd4dc7f49bc55418f778e1b9faf7d270f4c56",
+  "event_id": "evt-20261214T124554Z-4746f14928",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T12:45:54+00:00",
+  "recorded_at": "2026-12-14T12:45:54+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T124554Z-35135379",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T124544Z-46cb72"
+}

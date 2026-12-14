@@ -1,0 +1,30 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Inspect active jobs and recorder startup behavior, verify status and model lifecycle, report any remaining compatibility or gateway limitations. No physical motion."
+      ],
+      "created_at": "2026-12-14T12:45:44+00:00",
+      "objective": "Resolve the unavailable ti5robot capture status and verify offline inference through the deployed Studio, while preserving unrelated processes.",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261214T124544Z-46cb72",
+      "title": "Restore Orin VLA availability in Studio"
+    }
+  },
+  "digest": "sha256:3f6d599731bc15ed7e50e6c95b622f69444a107e1b3bdb867d31726551f27e2b",
+  "event_id": "evt-20261214T124544Z-6f21a45ec7",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T12:45:44+00:00",
+  "recorded_at": "2026-12-14T12:45:44+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T124544Z-46cb72"
+}

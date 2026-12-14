@@ -1,0 +1,66 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261214T125510Z-b2cf4a",
+        "evidence_location": "backend/tests/test_vla.py",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": "6514ecf691f8dcb1afc91bd7900c63d6b7f975d5",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "409 backend and 16 gate tests passed. Orin model loaded in 26586 ms and synthetic inference took 1825 ms with shape 1x50x7. Both listeners showed no model after unload and healthy disconnected capture status.",
+        "verified_at": "2026-12-14T12:55:10+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-14T12:55:14+00:00",
+      "execution_status": "completed",
+      "summary": "Restored the stopped Orin recorder after a completed mock bridge released the cameras. Isolated the Orin model runtime on CUDA 13.2. Deployed Studio loaded and unloaded PI05 with a finite synthetic prediction and no GPU warning. Web service and real bridge remained running.",
+      "updated_at": "2026-12-14T12:55:14+00:00",
+      "verification": {
+        "method": "Read-only status sampling, backend test suite, repository gate and browser model lifecycle against the deployed LAN and loopback listeners",
+        "note": "No live task, recording, motion, or web restart. Real VLA gateway remains unavailable. The mock collector was shut down and the Studio recorder started disconnected.",
+        "status": "passed",
+        "verified_at": "2026-12-14T12:55:10+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 5,
+        "base_sha": "fb8aa8e14c3cb8451fb05034f1d75e2dbe3432bb",
+        "behind": 0,
+        "branch": "codex/studio-orin-vla",
+        "delivery_status": "pushed",
+        "head_sha": "6514ecf691f8dcb1afc91bd7900c63d6b7f975d5",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-14T12:55:10+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-studio",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:49cc33aa472cd6ad005650fc27d6e823c26dc5c98f2f330c642cce6f623d9249",
+  "event_id": "evt-20261214T125514Z-e6d18e8ff0",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T12:55:14+00:00",
+  "recorded_at": "2026-12-14T12:55:14+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T124554Z-35135379",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T124544Z-46cb72"
+}
