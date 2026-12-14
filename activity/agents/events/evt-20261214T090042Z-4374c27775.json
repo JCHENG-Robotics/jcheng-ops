@@ -1,0 +1,30 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Thor has no camera preview. The correct VLA workflow and device are identified and surfaced in Studio with independently verified states, without implicit hardware actions."
+      ],
+      "created_at": "2026-12-14T09:00:42+00:00",
+      "objective": "Remove the Thor camera preview and investigate the Orin VLA weight loading workflow for a Studio function.",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261214T090042Z-5fdb6e",
+      "title": "Studio Thor workspace and Orin VLA"
+    }
+  },
+  "digest": "sha256:8a8b9e5bee30ce9a62bcf3ebe084c58ead1208f05521d79dd1c784803bbe349d",
+  "event_id": "evt-20261214T090042Z-4374c27775",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T09:00:42+00:00",
+  "recorded_at": "2026-12-14T09:00:42+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T090042Z-5fdb6e"
+}

@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Test through the isolated Studio UI, verify mock admission and run regression tests. Thor hardware and deployment are deferred by the operator.",
+      "summary": "Implemented both PiPER VLA views and removed the Thor camera preview. Orin PI05 worker loaded, inferred on synthetic inputs and exited. GPU compatibility warning observed.",
+      "updated_at": "2026-12-14T09:20:24+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:da76a2f27ee5c4108eb72dfd516e75aa69dcdb381b3983dc4434f66ecefdc2ac",
+  "event_id": "evt-20261214T092024Z-52b22e7fd1",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T09:20:24+00:00",
+  "recorded_at": "2026-12-14T09:20:24+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T090055Z-37af2996",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T090042Z-5fdb6e"
+}

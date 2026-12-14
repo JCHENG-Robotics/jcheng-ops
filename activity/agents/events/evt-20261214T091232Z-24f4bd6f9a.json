@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Validate offline inference on available hosts, add guarded model controls, and check site activity before deployment.",
+      "summary": "Located the Orin and Thor PI05 checkpoints and local LeRobot inference environments. User requested separate model controls and guarded execution on both, with no robot motion during verification. Detected concurrent FlowDAgger use on Thor.",
+      "updated_at": "2026-12-14T09:12:32+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:6edd66260935c543d87598ebf9be8eb1c0fd90c42db0ef5f5f90f524a44e42ab",
+  "event_id": "evt-20261214T091232Z-24f4bd6f9a",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T09:12:32+00:00",
+  "recorded_at": "2026-12-14T09:12:32+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T090055Z-37af2996",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T090042Z-5fdb6e"
+}

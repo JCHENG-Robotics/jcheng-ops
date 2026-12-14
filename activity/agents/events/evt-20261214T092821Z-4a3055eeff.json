@@ -1,0 +1,66 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261214T092817Z-3b537f",
+        "evidence_location": "frontend/e2e/vla.spec.ts",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": "b7a8dd400e6054417e06ea2d1369c24b1890238c",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "25 mock Playwright tests including 3 VLA tests, 407 backend, 17 Vitest and 16 gate checks. Orin offline output shape 1x50x7, worker exit confirmed.",
+        "verified_at": "2026-12-14T09:28:17+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-14T09:28:21+00:00",
+      "execution_status": "completed",
+      "summary": "Added PiPER VLA for Orin and Thor and removed Thor camera preview. Orin used real PI05 weights with synthetic inputs in an isolated browser test and unloaded. Operator deferred Thor host testing and web rollout.",
+      "updated_at": "2026-12-14T09:28:21+00:00",
+      "verification": {
+        "method": "Studio repository gate, backend, Vitest, Playwright, and local Studio with Orin PI05 loaded on the host",
+        "note": "Gateway tested with mocks only. No robot actions or production restart. Orin GPU compatibility warning blocks live execution.",
+        "status": "passed",
+        "verified_at": "2026-12-14T09:28:17+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 4,
+        "base_sha": "fb8aa8e14c3cb8451fb05034f1d75e2dbe3432bb",
+        "behind": 0,
+        "branch": "codex/studio-orin-vla",
+        "delivery_status": "pushed",
+        "head_sha": "b7a8dd400e6054417e06ea2d1369c24b1890238c",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-14T09:28:17+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-studio",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:ae630dde86efe16bc7f561c2fb0d3504ee9c367bfa69d11043eb9a5b5df02b9a",
+  "event_id": "evt-20261214T092821Z-4a3055eeff",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T09:28:21+00:00",
+  "recorded_at": "2026-12-14T09:28:21+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T090055Z-37af2996",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T090042Z-5fdb6e"
+}
