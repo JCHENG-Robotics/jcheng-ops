@@ -12,10 +12,10 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 installed on new hosts.
 
 > Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1.2
-> through M5 complete, with 317 offline tests (308 engineering + 9 runtime),
-> both gates passing on 2026-12-10, plus Release Governance Phase F (read-only)
-> and Governance Pilot 01; independent review of M1.2 was performed** — v0.1.0
-> + Engineering Ops M1–M5 (unreleased, 2026-12-10). The four
+> through M5 complete, with 340 offline tests (331 engineering + 9 runtime),
+> both gates passing on 2026-12-11, plus Release Governance Phase F (read-only),
+> the feature-maturity auditor (ESS-G3) and Governance Pilot 01; independent review of M1.2 was performed** — v0.1.0
+> + Engineering Ops M1–M5 (unreleased, 2026-12-11). The four
 > robot-side guards (15 s hardware watchdog, 30 s health timer, restart
 > policies, OOM protection) are installed and verified item by item; the laptop
 > Studio watchdog is installed and both the restart and refuse-to-restart
@@ -362,6 +362,45 @@ and all reports go to an owned run directory under
   mismatch as a warning (`VERIFY-GOVERNANCE-SELF-REFERENCE`), because the
   governance repository cannot record the merge commit of the manifest that
   records it; runtime repositories still fail on a mismatch.
+
+### Feature-maturity auditor (ESS-G3, 2026-12-11)
+
+[#85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) adds a read-only
+auditor for the `.github` feature registries. It validates each registry
+against `feature-registry.v1.schema.json`, enforces the advancement rules and
+renders a generated matrix; it never edits a registry, approves a feature or
+writes to another repository.
+
+```bash
+cd ~/jcheng/jcheng-ops
+python3 -m engineering maturity inventory --workspace ~/jcheng \
+  --registry-dir ~/jcheng/.github/features/registries
+python3 -m engineering maturity verify --workspace ~/jcheng \
+  --registry-dir ~/jcheng/.github/features/registries \
+  --schema ~/jcheng/.github/schemas/feature-registry.v1.schema.json \
+  --output /tmp/maturity-report.json
+python3 -m engineering maturity render --report /tmp/maturity-report.json --output-dir /tmp/matrix
+```
+
+Rules enforced by the auditor: `stable` needs a present owner-approval reference plus a
+recorded independent-review decision; the reference is not resolved and its approved
+revision is not compared with `revision.tested_commit_sha` — the revision check applies
+to the passing evidence, not to the approval. Hardware `stable` also requires G9;
+failed evidence is excluded from `stable` eligibility; duplicate gates and same-repository dependency cycles are rejected
+(cross-repository cycles are not detected, because the auditor validates each
+registry separately); an optional `--registry-commit` value enables a
+self-reference check that rejects a `tested_commit_sha` equal to the supplied
+commit, but it does not verify that the commit contains the registry and it
+does not reject values such as `HEAD`. The report is advisory — `verify` exits non-zero
+only on hard errors. On 2026-12-11 a local run over the 17 `.github` registries
+reported 20 features with 0 errors and 0 warnings. This says nothing about any
+robot, runtime or hardware behaviour.
+
+A separate fix in the same PR makes `engineering release verify` accept
+reachable historical commits, so an older manifest is not rejected merely for
+not being at the current head. The feature-registry schema is bundled in the
+installed package, and `engineering rebuild/install` is not required to fetch
+it.
 
 ## 9. Agent Activity Registry
 

@@ -1,7 +1,7 @@
 # jcheng-ops roadmap
 
 > Status: **v0.1.0 + Engineering Ops M1.2–M5 + IG-01 + Agent Activity Registry
-> (merged, activated)** as of 2026-12-10.
+> (merged, activated), feature-maturity auditor (ESS-G3)** as of 2026-12-11.
 > Runtime Ops guards are deployed and verified item by item; failure-path drills
 > remain. The camera-stale gateway restart and the `/dev/rrc` wait (2026-11-27)
 > are offline/static-tested only. The 2026-12-01 freeze guard keeps
@@ -21,8 +21,11 @@
 > B4 waiver removal; physical stop unverified). Post-pilot transition 01–06,
 > Release Governance Phase F and IG-01 (read-only; dry-run dispatch only) are on
 > main. `jcheng-skills` is registered in the inventory as an L3 experimental
-> skill library. Current offline suite: 317 tests (308 engineering + 9 runtime);
-> both gates pass on 2026-12-10.
+> skill library. Current offline suite: 340 tests (331 engineering + 9 runtime);
+> both gates pass on 2026-12-11. The read-only feature-maturity auditor
+> (`engineering maturity inventory|verify|render`) validates the `.github`
+> registries and renders a matrix; it grants no approval and writes no target
+> repository.
 
 ## Safety debt SD-015 (2026-12-07)
 
@@ -43,7 +46,25 @@ proposal/status annotations only: they do not edit the audit-fed registry or its
 lock and they close nothing. GSH reclassifies X-002 as `BLOCKED — models not
 equivalent` on static comparison; OCM keeps C5 blocked.
 
+## OCM fixture-depth evidence (2026-12-10)
+
 The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md) reached Simulation main through [PR #45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) on 2026-12-10. The diagnostic flagged all 13 previously observed reserve exceedances across 520 offline replay combinations, and all 40 clean frames passed. C5 remains blocked. Physical camera calibration and insertion remain unverified.
+
+## Feature-maturity auditor (ESS-G3, 2026-12-11)
+
+`python3 -m engineering maturity inventory|verify|render` validates the 17
+`.github` feature registries (20 features) and enforces the advancement rules:
+`stable` needs a present owner-approval reference plus independent review
+(the reference is not resolved and its approved revision is not compared with
+the evidence revision),
+hardware `stable` needs G9, failed evidence is excluded, duplicate gates and
+same-repository dependency cycles are rejected (cross-repository cycles are not
+detected). An optional `--registry-commit` self-reference check rejects a
+`tested_commit_sha` equal to the supplied commit; it does not verify
+containment or reject `HEAD`.
+It is read-only and advisory; the `.github` CI job uses `continue-on-error`.
+A local run on 2026-12-11 reported 0 errors and 0 warnings. It does not verify
+any hardware or runtime behaviour and does not make a feature deployable.
 
 ## Current state
 

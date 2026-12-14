@@ -6,6 +6,23 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-11 — read-only feature-maturity auditor (ESS-G3).** Added
+  `engineering maturity inventory|verify|render`: registry/schema validation,
+  advancement-rule enforcement and EN/ZH matrix rendering. `stable` requires an
+  present owner-approval reference plus independent review (the reference is
+  not resolved and its approved revision is not compared with the evidence
+  revision); hardware
+  `stable` also requires G9; failed evidence is excluded; duplicate gates and
+  same-repository dependency cycles are rejected (cross-repository cycles are not
+detected). `--registry-commit` is an optional self-reference check that
+  rejects a `tested_commit_sha` equal to the supplied commit; it does not
+  verify containment and does not reject `HEAD`. The feature-registry schema is bundled in the
+  installed package. `engineering release verify` now accepts reachable
+  historical commits. Advisory only: no target repository is written and no
+  approval is granted. A local run over the 17 `.github` registries reports 20
+  features with 0 errors and 0 warnings. Both gates pass on 2026-12-11: 331
+  engineering + 9 runtime tests (39 in the targeted maturity/release run).
+
 - **2026-12-10.** The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md) reached Simulation main through [PR #45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) on 2026-12-10. The diagnostic flagged all 13 previously observed reserve exceedances across 520 offline replay combinations, and all 40 clean frames passed. C5 remains blocked. Physical camera calibration and insertion remain unverified.
 
 - **2026-12-08/10 — debt review notes and OCM activity evidence (docs only).**
