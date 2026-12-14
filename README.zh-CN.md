@@ -74,6 +74,8 @@ JCHENG Robotics 的机器人运维仓库：无人值守健康巡检、硬件看�
 
 ## 安全债务登记与 2026-12-08 债务记录（2026-12-10）
 
+[RGB-D 余量压力测试与夹具深度诊断](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md)已于 2026-12-10 随 [#45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) 进入 Simulation 主线。离线诊断覆盖 520 组回放，标记此前全部 13 个超出余量的案例，40 张干净帧均通过。C5 仍受阻，实机相机标定与插入待验证。
+
 登记表现有 **17 项**：5 项 `OPEN`、5 项 `PARTIALLY_MITIGATED`、3 项
 `VERIFICATION_REQUIRED`、2 项 `MITIGATED`、2 项 `BLOCKED`；其中 10 项标记为阻断
 部署（SD-001–SD-009 与 SD-015），所有需硬件验证的债务保持未关闭。2026-12-08 至 2026-12-10 在 `docs/` 下
