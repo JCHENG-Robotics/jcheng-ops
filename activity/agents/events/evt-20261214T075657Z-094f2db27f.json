@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Bind the workspace to the dedicated Thor capture service, test offline, then recheck idle state before one web-only restart.",
+      "summary": "Confirmed the Thor host, one leader and one follower, and user-approved scope for the seven workspace pages.",
+      "updated_at": "2026-12-14T07:56:57+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:46e81efc98a17c7d813dc15b67aa66b482a31db2e7cfc31c71e3e864ba7dd10c",
+  "event_id": "evt-20261214T075657Z-094f2db27f",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T07:56:57+00:00",
+  "recorded_at": "2026-12-14T07:56:57+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T075339Z-49418721",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T075326Z-43c797"
+}

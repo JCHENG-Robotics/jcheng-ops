@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Verify both workstation builds and absence of control, episode and task requests, then check idle state and update both Studio web listeners.",
+      "summary": "User narrowed Thor to five read-only surfaces. Removed recording, teaching and episode pages before release. Existing capture and review workbenches remain unchanged.",
+      "updated_at": "2026-12-14T08:06:33+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:e96cb0385bbf2252e8addcbde429fcab3ca1ddec60f221a2e052c9cc29891cbc",
+  "event_id": "evt-20261214T080633Z-ae047fe666",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T08:06:33+00:00",
+  "recorded_at": "2026-12-14T08:06:33+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T075339Z-49418721",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T075326Z-43c797"
+}

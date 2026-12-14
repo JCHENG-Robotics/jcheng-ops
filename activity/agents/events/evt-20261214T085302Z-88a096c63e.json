@@ -1,0 +1,66 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261214T085258Z-e924a2",
+        "evidence_location": "frontend/e2e/device-picker.spec.ts",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": "0c7e6d8829ca74782466380aa1c1e03e82dde40e",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Ran frontend build and offline Playwright suite. Verified five read-only pages, explicit camera stream selection, target isolation and unavailable state on mobile.",
+        "verified_at": "2026-12-14T08:52:58+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-14T08:53:02+00:00",
+      "execution_status": "completed",
+      "summary": "Added the Thor PiPER X leader and follower as a read-only variant with five device pages. Kept teaching, recording, episode management and review in their existing workbenches. Verified both LAN listeners and loopback after one idle Studio web-only restart.",
+      "updated_at": "2026-12-14T08:53:02+00:00",
+      "verification": {
+        "method": "Studio gate, backend pytest, frontend build, Vitest, Playwright and read-only checks of the three released URLs",
+        "note": "393 backend tests, 16 gate tests, 17 frontend unit tests, 22 browser tests passed. Both host links reported UP. Device session disconnected, camera streams tested only with simulated data. No control, recording, or hardware actions.",
+        "status": "passed",
+        "verified_at": "2026-12-14T08:52:58+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 3,
+        "base_sha": "fb8aa8e14c3cb8451fb05034f1d75e2dbe3432bb",
+        "behind": 0,
+        "branch": "codex/studio-thor-dual",
+        "delivery_status": "pushed",
+        "head_sha": "0c7e6d8829ca74782466380aa1c1e03e82dde40e",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-14T08:52:58+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-studio",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:d0d2991a1fff2c43ffba3ae66f713a918ad172ad43a37b17fd61ac27a7bda355",
+  "event_id": "evt-20261214T085302Z-88a096c63e",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T08:53:02+00:00",
+  "recorded_at": "2026-12-14T08:53:02+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T075339Z-49418721",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T075326Z-43c797"
+}

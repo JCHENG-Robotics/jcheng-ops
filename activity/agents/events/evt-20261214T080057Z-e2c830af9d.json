@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Verify the LAN overlay with current workstation changes preserved, run full browser suite, then recheck service activity.",
+      "summary": "Implemented the dedicated Thor workspace and host interface snapshots. All 392 backend tests, 17 frontend unit tests and six device picker browser scenarios passed.",
+      "updated_at": "2026-12-14T08:00:57+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:a27921e3643fc0e2350450b83214901179e8f2345586f3afed86f29fcadde60f",
+  "event_id": "evt-20261214T080057Z-e2c830af9d",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T08:00:57+00:00",
+  "recorded_at": "2026-12-14T08:00:57+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T075339Z-49418721",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T075326Z-43c797"
+}
