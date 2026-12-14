@@ -1,0 +1,30 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Check active jobs first, verify real Thor model lifecycle with synthetic inputs only, restart the Studio web service at most once when idle and verify both web entry points. No device motion or capture service changes."
+      ],
+      "created_at": "2026-12-14T12:11:45+00:00",
+      "objective": "Validate offline PI05 on the idle Thor host and update both Studio listeners preserving site customizations.",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261214T121145Z-efbada",
+      "title": "Resume PiPER VLA validation and Studio web rollout"
+    }
+  },
+  "digest": "sha256:81924efe93ddfef052539b1253373e9d395462d350f11e3330b84a3cad9c2622",
+  "event_id": "evt-20261214T121145Z-4a823d3d6a",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T12:11:45+00:00",
+  "recorded_at": "2026-12-14T12:11:45+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T121145Z-efbada"
+}

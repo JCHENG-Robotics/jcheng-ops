@@ -1,0 +1,66 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261214T121750Z-cc4349",
+        "evidence_location": "backend/tests/test_vla.py",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": "b7a8dd400e6054417e06ea2d1369c24b1890238c",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "25 staged tests passed. Thor loaded in 12255 ms, produced 1x50x7 in 650 ms and released its worker. Both web listeners displayed updated workspaces, no browser errors, no live execution.",
+        "verified_at": "2026-12-14T12:17:50+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-14T12:17:54+00:00",
+      "execution_status": "completed",
+      "summary": "Verified Thor PI05 using synthetic inputs on the host and unloaded it. Updated both Studio web listeners after idle checks, preserving local workstation features. One web restart, other monitored services unchanged.",
+      "updated_at": "2026-12-14T12:17:54+00:00",
+      "verification": {
+        "method": "Thor native checkpoint load, synthetic trial and unload in isolated browser. Staged tests, read-only browser checks on LAN and loopback and process continuity.",
+        "note": "Orin lists its checkpoint but loading is disabled because its recorder status is unavailable. AGX remains unreachable. No live gateway or robot movement.",
+        "status": "passed",
+        "verified_at": "2026-12-14T12:17:50+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 4,
+        "base_sha": "fb8aa8e14c3cb8451fb05034f1d75e2dbe3432bb",
+        "behind": 0,
+        "branch": "codex/studio-orin-vla",
+        "delivery_status": "pushed",
+        "head_sha": "b7a8dd400e6054417e06ea2d1369c24b1890238c",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-14T12:17:50+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-studio",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:baef170e5e5f188a6b560c3a4db34cb529b74cdf41165404d09009d4172493eb",
+  "event_id": "evt-20261214T121754Z-9988c0a1ac",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T12:17:54+00:00",
+  "recorded_at": "2026-12-14T12:17:54+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T121157Z-a4c9481f",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T121145Z-efbada"
+}

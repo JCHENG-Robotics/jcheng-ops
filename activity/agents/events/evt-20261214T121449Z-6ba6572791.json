@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Verify the assembled LAN release with existing site adaptations. Recheck idle state and restart Studio web only once if idle, then verify both listeners and service continuity.",
+      "summary": "Read-only recheck found a transient preview, and load was refused. After operator disconnect the isolated candidate loaded native PI05 on Thor in 12255 ms, inferred on synthetic input in 650 ms with shape 1x50x7 and released the worker. Operator confirmed the two unavailable targets idle.",
+      "updated_at": "2026-12-14T12:14:49+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:0faa65924173e5c78ea3c62828132ac9814700ec9466b5e4d317ec6422e1ceb9",
+  "event_id": "evt-20261214T121449Z-6ba6572791",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-14T12:14:49+00:00",
+  "recorded_at": "2026-12-14T12:14:49+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261214T121157Z-a4c9481f",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261214T121145Z-efbada"
+}
