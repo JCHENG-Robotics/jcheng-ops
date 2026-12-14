@@ -59,6 +59,7 @@ from .release import (
 )
 from .repro import run_trusted_repro
 from . import integration as integration_ops
+from . import maturity as maturity_ops
 from .integration import store as integration_store
 from .integration.dispatch import assert_dispatch_authorized
 from .integration.reporting import render_compare
@@ -631,6 +632,53 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _emit_maturity(payload: dict, output: str | None) -> None:
+    text = json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    if output:
+        path = maturity_ops.write_json(Path(output), payload)
+        print(f"maturity: {json.dumps(payload.get('summary', {}), sort_keys=True)}")
+        print(f"report: {path}")
+    else:
+        sys.stdout.write(text)
+
+
+def cmd_maturity_inventory(args: argparse.Namespace) -> int:
+    inventory = maturity_ops.run_inventory(
+        Path(args.workspace),
+        registry_dir=Path(args.registry_dir) if args.registry_dir else None,
+    )
+    if args.output:
+        path = maturity_ops.write_json(Path(args.output), inventory)
+        print(f"inventory: {inventory['count']} features -> {path}")
+    else:
+        sys.stdout.write(json.dumps(inventory, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+    return 0
+
+
+def cmd_maturity_verify(args: argparse.Namespace) -> int:
+    report = maturity_ops.run_verify(
+        Path(args.workspace),
+        schema_path=Path(args.schema) if args.schema else None,
+        registry_dir=Path(args.registry_dir) if args.registry_dir else None,
+        registry_commit=args.registry_commit,
+    )
+    _emit_maturity(report, args.output)
+    # Advisory by default: warnings do not fail the command; only errors do.
+    return 0 if report["summary"]["result"] != "fail" else 2
+
+
+def cmd_maturity_render(args: argparse.Namespace) -> int:
+    report = json.loads(Path(args.report).read_text(encoding="utf-8"))
+    out_dir = Path(args.output_dir).expanduser()
+    en = out_dir / "feature-maturity-matrix.md"
+    zh = out_dir / "feature-maturity-matrix.zh-CN.md"
+    maturity_ops.write_text_output(en, maturity_ops.render_markdown(report, lang="en"))
+    maturity_ops.write_text_output(zh, maturity_ops.render_markdown(report, lang="zh-CN"))
+    print(f"matrix: {en}")
+    print(f"matrix: {zh}")
+    return 0
+
+
 def _integration_observation(args: argparse.Namespace, config: EngineeringConfig):
     snapshot = None
     if getattr(args, "snapshot", None):
@@ -1123,6 +1171,29 @@ def build_parser() -> argparse.ArgumentParser:
     add_common(report_parser)
     report_parser.add_argument("--snapshot", required=True)
     report_parser.set_defaults(func=cmd_report)
+
+    maturity_parser = sub.add_parser(
+        "maturity", help="read-only feature-maturity audit and matrix generation")
+    maturity_sub = maturity_parser.add_subparsers(dest="maturity_command", required=True)
+
+    inv = maturity_sub.add_parser("inventory", help="list registered features")
+    inv.add_argument("--workspace", required=True, help="ecosystem workspace root")
+    inv.add_argument("--registry-dir", help="directory of registry YAML files")
+    inv.add_argument("--output", help="write JSON here (default: stdout)")
+    inv.set_defaults(func=cmd_maturity_inventory)
+
+    ver = maturity_sub.add_parser("verify", help="validate registries and advancement rules")
+    ver.add_argument("--workspace", required=True, help="ecosystem workspace root")
+    ver.add_argument("--schema", help="feature-registry schema path")
+    ver.add_argument("--registry-dir", help="directory of registry YAML files")
+    ver.add_argument("--registry-commit", help="commit that contains the registry (self-reference check)")
+    ver.add_argument("--output", help="write JSON here (default: stdout)")
+    ver.set_defaults(func=cmd_maturity_verify)
+
+    ren = maturity_sub.add_parser("render", help="render a verification report as a matrix")
+    ren.add_argument("--report", required=True, help="verification report JSON")
+    ren.add_argument("--output-dir", required=True, help="directory for the EN/ZH matrices")
+    ren.set_defaults(func=cmd_maturity_render)
 
     release_parser = sub.add_parser(
         "release", help="read-only ecosystem release governance"
