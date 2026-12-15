@@ -1,0 +1,102 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "blockers": [
+        "负责人指示暂不重启录制服务，真实示教和训练尚未运行"
+      ],
+      "ended_at": "2026-12-15T07:39:28+00:00",
+      "execution_status": "completed",
+      "next_action": "后续由现场负责人确认服务切换并先示教一个回合。训练需另行授权",
+      "summary": "安装与离线验证阶段完成。历史五回合 3647 行和 7294 张图一致，M2 拒绝，现场新增零回合，未训练",
+      "updated_at": "2026-12-15T07:39:28+00:00",
+      "verification": {
+        "method": null,
+        "note": "",
+        "status": "not_run",
+        "verified_at": null
+      }
+    },
+    "repositories": [
+      {
+        "ahead": null,
+        "base_sha": null,
+        "behind": null,
+        "branch": "fix/task-a-readonly-qc",
+        "delivery_status": "unknown",
+        "head_sha": "05f32a60e242f2232a23b66614897a0158ea4db8",
+        "limitations": [
+          "main base ref is unavailable",
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": null,
+        "observed_at": "2026-12-15T07:39:27+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-agent-harness",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 1,
+        "base_sha": "febc8813d5b96235ac66cd5a0fcc2d1ae983cdd6",
+        "behind": 1,
+        "branch": "fix/piper-session-mapping-e-20261215",
+        "delivery_status": "unknown",
+        "head_sha": "335db03b0bedb6b778e3d02533ee913d629a638d",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-15T07:39:28+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-learning",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 1,
+        "base_sha": "7548836d6d36b6685ae9b99ba11daf8d410410bd",
+        "behind": 0,
+        "branch": "fix/studio-piper-evidence-f-20261215",
+        "delivery_status": "unknown",
+        "head_sha": "ddec5fecc2a988314c121a6667850edc3580c325",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-15T07:39:28+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-studio",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:e3ce894de83f22d677a8ea1d10e30633df1f2806d85cf4d2a7ad6210059a434d",
+  "event_id": "evt-20261215T073928Z-151ee944c7",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T07:39:28+00:00",
+  "recorded_at": "2026-12-15T07:39:28+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T071154Z-ce573aed",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T071148Z-bb2d20"
+}

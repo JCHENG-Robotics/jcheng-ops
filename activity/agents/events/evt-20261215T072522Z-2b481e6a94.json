@@ -1,0 +1,39 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261215T072522Z-9fd8d0",
+        "evidence_location": "results/first.json",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": null,
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Recompute historical episode 0 and confirm expected denial at M2 and sampling gates",
+        "verified_at": "2026-12-15T07:25:22+00:00"
+      }
+    ],
+    "patch": {
+      "next_action": "完成五回合历史重放和 Thor 已断开服务的离线集成，不重启，不实采，不训练",
+      "summary": "学习仓 PR 79 两项 CI 成功，由负责人合并。Thor 七份历史文件传至 5090 校验一致，首段转换、LeRobot 加载、双路复核通过，独立测量不足阻断正式训练",
+      "updated_at": "2026-12-15T07:25:22+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:3d1b6c7bbb9311bde37e41ca9a3fc6c524d0741a3d3094bb515e428957389189",
+  "event_id": "evt-20261215T072522Z-2b481e6a94",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T07:25:22+00:00",
+  "recorded_at": "2026-12-15T07:25:22+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T071154Z-ce573aed",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T071148Z-bb2d20"
+}

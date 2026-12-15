@@ -1,7 +1,7 @@
 {
-  "event_count": 147,
+  "event_count": 156,
   "generated_from_events": true,
-  "last_recorded_at": "2026-12-09T09:27:07+00:00",
+  "last_recorded_at": "2026-12-15T07:39:37+00:00",
   "note": "derived view; edit events, then regenerate. Do not hand-edit this file.",
   "runs": {
     "run-20261206T165813Z-fb40d317": {
@@ -185,6 +185,13 @@
       "run_id": "run-20261209T091021Z-42f073f6",
       "task_id": "OCM-20261209-G1-RGBD-FIXTURE-CHECK",
       "verification": "passed"
+    },
+    "run-20261215T071154Z-ce573aed": {
+      "agent": "codex",
+      "execution_status": "completed",
+      "run_id": "run-20261215T071154Z-ce573aed",
+      "task_id": "TASK-20261215T071148Z-bb2d20",
+      "verification": "not_run"
     }
   },
   "schema_version": "agent-activity.index.v1",
@@ -563,6 +570,23 @@
       ],
       "task_id": "TASK-20261206T173635Z-8d8b49",
       "title": "Agent Activity Registry 激活与收尾",
+      "verification_status": "verified"
+    },
+    "TASK-20261215T071148Z-bb2d20": {
+      "agents": [
+        "codex"
+      ],
+      "delivery_summary": {
+        "committed_unpushed": 1,
+        "local_only": 1,
+        "merged": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261215T071154Z-ce573aed"
+      ],
+      "task_id": "TASK-20261215T071148Z-bb2d20",
+      "title": "任务 F：小批量真实采集与训练链路验证",
       "verification_status": "verified"
     }
   }

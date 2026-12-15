@@ -1,0 +1,39 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261215T073239Z-8113c3",
+        "evidence_location": "results/five/audit.json",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": null,
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Sequentially decode and compare 7294 images, recompute 3647 rows, check expected rejections",
+        "verified_at": "2026-12-15T07:32:39+00:00"
+      }
+    ],
+    "patch": {
+      "next_action": "修订 Studio 本地快照解析，验证历史和模拟快照，复核未重启及 PR 状态",
+      "summary": "五段历史示教逐行逐帧复核完成，独立测量仍缺失。Thor 独立目录安装和模拟数据经 5090 校验完成，现有前端解析会丢失结构化映射",
+      "updated_at": "2026-12-15T07:32:39+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:7105a7e8ad40650b8d06cd000680bf3c860ba28a76f3a89ffd1b9f9d74b76363",
+  "event_id": "evt-20261215T073239Z-90da7d5f81",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T07:32:39+00:00",
+  "recorded_at": "2026-12-15T07:32:39+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T071154Z-ce573aed",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T071148Z-bb2d20"
+}

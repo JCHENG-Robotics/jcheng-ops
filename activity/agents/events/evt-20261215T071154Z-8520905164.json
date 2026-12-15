@@ -1,0 +1,84 @@
+{
+  "agent": "codex",
+  "body": {
+    "repositories": [
+      {
+        "ahead": null,
+        "base_sha": null,
+        "behind": null,
+        "branch": "fix/task-a-readonly-qc",
+        "delivery_status": "local_only",
+        "head_sha": "05f32a60e242f2232a23b66614897a0158ea4db8",
+        "limitations": [
+          "main base ref is unavailable"
+        ],
+        "local_changes_present": false,
+        "observed_at": "2026-12-15T07:11:48+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-agent-harness",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 2,
+        "base_sha": "934ebb1e0f1cb5c5849da3d1de7f076cfa3ac442",
+        "behind": 0,
+        "branch": "fix/piper-session-mapping-e-20261215",
+        "delivery_status": "committed_unpushed",
+        "head_sha": "335db03b0bedb6b778e3d02533ee913d629a638d",
+        "limitations": [],
+        "local_changes_present": true,
+        "observed_at": "2026-12-15T07:11:50+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-learning",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ],
+    "run": {
+      "agent": "codex",
+      "agent_identity_source": "declared",
+      "blockers": [],
+      "ended_at": null,
+      "execution_status": "running",
+      "last_heartbeat_at": "2026-12-15T07:11:54+00:00",
+      "machine_alias": "operator-laptop",
+      "next_action": "",
+      "run_id": "run-20261215T071154Z-ce573aed",
+      "schema_version": "agent-activity.run.v1",
+      "started_at": "2026-12-15T07:11:54+00:00",
+      "summary": "",
+      "task_id": "TASK-20261215T071148Z-bb2d20",
+      "updated_at": "2026-12-15T07:11:54+00:00",
+      "verification": {
+        "method": null,
+        "note": "process or agent activity is not acceptance by itself",
+        "status": "not_run",
+        "verified_at": null
+      },
+      "workspace_alias": "jcheng-workspace"
+    }
+  },
+  "digest": "sha256:9dd9bce060b1b58c375750c2b602779c01921120083991f372cf6777e63a916e",
+  "event_id": "evt-20261215T071154Z-8520905164",
+  "event_type": "run.started",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T07:11:54+00:00",
+  "recorded_at": "2026-12-15T07:11:54+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T071154Z-ce573aed",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T071148Z-bb2d20"
+}

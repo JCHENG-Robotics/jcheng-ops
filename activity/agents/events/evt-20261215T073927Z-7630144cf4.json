@@ -1,0 +1,39 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261215T073927Z-bb3c18",
+        "evidence_location": "source/verify.py",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": null,
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Recheck extracted SHA256 ledger and compare archived diagnostic reports, simulator holds and training denials",
+        "verified_at": "2026-12-15T07:39:27+00:00"
+      }
+    ],
+    "patch": {
+      "next_action": "结束本次离线阶段。待负责人安排现场启用和首回合示教。无实机或训练验收",
+      "summary": "已确认学习仓 PR 79 合并且与受测代码树相同。Studio 本地修订保留映射，Thor 保持旧进程。两版 LeRobot 历史加载、模拟传输、拒绝反例和归档重验完成",
+      "updated_at": "2026-12-15T07:39:27+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:7c802250effc7e74346f42a13c2c4696099b3ff0d9b5702596cbeb3850148bb2",
+  "event_id": "evt-20261215T073927Z-7630144cf4",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T07:39:27+00:00",
+  "recorded_at": "2026-12-15T07:39:27+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T071154Z-ce573aed",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T071148Z-bb2d20"
+}

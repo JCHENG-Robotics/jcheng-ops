@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "对接运行时映射、录制证据和离线小批量链路，验证分支检查状态",
+      "summary": "核对任务 E 原计划和实际录制入口，学习仓分支已发起 PR 79，实际使用 Studio 包装入口",
+      "updated_at": "2026-12-15T07:20:15+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:3edc140f6b53fbe24e39cb025b27c2d96eb865d929fd2dc893c56921bb4575b8",
+  "event_id": "evt-20261215T072015Z-b2ea51a64c",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T07:20:15+00:00",
+  "recorded_at": "2026-12-15T07:20:15+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T071154Z-ce573aed",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T071148Z-bb2d20"
+}
