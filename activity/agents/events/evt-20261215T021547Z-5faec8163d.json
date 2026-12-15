@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Verify postprocessing and station-specific constraints. Prepare a non-executable bounded trial and record reasons for holding real execution.",
+      "summary": "One Orin PI05 live observation forward pass, 350 finite elements. No targets sent. GPU worker exited and lease remains free. J4 initial gap 3.29 degrees, 48 gripper outputs outside encoding. Gateway not configured and arm remains in teach mode.",
+      "updated_at": "2026-12-15T02:15:47+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:706c3e9781630749588f6fc04ba7637a07712873897570ddf9d65dc0e9006d19",
+  "event_id": "evt-20261215T021547Z-5faec8163d",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T02:15:47+00:00",
+  "recorded_at": "2026-12-15T02:15:47+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T020905Z-94ffe1aa",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T020858Z-0d7be1"
+}

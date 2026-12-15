@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Validate fresh paired images and measured state in isolation. Inspect gateway readiness without actuating hardware.",
+      "summary": "Orin PiPER real passive feedback available. Confirmed the checkpoint maps top and wrist for the 整理桌面 dataset. Wrist disconnected intermittently. No control lease requested.",
+      "updated_at": "2026-12-15T02:12:26+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:4021c5499e3e485eb2f1ef95b30b580ce6f2231379140db912e2e63b5804dccf",
+  "event_id": "evt-20261215T021226Z-42510fc1e1",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T02:12:26+00:00",
+  "recorded_at": "2026-12-15T02:12:26+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T020905Z-94ffe1aa",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T020858Z-0d7be1"
+}

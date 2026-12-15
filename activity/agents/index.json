@@ -1,7 +1,7 @@
 {
-  "event_count": 171,
+  "event_count": 177,
   "generated_from_events": true,
-  "last_recorded_at": "2026-12-14T12:55:18+00:00",
+  "last_recorded_at": "2026-12-15T02:20:29+00:00",
   "note": "derived view; edit events, then regenerate. Do not hand-edit this file.",
   "runs": {
     "run-20261206T165813Z-fb40d317": {
@@ -212,6 +212,13 @@
       "execution_status": "completed",
       "run_id": "run-20261214T124554Z-35135379",
       "task_id": "TASK-20261214T124544Z-46cb72",
+      "verification": "passed"
+    },
+    "run-20261215T020905Z-94ffe1aa": {
+      "agent": "codex",
+      "execution_status": "completed",
+      "run_id": "run-20261215T020905Z-94ffe1aa",
+      "task_id": "TASK-20261215T020858Z-0d7be1",
       "verification": "passed"
     }
   },
@@ -651,6 +658,21 @@
       ],
       "task_id": "TASK-20261214T124544Z-46cb72",
       "title": "Restore Orin VLA availability in Studio",
+      "verification_status": "verified"
+    },
+    "TASK-20261215T020858Z-0d7be1": {
+      "agents": [
+        "codex"
+      ],
+      "delivery_summary": {
+        "unknown": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261215T020905Z-94ffe1aa"
+      ],
+      "task_id": "TASK-20261215T020858Z-0d7be1",
+      "title": "PiPER Studio real-device VLA integration",
       "verification_status": "verified"
     }
   }

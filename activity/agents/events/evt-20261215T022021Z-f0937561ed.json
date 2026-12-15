@@ -1,0 +1,66 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:9541ba36bddbace70400b67fb8e9a00a069cb431eef3a412330e0e142d92a069",
+        "evidence_id": "ev-20261215T022016Z-1e8289",
+        "evidence_location": "studio-vla-live/checks/REPORT.zh-CN.md",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": null,
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Measured dual RGB plus bus state, 350 finite model values, 48 negative openings, no sends, model lock released. Offline 89 tests with stationary false positive detected.",
+        "verified_at": "2026-12-15T02:20:16+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-15T02:20:21+00:00",
+      "execution_status": "completed",
+      "summary": "One real Orin sensor PI05 pass completed, released and verified. All target output withheld. Reproduced sub-tolerance no-movement false positive in an offline gateway and added an independent simulated displacement check.",
+      "updated_at": "2026-12-15T02:20:21+00:00",
+      "verification": {
+        "method": "One isolated Orin forward pass and service-selected gateway simulation with matched source hashes",
+        "note": "Only shadow inference and offline controls verified. No motion or authorization. Operator approval, hardware safety, calibrated limits and gateway integration remain outstanding.",
+        "status": "passed",
+        "verified_at": "2026-12-15T02:20:16+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 5,
+        "base_sha": "fb8aa8e14c3cb8451fb05034f1d75e2dbe3432bb",
+        "behind": 0,
+        "branch": "codex/studio-orin-vla",
+        "delivery_status": "pushed",
+        "head_sha": "6514ecf691f8dcb1afc91bd7900c63d6b7f975d5",
+        "limitations": [],
+        "local_changes_present": true,
+        "observed_at": "2026-12-15T02:20:16+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-studio",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": true
+      }
+    ]
+  },
+  "digest": "sha256:1e138c25583d605a3f1889ade39980986e3bdcef537e6753cee2674dd88a8d51",
+  "event_id": "evt-20261215T022021Z-f0937561ed",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T02:20:21+00:00",
+  "recorded_at": "2026-12-15T02:20:21+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T020905Z-94ffe1aa",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T020858Z-0d7be1"
+}
