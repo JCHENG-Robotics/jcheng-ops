@@ -1,0 +1,66 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:597e6223e5a5168295e5a132ba7c1577442f4e92690600b3f61aa3fccbd533eb",
+        "evidence_id": "ev-20261215T030247Z-07ad63",
+        "evidence_location": "orin-piper-step-verify/checks/clearance/REPORT.zh-CN.md",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": "ec385e5f7d29fd27c02b0d84b2b47d5913e78733",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "739 core tests passed, ROS 41 passed and 3 skipped. Same 180 simulations passed on each host. Geometry still incomplete.",
+        "verified_at": "2026-12-15T03:02:46+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-15T03:02:51+00:00",
+      "execution_status": "completed",
+      "summary": "Completed PiPER offline clearance and measured-start checks, passive observation and isolated stop reporting patch. Physical testing withheld due to unresolved movement and incomplete geometry.",
+      "updated_at": "2026-12-15T03:02:51+00:00",
+      "verification": {
+        "method": "Measured response snapshot review, mock stop and start tests, tool geometry and historical policy rejection checks.",
+        "note": "Offline software and passive observation only. No physical motion, stopping distance, workspace acceptance or live policy execution.",
+        "status": "passed",
+        "verified_at": "2026-12-15T03:02:46+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 2,
+        "base_sha": "45b7a10cffb17502c6ea82892d9606a30b6f2959",
+        "behind": 0,
+        "branch": "codex/orin-piper-step-verify",
+        "delivery_status": "pushed",
+        "head_sha": "ec385e5f7d29fd27c02b0d84b2b47d5913e78733",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-15T03:02:47+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-system",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:6fcccb5afdd6ed5a4be10088970ff8128795086d6dba9f1d5b1add8c07e49aa8",
+  "event_id": "evt-20261215T030251Z-5e9b3d6b39",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T03:02:51+00:00",
+  "recorded_at": "2026-12-15T03:02:51+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T024838Z-d02d2db3",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T024830Z-a90f3a"
+}

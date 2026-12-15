@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Tighten pre-enable feedback consistency, check offline tool clearance and stop outcomes, and reject stale policy evidence.",
+      "summary": "Repeated passive observation and checked observer role. Reproduced acceptance after a changed start in the fake bridge. Operator reports no contact and no support or cable geometry.",
+      "updated_at": "2026-12-15T02:52:06+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:4b4928608213babe865225af960d058f7cebce589bda324201f4c7016846051a",
+  "event_id": "evt-20261215T025206Z-37fe670218",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T02:52:06+00:00",
+  "recorded_at": "2026-12-15T02:52:06+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T024838Z-d02d2db3",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T024830Z-a90f3a"
+}

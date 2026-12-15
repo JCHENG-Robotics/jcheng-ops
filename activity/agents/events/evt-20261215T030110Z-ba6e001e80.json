@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Complete isolated reruns, verify deployment remains inactive, and record unresolved physical clearance and policy blockers.",
+      "summary": "Observed stable joint and motor feedback in two read-only windows. Fixed a pre-enable start drift issue and isolated stop refusal precedence. Screened all 12 directions and audited historical policy output with offline fixtures.",
+      "updated_at": "2026-12-15T03:01:10+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:3aeae6eb40745645b338c3e7e3a4f89284a7a9484c893124bc84e3e3af7b2d9a",
+  "event_id": "evt-20261215T030110Z-ba6e001e80",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T03:01:10+00:00",
+  "recorded_at": "2026-12-15T03:01:10+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T024838Z-d02d2db3",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T024830Z-a90f3a"
+}

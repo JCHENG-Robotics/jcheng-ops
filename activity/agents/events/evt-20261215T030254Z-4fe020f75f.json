@@ -1,0 +1,45 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 1,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 2,
+        "base_sha": "45b7a10cffb17502c6ea82892d9606a30b6f2959",
+        "behind": 0,
+        "branch": "codex/orin-piper-step-verify",
+        "delivery_status": "pushed",
+        "head_sha": "ec385e5f7d29fd27c02b0d84b2b47d5913e78733",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-15T03:02:51+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-system",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:44da8b2a82c1fdf4a97c5615dc9eee38bf025c493a8d62f0ff259fa7d4a0d07f",
+  "event_id": "evt-20261215T030254Z-4fe020f75f",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-15T03:02:51+00:00",
+  "occurred_at": "2026-12-15T03:02:54+00:00",
+  "recorded_at": "2026-12-15T03:02:54+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T024838Z-d02d2db3",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T024830Z-a90f3a"
+}

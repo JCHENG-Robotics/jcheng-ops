@@ -1,0 +1,30 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "Verify passive state, offline collision and rejection behavior and document any outstanding barriers to hardware validation."
+      ],
+      "created_at": "2026-12-15T02:48:30+00:00",
+      "objective": "Extend Orin step verification with capture-free observation, conservative geometry checks and offline VLA and motion review.",
+      "related_task_ids": [],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261215T024830Z-a90f3a",
+      "title": "PiPER station clearance and motion evidence follow-up"
+    }
+  },
+  "digest": "sha256:08ce6ade658bbf7f38e1b185fd09c3f51cc4030350c519fa225ebc76ff7eac35",
+  "event_id": "evt-20261215T024830Z-a63c5a2fcc",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T02:48:30+00:00",
+  "recorded_at": "2026-12-15T02:48:30+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T024830Z-a90f3a"
+}
