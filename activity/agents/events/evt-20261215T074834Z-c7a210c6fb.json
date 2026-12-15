@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "body": {
+    "task": {
+      "acceptance_criteria": [
+        "两个工作分支可在远端核对，Studio PR 已创建并记录门禁结果"
+      ],
+      "created_at": "2026-12-15T07:48:34+00:00",
+      "objective": "推送已提交的任务 F Studio 代码和活动登记，并确认 Studio PR 与远端检查",
+      "related_task_ids": [
+        "TASK-20261215T071148Z-bb2d20"
+      ],
+      "schema_version": "agent-activity.task.v1",
+      "task_id": "TASK-20261215T074834Z-94a9d2",
+      "title": "任务 F 后续：推送 Studio 修订与活动登记"
+    }
+  },
+  "digest": "sha256:adea4eaabefddb397aba4657b905bc014703a3336927e460c9ce9dd4aafef8b1",
+  "event_id": "evt-20261215T074834Z-c7a210c6fb",
+  "event_type": "task.created",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T07:48:34+00:00",
+  "recorded_at": "2026-12-15T07:48:34+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": null,
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T074834Z-94a9d2"
+}

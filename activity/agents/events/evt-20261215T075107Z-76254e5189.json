@@ -1,0 +1,89 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": null,
+        "evidence_id": "ev-20261215T075107Z-42bc14",
+        "evidence_location": "jcheng-studio PR 72, GitHub Actions run 49491444738",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": "ddec5fecc2a988314c121a6667850edc3580c325",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "Verified the matching Studio commit and all seven successful CI jobs",
+        "verified_at": "2026-12-15T07:51:07+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-15T07:51:07+00:00",
+      "execution_status": "completed",
+      "summary": "任务 F 两个工作分支均已推送并核对远端提交。Studio PR 72 的七项 CI 均通过，生产更新待评审、合并及部署",
+      "updated_at": "2026-12-15T07:51:07+00:00",
+      "verification": {
+        "method": "GitHub branch references and Studio CI",
+        "note": "",
+        "status": "passed",
+        "verified_at": "2026-12-15T07:51:07+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 1,
+        "base_sha": "7548836d6d36b6685ae9b99ba11daf8d410410bd",
+        "behind": 0,
+        "branch": "fix/studio-piper-evidence-f-20261215",
+        "delivery_status": "unknown",
+        "head_sha": "ddec5fecc2a988314c121a6667850edc3580c325",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-15T07:51:07+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-studio",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 1,
+        "base_sha": "1a9011a7c08c44690b45b14955be0edf7bbeee46",
+        "behind": 0,
+        "branch": "chore/activity-jah-task-f-20261215",
+        "delivery_status": "unknown",
+        "head_sha": "c23b101542c885eafc933e5ac751432ed1776f81",
+        "limitations": [
+          "remote verification was not requested (offline)"
+        ],
+        "local_changes_present": true,
+        "observed_at": "2026-12-15T07:51:07+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "not_requested",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:cd27c4661737a5995aed451ac27f80b944a010a92dea8f49e91750ddf58b346a",
+  "event_id": "evt-20261215T075107Z-76254e5189",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T07:51:07+00:00",
+  "recorded_at": "2026-12-15T07:51:07+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T074842Z-d02ab279",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T074834Z-94a9d2"
+}

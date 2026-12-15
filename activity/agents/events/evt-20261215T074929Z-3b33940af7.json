@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "等待 Studio PR 的必需 CI 并留存发布核对结果",
+      "summary": "已确认 Studio 修订 ddec5fe 与活动登记 c23b101 分别在远端工作分支，Studio PR 72 已开",
+      "updated_at": "2026-12-15T07:49:29+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:6c5e9abece2adea5c341212bfc27e32fcbe8a1e97af3adfedb6b9181a84e95ab",
+  "event_id": "evt-20261215T074929Z-3b33940af7",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T07:49:29+00:00",
+  "recorded_at": "2026-12-15T07:49:29+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T074842Z-d02ab279",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T074834Z-94a9d2"
+}

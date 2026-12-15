@@ -1,0 +1,64 @@
+{
+  "agent": "codex",
+  "body": {
+    "coverage": {
+      "online": true,
+      "repository_count": 2,
+      "source": "sync"
+    },
+    "repositories": [
+      {
+        "ahead": 1,
+        "base_sha": "7548836d6d36b6685ae9b99ba11daf8d410410bd",
+        "behind": 0,
+        "branch": "fix/studio-piper-evidence-f-20261215",
+        "delivery_status": "pr_open",
+        "head_sha": "ddec5fecc2a988314c121a6667850edc3580c325",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-15T07:51:07+00:00",
+        "pr_number": 72,
+        "pr_url": "https://github.com/JCHENG-Robotics/jcheng-studio/pull/72",
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-studio",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      },
+      {
+        "ahead": 1,
+        "base_sha": "1a9011a7c08c44690b45b14955be0edf7bbeee46",
+        "behind": 0,
+        "branch": "chore/activity-jah-task-f-20261215",
+        "delivery_status": "pushed",
+        "head_sha": "c23b101542c885eafc933e5ac751432ed1776f81",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-15T07:51:11+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-ops",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:20686e24fba742f7f5b2878038b379fc9158635e8b364bc1ad442628cff05114",
+  "event_id": "evt-20261215T075114Z-f428913d86",
+  "event_type": "run.observed",
+  "observed_at": "2026-12-15T07:51:11+00:00",
+  "occurred_at": "2026-12-15T07:51:14+00:00",
+  "recorded_at": "2026-12-15T07:51:14+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T074842Z-d02ab279",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T074834Z-94a9d2"
+}
