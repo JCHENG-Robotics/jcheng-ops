@@ -1,0 +1,66 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [
+      {
+        "digest": "sha256:adcc5507dcef393fcc070d18bac66383009473ad4940be8af73ef0233052de96",
+        "evidence_id": "ev-20261215T024418Z-fdafba",
+        "evidence_location": "orin-piper-step-verify/checks/REPORT.zh-CN.md",
+        "evidence_type": "test",
+        "limitations": "",
+        "related_commit": "8dccd6115a1fed01c01b75fc9a528b0b986c51e0",
+        "result": "passed",
+        "schema_version": "agent-activity.evidence.v1",
+        "verification_method": "718 core and 41 ROS passed, 3 skipped. Orin 111 simulated tests passed. No live motion.",
+        "verified_at": "2026-12-15T02:44:18+00:00"
+      }
+    ],
+    "patch": {
+      "ended_at": "2026-12-15T02:44:22+00:00",
+      "execution_status": "completed",
+      "summary": "Completed PiPER single-step verification repair, isolated gateway checks and offline sweep assessment. Withheld physical motion for collision risk.",
+      "updated_at": "2026-12-15T02:44:22+00:00",
+      "verification": {
+        "method": "Reproduced ignored target, compared simulated feedback with staged fix, inspected disarmed state and checked offline geometry.",
+        "note": "Software checks only. No real actuation or limit calibration. Two sweeps intersect arm geometry. Base feedback changed between observations.",
+        "status": "passed",
+        "verified_at": "2026-12-15T02:44:18+00:00"
+      }
+    },
+    "repositories": [
+      {
+        "ahead": 1,
+        "base_sha": "45b7a10cffb17502c6ea82892d9606a30b6f2959",
+        "behind": 0,
+        "branch": "codex/orin-piper-step-verify",
+        "delivery_status": "pushed",
+        "head_sha": "8dccd6115a1fed01c01b75fc9a528b0b986c51e0",
+        "limitations": [],
+        "local_changes_present": false,
+        "observed_at": "2026-12-15T02:44:18+00:00",
+        "pr_number": null,
+        "pr_url": null,
+        "purpose": "work",
+        "remote_verification_status": "verified",
+        "repository": "jcheng-system",
+        "schema_version": "agent-activity.repository.v1",
+        "source": "git+remote",
+        "worktree_dirty": false
+      }
+    ]
+  },
+  "digest": "sha256:290cbb861f4d43bfb93691df4b579cb0b78fc5ff49e3a77ab4fb54b5167aade1",
+  "event_id": "evt-20261215T024422Z-e96ae9bf1e",
+  "event_type": "run.ended",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T02:44:22+00:00",
+  "recorded_at": "2026-12-15T02:44:22+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T022258Z-e5109074",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T022248Z-7d99aa"
+}

@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Preserve local evidence and keep physical trials on hold pending onsite review.",
+      "summary": "Staged tests passed. Offline checks identified arm self-intersections on two single-axis sweeps even without the tool. Short passive recheck stable after a change in base angle between windows. No actuation.",
+      "updated_at": "2026-12-15T02:43:27+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:f02091e0cacf623298acdc246eabc0b61e6f5efd39bbd6f893b1544eab105756",
+  "event_id": "evt-20261215T024327Z-5eadbb458d",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T02:43:27+00:00",
+  "recorded_at": "2026-12-15T02:43:27+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T022258Z-e5109074",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T022248Z-7d99aa"
+}

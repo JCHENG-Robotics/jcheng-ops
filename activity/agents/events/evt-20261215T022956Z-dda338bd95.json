@@ -1,0 +1,26 @@
+{
+  "agent": "codex",
+  "body": {
+    "evidence": [],
+    "patch": {
+      "next_action": "Stage an inactive copy with the matched site interfaces, check it on the target CPU with fake hardware, and inspect physical readiness without taking control.",
+      "summary": "Baseline falsely verified a stationary axis. Patched single-step displacement, status and gripper verification. 718 core tests passed, ROS tests 41 passed and 3 skipped, 111 site-bundle simulations passed.",
+      "updated_at": "2026-12-15T02:29:56+00:00"
+    },
+    "repositories": []
+  },
+  "digest": "sha256:ad780c732ad4a73c0f292a08e70c32c11b3ae6e20704812e90e9ef0636e8e176",
+  "event_id": "evt-20261215T022956Z-dda338bd95",
+  "event_type": "run.updated",
+  "observed_at": null,
+  "occurred_at": "2026-12-15T02:29:56+00:00",
+  "recorded_at": "2026-12-15T02:29:56+00:00",
+  "redaction": {
+    "heartbeats": "local_only",
+    "policy": "agent-activity.whitelist.v1"
+  },
+  "run_id": "run-20261215T022258Z-e5109074",
+  "schema_version": "agent-activity.event.v1",
+  "source": "cli",
+  "task_id": "TASK-20261215T022248Z-7d99aa"
+}

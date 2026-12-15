@@ -1,7 +1,7 @@
 {
-  "event_count": 177,
+  "event_count": 184,
   "generated_from_events": true,
-  "last_recorded_at": "2026-12-15T02:20:29+00:00",
+  "last_recorded_at": "2026-12-15T02:44:26+00:00",
   "note": "derived view; edit events, then regenerate. Do not hand-edit this file.",
   "runs": {
     "run-20261206T165813Z-fb40d317": {
@@ -219,6 +219,13 @@
       "execution_status": "completed",
       "run_id": "run-20261215T020905Z-94ffe1aa",
       "task_id": "TASK-20261215T020858Z-0d7be1",
+      "verification": "passed"
+    },
+    "run-20261215T022258Z-e5109074": {
+      "agent": "codex",
+      "execution_status": "completed",
+      "run_id": "run-20261215T022258Z-e5109074",
+      "task_id": "TASK-20261215T022248Z-7d99aa",
       "verification": "passed"
     }
   },
@@ -673,6 +680,21 @@
       ],
       "task_id": "TASK-20261215T020858Z-0d7be1",
       "title": "PiPER Studio real-device VLA integration",
+      "verification_status": "verified"
+    },
+    "TASK-20261215T022248Z-7d99aa": {
+      "agents": [
+        "codex"
+      ],
+      "delivery_summary": {
+        "pushed": 1
+      },
+      "execution_status": "completed",
+      "run_ids": [
+        "run-20261215T022258Z-e5109074"
+      ],
+      "task_id": "TASK-20261215T022248Z-7d99aa",
+      "title": "Orin PiPER measured single joint step verification",
       "verification_status": "verified"
     }
   }
