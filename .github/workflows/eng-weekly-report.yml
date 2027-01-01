@@ -1,10 +1,8 @@
 name: eng-weekly-report
 
-# M4.2 scheduled report, explicitly authorized by the Owner on 2026-12-05.
+# M4.2 report (cron schedule removed 2027-01-01 to avoid idle CI burn; run manually).
 # Read-only; uploads an artifact and never writes to the repository.
 on:
-  schedule:
-    - cron: "0 3 * * 1"
   workflow_dispatch:
 
 permissions:
