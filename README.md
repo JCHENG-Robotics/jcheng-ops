@@ -11,6 +11,8 @@ the ArmPi Debug Studio on the operator laptop. The platform was **Frozen** on
 2026-11-28 (ADR-0007); these probes stay as a reference deployment and are not
 installed on new hosts.
 
+> **Scope Update (2027-01-01):** `engineering/` static-analysis & weekly-report automation is **frozen** (manual dispatch only). Active focus is minimal health probes and watchdogs for **AgileX NERO** and **PiPER X** cells.
+>
 > Status: **Runtime Ops: deployed (legacy reference); Engineering Ops: M1.2
 > through M5 complete, with 340 offline tests (331 engineering + 9 runtime),
 > both gates passing on 2026-12-11, plus Release Governance Phase F (read-only),
