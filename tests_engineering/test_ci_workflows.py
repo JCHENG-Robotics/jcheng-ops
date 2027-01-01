@@ -27,7 +27,7 @@ def test_base_ref_falls_back_to_the_default_branch():
     text = (WORKFLOWS / "quality-gate-advisory.yml").read_text(encoding="utf-8")
     assert text.count(
         "github.base_ref || github.event.repository.default_branch"
-    ) == 2
+    ) == 1
     assert '--baseline-ref "origin/$BASE_REF"' in text
 
 
@@ -37,4 +37,3 @@ def test_enforce_job_name_matches_the_required_context():
     )
     names = {job.get("name") for job in data.get("jobs", {}).values()}
     assert "quality gate (enforce)" in names
-    assert "advisory quality gate" in names

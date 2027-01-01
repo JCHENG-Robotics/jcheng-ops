@@ -6,6 +6,9 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2027-01-01 — Simpler gates.** Both repository gates drop their file lists,
+  and the advisory job that repeated `quality gate (enforce)` is gone.
+
 - **2026-12-11 — read-only feature-maturity auditor (ESS-G3).** Added
   `engineering maturity inventory|verify|render`: registry/schema validation,
   advancement-rule enforcement and EN/ZH matrix rendering. `stable` requires an

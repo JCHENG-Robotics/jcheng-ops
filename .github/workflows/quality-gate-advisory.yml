@@ -1,8 +1,8 @@
-name: quality-gate-advisory
+name: quality-gate
 
-# Advisory always records; enforce returns the gate exit code. Both must run on
-# `merge_group` as well as `pull_request`, otherwise the required enforce check
-# never reports for queued PRs and the merge queue stalls at AWAITING_CHECKS.
+# Required check. It must also run on `merge_group`, otherwise it never reports
+# for queued PRs and the merge queue stalls at AWAITING_CHECKS. The result is
+# uploaded as an artifact either way.
 on:
   pull_request:
   merge_group:
@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  advisory-gate:
-    name: advisory quality gate
+  enforce-gate:
+    name: quality gate (enforce)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -29,39 +29,7 @@ jobs:
         run: python -m pip install --upgrade pip PyYAML pytest flake8 jsonschema
       - name: Fetch base branch
         run: git fetch origin "$BASE_REF"
-      - name: Run advisory gate
-        run: |
-          bash scripts/run_advisory_gate.sh \
-            --baseline-ref "origin/$BASE_REF" \
-            --repo-name jcheng-ops \
-            --out-dir "$RUNNER_TEMP/advisory-gate" \
-            --budget-seconds 540
-      - name: Upload advisory result
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: quality-gate-advisory
-          path: ${{ runner.temp }}/advisory-gate
-          if-no-files-found: warn
-
-  enforce-gate:
-    name: quality gate (enforce)
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      BASE_REF: ${{ github.base_ref || github.event.repository.default_branch }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install Ops dependencies
-        run: python -m pip install --upgrade pip PyYAML pytest flake8 jsonschema
-      - name: Fetch base branch
-        run: git fetch origin "$BASE_REF"
-      - name: Run enforce gate (not a required check)
+      - name: Run enforce gate
         run: |
           bash scripts/run_advisory_gate.sh \
             --baseline-ref "origin/$BASE_REF" \
