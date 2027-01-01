@@ -345,6 +345,5 @@ Zcode 与并发的人工 Run 已验证。索引于 2026-12-09 由 147 个事件�
 
 ## 10. 许可
 
-**pending。** 本仓库与 JCHENG-Robotics 其他仓库一致，暂不附带 `LICENSE`；
-审查状态见 [`LICENSE-REVIEW.md`](LICENSE-REVIEW.md)。代码只依赖 Python 标准库、
-bash、systemd 与 curl。
+MIT，见 [LICENSE](LICENSE)。代码只依赖 Python 标准库、bash、systemd 与
+curl，它们保留各自的许可证，见 [LICENSE-REVIEW.md](LICENSE-REVIEW.md)。

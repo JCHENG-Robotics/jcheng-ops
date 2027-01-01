@@ -1,8 +1,8 @@
-# License review — pending
+# License review
 
-This repository does **not** ship a `LICENSE` file. Copyright is reserved;
-JCHENG-Robotics license review is in progress, consistent with the other
-organization repositories.
+Original code and documentation in this repository are **MIT** (owner decision,
+2027-01-01); see [LICENSE](LICENSE). Third-party dependencies keep their own
+licenses.
 
 ## What is in this repository
 
