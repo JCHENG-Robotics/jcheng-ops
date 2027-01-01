@@ -442,6 +442,6 @@ unvalidated. See
 
 ## 10. License
 
-**Pending.** Like the other JCHENG-Robotics repositories, this repository has
-no `LICENSE`; see [`LICENSE-REVIEW.md`](LICENSE-REVIEW.md). The code depends
-only on the Python standard library, bash, systemd and curl.
+MIT; see [LICENSE](LICENSE). The code depends only on the Python standard
+library, bash, systemd and curl, which keep their own licenses; see
+[LICENSE-REVIEW.md](LICENSE-REVIEW.md).
